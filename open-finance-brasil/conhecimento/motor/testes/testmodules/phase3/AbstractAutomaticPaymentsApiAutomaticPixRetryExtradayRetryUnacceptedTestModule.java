@@ -1,0 +1,62 @@
+package net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.abstractModule;
+
+import net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.AbstractAutomaticPaymentsAutomaticPixRetryPathTestModule;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.GenerateNewE2EIDBasedOnPaymentDate;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.setDate.AbstractEditRecurringPaymentsBodyToSetDate;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.setDate.EditRecurringPaymentsBodyToSetDateToOneDayInTheFuture;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureIsRetryAccepted.AbstractEnsureIsRetryAccepted;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureIsRetryAccepted.EnsureIsRetryAcceptedFalse;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensurePaymentListDates.AbstractEnsurePaymentListDates;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensurePaymentListDates.EnsureTwoPaymentsForBeforeToday;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureThereArePayments.AbstractEnsureThereArePayments;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureThereArePayments.EnsureThereAreTwoRjctPayments;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason.AbstractEnsureRecurringPaymentsRejectionReason;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason.EnsureRecurringPaymentRejectionReasonCodeWasPagamentoDivergenteConsentimento;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.setConfigurationFieldsForRetryTest.AbstractSetConfigurationFieldsForRetryTest;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.setConfigurationFieldsForRetryTest.SetConfigurationFieldsForExtradayRetryUnacceptedRetryTest;
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.ensureErrorResponse.AbstractEnsureErrorResponseCodeFieldWas;
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.ensureErrorResponse.EnsureErrorResponseCodeFieldWasPagamentoDivergenteConsentimento;
+
+public abstract class AbstractAutomaticPaymentsApiAutomaticPixRetryExtradayRetryUnacceptedTestModule extends AbstractAutomaticPaymentsAutomaticPixRetryPathTestModule {
+
+	@Override
+	protected void configurePaymentDate() {
+		callAndStopOnFailure(EditRecurringPaymentsBodyToSetDateToOneDayInTheFuture.class);
+		callAndStopOnFailure(GenerateNewE2EIDBasedOnPaymentDate.class);
+	}
+
+	@Override
+	protected AbstractSetConfigurationFieldsForRetryTest getSetConfigurationFieldsForRetryTestCondition() {
+		return new SetConfigurationFieldsForExtradayRetryUnacceptedRetryTest();
+	}
+
+	@Override
+	protected AbstractEnsureIsRetryAccepted getEnsureIsRetryAcceptedCondition() {
+		return new EnsureIsRetryAcceptedFalse();
+	}
+
+	@Override
+	protected AbstractEnsureThereArePayments getEnsureThereArePaymentsCondition() {
+		return new EnsureThereAreTwoRjctPayments();
+	}
+
+	@Override
+	protected AbstractEnsurePaymentListDates getEnsurePaymentListDatesCondition() {
+		return new EnsureTwoPaymentsForBeforeToday();
+	}
+
+	@Override
+	protected AbstractEnsureRecurringPaymentsRejectionReason rejectionReasonCondition() {
+		return new EnsureRecurringPaymentRejectionReasonCodeWasPagamentoDivergenteConsentimento();
+	}
+
+	@Override
+	protected AbstractEnsureErrorResponseCodeFieldWas errorCodeCondition() {
+		return new EnsureErrorResponseCodeFieldWasPagamentoDivergenteConsentimento();
+	}
+
+	@Override
+	protected AbstractEditRecurringPaymentsBodyToSetDate setPaymentDateCondition() {
+		return new EditRecurringPaymentsBodyToSetDateToOneDayInTheFuture();
+	}
+}

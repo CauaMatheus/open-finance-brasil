@@ -1,0 +1,34 @@
+package net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.abstractModule;
+
+import net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.AbstractAutomaticPaymentsAutomaticPixUnhappyCorePathTestModule;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.createRecurringConfigurationObject.AbstractCreateRecurringConfigurationObject;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.createRecurringConfigurationObject.automatic.CreateAutomaticRecurringConfigurationObjectSemanal;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.setDate.EditRecurringPaymentsBodyToSetDateToOneDayInTheFuture;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureErrorResponseCode.EnsureErrorResponseCodeFieldWasForaPrazoPermitido;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason.AbstractEnsureRecurringPaymentsRejectionReason;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason.EnsureRecurringPaymentRejectionReasonCodeWasForaPrazoPermitido;
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.ensureErrorResponse.AbstractEnsureErrorResponseCodeFieldWas;
+
+public abstract class AbstractAutomaticPaymentsApiAutomaticPixInvalidDatesSoonerTestModule extends AbstractAutomaticPaymentsAutomaticPixUnhappyCorePathTestModule {
+
+	@Override
+	protected AbstractCreateRecurringConfigurationObject consentBodyCondition() {
+		return new CreateAutomaticRecurringConfigurationObjectSemanal();
+	}
+
+	@Override
+	protected void configureSecondPaymentDate() {
+		callAndStopOnFailure(EditRecurringPaymentsBodyToSetDateToOneDayInTheFuture.class);
+		setSecondPaymentReference();
+	}
+
+	@Override
+	protected AbstractEnsureRecurringPaymentsRejectionReason rejectionReasonCondition() {
+		return new EnsureRecurringPaymentRejectionReasonCodeWasForaPrazoPermitido();
+	}
+
+	@Override
+	protected AbstractEnsureErrorResponseCodeFieldWas errorCodeCondition() {
+		return new EnsureErrorResponseCodeFieldWasForaPrazoPermitido();
+	}
+}

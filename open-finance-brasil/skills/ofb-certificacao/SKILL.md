@@ -8,6 +8,7 @@ description: "Certificação de conformidade no Open Finance Brasil: motor de co
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 > **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
+> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na seção 8.
 
 Base: `conhecimento/`. 
 
@@ -128,7 +129,27 @@ Fonte: `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao
 - **Desconto e membro OIDF**: valores não estão na base; estão no site da OIDF e nos informes.
 - **Numeração da FAQ**: as referências cruzadas ("item 18", "item 22") não batem com os itens. Procure pelo assunto.
 
-## 8. Mapa de documentos
+## 8. Especificação e motor de conformidade
+
+1. **A especificação é a verdade absoluta.** Se o teste do motor disser outra coisa, vale a especificação.
+2. **O motor é base** para criar testes unitários, para desenvolver e para o que a especificação não diz. Nesse último caso, diga que a informação veio do motor e cite o teste.
+3. **Sempre aponte a divergência** entre a especificação e o teste do motor, para que seja criado um ticket ao motor.
+
+Onde procurar: `conhecimento/motor/planos/` (lista de testes com o resumo de cada um), `conhecimento/motor/testes/` (código dos planos e testes) e `conhecimento/motor/wiki/`. A coleta usada está em `commit` e `data`, no começo de `conhecimento/motor/index.json`.
+
+O que informar em cada divergência, pronto para o ticket:
+
+| Item | Conteúdo |
+|---|---|
+| Especificação | documento e versão, arquivo da base, URL e o trecho literal |
+| Teste do motor | nome do teste e do plano, arquivo da base, URL, data da coleta e o trecho literal |
+| Diferença | o que a especificação pede, o que o teste espera e em que situação os dois se separam |
+
+Compare a mesma versão da API nos dois lados. Se o teste for de outra versão, diga isso em vez de tratar como divergência.
+
+Onde abrir: na página de issues do motor funcional, `https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues`, que a wiki indica para "divergências encontradas no motor", ou no Service Desk (`conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conform.md`). Como a issue é classificada e os prazos de resposta: `conhecimento/motor/wiki/GitLab-Issues-Guide.md`. Para o motor de segurança da OIDF, o guia indica `https://gitlab.com/openid/conformance-suite/-/issues/new` (`conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md`). Entregue o texto; quem abre o ticket é a pessoa.
+
+## 9. Mapa de documentos
 
 | Pergunta | Arquivo (em `conhecimento/`) |
 |---|---|
@@ -140,9 +161,10 @@ Fonte: `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao
 | Marcos e tipos de versão | `conhecimento/docs/apis/politica-de-versionamento/certificacao.md` |
 | Recertificação e novidades 2026 | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
 
-## 9. Como buscar
+## 10. Como buscar
 
 ```
 python3 "<raiz>/scripts/buscar.py" "recertificação validade submissão" --em certificacao-de-conformidade
 python3 "<raiz>/scripts/buscar.py" "motor de conformidade estável" --em repositorio-de-informes
+python3 "<raiz>/scripts/buscar.py" --motor "consents extends 422"
 ```

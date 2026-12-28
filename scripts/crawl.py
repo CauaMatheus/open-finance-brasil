@@ -11,7 +11,7 @@ def get(url,tries=7):
             r=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'docs-mirror/1.0','Accept':'application/json'}),timeout=120)
             return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code in(429,500,502,503,504): time.sleep(int(e.headers.get('Retry-After') or 0) or 5*2**i); continue
+            if e.code in(405,429,500,502,503,504): time.sleep(int(e.headers.get('Retry-After') or 0) or 5*2**i); continue
             raise
         except Exception as e: print('retry',e,flush=True); time.sleep(5*2**i)
     raise RuntimeError(url)
@@ -35,13 +35,16 @@ def limpar(vistos):
     os.makedirs(ROOT+'/raw/removidas',exist_ok=True)
     for f in fora: os.replace(f'{ROOT}/raw/pages/{f}',f'{ROOT}/raw/removidas/{f}')
     print('removidas da wiki',len(fora),fora[:20],flush=True)
-def atts():
-    out={}; url=f'{W}/rest/api/content/search?cql=space=OF%20and%20type=attachment&limit=250&expand=container,extensions'
+def atts(raiz=ROOT,titulos=None):
+    """Inventário de anexos. Com titulos, só os que têm esses nomes."""
+    q='space=OF and type=attachment';lotes=[q] if titulos is None else [q+' and title in ('+','.join('"'+t.replace('\\','\\\\').replace('"','\\"')+'"' for t in titulos[i:i+15])+')' for i in range(0,len(titulos),15)]
+    out={}; urls=[f'{W}/rest/api/content/search?cql={urllib.parse.quote(x)}&limit=250&expand=container,extensions,version' for x in lotes]
+    url=urls.pop(0) if urls else None
     while url:
         d=get(url)
         for a in d['results']:
-            x=a.get('extensions',{});out[a['id']]=dict(id=a['id'],title=a['title'],fileSize=x.get('fileSize'),mediaType=x.get('mediaType'),pageId=str(a.get('container',{}).get('id','')),downloadLink=a['_links'].get('download'))
-        print('att',len(out),flush=True); url=nxt(d,url)
-    json.dump(out,open(f'{ROOT}/raw/meta/attachments.json','w'),ensure_ascii=False)
+            x=a.get('extensions',{});out[a['id']]=dict(id=a['id'],title=a['title'],fileSize=x.get('fileSize'),mediaType=x.get('mediaType'),pageId=str(a.get('container',{}).get('id','')),downloadLink=a['_links'].get('download'),quando=a.get('version',{}).get('when'))
+        print('att',len(out),flush=True); url=nxt(d,url) or (urls.pop(0) if urls else None)
+    json.dump(out,open(f'{raiz}/raw/meta/attachments.json','w'),ensure_ascii=False)
 if __name__=='__main__':
     ('--atts' in sys.argv) or limpar(pages('page')|pages('blogpost')); atts(); print('DONE',flush=True)

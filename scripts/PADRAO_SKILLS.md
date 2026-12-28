@@ -15,6 +15,7 @@ Leitor final: Claude ajudando engenheiros da Caixa (que é transmissora, recepto
 3. Informe a versão de cada API/documento. "Publicada mais recente" não é o mesmo que "obrigatória em produção": só diga que algo está em vigor/obrigatório se a base der a data. Conflito entre documentos: registre os dois, com datas, e diga qual prevalece (o mais novo) ou que não dá para saber.
 4. Copie literalmente enums, códigos de erro, nomes de campo, prazos e números. Confira cada um com grep antes de entregar.
 5. Escreva só nas pastas das suas skills. Não altere `conhecimento/` nem scripts.
+6. A especificação é a verdade absoluta. O motor de conformidade (`conhecimento/motor/`, busca com `--motor`) serve como base para testes unitários, desenvolvimento e o que a especificação não diz. Aponte sempre a divergência entre os dois, como na seção 8 da `ofb-certificacao`.
 
 ## Formato
 `skills/<nome>/SKILL.md` (até ~250 linhas) + `skills/<nome>/references/*.md` (detalhe por assunto, até ~400 linhas cada, só onde agregam; não copie páginas inteiras: aponte para elas).

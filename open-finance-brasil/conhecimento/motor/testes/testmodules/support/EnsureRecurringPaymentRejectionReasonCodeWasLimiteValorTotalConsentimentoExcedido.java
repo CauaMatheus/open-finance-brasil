@@ -1,0 +1,11 @@
+package net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason;
+
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.enums.v2.RecurringPaymentsRejectionReasonEnumV2;
+
+public class EnsureRecurringPaymentRejectionReasonCodeWasLimiteValorTotalConsentimentoExcedido extends AbstractEnsureRecurringPaymentsRejectionReason {
+
+	@Override
+	protected RecurringPaymentsRejectionReasonEnumV2 expectedRejectionReason() {
+		return RecurringPaymentsRejectionReasonEnumV2.LIMITE_VALOR_TOTAL_CONSENTIMENTO_EXCEDIDO;
+	}
+}

@@ -1,0 +1,77 @@
+package net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.abstractModule;
+
+import net.openid.conformance.condition.AbstractCondition;
+import net.openid.conformance.condition.Condition;
+import net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.AbstractAutomaticPaymentsAutomaticPixRetryEndpointTestModule;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.CopyOriginalRecurringPaymentFieldsFromResponseToRequestBodyNoRecurringPaymentId;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.checkCurrentTime.CheckCurrentTimeBefore12AM;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.setDate.AbstractEditRecurringPaymentsBodyToSetDate;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.setDate.EditRecurringPaymentsBodyToSetDateToToday;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureErrorResponseCode.EnsureErrorResponseCodeFieldWasDetalheTentativaInvalido;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureIsRetryAccepted.AbstractEnsureIsRetryAccepted;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureIsRetryAccepted.EnsureIsRetryAcceptedFalse;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensurePaymentListDates.AbstractEnsurePaymentListDates;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensurePaymentListDates.EnsureOnePaymentForToday;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureThereArePayments.AbstractEnsureThereArePayments;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.ensureThereArePayments.EnsureThereIsOneRjctPayment;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason.AbstractEnsureRecurringPaymentsRejectionReason;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason.EnsureRecurringPaymentRejectionReasonCodeWasDetalheTentativaInvalido;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.setConfigurationFieldsForRetryTest.AbstractSetConfigurationFieldsForRetryTest;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.setConfigurationFieldsForRetryTestWithoutRefreshToken.setConfigurationFieldsForRetryTest.SetConfigurationFieldsForIntradayOnePaymentRetryTestWithoutRefreshToken;
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.ensureErrorResponse.AbstractEnsureErrorResponseCodeFieldWas;
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.ensurePaymentStatus.EnsurePaymentStatusWasSchd;
+
+public abstract class AbstractAutomaticPaymentsApiAutomaticPixRetryIntradayCoreTestModuleV2n2 extends AbstractAutomaticPaymentsAutomaticPixRetryEndpointTestModule {
+
+
+	@Override
+	protected AbstractSetConfigurationFieldsForRetryTest getSetConfigurationFieldsForRetryTestCondition() {
+		return new SetConfigurationFieldsForIntradayOnePaymentRetryTestWithoutRefreshToken();
+	}
+
+	@Override
+	protected void postAndValidateRecurringPaymentRetry() {
+		super.postAndValidateRecurringPaymentRetry();
+		callAndContinueOnFailure(CheckCurrentTimeBefore12AM.class, Condition.ConditionResult.FAILURE);
+	}
+
+	@Override
+	protected AbstractEnsureIsRetryAccepted getEnsureIsRetryAcceptedCondition() {
+		return new EnsureIsRetryAcceptedFalse();
+	}
+
+	@Override
+	protected AbstractEnsureThereArePayments getEnsureThereArePaymentsCondition() {
+		return new EnsureThereIsOneRjctPayment();
+	}
+
+	@Override
+	protected AbstractEnsurePaymentListDates getEnsurePaymentListDatesCondition() {
+		return new EnsureOnePaymentForToday();
+	}
+
+	@Override
+	protected AbstractEnsureRecurringPaymentsRejectionReason rejectionReasonCondition() {
+		return new EnsureRecurringPaymentRejectionReasonCodeWasDetalheTentativaInvalido();
+	}
+
+	@Override
+	protected AbstractEnsureErrorResponseCodeFieldWas errorCodeCondition() {
+		return new EnsureErrorResponseCodeFieldWasDetalheTentativaInvalido();
+	}
+
+	@Override
+	protected AbstractEditRecurringPaymentsBodyToSetDate setPaymentDateCondition() {
+		return new EditRecurringPaymentsBodyToSetDateToToday();
+	}
+
+	@Override
+	protected void validateFinalState() {
+		callAndContinueOnFailure(EnsurePaymentStatusWasSchd.class, Condition.ConditionResult.FAILURE);
+	}
+
+	@Override
+	protected Class<? extends AbstractCondition> copyOriginalRecurringPaymentFieldsFromResponseToRequestBodyCondition() {
+		return CopyOriginalRecurringPaymentFieldsFromResponseToRequestBodyNoRecurringPaymentId.class;
+	}
+}

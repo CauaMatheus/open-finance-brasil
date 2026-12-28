@@ -1,0 +1,8 @@
+package net.openid.conformance.openbanking_brasil.testmodules.support.creditPortability.payroll.preparePortabilityRequest;
+
+import net.openid.conformance.openbanking_brasil.testmodules.support.creditPortability.AbstractPreparePortabilityRequestDischarge;
+
+public class PreparePayrollPortabilityRequestDischarge extends AbstractPreparePortabilityRequestDischarge {
+
+}
+
