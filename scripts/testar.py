@@ -1,4 +1,4 @@
-"""Testes de compatibilidade (Windows, macOS, Linux). python scripts/testar.py [--clis] [--remoto dono/repo]"""
+"""Testes de compatibilidade (Windows, macOS, Linux). python scripts/testar.py [--clis] [--sem-login] [--remoto dono/repo]"""
 import json,os,re,shutil,subprocess,sys,tempfile
 from pathlib import Path
 for s in(sys.stdout,sys.stderr): s.reconfigure(encoding='utf-8',errors='replace')
@@ -18,12 +18,14 @@ ok('sem nomes que só diferem em maiúsculas',len({a.lower() for a in arq})==len
 ok('índice bate com os arquivos',all((P/'conhecimento/docs'/x['arquivo']).is_file() for x in json.loads((P/'conhecimento/docs/index.json').read_text(encoding='utf-8'))))
 c,s=roda([sys.executable,P/'scripts/buscar.py','SALDO_INSUFICIENTE extradia','-n','2'],{'XDG_CACHE_HOME':str(T/'cache')});ok('busca',c==0 and s.startswith('## Tentativas'),s[:90].replace('\n',' '))
 c,s=roda([sys.executable,P/'scripts/buscar.py','pagination-key','--em','requisitos-nao-funcionais'],{'XDG_CACHE_HOME':str(T/'cache')});ok('busca por seção',c==0 and s.startswith('## '))
+m=json.loads((P/'.github/plugin/plugin.json').read_text(encoding='utf-8'));ag=list((P/m['agents']).glob('*.agent.md'))
+ok('agentes do Copilot no lugar declarado',len(ag)==6 and all(re.match(r'---\nname: ofb-[\w-]+\ndescription: ',a.read_text(encoding='utf-8')) for a in ag),str(len(ag)))
 casa=T/'casa';amb={'COPILOT_HOME':'','CODEX_HOME':''}
 c,s=roda([sys.executable,R/'instalar.py','--casa',casa],amb);sk=list((casa/'.agents/skills').glob('ofb-*/SKILL.md'))
 ok('instalador',c==0 and len(sk)==14 and len(list((casa/'.copilot/agents').iterdir()))==6 and len(list((casa/'.codex/agents').iterdir()))==6 and P.as_posix() in sk[0].read_text(encoding='utf-8'),s[-120:] if c else '')
 c,s=roda([sys.executable,R/'instalar.py','--casa',casa,'--remover'],amb);ok('desinstalador',c==0 and not [f for f in casa.rglob('*') if f.is_file()])
 def agentes_copilot(env):
-    """Pergunta ao servidor do Copilot CLI o que ele carregou; não precisa de login."""
+    """Pergunta ao servidor do Copilot CLI o que ele carregou. Sem login ele devolve lista vazia."""
     import threading,time
     p=subprocess.Popen([shutil.which('copilot'),'--headless','--stdio','--no-auto-update'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,**env});buf=[]
     th=threading.Thread(target=lambda:[buf.append(b) for b in iter(lambda:p.stdout.read1(65536),b'')],daemon=True);th.start()
@@ -54,6 +56,7 @@ if '--clis' in sys.argv:
         c,s=roda([cli,'plugin',inst,N],H);ok(f'{cli}: instalar',c==0,s[-300:] if c else '')
         c,s=roda([cli,'plugin','list'],H);ok(f'{cli}: aparece na lista','open-finance-brasil' in s and 'not installed' not in s.split('open-finance-brasil@ofb-local')[-1][:40])
     c,s=roda(['copilot','skill','list'],H);ok('copilot: 14 skills',len(set(re.findall(r'\bofb-[a-z-]+',s)))==14,str(len(set(re.findall(r'\bofb-[a-z-]+',s)))))
-    n=agentes_copilot(H);ok('copilot: 6 agentes',n==6,str(n))
+    if '--sem-login' in sys.argv: print('pulado copilot: carga dos agentes (o Copilot só os lista com login)')
+    else: n=agentes_copilot(H);ok('copilot: 6 agentes (exige login no Copilot)',n==6,str(n))
     k=[f for f in Path(H['CODEX_HOME']).rglob('SKILL.md') if 'open-finance-brasil' in f.as_posix() and f.parent.name.startswith('ofb-') and 'cache' in f.parts];ok('codex: 14 skills com a base junto',len(k)==14 and (k[0].parent/'../../conhecimento/docs/index.json').resolve().is_file(),str(len(k)))
 shutil.rmtree(T,ignore_errors=True);print('\nFALHAS: '+', '.join(falhas) if falhas else '\nTudo certo.');sys.exit(bool(falhas))

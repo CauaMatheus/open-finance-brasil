@@ -25,7 +25,7 @@ jobs:
         with: { node-version: '24' }
       - run: npm install -g @anthropic-ai/claude-code @github/copilot @openai/codex
       - name: Plugin a partir da pasta clonada
-        run: python scripts/testar.py --clis
+        run: python scripts/testar.py --clis --sem-login
       - name: Plugin direto do GitHub
         if: ${{ !cancelled() }}
         shell: bash
@@ -34,4 +34,4 @@ jobs:
         run: |
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
           git config --global --add url."https://x-access-token:${TOKEN}@github.com/".insteadOf "git@github.com:"
-          python scripts/testar.py --clis --remoto ${{ github.repository }}
+          python scripts/testar.py --clis --sem-login --remoto ${{ github.repository }}
