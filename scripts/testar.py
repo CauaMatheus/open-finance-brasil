@@ -38,8 +38,12 @@ def agentes_copilot(env):
     try:
         pede(1,'session.create',{'workingDirectory':str(T),'enableConfigDiscovery':True});m=espera(rb'"sessionId":"([0-9a-f-]+)"')
         if not m: return 0
-        pede(2,'session.agent.list',{'sessionId':m[1].decode()});espera(rb'"id":2,"(result|error)"');time.sleep(1)
-        return len(set(re.findall(rb'"open-finance-brasil:(ofb-[\w-]+)"',b''.join(buf))))
+        fim=time.time()+60;i=1;nomes=set()   # os plugins podem terminar de carregar depois de a sessão abrir
+        while time.time()<fim and len(nomes)<6:
+            i+=1;pede(i,'session.agent.list',{'sessionId':m[1].decode()});espera(rb'"id":%d,"(result|error)"'%i,10);time.sleep(1.5)
+            nomes=set(re.findall(rb'"open-finance-brasil:(ofb-[\w-]+)"',b''.join(buf)))
+        if len(nomes)<6: print('resposta do Copilot:',b''.join(buf)[-1500:].decode(errors='replace'))
+        return len(nomes)
     finally: p.kill();p.wait()
 if '--clis' in sys.argv:
     fonte=sys.argv[sys.argv.index('--remoto')+1] if '--remoto' in sys.argv else str(R)
