@@ -27,16 +27,26 @@ def agentes_copilot(env):
     import threading,time
     p=subprocess.Popen([shutil.which('copilot'),'--headless','--stdio','--no-auto-update'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,**env});buf=[]
     th=threading.Thread(target=lambda:[buf.append(b) for b in iter(lambda:p.stdout.read1(65536),b'')],daemon=True);th.start()
-    b=json.dumps({'jsonrpc':'2.0','id':1,'method':'session.create','params':{'workingDirectory':str(T),'enableConfigDiscovery':True}}).encode();p.stdin.write(b'Content-Length: %d\r\n\r\n'%len(b)+b);p.stdin.flush()
-    fim=time.time()+40
-    while time.time()<fim and b'custom_agents_updated' not in b''.join(buf): time.sleep(.5)
-    time.sleep(1);p.kill();return len(set(re.findall(rb'"name":"open-finance-brasil:(ofb-[\w-]+)"',b''.join(buf))))
+    def pede(i,metodo,par):
+        b=json.dumps({'jsonrpc':'2.0','id':i,'method':metodo,'params':par}).encode();p.stdin.write(b'Content-Length: %d\r\n\r\n'%len(b)+b);p.stdin.flush()
+    def espera(padrao,t=40):
+        fim=time.time()+t
+        while time.time()<fim:
+            m=re.search(padrao,b''.join(buf))
+            if m: return m
+            time.sleep(.3)
+    try:
+        pede(1,'session.create',{'workingDirectory':str(T),'enableConfigDiscovery':True});m=espera(rb'"sessionId":"([0-9a-f-]+)"')
+        if not m: return 0
+        pede(2,'session.agent.list',{'sessionId':m[1].decode()});espera(rb'"id":2,"(result|error)"');time.sleep(1)
+        return len(set(re.findall(rb'"open-finance-brasil:(ofb-[\w-]+)"',b''.join(buf))))
+    finally: p.kill();p.wait()
 if '--clis' in sys.argv:
     fonte=sys.argv[sys.argv.index('--remoto')+1] if '--remoto' in sys.argv else str(R)
     print('origem:','GitHub' if '--remoto' in sys.argv else 'pasta local')
     H={k:str(T/k) for k in('CLAUDE_CONFIG_DIR','COPILOT_HOME','CODEX_HOME')};[Path(v).mkdir() for v in H.values()];N='open-finance-brasil@ofb-local'
     for cli,inst in(('claude','install'),('copilot','install'),('codex','add')):
-        c,s=roda([cli,'plugin','marketplace','add',fonte],H);ok(f'{cli}: registrar',c==0,s[-300:] if c else '')
+        c,s=roda([cli,'plugin','marketplace','add',fonte,*(['--sparse','.claude-plugin','--sparse','open-finance-brasil'] if cli=='codex' and '--remoto' in sys.argv else [])],H);ok(f'{cli}: registrar',c==0,s[-300:] if c else '')
         c,s=roda([cli,'plugin',inst,N],H);ok(f'{cli}: instalar',c==0,s[-300:] if c else '')
         c,s=roda([cli,'plugin','list'],H);ok(f'{cli}: aparece na lista','open-finance-brasil' in s and 'not installed' not in s.split('open-finance-brasil@ofb-local')[-1][:40])
     c,s=roda(['copilot','skill','list'],H);ok('copilot: 14 skills',len(set(re.findall(r'\bofb-[a-z-]+',s)))==14,str(len(set(re.findall(r'\bofb-[a-z-]+',s)))))

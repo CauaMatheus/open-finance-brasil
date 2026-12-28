@@ -8,7 +8,7 @@ Inclui 14 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor
 
 **Você precisa de:** acesso a este repositório no GitHub (ele é privado), Git e cerca de 1 GB livre. Python 3.8 ou mais novo é recomendado, para a busca na base.
 
-Escolha a sua ferramenta. Os comandos são os mesmos nos três sistemas.
+Escolha a sua ferramenta. Os comandos são os mesmos nos três sistemas. O download tem cerca de 300 MB.
 
 ### Claude Code
 
@@ -33,8 +33,10 @@ copilot plugin install open-finance-brasil@ofb-local
 ### Codex
 
 ```bash
-codex plugin marketplace add CauaMatheus/open-finance-brasil
+codex plugin marketplace add CauaMatheus/open-finance-brasil --sparse .claude-plugin --sparse open-finance-brasil
 ```
+
+Não omita os `--sparse`: sem eles o Codex baixa também o histórico, de mais de 2 GB.
 
 ```bash
 codex plugin add open-finance-brasil@ofb-local
@@ -105,9 +107,28 @@ python3 open-finance-brasil/scripts/buscar.py "SALDO_INSUFICIENTE extradia"
 |---|---|
 | `Repository not found` ou `Permission denied` | Peça acesso ao repositório e entre no GitHub com `gh auth login` |
 | `Filename too long` ou `invalid path` no Windows | É de uma versão anterior a 1.1.0. Apague o clone e baixe de novo |
+| `Git clone timed out` ou download interrompido | A rede está lenta para baixar direto. Siga [Rede lenta](#rede-lenta) |
 | `python3` não é reconhecido no Windows | Use `py -3` ou `python` |
 | A skill não é acionada | Abra uma nova sessão e confira a lista: `claude plugin list`, `copilot plugin list` ou `codex plugin list` |
 | `Access denied by policy settings` no Copilot | A organização precisa liberar o Copilot CLI para a sua conta |
+
+### Rede lenta
+
+Baixe o repositório uma vez e registre o plugin a partir da pasta. Troque `claude` por `copilot` ou `codex`, se for o caso:
+
+```bash
+git clone --depth 1 https://github.com/CauaMatheus/open-finance-brasil.git
+```
+
+```bash
+cd open-finance-brasil
+```
+
+```bash
+claude plugin marketplace add ./
+```
+
+Depois, instale com o segundo comando da sua ferramenta e mantenha a pasta no lugar.
 
 ## Limites
 

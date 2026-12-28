@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths: ['open-finance-brasil/**', 'instalar.py', 'scripts/testar.py', '.claude-plugin/**', '.github/workflows/**']
   workflow_dispatch:
+concurrency:
+  group: compatibilidade-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -24,6 +27,7 @@ jobs:
       - name: Plugin a partir da pasta clonada
         run: python scripts/testar.py --clis
       - name: Plugin direto do GitHub
+        if: ${{ !cancelled() }}
         shell: bash
         env:
           TOKEN: ${{ github.token }}
