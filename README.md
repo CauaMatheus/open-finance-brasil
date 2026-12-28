@@ -190,6 +190,14 @@ Depois, instale com o segundo comando da sua ferramenta e mantenha a pasta no lu
 
 `scripts/atualizar.sh` baixa de novo a wiki e as especificações, a no máximo 1 requisição por segundo, como pede o site. Roda em Linux, macOS ou WSL. As skills são texto escrito à mão: revise as dos assuntos que mudaram. **A cada publicação, inclusive só da base, aumente a versão nos dois `plugin.json`:** é por ela que o Claude Code percebe a novidade.
 
+Para buscar só as páginas da wiki que mudaram desde a última coleta:
+
+```bash
+scripts/atualizar.sh --alterados
+```
+
+Com `--ver`, só lista o que mudou. Com o id ou a URL de uma ou mais páginas, atualiza só elas. O texto sai dos mesmos conversores da atualização completa, sem edição. Continue usando a completa quando sair versão nova de API, quando um anexo for trocado sem edição da página ou quando mudar um trecho que outras páginas incorporam.
+
 - `open-finance-brasil/`: o plugin ([detalhes](open-finance-brasil/README.md)).
 - `scripts/`: coleta, conversão, verificação e testes. `scripts/testar.py --clis` testa a instalação nas três ferramentas.
 

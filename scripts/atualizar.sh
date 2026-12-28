@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 # Roda em Linux, macOS ou WSL.
 # Atualiza a base a partir da wiki e dos repositórios oficiais. Uso: scripts/atualizar.sh   (respeita 1 req/s; só baixa anexos novos)
+# Só as páginas da wiki que mudaram: scripts/atualizar.sh --alterados [--ver] [id ou URL ...]   (detalhes em alterados.py)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ -x .venv/bin/python ] || { python3 -m venv .venv; .venv/bin/pip -q install beautifulsoup4 lxml markdownify pyyaml; }
+if [ "${1:-}" = --alterados ]; then
+  shift; .venv/bin/python -I -c 'import PIL' 2>/dev/null || .venv/bin/pip -q install pillow
+  exec .venv/bin/python -I scripts/alterados.py "$@"
+fi
 mkdir -p raw/pages raw/meta raw/extra raw/repos
 [ -f raw/meta/referenced.json ] || echo '[]' > raw/meta/referenced.json
 while read -r u; do d="raw/repos/$(basename "$u" .git)"; [ -d "$d" ] || echo "$u $d"; done < scripts/repos.txt | xargs -r -P 6 -L1 git clone -q --depth 1
