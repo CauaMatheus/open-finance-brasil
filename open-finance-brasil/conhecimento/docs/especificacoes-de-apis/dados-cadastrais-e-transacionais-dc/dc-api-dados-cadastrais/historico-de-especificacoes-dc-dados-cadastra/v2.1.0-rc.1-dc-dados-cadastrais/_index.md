@@ -1,0 +1,16 @@
+---
+id: "480575788"
+titulo: "v2.1.0-rc.1 - [DC] Dados Cadastrais"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/480575788/v2.1.0-rc.1+-+DC+Dados+Cadastrais"
+atualizado: "2024-07-10"
+versao_pagina: 1
+caminho: "Especificações de APIs > Dados Cadastrais e Transacionais - DC > [DC] API - Dados Cadastrais > Histórico de Especificações - [DC] Dados Cadastrais"
+historico: true
+---
+
+# v2.1.0-rc.1 - [DC] Dados Cadastrais
+
+- [Informações Gerais - [DC] Dados Cadastrais - v2.1.0-rc.1](informacoes-gerais-dc-dados-cadastrais-v2.1.0-rc.1.md)
+- [Informações Técnicas - [DC] Dados Cadastrais - v2.1.0-rc.1](informacoes-tecnicas-dc-dados-cadastrais-v2.1.0-rc.1.md)
+- [Changelog - [DC] Dados Cadastrais - v2.1.0-rc.1 - v2.1.0-beta.3](changelog-dc-dados-cadastrais-v2.1.0-rc.1-v2.1.0-beta.3.md)
+- [Changelog - [DC] Dados Cadastrais - v2.1.0-rc.1 - v2.0.1](changelog-dc-dados-cadastrais-v2.1.0-rc.1-v2.0.1.md)

@@ -1,0 +1,13 @@
+---
+id: "17371307"
+titulo: "v1.0.2 - Cartão de Crédito"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17371307/v1.0.2+-+Cart+o+de+Cr+dito"
+atualizado: "2022-10-27"
+versao_pagina: 1
+caminho: "Especificações de APIs > Dados Cadastrais e Transacionais - DC > [DC] API - Cartão de Crédito > Histórico de Especificações - [DC] Cartão de Crédito"
+historico: true
+---
+
+# v1.0.2 - Cartão de Crédito
+
+- [Informações Técnicas - Cartão de Crédito - v1.0.2](informacoes-tecnicas-cartao-de-credito-v1.0.2.md)

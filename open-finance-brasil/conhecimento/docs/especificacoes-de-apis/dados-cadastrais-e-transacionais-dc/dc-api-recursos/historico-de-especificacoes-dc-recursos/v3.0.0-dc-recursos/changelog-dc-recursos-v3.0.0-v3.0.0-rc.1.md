@@ -1,0 +1,13 @@
+---
+id: "345178552"
+titulo: "Changelog - [DC] Recursos - v3.0.0 - v3.0.0-rc.1"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/345178552/Changelog+-+DC+Recursos+-+v3.0.0+-+v3.0.0-rc.1"
+atualizado: "2024-03-21"
+versao_pagina: 1
+caminho: "Especificações de APIs > Dados Cadastrais e Transacionais - DC > [DC] API - Recursos > Histórico de Especificações -  [DC] Recursos > v3.0.0 - [DC] Recursos"
+historico: true
+---
+
+# Changelog - [DC] Recursos - v3.0.0 - v3.0.0-rc.1
+
+## Nenhuma alteração no Swagger foi identificada no comparativo entre as duas verões*.*

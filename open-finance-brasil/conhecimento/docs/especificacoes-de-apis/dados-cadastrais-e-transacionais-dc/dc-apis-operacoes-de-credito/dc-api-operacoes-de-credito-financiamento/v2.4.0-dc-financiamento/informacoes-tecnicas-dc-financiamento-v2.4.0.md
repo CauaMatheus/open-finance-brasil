@@ -1,0 +1,21 @@
+---
+id: "1267990784"
+titulo: "Informações Técnicas - [DC] Financiamento - v2.4.0"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1267990784/Informa+es+T+cnicas+-+DC+Financiamento+-+v2.4.0"
+atualizado: "2025-11-14"
+versao_pagina: 2
+caminho: "Especificações de APIs > Dados Cadastrais e Transacionais - DC > [DC] APIs -  Operações de Crédito > [DC] API - Operações de Crédito - Financiamento > v2.4.0 - [DC] Financiamento"
+historico: false
+---
+
+# Informações Técnicas - [DC] Financiamento - v2.4.0
+
+## **Informação Técnica**
+
+[Abrir informação técnica](https://openbanking-brasil.github.io/openapi/swagger-apis/financings/?urls.primaryName=2.4.0)
+
+## **Especificação em OAS 3.0**
+
+[Download da Especificação (OAS 3.0)](https://raw.githubusercontent.com/OpenBanking-Brasil/openapi/main/swagger-apis/financings/2.4.0.yml)
+
+[Conteúdo incorporado: https://openbanking-brasil.github.io/openapi/swagger-apis/financings/?urls.primaryName=2.4.0 — cópia local: conhecimento/openapi/financings/2.4.0.yaml]

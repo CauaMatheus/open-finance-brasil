@@ -1,0 +1,15 @@
+---
+id: "163513686"
+titulo: "v2.1.0-rc.2 - Cartão de Crédito"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/163513686/v2.1.0-rc.2+-+Cart+o+de+Cr+dito"
+atualizado: "2023-08-24"
+versao_pagina: 1
+caminho: "Especificações de APIs > Dados Cadastrais e Transacionais - DC > [DC] API - Cartão de Crédito > Histórico de Especificações - [DC] Cartão de Crédito"
+historico: true
+---
+
+# v2.1.0-rc.2 - Cartão de Crédito
+
+- [Informações Gerais - Cartão de Crédito - v2.1.0-rc.2](informacoes-gerais-cartao-de-credito-v2.1.0-rc.2.md)
+- [Informações Técnicas - Cartão de Crédito - v2.1.0-rc.2](informacoes-tecnicas-cartao-de-credito-v2.1.0-rc.2.md)
+- [Changelog - Cartão de Crédito - v2.1.0-rc.2](changelog-cartao-de-credito-v2.1.0-rc.2.md)

@@ -1,0 +1,15 @@
+---
+id: "223805722"
+titulo: "v1.0.0-beta.2 - [DA] Direitos Creditórios Descontados​"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/223805722/v1.0.0-beta.2+-+DA+Direitos+Credit+rios+Descontados"
+atualizado: "2023-11-24"
+versao_pagina: 1
+caminho: "Especificações de APIs > Dados Abertos - DA > [DA] API - Direitos Creditórios Descontados​ > Histórico de Especificações - [DA] Direitos Creditórios Descontados​"
+historico: true
+---
+
+# v1.0.0-beta.2 - [DA] Direitos Creditórios Descontados​
+
+- [Informações Gerais - [DA] Direitos Creditórios Descontados​ - v1.0.0-beta.2](informacoes-gerais-da-direitos-creditorios-descontados-v1.0.0-beta.2.md)
+- [Informações Técnicas - [DA] Direitos Creditórios Descontados​- v1.0.0-beta.2](informacoes-tecnicas-da-direitos-creditorios-descontados-v1.0.0-beta.2.md)
+- [Changelog - [DA] Direitos Creditórios Descontados​ - v1.0.0-beta.2](changelog-da-direitos-creditorios-descontados-v1.0.0-beta.2.md)
