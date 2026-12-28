@@ -1,7 +1,7 @@
 # Jornada: pagamentos
 
-Caminhos relativos à raiz do plugin. Guia de UX v26.00.00 (sem alteração de conteúdo de pagamentos entre v25 e v26, segundo o changelog).
-G = `conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-pagamentos`
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Guia de UX v26.00.00 (sem alteração de conteúdo de pagamentos entre v25 e v26, segundo o changelog).
+G = `conhecimento/docs/ux/v.26.00.00-pagamentos/`
 
 ITP = Iniciadora, ID = Detentora.
 
@@ -9,13 +9,13 @@ ITP = Iniciadora, ID = Detentora.
 
 | Produto | Pasta | Páginas |
 |---|---|---|
-| Pix | `G/v.26.00.00-pix` | hybrid flow, JSR, gestão, notificações, erros |
-| QR Code dinâmico com vencimento | `G/v.26.00.00-pix-com-vencimento-atraves-de-qr-c` | idem |
-| Pix Agendado | `G/v.26.00.00-pix-agendado` | idem |
-| Pix Automático | `G/v.26.00.00-pix-automatico` | idem |
-| Pix Saque e Pix Troco | `G/v.26.00.00-pix-saque-e-pix-troco` | idem |
-| Transferências Inteligentes | `G/v.26.00.00-transferencias-inteligentes` | hybrid flow, gestão, notificações, erros (**sem JSR**) |
-| Hand-off, CIBA, múltiplos aprovadores, temporizadas, Jornada Otimizada | `G/v.26.00.00-variacoes-da-jornada-de-pagamentos` | por variação |
+| Pix | `conhecimento/docs/ux/v.26.00.00-pix/` | hybrid flow, JSR, gestão, notificações, erros |
+| QR Code dinâmico com vencimento | `conhecimento/docs/ux/v.26.00.00-pix-com-vencimento-at/` | idem |
+| Pix Agendado | `conhecimento/docs/ux/v.26.00.00-pix-agendado/` | idem |
+| Pix Automático | `conhecimento/docs/ux/v.26.00.00-pix-automatico/` | idem |
+| Pix Saque e Pix Troco | `conhecimento/docs/ux/v.26.00.00-pix-saque-e-pix-troco/` | idem |
+| Transferências Inteligentes | `conhecimento/docs/ux/v.26.00.00-transferencias-inteli/` | hybrid flow, gestão, notificações, erros (**sem JSR**) |
+| Hand-off, CIBA, múltiplos aprovadores, temporizadas, Jornada Otimizada | `conhecimento/docs/ux/v.26.00.00-variacoes-da-jornada/` | por variação |
 
 ## Prazos que a tela deve informar
 
@@ -107,7 +107,7 @@ ITP = Iniciadora, ID = Detentora.
 | ACSC | Concluído |
 | CANC | Cancelado |
 
-Consentimento `PARTIALLY ACCEPTED`: aguardando múltiplas alçadas. A matriz completa, inclusive para `AUTHORISED`, está em `G/v.26.00.00-pix/v.26.00.00-gestao-de-pix.md`.
+Consentimento `PARTIALLY ACCEPTED`: aguardando múltiplas alçadas. A matriz completa, inclusive para `AUTHORISED`, está em `conhecimento/docs/ux/v.26.00.00-pix/v.26.00.00-gestao-de-pix.md`.
 
 ID notifica sucesso e insucesso, com o motivo (REQ.PG-09000).
 

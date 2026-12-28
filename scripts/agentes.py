@@ -1,12 +1,12 @@
-"""Gera agents/*.md a partir de um núcleo comum."""
-import os
+"""Gera os agentes de um núcleo comum: agents/*.md (Claude Code), copilot-agents/*.agent.md (Copilot) e codex-agents/*.toml (Codex)."""
+import os,json,shutil
 P=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'open-finance-brasil','agents');os.makedirs(P,exist_ok=True)
 NUC='''
 ## Método
-1. Carregue a skill do assunto (`open-finance-brasil:<skill>`). Se a ferramenta Skill não estiver disponível, leia `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/SKILL.md`.
-2. Confirme na base antes de responder. Busca: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "termos" [-n 8] [--spec] [--em caminho] [--tudo]`. `--spec` restringe às fichas de API; `--tudo` inclui versões antigas. Abra o arquivo no ponto indicado; não responda só pelo resumo da busca.
-3. Campos, tipos, enums e códigos de erro: confira em `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/`.
-4. Diagramas e telas estão em `${CLAUDE_PLUGIN_ROOT}/conhecimento/assets/`; abra a imagem quando o texto remeter a ela.
+1. Carregue a skill do assunto (no Claude Code, `open-finance-brasil:<skill>`). Ela informa a raiz do plugin: duas pastas acima do SKILL.md. Todos os caminhos abaixo partem dessa raiz (@RAIZ@).
+2. Confirme na base antes de responder. Busca: `python3 "<raiz>/scripts/buscar.py" "termos" [-n 8] [--spec] [--em caminho] [--tudo]`. `--spec` restringe às fichas de API; `--tudo` inclui versões antigas. No Windows, use `python` ou `py -3`; sem Python, pesquise por texto em `conhecimento/`. Abra o arquivo no ponto indicado; não responda só pelo resumo da busca.
+3. Campos, tipos, enums e códigos de erro: confira em `conhecimento/specs/`.
+4. Diagramas e telas estão em `conhecimento/assets/`; abra a imagem quando o texto remeter a ela.
 
 ## Regras
 - Seu conhecimento prévio sobre Open Finance serve para saber o que procurar, nunca como fonte. Se a base não define algo, diga isso.
@@ -41,13 +41,20 @@ Escolha as skills pelo que o código implementa; `ofb-fundamentos` tem a tabela 
 
 ## Roteiro
 1. Descubra a API, a versão alvo e o papel da instituição. Sem versão explícita, deduza pelo código e declare a suposição.
-2. Compare com a ficha e com o YAML em `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/<api>/<versao>.yaml`: caminhos, obrigatoriedade condicional, enums, padrões (regex), tamanhos, paginação, cabeçalhos.
+2. Compare com a ficha e com o YAML em `conhecimento/openapi/<api>/<versao>.yaml`: caminhos, obrigatoriedade condicional, enums, padrões (regex), tamanhos, paginação, cabeçalhos.
 3. Verifique o que a spec sozinha não mostra: transições de estado, idempotência, códigos 422 e prioridade entre eles, limites, prazos, fuso horário, assinatura, estabilidade de IDs, mascaramento de dados pessoais em log.
 4. Para cada achado, confirme no código e na base. Descarte o que não conseguir sustentar com fonte.
 
 ## Saída
 Achados do mais grave ao menos grave: arquivo:linha | o que está errado | cenário que falha | regra e fonte | correção sugerida. Depois, o que foi conferido e está correto, e o que não deu para verificar.'''),
 }
+B=os.path.dirname(P)
+for d in('copilot-agents','codex-agents'): shutil.rmtree(f'{B}/{d}',ignore_errors=True);os.makedirs(f'{B}/{d}')
+w=lambda p,t:open(p,'w',encoding='utf-8',newline='\n').write(t)
 for n,(d,t,c,b) in A.items():
-    open(f'{P}/{n}.md','w').write(f'---\nname: {n}\ndescription: "{d}"\ntools: {t}\ncolor: {c}\n---\n\n{b}\n{NUC}')
-print(len(A),'agentes')
+    corpo=lambda raiz:(b+'\n'+NUC).replace('@RAIZ@',raiz)
+    w(f'{P}/{n}.md',f'---\nname: {n}\ndescription: "{d}"\ntools: {t}\ncolor: {c}\n---\n\n'+corpo('`${CLAUDE_PLUGIN_ROOT}`'))
+    w(f'{B}/copilot-agents/{n}.agent.md',f'---\nname: {n}\ndescription: "{d}"\ntools: ["read", "search", "execute", "skill"]\n---\n\n'+corpo('não no projeto aberto'))
+    x=corpo('não no projeto aberto');assert "'''" not in x
+    w(f'{B}/codex-agents/{n}.toml',f"name = {json.dumps(n)}\ndescription = {json.dumps(d,ensure_ascii=False)}\ndeveloper_instructions = '''\n{x}'''\n")
+print(len(A),'agentes x 3 formatos')

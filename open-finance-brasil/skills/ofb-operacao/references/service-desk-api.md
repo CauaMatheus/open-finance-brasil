@@ -1,6 +1,6 @@
 # API do Service Desk (SysAid)
 
-Caminhos relativos à raiz do plugin. Fonte: `conhecimento/docs/diretrizes-tecnicas-e-operacionais/service-desk-open-finance-brasil/especificacao-api-service-desk.md` (2026-11-24). REST com JSON.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte: `conhecimento/docs/ops/service-desk-open-finance-brasil/especificacao-api-service-desk.md` (2026-11-24). REST com JSON.
 
 | Ambiente | URL |
 |---|---|

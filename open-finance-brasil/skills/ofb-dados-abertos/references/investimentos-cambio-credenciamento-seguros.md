@@ -1,6 +1,6 @@
 # Investimentos, câmbio, credenciamento, previdência, seguros e capitalização (Dados Abertos)
 
-Caminhos relativos à raiz do plugin. Abreviação: `DA/` = `conhecimento/docs/especificacoes-de-apis/dados-abertos-da/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 Páginas de 2026-04-17, salvo indicação. Todas sem autenticação.
 
 ## Investimentos (`/opendata-investments/v1`, 1.1.0)
@@ -14,7 +14,7 @@ Endpoints: `/funds`, `/bank-fixed-incomes`, `/credit-fixed-incomes`, `/variable-
 | `/variable-incomes` | `ACOES`, `FUNDO_INDICES` |
 | `/treasure-titles` | `TESOURO_DIRETO` |
 
-- Mercado secundário não precisa ser compartilhado (`DA/da-api-investimentos/orientacoes-da-investimentos.md`).
+- Mercado secundário não precisa ser compartilhado (`conhecimento/docs/da/da-api-investimentos/orientacoes-da-investimentos.md`).
 - RV cobre ações à vista (ON, PN, UNIT) e ETFs.
 - Fundos: `anbimaCategory` `RENDA_FIXA`, `ACOES`, `MULTIMERCADO`, `CAMBIAL`; `quotationTerm` e `paymentTerm` `DIAS_CORRIDOS`/`DIAS_UTEIS`; `fundQuotaType` `COTA_ABERTURA`/`COTA_FECHAMENTO`; `taxation` `CURTO_PRAZO`/`LONGO_PRAZO`/`VARIAVEL`; `performanceFee.method` `PASSIVO`/`ATIVO`/`AJUSTE`.
 - Renda fixa: `redemptionTerm` `DIARIA`, `DATA_VENCIMENTO`, `DIARIA_PRAZO_CARENCIA`; `expirationPeriod` e `gracePeriod` `1_360`, `361_1080`, `1081+`.
@@ -28,7 +28,7 @@ Conta por **operação** (todas entram, sem média por cliente). Faixas e median
 | TR, IPCA, IGP_M, IGP_DI, INPC, BCP, TLC, OUTROS | cupom (SPREAD), só operações com 100% do indexador |
 | PRE_FIXADO | cupom |
 
-**Conflito**, operação mista em CDI, DI ou SELIC (percentual mais spread): `DA/_index.md` (2023-12-07) manda desprezar o spread **e considerar a operação**; a spec investments 1.1.0 (2026-04-17), na descrição de `indexer`, manda **ignorar a operação**. A spec foi publicada depois; a base não explica a diferença. Confirmar por ticket antes de mudar o cálculo.
+**Conflito**, operação mista em CDI, DI ou SELIC (percentual mais spread): `conhecimento/docs/da/dados-abertos-da/_index.md` (2023-12-07) manda desprezar o spread **e considerar a operação**; a spec investments 1.1.0 (2026-04-17), na descrição de `indexer`, manda **ignorar a operação**. A spec foi publicada depois; a base não explica a diferença. Confirmar por ticket antes de mudar o cálculo.
 
 ## Câmbio (`/opendata-exchange/v1`, 1.1.0)
 
@@ -57,10 +57,10 @@ Estrutura `data[].participant` + `data[].society.products[]`: `participant` é q
 
 | API | Prefixo | Endpoints | Equivalente OPIN | Página |
 |---|---|---|---|---|
-| Previdência | `/opendata-pension/v2` | `/risk-coverages` | pension-plan | `DA/da-api-previdencia/v2.1.0-da-previdencia/informacoes-gerais-da-previdencia-v2.1.0.md` |
+| Previdência | `/opendata-pension/v2` | `/risk-coverages` | pension-plan | `conhecimento/docs/da/v2.1.0-da-previdencia/informacoes-gerais-da-previdencia-v2.1.0.md` |
 | Previdência | `/opendata-pension/v2` | `/survival-coverages` | life-pension | idem |
-| Seguros | `/opendata-insurance/v2` | `/personals` | person | `DA/da-api-seguros/v2.1.0-da-seguros/informacoes-gerais-da-seguros-v2.1.0.md` |
-| Capitalização | `/opendata-capitalization/v2` | `/bonds` | capitalization-title | `DA/da-api-titulos-de-capitalizacao/v2.1.0-da-titulos-de-capitalizacao/informacoes-gerais-da-titulos-de-capitalizacao-v2.1.0.md` |
+| Seguros | `/opendata-insurance/v2` | `/personals` | person | `conhecimento/docs/da/v2.1.0-da-seguros/informacoes-gerais-da-seguros-v2.1.0.md` |
+| Capitalização | `/opendata-capitalization/v2` | `/bonds` | capitalization-title | `conhecimento/docs/da/v2.1.0-da-titulos-de-capitalizac/informacoes-gerais-da-titulos-de-capitalizac.md` |
 
 - Previdência, `type`: `PGBL`, `PRGP`, `PAGP`, `PRSA`, `PRI`, `PDR`, `VGBL`, `VRGP`, `VAGP`, `VRSA`, `VRI`, `VDR`, `DEMAIS_PRODUTOS_PREVIDENCIA`; `segment` `SEGURO_PESSOAS`, `PREVIDENCIA`; `modality` `CONTRIBUICAO_VARIAVEL`, `BENEFICIO_DEFINIDO`.
 - Capitalização, `modality`: `TRADICIONAL`, `INSTRUMENTO_GARANTIA`, `COMPRA_PROGRAMADA`, `POPULAR`, `INCENTIVO`, `FILANTROPIA_PREMIAVEL`; `costType` `PAGAMENTO_UNICO`, `MENSAL`, `PERIODICO`.
@@ -70,4 +70,4 @@ Estrutura `data[].participant` + `data[].society.products[]`: `participant` é q
 - Índice de preços: `IGP_M` em um campo e `IGPM` em outro, inclusive dentro da mesma API de previdência (`updateIndexes` x `premiumUpdateIndex`). Validar por campo.
 - Seguros: o campo se chama `paymentMethodAdittionalInfo`; a opção residual de frequência é `OUTRA`; `IPCA-IBGE` e `IPCA` coexistem, assim como `IGPM-FGV` e `IGP_M`.
 - A página de seguros descreve `/personals` como lista de títulos de capitalização: erro de cópia.
-- `referencia.md` lista SLA para `/automotives` e `/homes` em seguros; a spec 2.1.0 só tem `/personals`.
+- `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` lista SLA para `/automotives` e `/homes` em seguros; a spec 2.1.0 só tem `/personals`.

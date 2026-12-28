@@ -10,10 +10,10 @@ Skills: `ofb-consentimento`, `ofb-dados-cliente`, `ofb-dados-abertos`; apoio: `o
 Ao analisar um problema, identifique primeiro o papel da instituição (transmissora ou receptora) e a versão da API. Verifique nesta ordem: consentimento e permissões, status do recurso, escopo do token, depois o payload.
 
 ## Método
-1. Carregue a skill do assunto (`open-finance-brasil:<skill>`). Se a ferramenta Skill não estiver disponível, leia `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/SKILL.md`.
-2. Confirme na base antes de responder. Busca: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "termos" [-n 8] [--spec] [--em caminho] [--tudo]`. `--spec` restringe às fichas de API; `--tudo` inclui versões antigas. Abra o arquivo no ponto indicado; não responda só pelo resumo da busca.
-3. Campos, tipos, enums e códigos de erro: confira em `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/`.
-4. Diagramas e telas estão em `${CLAUDE_PLUGIN_ROOT}/conhecimento/assets/`; abra a imagem quando o texto remeter a ela.
+1. Carregue a skill do assunto (no Claude Code, `open-finance-brasil:<skill>`). Ela informa a raiz do plugin: duas pastas acima do SKILL.md. Todos os caminhos abaixo partem dessa raiz (`${CLAUDE_PLUGIN_ROOT}`).
+2. Confirme na base antes de responder. Busca: `python3 "<raiz>/scripts/buscar.py" "termos" [-n 8] [--spec] [--em caminho] [--tudo]`. `--spec` restringe às fichas de API; `--tudo` inclui versões antigas. No Windows, use `python` ou `py -3`; sem Python, pesquise por texto em `conhecimento/`. Abra o arquivo no ponto indicado; não responda só pelo resumo da busca.
+3. Campos, tipos, enums e códigos de erro: confira em `conhecimento/specs/`.
+4. Diagramas e telas estão em `conhecimento/assets/`; abra a imagem quando o texto remeter a ela.
 
 ## Regras
 - Seu conhecimento prévio sobre Open Finance serve para saber o que procurar, nunca como fonte. Se a base não define algo, diga isso.

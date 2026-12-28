@@ -1,7 +1,7 @@
 # Jornada: compartilhamento de dados (PF e PJ)
 
-Caminhos relativos à raiz do plugin. Guia de UX v26.00.00.
-G = `conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-compartilhamento-de-dados`
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Guia de UX v26.00.00.
+G = `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d/`
 
 IR = Receptora, IT = Transmissora. `REQ` obrigatório, `REC` facultativo. "Ex." nos textos indica exemplo, não texto exigido.
 
@@ -9,18 +9,18 @@ IR = Receptora, IT = Transmissora. `REQ` obrigatório, `REC` facultativo. "Ex." 
 
 | Jornada | Arquivo |
 |---|---|
-| PF hybrid flow (base) | `G/v.26.00.00-compartilhamento-de-dados-pf/v.26.00.00-compartilhamento-de-dados-pf-via-hybrid-flow.md` |
-| PF hand-off | `G/v.26.00.00-compartilhamento-de-dados-pf/v.26.00.00-compartilhamento-de-dados-pf-via-hybrid-flow-com-hand-off.md` |
-| PF CIBA | `G/v.26.00.00-compartilhamento-de-dados-pf/v.26.00.00-compartilhamento-de-dados-pf-via-ciba.md` |
-| PF fallback CIBA | `G/v.26.00.00-compartilhamento-de-dados-pf/v.26.00.00-compartilhamento-de-dados-pf-com-fallback.md` |
-| PF erros | `G/v.26.00.00-compartilhamento-de-dados-pf/v.26.00.00-casos-de-erro-de-compartilhamento-de-dados-pf.md` |
-| PJ hybrid flow | `G/v.26.00.00-compartilhamento-de-dados-pj/v.26.00.00-compartilhamento-de-dados-pj-via-hybrid-flow.md` |
-| PJ hand-off | `G/v.26.00.00-compartilhamento-de-dados-pj/v.26.00.00-compartilhamento-de-dados-pj-via-hybrid-flow-com-hand-off.md` |
-| PJ CIBA | `G/v.26.00.00-compartilhamento-de-dados-pj/v.26.00.00-compartilhamento-de-dados-pj-via-ciba.md` |
-| PJ fallback CIBA | `G/v.26.00.00-compartilhamento-de-dados-pj/v.26.00.00-compartilhamento-de-dados-pj-via-hybrid-flow-com-ciba-fallb.md` |
-| PJ múltiplos aprovadores, hybrid | `G/v.26.00.00-compartilhamento-de-dados-pj/v.26.00.00-compartilhamento-de-dados-pj-via-hybrid-flow-com-multiplos.md` |
-| PJ múltiplos aprovadores, CIBA | `G/v.26.00.00-compartilhamento-de-dados-pj/v.26.00.00-compartilhamento-de-dados-pj-via-ciba-com-multiplos-aprovad.md` |
-| PJ erros | `G/v.26.00.00-compartilhamento-de-dados-pj/v.26.00.00-casos-de-erro-de-compartilhamento-de-dados-pj.md` |
+| PF hybrid flow (base) | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219246380/v.26.00.00-compartilhamento-de-dados-pf-via.md` |
+| PF hand-off | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219246380/v.26.00.00-compartilhamento-de-dados-pf-via-2219247124.md` |
+| PF CIBA | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219246380/v.26.00.00-compartilhamento-de-dados-pf-via-2219247288.md` |
+| PF fallback CIBA | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219246380/v.26.00.00-compartilhamento-de-dados-pf-com.md` |
+| PF erros | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219246380/v.26.00.00-casos-de-erro-de-compartilhamento.md` |
+| PJ hybrid flow | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219247848/v.26.00.00-compartilhamento-de-dados-pj-via.md` |
+| PJ hand-off | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219247848/v.26.00.00-compartilhamento-de-dados-pj-via-2219248592.md` |
+| PJ CIBA | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219247848/v.26.00.00-compartilhamento-de-dados-pj-via-2219248738.md` |
+| PJ fallback CIBA | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219247848/v.26.00.00-compartilhamento-de-dados-pj-via-2219249586.md` |
+| PJ múltiplos aprovadores, hybrid | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219247848/v.26.00.00-compartilhamento-de-dados-pj-via-2219250464.md` |
+| PJ múltiplos aprovadores, CIBA | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219247848/v.26.00.00-compartilhamento-de-dados-pj-via-2219250685.md` |
+| PJ erros | `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219247848/v.26.00.00-casos-de-erro-de-compartilhamento.md` |
 
 ## Jornada base (hybrid flow), requisitos por etapa
 

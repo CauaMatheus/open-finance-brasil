@@ -1,6 +1,6 @@
 # additionalInfo por API
 
-Caminhos relativos à raiz do plugin. `DOM/` = `conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/especificacoes-por-dominio/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 Regras gerais:
 - Papel **CLIENT** em todos os campos, menos `dropReason` (**SERVER**).
@@ -20,7 +20,7 @@ Regras gerais:
 | `dropReason` | POST que cria consentimento ou vínculo, SERVER | todos | ver abaixo |
 
 ### dropReason
-Fonte: `DOM/documentacoes-auxiliares/campo-dropreason-documentacao-funcional-para-organizacoes.md` (v2.0.0, 2026-11-17). Endpoints: `/consents/v3/consents`, `/payments/v5/consents`, `/automatic-payments/v2/recurring-consents`, `/enrollments/v2/enrollments`.
+Fonte: `conhecimento/docs/pcm/documentacoes-auxiliares/campo-dropreason-documentacao-funcional-para.md` (v2.0.0, 2026-11-17). Endpoints: `/consents/v3/consents`, `/payments/v5/consents`, `/automatic-payments/v2/recurring-consents`, `/enrollments/v2/enrollments`.
 
 | Valor | Quando |
 |---|---|
@@ -33,7 +33,7 @@ Fonte: `DOM/documentacoes-auxiliares/campo-dropreason-documentacao-funcional-par
 Em `CREDENTIAL_UNAVAILABLE` o usuário continua reconhecido como cliente para a IN 706, §2.6.2; em `NO_CREDENTIAL`, não.
 
 ## Consentimentos v3
-Fonte: `DOM/especificacoes-por-dominio-dados-cadastrais-e/regras-de-obrigatoriedade-additionalinfo-dc/consentimento-regras-de-obrigatoriedade-additionalinfo.md` (v1.0.9)
+Fonte: `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/consentimento-regras-de-obrigatoriedade-addi.md` (v1.0.9)
 
 | Campo | Método | HTTP | Valores / regra |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Fonte: `DOM/especificacoes-por-dominio-dados-cadastrais-e/regras-de-obrigatoried
 O guia CIBA pede ainda `auth_req_id`, `login_hint`, `os` e `platform` (APP, BROWSER) no reporte de consentimento. Os três primeiros não estão na tabela v1.0.9 nem na OpenAPI 3.9.3, e o enum de `platform` na 3.9.3 é ANDROID, BROWSER, CROSS_PLATFORM, IOS (sem APP). Confirme no sandbox.
 
 ## Recursos v3
-Fonte: mesma pasta, `recursos-regras-de-obrigatoriedade-additionalinfo.md` (v1.0.6)
+Fonte: mesma pasta, `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/recursos-regras-de-obrigatoriedade-additiona.md` (v1.0.6)
 - `consentId`: GET, todos.
 - `statusSummary`: GET, só 200. Objeto com `available`, `unavailable`, `temporarilyUnavailable`, `pendingAuthorisation` (contagens como string). A regra de validação cita os nomes em snake_case (`temporary_unavailable`, `pending_authorisation`); confirme no sandbox.
 
@@ -58,7 +58,7 @@ Fonte: mesma pasta, `recursos-regras-de-obrigatoriedade-additionalinfo.md` (v1.0
 Só `consentId` e `tokenId`. Em dados cadastrais o `consentId` é "sem erro" desde 08/12/2026. Fonte: arquivos da mesma pasta.
 
 ## Iniciação de Pagamentos v5
-Fonte: `DOM/especificacoes-por-dominio-pagamentos/regras-de-obrigatoriedade-additionalinfo-sv/iniciacao-de-pagamentos-regras-de-obrigatoriedade-additionalinfo.md` (v1.1.3)
+Fonte: `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-regras-de-obrigatori.md` (v1.1.3)
 
 | Campo | Endpoint | Método / HTTP | Valores / regra |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Fonte: `DOM/especificacoes-por-dominio-pagamentos/regras-de-obrigatoriedade-addi
 A tabela atribui `paymentDate` a SWEEPING e AUTOMATIC, tipos que não saem de `purpose` na v5. A base não explica a sobreposição.
 
 ## Jornada Sem Redirecionamento (enrollments v2)
-Fonte: mesma pasta, `iniciacao-de-pagamentos-sem-redirecionamento-regras-de-obrigatoriedade.md` (v1.1.2)
+Fonte: mesma pasta, `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-sem-redirecionamento.md` (v1.1.2)
 
 | Campo | Endpoint | HTTP | Valores / regra |
 |---|---|---|---|
@@ -99,7 +99,7 @@ Fonte: mesma pasta, `iniciacao-de-pagamentos-sem-redirecionamento-regras-de-obri
 | `personType` (2xx), `companyProfileInfo`, `dropReason` (POST, todos) | `/enrollments` | | |
 
 ## Pagamentos Automáticos v2
-Fonte: mesma pasta, `pagamentos-automaticos-regras-de-obrigatoriedade-additionalinfo.md` (v1.1.3)
+Fonte: mesma pasta, `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/pagamentos-automaticos-regras-de-obrigatorie.md` (v1.1.3)
 
 Só quando `paymentType` = AUTOMATIC (Pix Automático), em `/recurring-consents`, POST (todos) e GET/PATCH (sem erro):
 
@@ -135,7 +135,7 @@ Demais campos:
 | `journeyIsLinked`, `journeyLinkId` | `/recurring-consents` | POST, GET, todos | |
 
 ## Segurança
-Fonte: `DOM/especificacoes-por-dominio-seguranca/regras-de-obrigatoriedade-additionalinfo-sg.md` (v1.0.3)
+Fonte: `conhecimento/docs/pcm/especificacoes-por-dominio-segur/regras-de-obrigatoriedade-additionalinfo-sg.md` (v1.0.3)
 
 | Campo | Endpoint | HTTP | Regra |
 |---|---|---|---|
@@ -145,4 +145,4 @@ Fonte: `DOM/especificacoes-por-dominio-seguranca/regras-de-obrigatoriedade-addit
 | `webhookEnable` | `/register` (POST, PUT), `/register/{clientId}` (PUT) | todos | string TRUE se houver item em `webhook_uris`, senão FALSE |
 
 ## Dados Abertos
-Só `clientIp` (reportado pelo SERVER). Fonte: `DOM/especificacoes-por-dominio-dados-abertos/regras-de-obrigatoriedade-additionalinfo-da.md`.
+Só `clientIp` (reportado pelo SERVER). Fonte: `conhecimento/docs/pcm/especificacoes-por-dominio-dados/regras-de-obrigatoriedade-additionalinfo-da.md`.

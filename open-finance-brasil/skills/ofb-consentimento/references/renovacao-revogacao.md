@@ -1,6 +1,6 @@
 # Renovação, histórico, revogação e motivos de rejeição
 
-Caminhos relativos à raiz do plugin. Fontes: `conhecimento/specs/consents-3.4.0.md` (3.4.0), `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-negocial-api-de-consentimento/documento-de-requisito-do-produto-prd-api-de-consentimento-v3.4.0.md`, `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-tecnica-api-consentimento/orientacoes-dc-consentimento.md` e `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-tecnica-api-consentimento/maquina-de-estados-api-consentimento.md` (2026-11-26).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes: `conhecimento/specs/consents-3.4.0.md` (3.4.0), `conhecimento/docs/dc/documentacao-negocial-api-de-con-2122743821/documento-de-requisito-do-produto-prd-api-de.md`, `conhecimento/docs/dc/documentacao-tecnica-api-consent/orientacoes-dc-consentimento.md` e `conhecimento/docs/dc/documentacao-tecnica-api-consent/maquina-de-estados-api-consentimento.md` (2026-11-26).
 
 ## POST /consents/{consentId}/extends
 - Token **`authorization_code`** com `openid consent:<consentId>`; não `client_credentials`.

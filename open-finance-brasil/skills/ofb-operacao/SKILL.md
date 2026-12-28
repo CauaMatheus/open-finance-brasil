@@ -5,19 +5,22 @@ description: "Operação no Open Finance Brasil: Diretório Central (papéis DAD
 
 # Operação: Diretório, Service Desk, incidentes
 
-Base: `${CLAUDE_PLUGIN_ROOT}/conhecimento/`. `OPS` = `docs/diretrizes-tecnicas-e-operacionais`; `DIR` = `OPS/guia-de-operacao-do-diretorio-central`; `SD` = `OPS/service-desk-open-finance-brasil`.
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
+Base: `conhecimento/`. 
 
 ## 1. Versões e datas
 
 | Assunto | Versão | Ficha | Página | Atualizado |
 |---|---|---|---|---|
-| API Lista de participantes | 1.0.0 | `specs/participants-1.0.0.md` | `docs/especificacoes-de-integracao/apis-do-diretorio/lista-de-participantes.md` | 2022-10-27 |
-| APIs autenticadas do Diretório | v1.3 | não há | `docs/especificacoes-de-integracao/apis-do-diretorio/v1.3-apis-do-diretorio/` | 2022-10-27 |
-| Guia do Diretório | sem número | | `DIR/` | quase tudo 2025-05-03 |
-| Service Desk: SLAs | sem número | | `SD/modelo-de-atendimento-e-gestao-de-slas.md` | 2026-11-26 |
-| API do Service Desk | `/api/v1` | não há | `SD/especificacao-api-service-desk.md` | 2026-11-24 |
-| Indisponibilidade programada | sem número | `specs/common-2.0.1.md` (`/outages`) | `docs/requisitos-nao-funcionais/indisponibilidade-programada.md` | 2026-05-21 |
-| MISP | sem número | | `docs/especificacoes-de-integracao/misp/` | 2023-06-06 |
+| API Lista de participantes | 1.0.0 | `conhecimento/specs/participants-1.0.0.md` | `conhecimento/docs/integ/apis-do-diretorio/lista-de-participantes.md` | 2022-10-27 |
+| APIs autenticadas do Diretório | v1.3 | não há | `conhecimento/docs/integ/v1.3-apis-do-diretorio/` | 2022-10-27 |
+| Guia do Diretório | sem número | | `conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/` | quase tudo 2025-05-03 |
+| Service Desk: SLAs | sem número | | `conhecimento/docs/ops/service-desk-open-finance-brasil/modelo-de-atendimento-e-gestao-de-slas.md` | 2026-11-26 |
+| API do Service Desk | `/api/v1` | não há | `conhecimento/docs/ops/service-desk-open-finance-brasil/especificacao-api-service-desk.md` | 2026-11-24 |
+| Indisponibilidade programada | sem número | `conhecimento/specs/common-2.0.1.md` (`/outages`) | `conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md` | 2026-05-21 |
+| MISP | sem número | | `conhecimento/docs/integ/misp/` | 2023-06-06 |
 
 ## 2. Regras essenciais
 
@@ -41,11 +44,11 @@ Base: `${CLAUDE_PLUGIN_ROOT}/conhecimento/`. `OPS` = `docs/diretrizes-tecnicas-e
 
 ### Indisponibilidade
 
-13. **Programada exige 12 horas de antecedência**, em `/outages` ou no Service Desk. Início em sábado, domingo ou feriado: comunicar até 12h00 do último dia útil anterior. Aviso incompleto equivale a ausente e a parada vira não programada. **Em qualquer caso conta no SLA de disponibilidade.** (`docs/requisitos-nao-funcionais/indisponibilidade-programada.md`)
+13. **Programada exige 12 horas de antecedência**, em `/outages` ou no Service Desk. Início em sábado, domingo ou feriado: comunicar até 12h00 do último dia útil anterior. Aviso incompleto equivale a ausente e a parada vira não programada. **Em qualquer caso conta no SLA de disponibilidade.** (`conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md`)
 
 ## 3. Fluxos
 
-### Entrar no ecossistema (`DIR/como-participar-do-open-finance.md`, 2026-04-07)
+### Entrar no ecossistema (`conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/como-participar-do-open-finance.md`, 2026-04-07)
 
 Chamado como convidado: Instituição Financeira Participante > Gestão de cadastro > Cadastro de Nova Instituição -> validação de documentos -> termo de adesão e termo da plataforma de disputas assinados -> administrador registrado -> ele cadastra usuários e publicações técnicas. Empresa do mesmo conglomerado: Requisições > Gestão de Cadastro > Cadastro de Nova Instituição.
 
@@ -59,7 +62,7 @@ Papel -> Software Statement -> claims -> certificação RP -> BRCAC -> SSA -> DC
 
 ### Descontinuar um Authorisation Server
 
-Ativo -> `Deprecation Date` (não aceita novos consentimentos) -> convivência, boa prática de ao menos 1 mês -> `Retirement Date` -> Inativo. `SupersededByAuthorisationServerId` só se houver substituto. Marca encerrada com histórico ainda acessível: envia dados por 12 meses e depois o recurso vira `UNAVAILABLE`. A matriz dos 13 cenários está em `DIR/etapas-operacionais/organizacoes-provedoras-de-dados-e-servicos/11.-ciclo-de-vida-de-authorization-server.md`.
+Ativo -> `Deprecation Date` (não aceita novos consentimentos) -> convivência, boa prática de ao menos 1 mês -> `Retirement Date` -> Inativo. `SupersededByAuthorisationServerId` só se houver substituto. Marca encerrada com histórico ainda acessível: envia dados por 12 meses e depois o recurso vira `UNAVAILABLE`. A matriz dos 13 cenários está em `conhecimento/docs/ops/organizacoes-provedoras-de-dados/11.-ciclo-de-vida-de-authorization-server.md`.
 
 ### Atender um chamado como N2
 
@@ -69,7 +72,7 @@ Ativo -> `Deprecation Date` (não aceita novos consentimentos) -> convivência, 
 - Implementado: pedir validação; status `AGUARDANDO REQUISITANTE - VALIDAÇÃO DA IMPLEMENTAÇÃO`.
 - Reclassificar para "Demais erros": apontar o trecho não previsto, divergente ou ambíguo da documentação.
 
-### Incidente crítico (`OPS/plano-de-resposta-a-incidentes-criticos-de-ne/`)
+### Incidente crítico (`conhecimento/docs/ops/plano-de-resposta-a-incidentes-c/`)
 
 Critérios: interrupção dos serviços, perda financeira significativa, impacto na reputação.
 1. Registrar no Service Desk **e** avisar a DTO por telefone e e-mail `tecnologia@openfinancebrasil.org.br` nos primeiros minutos.
@@ -116,12 +119,12 @@ Evento com TLP obrigatória e Sharing Group “Open Finance Brasil”; título `
 | Categorias, SLA, cálculo, status | [references/service-desk.md](references/service-desk.md) |
 | Integrar com o Service Desk | [references/service-desk-api.md](references/service-desk-api.md) |
 | Incidente, MISP, fraude, ITP, cache | [references/incidentes-misp-e-outros.md](references/incidentes-misp-e-outros.md) |
-| Reexecução e contestação da FVP | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/service-desk-open-finance-brasil/processos-do-ecossistema-atendidos-pelo-service-desk.md` |
-| Aviso de parada | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/indisponibilidade-programada.md` |
+| Reexecução e contestação da FVP | `conhecimento/docs/ops/service-desk-open-finance-brasil/processos-do-ecossistema-atendidos-pelo-serv.md` |
+| Aviso de parada | `conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md` |
 
 ## 7. Como buscar
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "software statement claims" --em guia-de-operacao-do-diretorio-central
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "reclassificação SLA pausa" --em service-desk
+python3 "<raiz>/scripts/buscar.py" "software statement claims" --em guia-de-operacao-do-diretorio-central
+python3 "<raiz>/scripts/buscar.py" "reclassificação SLA pausa" --em service-desk
 ```

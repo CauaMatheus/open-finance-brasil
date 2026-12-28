@@ -3,7 +3,7 @@
 Leitor final: Claude ajudando engenheiros da Caixa (que é transmissora, receptora, detentora e potencialmente iniciadora). Precisa responder com precisão de especificação. Escreva em português do Brasil.
 
 ## Base (relativa a `open-finance-brasil/`)
-- `conhecimento/docs/**.md`: wiki oficial em Markdown. Frontmatter traz `url`, `atualizado`, `historico`. `conhecimento/docs/index.json` lista tudo.
+- `conhecimento/docs/<área>/<seção>/<página>.md` (versões antigas em `docs/hist/`): wiki oficial em Markdown. Caminhos de até 140 caracteres, por causa do Windows. Frontmatter traz `url`, `atualizado`, `historico`. `conhecimento/docs/index.json` lista tudo.
 - `conhecimento/specs/<api>-<versao>.md`: ficha de cada API (endpoints, campos, enums, erros). `specs/versoes.json`: versões.
 - `conhecimento/openapi/<api>/<versao>.yaml`: OpenAPI original. `conhecimento/seguranca-repo/`: cópia do repositório de segurança (pode ser mais antiga que a wiki).
 - Busca: `python3 open-finance-brasil/scripts/buscar.py "termos" [-n N] [--em trecho/caminho] [--spec] [--tudo]`.
@@ -20,7 +20,7 @@ Leitor final: Claude ajudando engenheiros da Caixa (que é transmissora, recepto
 `skills/<nome>/SKILL.md` (até ~250 linhas) + `skills/<nome>/references/*.md` (detalhe por assunto, até ~400 linhas cada, só onde agregam; não copie páginas inteiras: aponte para elas).
 Frontmatter do SKILL.md: só `name` e `description`. A description (até 900 caracteres, entre aspas duplas se tiver `:`) diz o que cobre E quando usar, com termos que um dev digitaria (nomes de endpoint, códigos de erro, siglas), e com o que NÃO confundir (outra skill).
 Corpo, nesta ordem: 1) Versões (tabela API | versão | ficha | página); 2) Regras essenciais (o que mais causa erro de implementação); 3) Fluxos e máquinas de estado (com transições); 4) Erros e quando retornar cada um; 5) Armadilhas; 6) Mapa de documentos (pergunta -> arquivo); 7) Como buscar.
-No SKILL.md, escreva caminhos da base como `${CLAUDE_PLUGIN_ROOT}/conhecimento/...` e o buscador como `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py"`. Dentro de references/ (onde a variável não é expandida), use caminhos `conhecimento/...` e diga no topo que são relativos à raiz do plugin.
+Compatibilidade (Claude Code, Copilot e Codex): escreva os caminhos como `conhecimento/...`, a partir da raiz do plugin, e a busca como `python3 "<raiz>/scripts/buscar.py"`. Mantenha no topo do SKILL.md o aviso "Onde estão os arquivos", igual ao das outras skills; `${CLAUDE_PLUGIN_ROOT}` só aparece nele, porque os outros assistentes não expandem a variável. Em references/, diga no topo que os caminhos partem da raiz (`../../../` a partir do arquivo).
 
 ## Relatório final (curto)
 (a) arquivos criados; (b) documentos com `historico: false` que na verdade estão superados: caminho exato e qual os substitui; (c) contradições ou lacunas relevantes; (d) 4 perguntas técnicas difíceis do domínio com resposta curta e fonte exata (arquivo + trecho literal), para servirem de teste.

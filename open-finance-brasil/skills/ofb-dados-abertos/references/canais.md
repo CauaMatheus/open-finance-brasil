@@ -1,9 +1,9 @@
 # Canais de Atendimento (channels 2.1.0)
 
-Caminhos relativos à raiz do plugin. Abreviação: `CAN/` = `conhecimento/docs/especificacoes-de-apis/dados-abertos-da/da-api-canais-de-atendimento/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 Spec: `conhecimento/specs/channels-2.1.0.md`, OpenAPI `conhecimento/openapi/channels/2.1.0.yaml`.
-Página: `CAN/v2.1.0-da-canais-de-atendimento/informacoes-gerais-canais-de-atendimento-v2.1.0.md` (2026-04-17).
-Changelog: `CAN/v2.1.0-da-canais-de-atendimento/changelog-da-canais-de-atendimento-v2.1.0-v2.0.1.md`.
+Página: `conhecimento/docs/da/v2.1.0-da-canais-de-atendimento/informacoes-gerais-canais-de-atendimento-v2.md` (2026-04-17).
+Changelog: `conhecimento/docs/da/v2.1.0-da-canais-de-atendimento/changelog-da-canais-de-atendimento-v2.1.0-v2.md`.
 
 ## Vigente: 2.1.0. Não usar 3.0.0
 
@@ -44,7 +44,7 @@ Listas completas: `grep -n -A20 'enum:' conhecimento/openapi/channels/2.1.0.yaml
 
 ## Contradições da página de campos regulatórios
 
-`CAN/campos-regulatorios-da-canais-de-atendimento.md` cita `postalCode` e `postalAddresses`; na spec 2.1.0 os nomes são `postCode` e `postalAddress`. Também exige `urlComplementaryList` no participante de `/banking-agents`, campo que o schema da 2.1.0 não tem nesse endpoint (existe nos outros quatro, como campo não required). Para montar o payload, prevalece a spec.
+`conhecimento/docs/da/da-api-canais-de-atendimento/campos-regulatorios-da-canais-de-atendimento.md` cita `postalCode` e `postalAddresses`; na spec 2.1.0 os nomes são `postCode` e `postalAddress`. Também exige `urlComplementaryList` no participante de `/banking-agents`, campo que o schema da 2.1.0 não tem nesse endpoint (existe nos outros quatro, como campo não required). Para montar o payload, prevalece a spec.
 
 ## Mudança da 2.1.0 (x 2.0.1)
 

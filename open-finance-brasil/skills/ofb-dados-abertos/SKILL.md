@@ -5,33 +5,36 @@ description: "APIs [DA] do Open Finance Brasil, públicas e sem consentimento: o
 
 # Dados Abertos [DA], Comum e Admin
 
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
 ## 1. Versões
 
 | API | Versão | Prefixo | Ficha | Detalhe |
 |---|---|---|---|---|
-| Contas | 1.1.0 | `/opendata-accounts/v1` | `opendata-accounts-1.1.0.md` | `references/produtos-bancarios-e-tarifas.md` |
-| Cartão de Crédito | 1.1.0 | `/opendata-creditcards/v1` | `opendata-creditcards-1.1.0.md` | idem |
-| Empréstimos | 1.1.0 | `/opendata-loans/v1` | `opendata-loans-1.1.0.md` | idem |
-| Financiamentos | 1.1.0 | `/opendata-financings/v1` | `opendata-financings-1.1.0.md` | idem |
-| Direitos Creditórios | 1.1.0 | `/opendata-invoicefinancings/v1` | `opendata-invoicefinancings-1.1.0.md` | idem |
-| Adiantamento a Depositantes | 1.1.0 | `/opendata-unarranged/v1` | `opendata-unarranged-1.1.0.md` | idem |
-| Canais de Atendimento | 2.1.0 | `/channels/v2` | `channels-2.1.0.md` | `references/canais.md` |
-| Credenciamento | 1.1.0 | `/opendata-acquiring-services/v1` | `acquiring-services-1.1.0.md` | `references/investimentos-cambio-credenciamento-seguros.md` |
-| Câmbio | 1.1.0 | `/opendata-exchange/v1` | `exchange-1.1.0.md` | idem |
-| Investimentos | 1.1.0 | `/opendata-investments/v1` | `investments-1.1.0.md` | idem |
-| Previdência | 2.1.0 | `/opendata-pension/v2` | `pension-2.1.0.md` | idem |
-| Seguros | 2.1.0 | `/opendata-insurance/v2` | `insurances-2.1.0.md` | idem |
-| Títulos de Capitalização | 2.1.0 | `/opendata-capitalization/v2` | `capitalization-bonds-2.1.0.md` | idem |
-| Comum (Discovery) | 2.0.1 | `/discovery/v2` | `common-2.0.1.md` | `references/comum-e-admin.md` |
-| Admin | 2.0.1 | `/admin/v2` | `admin-2.0.1.md` | idem |
+| Contas | 1.1.0 | `/opendata-accounts/v1` | `conhecimento/specs/opendata-accounts-1.1.0.md` | `references/produtos-bancarios-e-tarifas.md` |
+| Cartão de Crédito | 1.1.0 | `/opendata-creditcards/v1` | `conhecimento/specs/opendata-creditcards-1.1.0.md` | idem |
+| Empréstimos | 1.1.0 | `/opendata-loans/v1` | `conhecimento/specs/opendata-loans-1.1.0.md` | idem |
+| Financiamentos | 1.1.0 | `/opendata-financings/v1` | `conhecimento/specs/opendata-financings-1.1.0.md` | idem |
+| Direitos Creditórios | 1.1.0 | `/opendata-invoicefinancings/v1` | `conhecimento/specs/opendata-invoicefinancings-1.1.0.md` | idem |
+| Adiantamento a Depositantes | 1.1.0 | `/opendata-unarranged/v1` | `conhecimento/specs/opendata-unarranged-1.1.0.md` | idem |
+| Canais de Atendimento | 2.1.0 | `/channels/v2` | `conhecimento/specs/channels-2.1.0.md` | `references/canais.md` |
+| Credenciamento | 1.1.0 | `/opendata-acquiring-services/v1` | `conhecimento/specs/acquiring-services-1.1.0.md` | `references/investimentos-cambio-credenciamento-seguros.md` |
+| Câmbio | 1.1.0 | `/opendata-exchange/v1` | `conhecimento/specs/exchange-1.1.0.md` | idem |
+| Investimentos | 1.1.0 | `/opendata-investments/v1` | `conhecimento/specs/investments-1.1.0.md` | idem |
+| Previdência | 2.1.0 | `/opendata-pension/v2` | `conhecimento/specs/pension-2.1.0.md` | idem |
+| Seguros | 2.1.0 | `/opendata-insurance/v2` | `conhecimento/specs/insurances-2.1.0.md` | idem |
+| Títulos de Capitalização | 2.1.0 | `/opendata-capitalization/v2` | `conhecimento/specs/capitalization-bonds-2.1.0.md` | idem |
+| Comum (Discovery) | 2.0.1 | `/discovery/v2` | `conhecimento/specs/common-2.0.1.md` | `references/comum-e-admin.md` |
+| Admin | 2.0.1 | `/admin/v2` | `conhecimento/specs/admin-2.0.1.md` | idem |
 
-Fichas em `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/`; páginas em `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/` e `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/relatorios-e-metricas/`.
+Fichas em `conhecimento/specs/`; páginas em `conhecimento/docs/da/dados-abertos-da/` e `conhecimento/docs/apis/relatorios-e-metricas/`.
 
-Marcos das versões 1.1.0/2.1.0 (títulos em `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`): estáveis em 17/04/2026, motor em 04/05/2026, lembrete de "Marco 100%" em 28/05/2026. A data exata de obrigatoriedade está no calendário externo; a base não a traz.
+Marcos das versões 1.1.0/2.1.0 (títulos em `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`): estáveis em 17/04/2026, motor em 04/05/2026, lembrete de "Marco 100%" em 28/05/2026. A data exata de obrigatoriedade está no calendário externo; a base não a traz.
 
 ### Versões que enganam
-- **channels 3.0.0**: o arquivo existe em `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/channels/3.0.0.yaml`, mas a wiki não o reconhece. A vigente é a **2.1.0**.
-- **products-services** (inclusive a 3.0.0): a wiki anunciou a descontinuação em 27/05/2024, substituída pelas APIs `opendata-*` de Contas, Cartão, Financiamentos, Empréstimos, Direitos Creditórios e Adiantamento. Fonte: `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/historico-de-alteracoes/da-api-produtos-e-servicos/_index.md`. Não iniciar nada nela, embora a tabela de SLA ainda a mencione.
+- **channels 3.0.0**: o arquivo existe em `conhecimento/openapi/channels/3.0.0.yaml`, mas a wiki não o reconhece. A vigente é a **2.1.0**.
+- **products-services** (inclusive a 3.0.0): a wiki anunciou a descontinuação em 27/05/2024, substituída pelas APIs `opendata-*` de Contas, Cartão, Financiamentos, Empréstimos, Direitos Creditórios e Adiantamento. Fonte: `conhecimento/docs/geral/da-api-produtos-e-servicos/_index.md`. Não iniciar nada nela, embora a tabela de SLA ainda a mencione.
 
 ## 2. Regras essenciais
 
@@ -103,23 +106,23 @@ As specs de credenciamento, câmbio, investimentos, previdência, seguros e capi
 
 | Pergunta | Arquivo |
 |---|---|
-| Como calcular faixas de tarifa, juros, investimento e VET | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/_index.md` |
-| O que enviar se a tarifa é isenta ou o serviço não existe | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/tabela-verdade-para-envio-de-informacoes-relativo-a-servicos-e-tarifas.md` |
-| Canais: regras gerais | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/da-api-canais-de-atendimento/v2.1.0-da-canais-de-atendimento/informacoes-gerais-canais-de-atendimento-v2.1.0.md` |
-| Escopo de investimentos | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/da-api-investimentos/orientacoes-da-investimentos.md` |
-| Campos regulatórios de contas (há páginas irmãs) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/da-api-contas/campos-regulatorios-da-contas.md` |
-| Status e indisponibilidade programada | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/relatorios-e-metricas/api-comum-discovery/v2.0.1-api-comum-discovery/informacoes-gerais-api-comum-discovery-v2.0.1.md` |
-| Métricas e IPs a liberar | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/relatorios-e-metricas/api-admin/v2.0.1-api-admin/informacoes-gerais-api-admin-v2.0.1.md` |
-| SLA e tráfego | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/referencia.md` |
-| Cálculo de disponibilidade | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/disponibilidade.md` |
-| Código-fonte de apoio para consumir as APIs | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/disponibilizacao-do-codigo-fonte-para-auxiliar-na-construcao-de-ferram.md` |
+| Como calcular faixas de tarifa, juros, investimento e VET | `conhecimento/docs/da/dados-abertos-da/_index.md` |
+| O que enviar se a tarifa é isenta ou o serviço não existe | `conhecimento/docs/da/dados-abertos-da/tabela-verdade-para-envio-de-informacoes-rel.md` |
+| Canais: regras gerais | `conhecimento/docs/da/v2.1.0-da-canais-de-atendimento/informacoes-gerais-canais-de-atendimento-v2.md` |
+| Escopo de investimentos | `conhecimento/docs/da/da-api-investimentos/orientacoes-da-investimentos.md` |
+| Campos regulatórios de contas (há páginas irmãs) | `conhecimento/docs/da/da-api-contas/campos-regulatorios-da-contas.md` |
+| Status e indisponibilidade programada | `conhecimento/docs/apis/v2.0.1-api-comum-discovery/informacoes-gerais-api-comum-discovery-v2.0.md` |
+| Métricas e IPs a liberar | `conhecimento/docs/apis/v2.0.1-api-admin/informacoes-gerais-api-admin-v2.0.1.md` |
+| SLA e tráfego | `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` |
+| Cálculo de disponibilidade | `conhecimento/docs/geral/requisitos-nao-funcionais/disponibilidade.md` |
+| Código-fonte de apoio para consumir as APIs | `conhecimento/docs/da/dados-abertos-da/disponibilizacao-do-codigo-fonte-para-auxili.md` |
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "serviceBundles poupança" --em dados-abertos
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "vetAmount" --spec
-grep -n -A15 'rangeTransactionCategory' "${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/exchange/1.1.0.yaml"
+python3 "<raiz>/scripts/buscar.py" "serviceBundles poupança" --em dados-abertos
+python3 "<raiz>/scripts/buscar.py" "vetAmount" --spec
+grep -n -A15 'rangeTransactionCategory' "conhecimento/openapi/exchange/1.1.0.yaml"
 ```
 
 Ordem de consulta: YAML da versão da tabela, informações gerais da API, `_index.md` de Dados Abertos.

@@ -5,25 +5,28 @@ description: "API automatic-payments 2.2.1 do Open Finance Brasil (e diferenças
 
 # Pagamentos Automáticos: Pix Automático e Transferências Inteligentes
 
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
 ## 1. Versões
 
 | API | Versão na base | Ficha técnica | Página |
 |---|---|---|---|
-| automatic-payments | 2.2.1 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/automatic-payments-2.2.1.md` | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/_index.md` (2026-09-08) |
-| automatic-payments | 3.0.0-beta.1 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/automatic-payments-3.0.0-beta.1.md` | Sem página na wiki |
+| automatic-payments | 2.2.1 | `conhecimento/specs/automatic-payments-2.2.1.md` | `conhecimento/docs/sv/v2.2.1-sv-pagamentos-automaticos/_index.md` (2026-09-08) |
+| automatic-payments | 3.0.0-beta.1 | `conhecimento/specs/automatic-payments-3.0.0-beta.1.md` | Sem página na wiki |
 
-- 2.2.1: especificação publicada em 08/09/2026, postergada em 15/09 e "Retomada da publicação da versão 2.2.1" em 07/10/2026 (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`; só títulos). A base não traz a data em que passa a ser obrigatória.
+- 2.2.1: especificação publicada em 08/09/2026, postergada em 15/09 e "Retomada da publicação da versão 2.2.1" em 07/10/2026 (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`; só títulos). A base não traz a data em que passa a ser obrigatória.
 - 3.0.0-beta.1: é beta, sem cronograma na base. Comparando os YAML, mudam só a versão, os servidores (`/v3`) e a descrição de `sweeping.startDateTime`: a iniciadora só deve enviá-lo se o consentimento valer a partir de D+1; caso contrário, a detentora preenche com `creationDateTime` e o devolve.
 
 | Sigla | Arquivo |
 |---|---|
-| FICHA | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/automatic-payments-2.2.1.md` |
-| ESTADOS | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/informacoes-gerais-sv-pagamentos-automaticos/maquina-de-estados-v2.2.1-sv-pagamentos-automaticos.md` |
-| EDICAO | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/informacoes-gerais-sv-pagamentos-automaticos/edicao-do-consentimento-v2.2.1-sv-pagamentos-automaticos.md` |
-| TENT | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/informacoes-gerais-sv-pagamentos-automaticos/tentativas-intradia-e-extradia-para-pix-automatico-v2.2.1-sv-pagamento.md` |
-| CONVIV | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/informacoes-gerais-sv-pagamentos-automaticos/adaptacoes-para-consultas-de-recursos-entre-as-versoes-1.0.0-e-2.2.1-o.md` |
-| GUIA-PA | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-guias-de-implement/pix-automatico.md` (2026-08-28) |
-| GUIA-TI | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-guias-de-implement/transferencias-inteligentes.md` (2024-10-11, escrito para a v1.0.0) |
+| FICHA | `conhecimento/specs/automatic-payments-2.2.1.md` |
+| ESTADOS | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/maquina-de-estados-v2.2.1-sv-pagamentos-auto.md` |
+| EDICAO | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/edicao-do-consentimento-v2.2.1-sv-pagamentos.md` |
+| TENT | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/tentativas-intradia-e-extradia-para-pix-auto.md` |
+| CONVIV | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/adaptacoes-para-consultas-de-recursos-entre.md` |
+| GUIA-PA | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-guias/pix-automatico.md` (2026-08-28) |
+| GUIA-TI | `conhecimento/docs/hist/sv/sv-iniciacao-de-pagamentos-guias/transferencias-inteligentes.md` (2024-10-11, escrito para a v1.0.0) |
 
 Referências desta skill:
 - `references/campos-e-erros.md`: campos e códigos por endpoint.
@@ -76,7 +79,7 @@ Assinatura, idempotência, polling e datas são comuns a pagamentos: ver a skill
 
 ### Requisitos não funcionais
 
-SLA de 1500 ms, timeout de 15 s, 300 TPS, inclusive no retry (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/referencia.md`).
+SLA de 1500 ms, timeout de 15 s, 300 TPS, inclusive no retry (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`).
 
 ## 3. Fluxos e máquinas de estado
 
@@ -130,7 +133,7 @@ Fonte: FICHA. Listas por endpoint em `references/campos-e-erros.md`.
 
 ## 5. Armadilhas
 
-1. **`CONSENTIMENTO_REVOGADO` não existe no enum.** ESTADOS e TENT mandam usá-lo, mas o código não aparece em `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/automatic-payments/2.2.1.yaml`. A base não resolve; confirmar com a governança antes de emitir.
+1. **`CONSENTIMENTO_REVOGADO` não existe no enum.** ESTADOS e TENT mandam usá-lo, mas o código não aparece em `conhecimento/openapi/automatic-payments/2.2.1.yaml`. A base não resolve; confirmar com a governança antes de emitir.
 2. **Omitir campo na edição tem significado.** Sem `expirationDateTime` ou `maximumVariableAmount`, a detentora entende "indeterminado". Exceção: edição só do nome do recebedor (FICHA, GUIA-PA).
 3. **Dia inexistente no ciclo.** GUIA-PA usa o primeiro dia anterior existente para o ciclo; a FICHA manda o `endToEndId` levar o dia seguinte. Registrar as duas; a base não concilia.
 4. **Mesmo `endToEndId` no extradia.** Um exemplo de TENT, para `SALDO_INSUFICIENTE`, diz que serve para intradia ou extradia. A regra da mesma página exige novo pagamento com novo `endToEndId` no extradia. Seguir a regra.
@@ -146,24 +149,24 @@ Fonte: FICHA. Listas por endpoint em `references/campos-e-erros.md`.
 
 | Pergunta | Arquivo |
 |---|---|
-| Campo, enum, schema | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/automatic-payments-2.2.1.md`; YAML em `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/automatic-payments/2.2.1.yaml` |
-| O que mudou na 2.2.1 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/changelog-sv-pagamentos-automaticos-v2.2.1-v2.2.0.md` e `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/changelog-sv-pagamentos-automaticos-v2.2.1-v2.1.0.md` |
+| Campo, enum, schema | `conhecimento/specs/automatic-payments-2.2.1.md`; YAML em `conhecimento/openapi/automatic-payments/2.2.1.yaml` |
+| O que mudou na 2.2.1 | `conhecimento/docs/sv/v2.2.1-sv-pagamentos-automaticos/changelog-sv-pagamentos-automaticos-v2.2.1-v-2130018305.md` e `conhecimento/docs/sv/v2.2.1-sv-pagamentos-automaticos/changelog-sv-pagamentos-automaticos-v2.2.1-v.md` |
 | Estados | ESTADOS |
 | O que pode ser editado e onde | EDICAO |
 | Tentativas | TENT |
 | Convivência com v1 | CONVIV |
 | Regras de negócio, notificações, PACS.008 | GUIA-PA |
 | Conceito de Transferências Inteligentes | GUIA-TI |
-| Webhook dos recursos recorrentes | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/endpoints-suportados-webhook-v1.3.0/pagamentos-automaticos-webhook-v1.3.0.md` |
-| Telas e textos | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-pagamentos/_index.md` (skill ofb-experiencia-usuario) |
-| TI com dados na mesma jornada | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/jornada-otimizada/transferencias-inteligentes-jo-jornada-otimizada-v1.0.md` (skill ofb-jsr) |
-| Informes e datas | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
+| Webhook dos recursos recorrentes | `conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-automaticos-webhook-v1.3.0.md` |
+| Telas e textos | `conhecimento/docs/ux/v.26.00.00-pagamentos/_index.md` (skill ofb-experiencia-usuario) |
+| TI com dados na mesma jornada | `conhecimento/docs/apis/jornada-otimizada/transferencias-inteligentes-jo-jornada-otimi.md` (skill ofb-jsr) |
+| Informes e datas | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "tentativa extradia endToEndId" -n 8
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "edição consentimento" --em v2.2.1-sv-pagamentos-automaticos
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "periodicLimits" --spec
-grep -n "paymentReference" "${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/automatic-payments-2.2.1.md"
+python3 "<raiz>/scripts/buscar.py" "tentativa extradia endToEndId" -n 8
+python3 "<raiz>/scripts/buscar.py" "edição consentimento" --em v2.2.1-sv-pagamentos-automaticos
+python3 "<raiz>/scripts/buscar.py" "periodicLimits" --spec
+grep -n "paymentReference" "conhecimento/specs/automatic-payments-2.2.1.md"
 ```

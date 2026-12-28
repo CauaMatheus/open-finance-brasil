@@ -1,9 +1,0 @@
-endpoint;path;description;changeType;oldValue;currentValue
-"/investments/{investmentId}/";"get/responses/200/data/remuneration/postFixedIndexerPercentage";"Alterado - ""maxLength""";"Alteração";"9";"10"
-"/investments/{investmentId}/";"get/responses/200/data/remuneration/postFixedIndexerPercentage";"Alterado - ""pattern""";"Alteração";"^-?\d{1}\.\d{6}$";"^-?\d{1,2}\.\d{6}$"
-"/investments/{investmentId}/balances/";"get/responses/200/data/grossAmount";"Alterado - ""description""";"Alteração";"Valor do investimento anterior à dedução de impostos, taxas e
-tarifas (se houver), atualizado (a mercado) na data de referência.
-";"Valor do investimento anterior à dedução de impostos, taxas e tarifas (se houver), atualizado (a mercado) na data de referência. Importante: Apenas o imposto e o IOF são compartilhados na versão atual da especificação, porém outras taxas podem ser aplicáveis no cálculo desse valor.   
-"
-"/investments/{investmentId}/balances/";"get/responses/200/data/netAmount";"Alterado - ""description""";"Alteração";"Valor do investimento posterior a dedução de impostos, taxas e tarifas (se houver), atualizado (a mercado) na data de referência.";"Valor do investimento posterior a dedução de impostos, taxas e tarifas (se houver), atualizado (a mercado) na data de referência. Importante: Apenas o imposto e o IOF são compartilhados na versão atual da especificação, porém outras taxas podem ser aplicáveis no cálculo desse valor.  "
-"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"1.1.0-beta.1";"1.1.0"

@@ -1,0 +1,33 @@
+name: compatibilidade
+on:
+  push:
+    branches: [main]
+    paths: ['open-finance-brasil/**', 'instalar.py', 'scripts/testar.py', '.claude-plugin/**', '.github/workflows/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: npm install -g @anthropic-ai/claude-code @github/copilot @openai/codex
+      - name: Plugin a partir da pasta clonada
+        run: python scripts/testar.py --clis
+      - name: Plugin direto do GitHub
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+          git config --global --add url."https://x-access-token:${TOKEN}@github.com/".insteadOf "git@github.com:"
+          python scripts/testar.py --clis --remoto ${{ github.repository }}

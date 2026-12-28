@@ -1,14 +1,14 @@
 # Padrões transversais das APIs
 
-Caminhos relativos à raiz do plugin. `PAD` = `conhecimento/docs/especificacoes-de-apis/padroes`. Quando a especificação de uma API for mais estrita que esta página geral, siga a especificação da API.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Quando a especificação de uma API for mais estrita que esta página geral, siga a especificação da API.
 
-## URI (`PAD/estrutura-da-uri.md`, 2022-10-27)
+## URI (`conhecimento/docs/apis/padroes/estrutura-da-uri.md`, 2022-10-27)
 
 `<host>/open-banking/<api>/<versão>/<recurso>`, ex.: `<host>/open-banking/channels/v1/electronic-channels`.
 - `<versão>` é `v` + major. Minor e patch não aparecem na URI.
 - O segmento é `open-banking`, com hífen. O guia de certificação traz exemplos com `/openbanking/`; não copie.
 
-## Cabeçalhos de requisição (`PAD/cabecalhos-http.md`, 2025-09-25)
+## Cabeçalhos de requisição (`conhecimento/docs/apis/padroes/cabecalhos-http.md`, 2025-09-25)
 
 | Cabeçalho | Obrigatório na página geral | Regra |
 |---|---|---|
@@ -38,7 +38,7 @@ Caminhos relativos à raiz do plugin. `PAD` = `conhecimento/docs/especificacoes-
 | `Content-Encoding`, `Last-Modified` | Não | |
 | `x-webhook-interaction-id` | Sim | contexto de webhook |
 
-## Códigos HTTP por método (`PAD/codigos-de-resposta-http.md`, 2024-03-05)
+## Códigos HTTP por método (`conhecimento/docs/apis/padroes/codigos-de-resposta-http.md`, 2024-03-05)
 
 | Código | POST | GET | DELETE | PATCH | Observação |
 |---|---|---|---|---|---|
@@ -54,14 +54,14 @@ Caminhos relativos à raiz do plugin. `PAD` = `conhecimento/docs/especificacoes-
 
 Lista sem registros: 200 com lista vazia, se `data` é array e o mínimo definido no Swagger for zero.
 
-## Payload (`PAD/convencoes-de-payload.md`, 2023-11-28)
+## Payload (`conhecimento/docs/apis/padroes/convencoes-de-payload.md`, 2023-11-28)
 
 - Requisição: `data`, e `meta` opcional.
 - Sucesso: `data` e `links` obrigatórios, `meta` opcional; `links.self` sempre.
 - Erro: `errors[]` com `code`, `title`, `detail`; `meta` opcional.
 - Nomes em lowerCamelCase, em inglês; arrays no plural. Hífen só em extensões.
 
-## Paginação (`PAD/paginacao.md`, 2025-09-25)
+## Paginação (`conhecimento/docs/apis/padroes/paginacao.md`, 2025-09-25)
 
 | Regra | Valor |
 |---|---|
@@ -79,7 +79,7 @@ Lista sem registros: 200 com lista vazia, se `data` é array e o mínimo definid
 - Filtros e paginação são independentes.
 - `PAGE_NOT_FOUND` não aparece em nenhum YAML da base; vem só desta página geral.
 
-## Tipos (`PAD/tipos-de-dados-comuns.md`, 2025-09-25)
+## Tipos (`conhecimento/docs/apis/padroes/tipos-de-dados-comuns.md`, 2025-09-25)
 
 | Tipo | Regra |
 |---|---|
@@ -97,7 +97,7 @@ Lista sem registros: 200 com lista vazia, se `data` é array e o mínimo definid
 
 O `pattern` do YAML da API prevalece para validação de cada campo.
 
-## Obrigatoriedade (`PAD/obrigatoriedade-de-campos.md`, 2023-11-28)
+## Obrigatoriedade (`conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md`, 2023-11-28)
 
 Duas dimensões: regulatória (IN nº 371, de 10/04/2023) e técnica (IN nº 306, de 19/09/2022).
 
@@ -118,7 +118,7 @@ Duas dimensões: regulatória (IN nº 371, de 10/04/2023) e técnica (IN nº 306
 - Sem o dado obrigatório (índices 1 e 4): abrir chamado no Service Desk e ter plano de ação.
 - O atributo aparece grafado `x-regulatory-required` e `x-regulatoryrequired` na mesma página; nos YAML da base a grafia é sempre `x-regulatory-required`, e ele só existe em Dados Abertos, consents e resources.
 
-## IDs de recurso (`PAD/formacao-e-estabilidade-do-id.md`, 2023-08-14)
+## IDs de recurso (`conhecimento/docs/apis/padroes/formacao-e-estabilidade-do-id.md`, 2023-08-14)
 
 - Opaco: não pode ser combinação de outros campos nem permitir extrair conteúdo sensível.
 - String de até 100 caracteres, RFC 2141 seção 2.1; sem dado pessoal.
@@ -126,7 +126,7 @@ Duas dimensões: regulatória (IN nº 371, de 10/04/2023) e técnica (IN nº 306
 - Muda se mudar a identificação natural do recurso (banco, agência, conta).
 - Nome específico (`accountId`), nunca `id`.
 
-## Extensibilidade (`PAD/extensibilidade.md`, 2022-10-27)
+## Extensibilidade (`conhecimento/docs/apis/padroes/extensibilidade.md`, 2022-10-27)
 
 `<PID>` é o prefixo de 4 letras do participante; Caixa = `CAIX`.
 

@@ -1,6 +1,6 @@
 # Jornada Otimizada v1.0
 
-Caminhos relativos à raiz do plugin. Fontes (2025-09-15): `conhecimento/docs/especificacoes-de-apis/jornada-otimizada/orientacoes-gerais-jo-jornada-otimizada-v1.0.md` (GERAL); `conhecimento/docs/especificacoes-de-apis/jornada-otimizada/transferencias-inteligentes-jo-jornada-otimizada-v1.0.md` (TI); `conhecimento/docs/especificacoes-de-apis/jornada-otimizada/jornada-sem-redirecionamento-jo-jornada-otimizada-v1.0.md` (JSR).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes (2025-09-15): `conhecimento/docs/apis/jornada-otimizada/orientacoes-gerais-jo-jornada-otimizada-v1.0.md` (GERAL); `conhecimento/docs/apis/jornada-otimizada/transferencias-inteligentes-jo-jornada-otimi.md` (TI); `conhecimento/docs/apis/jornada-otimizada/jornada-sem-redirecionamento-jo-jornada-otim.md` (JSR).
 
 Uma única autenticação aprova dois consentimentos: dados (saldo e limites) e um serviço de pagamento.
 
@@ -30,7 +30,7 @@ Uma única autenticação aprova dois consentimentos: dados (saldo e limites) e 
 
 ## Contradições na base
 
-- GERAL admite aprovar o serviço e rejeitar os dados; TI e JSR falam em aprovação simultânea. A base não resolve; conferir o guia de experiência em `conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-vinculacao-de-conta-jsr/_index.md`.
+- GERAL admite aprovar o serviço e rejeitar os dados; TI e JSR falam em aprovação simultânea. A base não resolve; conferir o guia de experiência em `conhecimento/docs/ux/v.26.00.00-vinculacao-de-conta-j/_index.md`.
 - O campo aparece como `linkId` e `linkedId`. Vale `linkId`, como nas fichas `conhecimento/specs/automatic-payments-2.2.1.md` e `conhecimento/specs/enrollments-2.3.0.md`.
 - Aparece `APPROVED` no lugar de `AUTHORISED`. Valem os enums das fichas.
 - GERAL cita TI com JSR, mas a permissão do vínculo só cobre Pix Automático.

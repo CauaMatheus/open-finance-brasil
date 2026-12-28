@@ -5,6 +5,9 @@ description: "Segurança do Open Finance Brasil: FAPI-BR 2.2.1 (private_key_jwt,
 
 # Segurança do Open Finance Brasil
 
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
 As siglas entre colchetes (ex.: [FAPI §5.1]) apontam para os arquivos da seção 6. Detalhe em `references/`:
 - `references/fapi-tokens-jws.md`: Authorization Server, cliente, tokens, JWS/JWE/TLS, escopos.
 - `references/dcr-dcm.md`: registro e manutenção de clientes, SSA, escopos por role.
@@ -24,7 +27,7 @@ As siglas entre colchetes (ex.: [FAPI §5.1]) apontam para os arquivos da seçã
 | App-to-app, Casos de erro, Assinaturas, Guia do usuário, Glossário | 1.0 | Antigos, sem versão nova; ver Armadilhas | - |
 
 Fontes de datas: frontmatter de cada página e [INFORMES]. A base **não traz a data** a partir da qual FAPI-BR 2.2.1, DCR 2.1.0 ou CIBA 2.1.0 são obrigatórios em produção: confira o informe antes de afirmar vigência.
-Não há ficha em `specs/` para esses perfis; o DCR aponta para um swagger externo.
+Não há ficha em `conhecimento/specs/` para esses perfis; o DCR aponta para um swagger externo.
 
 ## 2. Regras essenciais
 
@@ -110,7 +113,7 @@ Escopo além do necessário **não** é motivo de rejeição: o AS pode reduzir 
 6. **DELETE no DCM.** Há informe de 28/03/2024 sobre riscos do DELETE em clientes OAuth [INFORMES]; a base só tem o título. Prefira PUT para atualizar.
 7. **Claims `cpf` e `cnpj` no id_token** foram removidas na FAPI-BR 2.0 [CONVIVENCIA §4]. Guia do usuário, análise de ID_TOKEN e ID3 ainda as mostram.
 8. **Guia do usuário (2023)** serve para conceitos, mas traz `tls_client_auth`, fluxo sem PAR, `/consents/v1` e campos `transactionFromDateTime` que não existem na Consents 3.4.0.
-9. **`seguranca-repo/`** está marcado como a ser arquivado e contém só ID1 a ID3. Não use como fonte de regra vigente.
+9. **`conhecimento/seguranca-repo/`** está marcado como a ser arquivado e contém só ID1 a ID3. Não use como fonte de regra vigente.
 10. **Tabela de versões da página de Segurança** ([SEG-INDEX]) cita Perfil 2.0 e Certificados 2.0: desatualizada.
 11. **Ping do CIBA: três divergências** entre PRD (2026-11-26) e guia (2026-08-28): assinatura, timeout e status HTTP. Ver `references/ciba-perfil.md`.
 12. **60 minutos ou 24 horas** para autorizar o consentimento: ver `ofb-consentimento`.
@@ -121,36 +124,36 @@ Escopo além do necessário **não** é motivo de rejeição: o AS pode reduzir 
 
 | Sigla | Pergunta | Arquivo |
 |---|---|---|
-| FAPI | Regras de AS, cliente, JWS, TLS, ciclo do token | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/fapi-financial-grade-api-security-profile/fapi-br-v2.2.1-open-finance-brasil-financial/pt-open-finance-brasil-financial-grade-api-security-profile-v2.2.1.md` |
-| CONVIVENCIA | O que mudou do FAPI 1.0 para o único (2024, histórico) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/fapi-financial-grade-api-security-profile/historico-de-especificacoes-fapi/fapi-br-v2.0.0-open-finance-brasil-financial/periodo-de-convivencia-fapi-br-2.0-fapi-unico.md` |
-| DCR | Registro, SSA, roles e escopos | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/dcr-dynamic-client-registration/dcr-br-v2.1.0-open-financebrasil-dynamic-clie/pt-open-finance-brasil-dynamic-client-registration-v2.1.0.md` |
-| DCR-EN | Texto normativo do DCR | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/dcr-dynamic-client-registration/dcr-br-v2.1.0-open-financebrasil-dynamic-clie/en-open-finance-brasil-dynamic-client-registration-v2.1.0.md` |
-| CIBA | Perfil CIBA-BR | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/ciba-client-initiated-backchannel-authenticat/ciba-br-v2.1.0-beta2-open-finance-brasil-clie/pt-open-finance-brasil-client-initiated-backchannel-authentication-v2.md` |
-| CIBA-GUIA | Implementação no RP, callback, polling | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/ciba-client-initiated-backchannel-authenticat/ciba-br-v2.1.0-beta2-guia-de-implantacao/guia-de-implementacao-ciba-openid-provider-rp-v1.0.0-beta2.md` |
-| CIBA-JORNADA | Exemplos HTTP ponta a ponta em dados | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/ciba-client-initiated-backchannel-authenticat/ciba-br-v2.1.0-beta2-guia-de-implantacao/jornada-de-dados-do-cliente-com-ciba-v1.0.0-beta2.md` |
-| CERT | BRCAC, BRSeal, fases, DN, tabela mTLS | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/padrao-de-certificados/v3.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasil-3.0.md` |
-| CERT21 | Padrão anterior e guia de troca de AC | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/padrao-de-certificados/historico-da-pagina-padrao-de-certificados/v2.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasil-2.1.md` |
-| CERTVAL | OCSP, LCR, soft-fail, evidências | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/padrao-de-certificados/v1.0.0-diretrizes-para-validacao-de-certificados-digitais-no-open-fina.md` |
-| ANDROID | Contorno do hybrid flow no Android | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/solucao-de-contorno-de-hybrid-flow-em-navegadores-no-android.md` |
-| APP2APP | Deep links | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/redirecionamento-app-to-app/v1.0-redirecionamento-app-to-app.md` |
-| ERROS | Casos de erro do fluxo (2023) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/casos-de-erro/v1.0-casos-de-erro.md` |
-| IDTOKEN | Por que criptografar o id_token; `sub` | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/v1.0-analise-requisitos-de-criptografia-id-token.md` |
-| ASSIN | Página antiga de assinaturas | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/assinaturas/v1.0-assinaturas.md` |
-| GUIA-RP | Guia do usuário da receptora/iniciadora (2023) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/guia-do-usuario/v1.0-guia-do-usuario/instituicao-receptora-ou-iniciadora-de-pagame/pt-guia-do-usuario-para-instituicoes-receptores-de-dados-e-iniciadores.md` |
-| GUIA-OP | Guia do usuário da transmissora (2023) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/guia-do-usuario/v1.0-guia-do-usuario/instituicao-transmissora/pt-guia-do-usuario-para-entidades-transmissoras-de-dados-aspsp.md` |
-| CICLO | Estados de versão das specs de segurança | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/politica-de-versionamento-seguranca/ciclo-de-vida-seguranca.md` |
-| SEG-INDEX | Índice da seção Segurança | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/_index.md` |
-| INFORMES | Datas de publicação e prazos | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
-| - | PRD do CIBA em dados | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-regras-de-negocios-para-ciba-no-compartilh/documentacao-negocial/requisito-do-produto-prd-ciba.md` |
-| - | Métricas de CIBA na PCM | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/especificacoes-por-dominio/documentacoes-auxiliares/reportes-ciba-na-pcm-guia-de-implementacao.md` |
-| - | Motor de conformidade CIBA | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md` |
+| FAPI | Regras de AS, cliente, JWS, TLS, ciclo do token | `conhecimento/docs/seg/fapi-br-v2.2.1-open-finance-bras/pt-open-finance-brasil-financial-grade-api-s.md` |
+| CONVIVENCIA | O que mudou do FAPI 1.0 para o único (2024, histórico) | `conhecimento/docs/hist/seg/fapi-br-v2.0.0-open-finance-bras/periodo-de-convivencia-fapi-br-2.0-fapi-unic.md` |
+| DCR | Registro, SSA, roles e escopos | `conhecimento/docs/seg/dcr-br-v2.1.0-open-financebrasil/pt-open-finance-brasil-dynamic-client-regist.md` |
+| DCR-EN | Texto normativo do DCR | `conhecimento/docs/seg/dcr-br-v2.1.0-open-financebrasil/en-open-finance-brasil-dynamic-client-regist.md` |
+| CIBA | Perfil CIBA-BR | `conhecimento/docs/seg/ciba-br-v2.1.0-beta2-open-financ/pt-open-finance-brasil-client-initiated-back.md` |
+| CIBA-GUIA | Implementação no RP, callback, polling | `conhecimento/docs/seg/ciba-br-v2.1.0-beta2-guia-de-imp/guia-de-implementacao-ciba-openid-provider-r.md` |
+| CIBA-JORNADA | Exemplos HTTP ponta a ponta em dados | `conhecimento/docs/seg/ciba-br-v2.1.0-beta2-guia-de-imp/jornada-de-dados-do-cliente-com-ciba-v1.0.0.md` |
+| CERT | BRCAC, BRSeal, fases, DN, tabela mTLS | `conhecimento/docs/seg/v3.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasi.md` |
+| CERT21 | Padrão anterior e guia de troca de AC | `conhecimento/docs/hist/seg/v2.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasi.md` |
+| CERTVAL | OCSP, LCR, soft-fail, evidências | `conhecimento/docs/seg/padrao-de-certificados/v1.0.0-diretrizes-para-validacao-de-certific.md` |
+| ANDROID | Contorno do hybrid flow no Android | `conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/solucao-de-contorno-de-hybrid-flow-em-navega.md` |
+| APP2APP | Deep links | `conhecimento/docs/seg/redirecionamento-app-to-app/v1.0-redirecionamento-app-to-app.md` |
+| ERROS | Casos de erro do fluxo (2023) | `conhecimento/docs/seg/casos-de-erro/v1.0-casos-de-erro.md` |
+| IDTOKEN | Por que criptografar o id_token; `sub` | `conhecimento/docs/seg/perfil-de-seguranca-do-open-fina/v1.0-analise-requisitos-de-criptografia-id-t.md` |
+| ASSIN | Página antiga de assinaturas | `conhecimento/docs/seg/assinaturas/v1.0-assinaturas.md` |
+| GUIA-RP | Guia do usuário da receptora/iniciadora (2023) | `conhecimento/docs/seg/instituicao-receptora-ou-iniciad/pt-guia-do-usuario-para-instituicoes-recepto.md` |
+| GUIA-OP | Guia do usuário da transmissora (2023) | `conhecimento/docs/seg/instituicao-transmissora/pt-guia-do-usuario-para-entidades-transmisso.md` |
+| CICLO | Estados de versão das specs de segurança | `conhecimento/docs/seg/politica-de-versionamento-segura/ciclo-de-vida-seguranca.md` |
+| SEG-INDEX | Índice da seção Segurança | `conhecimento/docs/seg/seguranca/_index.md` |
+| INFORMES | Datas de publicação e prazos | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
+| - | PRD do CIBA em dados | `conhecimento/docs/dc/documentacao-negocial/requisito-do-produto-prd-ciba.md` |
+| - | Métricas de CIBA na PCM | `conhecimento/docs/pcm/documentacoes-auxiliares/reportes-ciba-na-pcm-guia-de-implementacao.md` |
+| - | Motor de conformidade CIBA | `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md` |
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "request_uri uso único" --em seguranca -n 8
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "invalid_webhook_uris" --em seguranca
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "Família AE BRCAC" --em padrao-de-certificados
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "CIBA" --em comunicados -n 15
+python3 "<raiz>/scripts/buscar.py" "request_uri uso único" --em seguranca -n 8
+python3 "<raiz>/scripts/buscar.py" "invalid_webhook_uris" --em seguranca
+python3 "<raiz>/scripts/buscar.py" "Família AE BRCAC" --em padrao-de-certificados
+python3 "<raiz>/scripts/buscar.py" "CIBA" --em comunicados -n 15
 ```
 Use `--tudo` só para versões antigas e diga a versão na resposta. Mudança de datas ou de situação do CIBA: comece por [INFORMES].

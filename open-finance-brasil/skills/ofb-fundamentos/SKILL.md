@@ -5,7 +5,10 @@ description: "Porta de entrada do Open Finance Brasil (OFB): papéis (transmisso
 
 # Open Finance Brasil: fundamentos
 
-Base: `${CLAUDE_PLUGIN_ROOT}/conhecimento/`. Fontes entre parênteses são relativas a essa pasta. `PAD` = `docs/especificacoes-de-apis/padroes`, `VER` = `docs/especificacoes-de-apis/politica-de-versionamento`.
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
+Base: `conhecimento/`. Fontes entre parênteses são relativas a essa pasta. 
 
 ## Assunto -> qual skill
 
@@ -31,7 +34,7 @@ Se a pergunta cruza áreas, comece pela skill da API e volte aqui só para o pad
 
 "Atual" abaixo é a **publicada mais recente estável na base**, não a obrigatória em produção. Tabela completa, com página da wiki de cada API: [references/versoes-e-ciclo-de-vida.md](references/versoes-e-ciclo-de-vida.md).
 
-| Grupo | API (chave em `specs/`) e versão |
+| Grupo | API (chave em `conhecimento/specs/`) e versão |
 |---|---|
 | Consentimento | consents 3.4.0, resources 3.1.0 |
 | Cadastro, contas, cartão | customers 2.3.0, accounts 2.5.1, credit-cards 2.4.0 |
@@ -43,7 +46,7 @@ Se a pergunta cruza áreas, comece pela skill da API e volte aqui só para o pad
 | Dados Abertos | channels 2.1.0, capitalization-bonds 2.1.0, insurances 2.1.0, pension 2.1.0, acquiring-services 1.1.0, exchange 1.1.0, investments 1.1.0, opendata-accounts, opendata-creditcards, opendata-financings, opendata-invoicefinancings, opendata-loans, opendata-unarranged (todas 1.1.0) |
 | Comuns e apoio | common 2.0.1 (status/outages), admin 2.0.1 (métricas), participants 1.0.0, pcm 3.9.3 |
 
-Fonte: `specs/versoes.json`. Fichas: `specs/<api>-<versao>.md`.
+Fonte: `conhecimento/specs/versoes.json`. Fichas: `conhecimento/specs/<api>-<versao>.md`.
 
 ## 2. Papéis e siglas essenciais
 
@@ -54,28 +57,28 @@ Fonte: `specs/versoes.json`. Fichas: `specs/<api>-<versao>.md`.
 | Detentora de conta | mantém a conta do cliente | `CONTA` | OP |
 | Iniciadora (ITP) | inicia a transação de pagamento | `PAGTO` | RP |
 
-Fontes: `docs/diretrizes-tecnicas-e-operacionais/guia-de-operacao-do-diretorio-central/papeis-regulatorios.md`; `docs/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conformidade.md`. Nas regras de versionamento, "fornecedores" = detentoras e transmissoras; "consumidores" = iniciadoras e receptoras (`VER/tipos-de-versionamento.md`). Siglas e termos de negócio: [references/glossario.md](references/glossario.md).
+Fontes: `conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/papeis-regulatorios.md`; `conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conform.md`. Nas regras de versionamento, "fornecedores" = detentoras e transmissoras; "consumidores" = iniciadoras e receptoras (`conhecimento/docs/apis/politica-de-versionamento/tipos-de-versionamento.md`). Siglas e termos de negócio: [references/glossario.md](references/glossario.md).
 
 ## 3. Regras essenciais
 
 Detalhe e tabelas completas em [references/padroes-api.md](references/padroes-api.md).
 
-1. **URI**: `<host>/open-banking/<api>/<versão>/<recurso>`. A versão na URI é só `v` + major. A versão completa vai no header de resposta `x-v` (ex.: `1.0.2`) (`PAD/estrutura-da-uri.md`, `PAD/cabecalhos-http.md`).
+1. **URI**: `<host>/open-banking/<api>/<versão>/<recurso>`. A versão na URI é só `v` + major. A versão completa vai no header de resposta `x-v` (ex.: `1.0.2`) (`conhecimento/docs/apis/padroes/estrutura-da-uri.md`, `conhecimento/docs/apis/padroes/cabecalhos-http.md`).
 2. **x-fapi-interaction-id**: a página geral diz "Não" obrigatório, mas as especificações vigentes consultadas (accounts 2.5.1, payments 5.0.0, consents 3.4.0) têm `required: true`. Em accounts 2.5.1, se ausente ou inválido, a transmissora gera um valor e o devolve **com HTTP 400**. Vale a especificação da API.
-3. **429** exige `Retry-After` em segundos (`PAD/cabecalhos-http.md`).
-4. **Endpoint não ofertado não se cadastra** no Diretório; consulta a ele responde **404** (`PAD/codigos-de-resposta-http.md`).
-5. **Paginação**: padrão `page=1`, `page-size=25`, máximo 1000 salvo a API dizer outro. Em dados cadastrais e transacionais o mínimo é 25. Página além do total: **422 `PAGE_NOT_FOUND`** (exceto a primeira) (`PAD/paginacao.md`).
+3. **429** exige `Retry-After` em segundos (`conhecimento/docs/apis/padroes/cabecalhos-http.md`).
+4. **Endpoint não ofertado não se cadastra** no Diretório; consulta a ele responde **404** (`conhecimento/docs/apis/padroes/codigos-de-resposta-http.md`).
+5. **Paginação**: padrão `page=1`, `page-size=25`, máximo 1000 salvo a API dizer outro. Em dados cadastrais e transacionais o mínimo é 25. Página além do total: **422 `PAGE_NOT_FOUND`** (exceto a primeira) (`conhecimento/docs/apis/padroes/paginacao.md`).
 6. **`links.self`** reflete o `page-size` **efetivamente aplicado**, não o pedido. `prev` não vai na primeira página; `next` não vai na última.
-7. **Nulos, string vazia, "NA" e valores fictícios são vetados**. Exceção: transição das Fases 1 e 4A (`PAD/obrigatoriedade-de-campos.md`).
+7. **Nulos, string vazia, "NA" e valores fictícios são vetados**. Exceção: transição das Fases 1 e 4A (`conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md`).
 8. **Campo regulatoriamente obrigatório que faz sentido no contexto deve ser enviado, mesmo se opcional no Swagger** (índice 4 da tabela). `required` é a obrigação técnica; `x-regulatory-required` é a regulatória, e geradores de código não a validam. O atributo só existe nos YAML de Dados Abertos, consents e resources; nas demais APIs (accounts, payments etc.) ele não aparece, então consulte a página da API.
-9. **Fusos diferentes**: `DateString` é horário de Brasília (UTC-3); `DateTimeString` é UTC (`PAD/tipos-de-dados-comuns.md`). Uma transação às 22h de Brasília tem data-hora UTC do dia seguinte.
+9. **Fusos diferentes**: `DateString` é horário de Brasília (UTC-3); `DateTimeString` é UTC (`conhecimento/docs/apis/padroes/tipos-de-dados-comuns.md`). Uma transação às 22h de Brasília tem data-hora UTC do dia seguinte.
 10. **RateString**: 100% = 1. Taxa de 1,5% é `"0.015"`.
-11. **IDs de recurso** são estáveis entre consultas e consentimentos, não contêm dado pessoal e não usam o nome genérico `id` (`PAD/formacao-e-estabilidade-do-id.md`).
-12. **Extensões da Caixa** usam o prefixo `CAIX`; não se altera campo nem enum existente (`PAD/extensibilidade.md`).
+11. **IDs de recurso** são estáveis entre consultas e consentimentos, não contêm dado pessoal e não usam o nome genérico `id` (`conhecimento/docs/apis/padroes/formacao-e-estabilidade-do-id.md`).
+12. **Extensões da Caixa** usam o prefixo `CAIX`; não se altera campo nem enum existente (`conhecimento/docs/apis/padroes/extensibilidade.md`).
 
 ## 4. Fluxos e estados: ciclo de vida de uma versão
 
-`Design` -> `Implementing` (publicada, unstable) -> `Certifying` (motor liberado) -> `Current` (entrou em produção) -> `Deprecated` (a próxima entrou em produção) -> `Retired` (`VER/ciclo-de-vida.md`)
+`Design` -> `Implementing` (publicada, unstable) -> `Certifying` (motor liberado) -> `Current` (entrou em produção) -> `Deprecated` (a próxima entrou em produção) -> `Retired` (`conhecimento/docs/apis/politica-de-versionamento/ciclo-de-vida.md`)
 
 | Estágio de publicação | Sai do anterior quando | O que fazer |
 |---|---|---|
@@ -83,7 +86,7 @@ Detalhe e tabelas completas em [references/padroes-api.md](references/padroes-ap
 | `(x+1).0.0-rc.N` | marco de 50% de sucesso nos testes | só correções de bug e segurança |
 | estável | marco de 100%; o motor é liberado para certificação | certificar e preparar o go live |
 
-**A base não define estágio "alfa"**: só beta e release candidate (`VER/tipos-de-versionamento.md`).
+**A base não define estágio "alfa"**: só beta e release candidate (`conhecimento/docs/apis/politica-de-versionamento/tipos-de-versionamento.md`).
 
 | Tipo | Convivência | Certificação | Prazo |
 |---|---|---|---|
@@ -96,10 +99,10 @@ Na convivência, detentoras e transmissoras mantêm as **duas** versões desde o
 
 ## 5. Como saber o que está vigente
 
-1. Versão publicada: `specs/versoes.json` e a página da API na wiki.
+1. Versão publicada: `conhecimento/specs/versoes.json` e a página da API na wiki.
 2. Datas de go live, marcos, suspensões: [references/informes-2026.md](references/informes-2026.md) (só título, data e link).
-3. Changelog da wiki (`docs/historico-de-alteracoes/changelog.md`) **parou em 28/11/2025**: ausência ali não prova que algo não mudou.
-4. Calendário oficial: a base só tem a legenda (`docs/comunicados-eventos-tecnicos/calendario-de-eventos.md`), sem as datas.
+3. Changelog da wiki (`conhecimento/docs/geral/historico-de-alteracoes/changelog.md`) **parou em 28/11/2025**: ausência ali não prova que algo não mudou.
+4. Calendário oficial: a base só tem a legenda (`conhecimento/docs/geral/comunicados-eventos-tecnicos/calendario-de-eventos.md`), sem as datas.
 
 Ao responder, diga qual destes casos é:
 - **Go live informado em título**: ex. Pagamentos v5.0.0 em 20/05/2026; fim da convivência noticiado em 19/08/2026.
@@ -119,12 +122,12 @@ Ao responder, diga qual destes casos é:
 | 429 | limite excedido, com `Retry-After` |
 | 504 | tempo esgotado e reenvio viável; se não for viável, 500 |
 
-Corpo de erro: `errors[]` com `code`, `title` e `detail` obrigatórios (`PAD/convencoes-de-payload.md`). Os `code` de negócio estão na ficha de cada API.
+Corpo de erro: `errors[]` com `code`, `title` e `detail` obrigatórios (`conhecimento/docs/apis/padroes/convencoes-de-payload.md`). Os `code` de negócio estão na ficha de cada API.
 
 ## 7. Armadilhas
 
-- **FAQ geral desatualizada**: `docs/suporte/faq-geral.md` diz que atributo omitido equivale a `null`. `PAD/obrigatoriedade-de-campos.md` restringe isso às Fases 1 e 4A. Prevalece a segunda, que é a página normativa do assunto.
-- **channels e products-services 3.0.0**: há YAML `3.0.0` em `openapi/channels`, mas a versão publicada na wiki é 2.1.0. O arquivo é um OpenAPI antigo da "fase OpenData", com servidor `/channels/v1`. products-services 3.0.0 é o mesmo caso: a wiki parou na v1.0.2, em histórico. Para implementação nova, use as APIs `opendata-*` e channels 2.1.0.
+- **FAQ geral desatualizada**: `conhecimento/docs/geral/suporte/faq-geral.md` diz que atributo omitido equivale a `null`. `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md` restringe isso às Fases 1 e 4A. Prevalece a segunda, que é a página normativa do assunto.
+- **channels e products-services 3.0.0**: há YAML `3.0.0` em `conhecimento/openapi/channels`, mas a versão publicada na wiki é 2.1.0. O arquivo é um OpenAPI antigo da "fase OpenData", com servidor `/channels/v1`. products-services 3.0.0 é o mesmo caso: a wiki parou na v1.0.2, em histórico. Para implementação nova, use as APIs `opendata-*` e channels 2.1.0.
 - **`PAGE_NOT_FOUND`** só está na página geral de paginação; nenhum YAML nem ficha da base o lista. Não procure o código na especificação da API.
 - **Minor pode quebrar contrato** (bug crítico, adequação regulatória, enum). Não assuma semver puro.
 - **Renda Variável 1.3.1** aparece em informe de 16/03/2026 (prorrogação), mas não existe na base; a publicada é 1.3.0.
@@ -133,27 +136,27 @@ Corpo de erro: `errors[]` com `code`, `title` e `detail` obrigatórios (`PAD/con
 
 ## 8. Mapa de documentos
 
-| Pergunta | Arquivo (em `${CLAUDE_PLUGIN_ROOT}/conhecimento/`) |
+| Pergunta | Arquivo (em `conhecimento/`) |
 |---|---|
-| Cabeçalhos | `docs/especificacoes-de-apis/padroes/cabecalhos-http.md` |
-| Códigos HTTP | `docs/especificacoes-de-apis/padroes/codigos-de-resposta-http.md` |
-| Paginação | `docs/especificacoes-de-apis/padroes/paginacao.md` |
-| Obrigatoriedade, null, NA | `docs/especificacoes-de-apis/padroes/obrigatoriedade-de-campos.md` |
-| Tipos e datas | `docs/especificacoes-de-apis/padroes/tipos-de-dados-comuns.md` |
-| IDs | `docs/especificacoes-de-apis/padroes/formacao-e-estabilidade-do-id.md` |
-| Extensões próprias | `docs/especificacoes-de-apis/padroes/extensibilidade.md` |
-| Convivência e desligamento | `docs/especificacoes-de-apis/politica-de-versionamento/ciclo-de-vida.md` |
-| Major, minor, patch | `docs/especificacoes-de-apis/politica-de-versionamento/tipos-de-versionamento.md` |
-| Entrei agora, qual versão? | `docs/especificacoes-de-apis/politica-de-versionamento/novos-entrantes.md` |
-| Problemas conhecidos (2022 a 2024) | `docs/especificacoes-de-apis/problemas-conhecidos-das-especificacoes/` |
-| Informes | `docs/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
-| Glossário completo | `docs/suporte/glossario.md` |
+| Cabeçalhos | `conhecimento/docs/apis/padroes/cabecalhos-http.md` |
+| Códigos HTTP | `conhecimento/docs/apis/padroes/codigos-de-resposta-http.md` |
+| Paginação | `conhecimento/docs/apis/padroes/paginacao.md` |
+| Obrigatoriedade, null, NA | `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md` |
+| Tipos e datas | `conhecimento/docs/apis/padroes/tipos-de-dados-comuns.md` |
+| IDs | `conhecimento/docs/apis/padroes/formacao-e-estabilidade-do-id.md` |
+| Extensões próprias | `conhecimento/docs/apis/padroes/extensibilidade.md` |
+| Convivência e desligamento | `conhecimento/docs/apis/politica-de-versionamento/ciclo-de-vida.md` |
+| Major, minor, patch | `conhecimento/docs/apis/politica-de-versionamento/tipos-de-versionamento.md` |
+| Entrei agora, qual versão? | `conhecimento/docs/apis/politica-de-versionamento/novos-entrantes.md` |
+| Problemas conhecidos (2022 a 2024) | `conhecimento/docs/apis/problemas-conhecidos-das-especif/` |
+| Informes | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
+| Glossário completo | `conhecimento/docs/geral/suporte/glossario.md` |
 
 ## 9. Como buscar
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "convivência major 90 dias" --em politica-de-versionamento
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "x-fapi-interaction-id" --spec
+python3 "<raiz>/scripts/buscar.py" "convivência major 90 dias" --em politica-de-versionamento
+python3 "<raiz>/scripts/buscar.py" "x-fapi-interaction-id" --spec
 ```
 
 `--tudo` inclui histórico; use só para comparar versões. Todo documento tem `atualizado` no frontmatter: cite a data quando houver conflito.

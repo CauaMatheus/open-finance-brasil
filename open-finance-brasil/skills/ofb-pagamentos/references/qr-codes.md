@@ -1,6 +1,6 @@
 # QR Codes na API payments 5.0.0
 
-Caminhos relativos à raiz do plugin. Fonte: `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-guias-de-implement/liquidacao-de-qr-codes-via-api-pagamentos.md` (2026-06-01), conferida com `conhecimento/specs/payments-5.0.0.md`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte: `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-guias/liquidacao-de-qr-codes-via-api-pagamentos.md` (2026-06-01), conferida com `conhecimento/specs/payments-5.0.0.md`.
 
 `APES` e `APDN` são os equivalentes NFC de `QRES` e `QRDN`: mesmas regras de preenchimento.
 

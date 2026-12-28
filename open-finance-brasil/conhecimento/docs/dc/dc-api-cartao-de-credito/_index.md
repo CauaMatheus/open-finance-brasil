@@ -1,0 +1,83 @@
+---
+id: "17370864"
+titulo: "[DC] API - Cartão de Crédito"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17370864/DC+API+-+Cart+o+de+Cr+dito"
+atualizado: "2023-12-06"
+versao_pagina: 2
+caminho: "Especificações de APIs > Dados Cadastrais e Transacionais - DC"
+historico: false
+---
+
+# [DC] API - Cartão de Crédito
+
+- [Documentação Negocial - API de Cartão de Crédito](../documentacao-negocial-api-de-car/_index.md)
+  - [Documento de Requisito do Produto (PRD) - API de Cartão de Crédito v2.4.0](../documentacao-negocial-api-de-car/documento-de-requisito-do-produto-prd-api-de.md)
+- [Documentação Técnica - API Cartão](../documentacao-tecnica-api-cartao/_index.md)
+  - [Orientações - [DC] Cartão de Crédito](../documentacao-tecnica-api-cartao/orientacoes-dc-cartao-de-credito.md)
+  - [Swagger- API Cartão de Crédito v2.4.0](../documentacao-tecnica-api-cartao/swagger-api-cartao-de-credito-v2.4.0.md)
+  - [Changelog - [DC] Cartão de Crédito - v2.4.0 - v2.4.0-beta.2](../documentacao-tecnica-api-cartao/changelog-dc-cartao-de-credito-v2.4.0-v2.4.0.md)
+- [Histórico de Especificações - [DC] Cartão de Crédito](../../hist/dc/historico-de-especificacoes-dc-c-17371234/_index.md)
+  - [v1.0.0 - Cartão de Crédito](../../hist/dc/v1.0.0-cartao-de-credito/_index.md)
+    - [Informações Técnicas - Cartão de Crédito - v1.0.0](../../hist/dc/v1.0.0-cartao-de-credito/informacoes-tecnicas-cartao-de-credito-v1.0.md)
+  - [v1.0.2 - Cartão de Crédito](../../hist/dc/v1.0.2-cartao-de-credito/_index.md)
+    - [Informações Técnicas - Cartão de Crédito - v1.0.2](../../hist/dc/v1.0.2-cartao-de-credito/informacoes-tecnicas-cartao-de-credito-v1.0.md)
+  - [v1.0.3 - Cartão de Crédito](../../hist/dc/v1.0.3-cartao-de-credito/_index.md)
+    - [Informações Técnicas - Cartão de Crédito - v1.0.3](../../hist/dc/v1.0.3-cartao-de-credito/informacoes-tecnicas-cartao-de-credito-v1.0.md)
+  - [v1.0.4 - Cartão de Crédito](../../hist/dc/v1.0.4-cartao-de-credito/_index.md)
+    - [Informações Gerais - Cartão de Crédito - v1.0.4](../../hist/dc/v1.0.4-cartao-de-credito/informacoes-gerais-cartao-de-credito-v1.0.4.md)
+    - [Informações Técnicas - Cartão de Crédito - v1.0.4](../../hist/dc/v1.0.4-cartao-de-credito/informacoes-tecnicas-cartao-de-credito-v1.0.md)
+  - [v2.0.0 - Cartão de Crédito](../../hist/dc/v2.0.0-cartao-de-credito/_index.md)
+    - [Informações Gerais - Cartão de Crédito - v2.0.0](../../hist/dc/v2.0.0-cartao-de-credito/informacoes-gerais-cartao-de-credito-v2.0.0.md)
+    - [Informações Técnicas - Cartão de Crédito - v2.0.0](../../hist/dc/v2.0.0-cartao-de-credito/informacoes-tecnicas-cartao-de-credito-v2.0.md)
+    - [Changelog - Cartão de Crédito - v2.0.0](../../hist/dc/v2.0.0-cartao-de-credito/changelog-cartao-de-credito-v2.0.0.md)
+  - [v2.1.0-rc.1 - Cartão de Crédito](../../hist/dc/v2.1.0-rc.1-cartao-de-credito/_index.md)
+    - [Informações Gerais - Cartão de Crédito - v2.1.0-rc.1](../../hist/dc/v2.1.0-rc.1-cartao-de-credito/informacoes-gerais-cartao-de-credito-v2.1.0.md)
+    - [Informações Técnicas - Cartão de Crédito - v2.1.0-rc.1](../../hist/dc/v2.1.0-rc.1-cartao-de-credito/informacoes-tecnicas-cartao-de-credito-v2.1.md)
+    - [Changelog - Cartão de Crédito - v2.1.0-rc.1](../../hist/dc/v2.1.0-rc.1-cartao-de-credito/changelog-cartao-de-credito-v2.1.0-rc.1.md)
+  - [v2.1.0-rc.2 - Cartão de Crédito](../../hist/dc/v2.1.0-rc.2-cartao-de-credito/_index.md)
+    - [Informações Gerais - Cartão de Crédito - v2.1.0-rc.2](../../hist/dc/v2.1.0-rc.2-cartao-de-credito/informacoes-gerais-cartao-de-credito-v2.1.0.md)
+    - [Informações Técnicas - Cartão de Crédito - v2.1.0-rc.2](../../hist/dc/v2.1.0-rc.2-cartao-de-credito/informacoes-tecnicas-cartao-de-credito-v2.1.md)
+    - [Changelog - Cartão de Crédito - v2.1.0-rc.2](../../hist/dc/v2.1.0-rc.2-cartao-de-credito/changelog-cartao-de-credito-v2.1.0-rc.2.md)
+  - [v2.1.0-rc.3 - Cartão de Crédito](../../hist/dc/v2.1.0-rc.3-cartao-de-credito/_index.md)
+    - [Informações Gerais - Cartão de Crédito - v2.1.0-rc.3](../../hist/dc/v2.1.0-rc.3-cartao-de-credito/informacoes-gerais-cartao-de-credito-v2.1.0.md)
+    - [Informações Técnicas - Cartão de Crédito - v2.1.0-rc.3](../../hist/dc/v2.1.0-rc.3-cartao-de-credito/informacoes-tecnicas-cartao-de-credito-v2.1.md)
+    - [Changelog - Cartão de Crédito - v2.1.0-rc.3](../../hist/dc/v2.1.0-rc.3-cartao-de-credito/changelog-cartao-de-credito-v2.1.0-rc.3.md)
+  - [v2.0.1 - Cartão de Crédito](../../hist/dc/v2.0.1-cartao-de-credito/_index.md)
+    - [Informações Gerais - Cartão de Crédito - v2.0.1](../../hist/dc/v2.0.1-cartao-de-credito/informacoes-gerais-cartao-de-credito-v2.0.1.md)
+    - [Informações Técnicas - Cartão de Crédito - v2.0.1](../../hist/dc/v2.0.1-cartao-de-credito/informacoes-tecnicas-cartao-de-credito-v2.0.md)
+    - [Changelog - Cartão de Crédito - v2.0.1](../../hist/dc/v2.0.1-cartao-de-credito/changelog-cartao-de-credito-v2.0.1.md)
+  - [v2.1.0 - [DC] Cartão de Crédito](../../hist/dc/v2.1.0-dc-cartao-de-credito/_index.md)
+    - [Informações Gerais - [DC] Cartão de Crédito - v2.1.0](../../hist/dc/v2.1.0-dc-cartao-de-credito/informacoes-gerais-dc-cartao-de-credito-v2.1.md)
+    - [Informações Técnicas - [DC] Cartão de Crédito - v2.1.0](../../hist/dc/v2.1.0-dc-cartao-de-credito/informacoes-tecnicas-dc-cartao-de-credito-v2.md)
+    - [Changelog - [DC] Cartão de Crédito - v2.1.0](../../hist/dc/v2.1.0-dc-cartao-de-credito/changelog-dc-cartao-de-credito-v2.1.0.md)
+  - [v2.2.0 - [DC] Cartão de Crédito](../../hist/dc/v2.2.0-dc-cartao-de-credito/_index.md)
+    - [Informações Gerais - [DC] Cartão de Crédito - v2.2.0](../../hist/dc/v2.2.0-dc-cartao-de-credito/informacoes-gerais-dc-cartao-de-credito-v2.2.md)
+    - [Informações Técnicas - [DC] Cartão de Crédito - v2.2.0](../../hist/dc/v2.2.0-dc-cartao-de-credito/informacoes-tecnicas-dc-cartao-de-credito-v2.md)
+    - [Changelog - [DC] Cartão de Crédito - v2.2.0](../../hist/dc/v2.2.0-dc-cartao-de-credito/changelog-dc-cartao-de-credito-v2.2.0.md)
+  - [v2.2.1 - [DC] Cartão de Crédito](../../hist/dc/v2.2.1-dc-cartao-de-credito/_index.md)
+    - [Informações Gerais - [DC] Cartão de Crédito - v2.2.1](../../hist/dc/v2.2.1-dc-cartao-de-credito/informacoes-gerais-dc-cartao-de-credito-v2.2.md)
+    - [Informações Técnicas - [DC] Cartão de Crédito - v2.2.1](../../hist/dc/v2.2.1-dc-cartao-de-credito/informacoes-tecnicas-dc-cartao-de-credito-v2.md)
+    - [Changelog - [DC] Cartão de Crédito - v2.2.1 - v2.2.0](../../hist/dc/v2.2.1-dc-cartao-de-credito/changelog-dc-cartao-de-credito-v2.2.1-v2.2.0.md)
+  - [v2.3.0 - [DC] Cartão de Crédito](../../hist/dc/v2.3.0-dc-cartao-de-credito/_index.md)
+    - [Informações Gerais - [DC] Cartão de Crédito - v2.3.0](../../hist/dc/v2.3.0-dc-cartao-de-credito/informacoes-gerais-dc-cartao-de-credito-v2.3.md)
+    - [Informações Técnicas - [DC] Cartão de Crédito - v2.3.0](../../hist/dc/v2.3.0-dc-cartao-de-credito/informacoes-tecnicas-dc-cartao-de-credito-v2.md)
+    - [Changelog - [DC] Cartão de Crédito - v2.3.0 - v2.2.1](../../hist/dc/v2.3.0-dc-cartao-de-credito/changelog-dc-cartao-de-credito-v2.3.0-v2.2.1.md)
+  - [v2.4.0-beta.1 - [DC] Cartão de Crédito](../../hist/dc/v2.4.0-beta.1-dc-cartao-de-credi/_index.md)
+    - [Informações Gerais - [DC] Cartão de Crédito - v2.4.0-beta.1](../../hist/dc/v2.4.0-beta.1-dc-cartao-de-credi/informacoes-gerais-dc-cartao-de-credito-v2.4.md)
+    - [Informações Técnicas - [DC] Cartão de Crédito - v2.4.0-beta.1](../../hist/dc/v2.4.0-beta.1-dc-cartao-de-credi/informacoes-tecnicas-dc-cartao-de-credito-v2.md)
+    - [Changelog - [DC] Cartão de Crédito - v2.4.0-beta.1 - v2.3.1](../../hist/dc/v2.4.0-beta.1-dc-cartao-de-credi/changelog-dc-cartao-de-credito-v2.4.0-beta.1.md)
+  - [v2.3.1 - [DC] Cartão de Crédito](../../hist/dc/v2.3.1-dc-cartao-de-credito/_index.md)
+    - [Informações Gerais - [DC] Cartão de Crédito - v2.3.1](../../hist/dc/v2.3.1-dc-cartao-de-credito/informacoes-gerais-dc-cartao-de-credito-v2.3.md)
+    - [Informações Técnicas - [DC] Cartão de Crédito - v2.3.1](../../hist/dc/v2.3.1-dc-cartao-de-credito/informacoes-tecnicas-dc-cartao-de-credito-v2.md)
+    - [Changelog - [DC] Cartão de Crédito - v2.3.1 - v2.3.0](../../hist/dc/v2.3.1-dc-cartao-de-credito/changelog-dc-cartao-de-credito-v2.3.1-v2.3.0.md)
+  - [v2.4.0-beta.2 - [DC] Cartão de Crédito](../../hist/dc/v2.4.0-beta.2-dc-cartao-de-credi/_index.md)
+    - [Informações Gerais - [DC] Cartão de Crédito - v2.4.0-beta.2](../../hist/dc/v2.4.0-beta.2-dc-cartao-de-credi/informacoes-gerais-dc-cartao-de-credito-v2.4.md)
+    - [Informações Técnicas - [DC] Cartão de Crédito - v2.4.0-beta.2](../../hist/dc/v2.4.0-beta.2-dc-cartao-de-credi/informacoes-tecnicas-dc-cartao-de-credito-v2.md)
+    - [Changelog - [DC] Cartão de Crédito - v2.4.0-beta.2 - v2.4.0-beta.1](../../hist/dc/v2.4.0-beta.2-dc-cartao-de-credi/changelog-dc-cartao-de-credito-v2.4.0-beta.2-1323696361.md)
+    - [Changelog - [DC] Cartão de Crédito - v2.4.0-beta.2 - v2.3.1](../../hist/dc/v2.4.0-beta.2-dc-cartao-de-credi/changelog-dc-cartao-de-credito-v2.4.0-beta.2.md)
+
+## Páginas desta seção
+
+- [Documentação Negocial - API de Cartão de Crédito](../documentacao-negocial-api-de-car/_index.md)
+- [Documentação Técnica - API Cartão](../documentacao-tecnica-api-cartao/_index.md)
+- [Histórico de Especificações - [DC] Cartão de Crédito](../../hist/dc/historico-de-especificacoes-dc-c-17371234/_index.md)

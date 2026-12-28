@@ -1,16 +1,16 @@
 # Jornada: vinculação de conta (JSR)
 
-Caminhos relativos à raiz do plugin. Guia de UX v26.00.00.
-G = `conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-vinculacao-de-conta-jsr`
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Guia de UX v26.00.00.
+G = `conhecimento/docs/ux/v.26.00.00-vinculacao-de-conta-j/`
 
 | Tema | Arquivo |
 |---|---|
-| Jornada | `G/v.26.00.00-vinculacao-de-conta-jsr-via-hybrid-flow.md` |
-| Hand-off | `G/v.26.00.00-vinculacao-de-conta-jsr-via-hybrid-flow-com-hand-off.md` |
-| Jornada Otimizada | `G/v.26.00.00-jornada-otimizada-em-vinculacao-de/_index.md` |
-| Gestão | `G/v.26.00.00-gestao-de-vinculacao-de-conta-jsr.md` |
-| Notificações | `G/v.26.00.00-notificacoes-de-vinculacao-de-conta-jsr.md` |
-| Erros | `G/v.26.00.00-casos-de-erro-na-vinculacao-de-conta-jsr.md` |
+| Jornada | `conhecimento/docs/ux/v.26.00.00-vinculacao-de-conta-j/v.26.00.00-vinculacao-de-conta-jsr-via-hybri.md` |
+| Hand-off | `conhecimento/docs/ux/v.26.00.00-vinculacao-de-conta-j/v.26.00.00-vinculacao-de-conta-jsr-via-hybri-2219269011.md` |
+| Jornada Otimizada | `conhecimento/docs/ux/v.26.00.00-jornada-otimizada-em-2219269128/_index.md` |
+| Gestão | `conhecimento/docs/ux/v.26.00.00-vinculacao-de-conta-j/v.26.00.00-gestao-de-vinculacao-de-conta-jsr.md` |
+| Notificações | `conhecimento/docs/ux/v.26.00.00-vinculacao-de-conta-j/v.26.00.00-notificacoes-de-vinculacao-de-con.md` |
+| Erros | `conhecimento/docs/ux/v.26.00.00-vinculacao-de-conta-j/v.26.00.00-casos-de-erro-na-vinculacao-de-co.md` |
 
 Pagar com um vínculo já criado está em `pagamentos.md`. API, FIDO2 e enrollments: skill `ofb-jsr`.
 
@@ -60,7 +60,7 @@ Pagar com um vínculo já criado está em `pagamentos.md`. API, FIDO2 e enrollme
 - Comprovante de cada vínculo ativo (REQ.VC-07800 a REQ.VC-07900).
 
 ### Limites do vínculo desde 01/10/2026 (IN BCB 746)
-Fonte: `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/informacoes-gerais-sv-vinculo-de-dispositivo/faq-jsr-v2.3.0-sv-vinculo-de-dispositivo.md`
+Fonte: `conhecimento/docs/sv/informacoes-gerais-sv-vinculo-de/faq-jsr-v2.3.0-sv-vinculo-de-dispositivo.md`
 
 - O valor padrão de R$ 500,00 por transação **não deve mais ser apresentado**, com ou sem contrato bilateral. Por isso o `REQ.VC-08405` da v24, que travava alterações acima de R$ 500,00, não existe na v26 (o changelog da v26 não o menciona).
 - Campo vazio significa **sem limite adicional**: não é zero e não pode rejeitar a transação. Continuam valendo os limites do Pix.

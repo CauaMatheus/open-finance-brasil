@@ -1,13 +1,13 @@
 # Contas (accounts 2.5.1)
 
-Caminhos relativos à raiz do plugin. Abreviação: `DC/` = `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 Spec: `conhecimento/specs/accounts-2.5.1.md`, OpenAPI `conhecimento/openapi/accounts/2.5.1.yaml` (publicada em 10/07/2026).
-Orientações: `DC/dc-api-contas/documentacao-tecnica-api-contas/orientacoes-dc-contas.md` (2026-04-24).
-PRD: `DC/dc-api-contas/documentacao-negocial-api-de-contas/documento-de-requisito-do-produto-prd-api-de-contas-v2.5.0.md` (2026-04-24).
+Orientações: `conhecimento/docs/dc/documentacao-tecnica-api-contas/orientacoes-dc-contas.md` (2026-04-24).
+PRD: `conhecimento/docs/dc/documentacao-negocial-api-de-con/documento-de-requisito-do-produto-prd-api-de.md` (2026-04-24).
 
 ## Endpoints
 
-Base `/open-banking/accounts/v2`. Limite = chamadas 2XX por mês (`conhecimento/docs/requisitos-nao-funcionais/referencia.md`).
+Base `/open-banking/accounts/v2`. Limite = chamadas 2XX por mês (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`).
 
 | Endpoint | Permission | Limite |
 |---|---|---|
@@ -117,6 +117,6 @@ S = enviar, N = não exigido, R = em avaliação pelo Banco Central.
 
 ## Mudanças
 
-- 2.5.1 x 2.5.0: apenas a descrição de `/reserved-balances` (`DC/dc-api-contas/documentacao-tecnica-api-contas/changelog-dc-contas-v2.5.1-v2.5.0.md`).
+- 2.5.1 x 2.5.0: apenas a descrição de `/reserved-balances` (`conhecimento/docs/dc/documentacao-tecnica-api-contas/changelog-dc-contas-v2.5.1-v2.5.0.md`).
 - 2.5.x x 2.4.2: `/reserved-balances` e `hasReservedBalance`; `codeISPB`; `typeAdditionalInfo`; CNPJ alfanumérico; `checkDigit` deixou de ser required; ordenação das transações; `transactionDateTime` detalhado.
 - O PRD ainda é o da 2.5.0; continua útil porque a 2.5.1 só mudou descrição.

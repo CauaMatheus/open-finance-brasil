@@ -1,6 +1,0 @@
-endpoint;path;description;changeType;oldValue;currentValue
-"/business/identifications/";"get/responses/200/data/items/contacts/emails/items/email";"Removido - ""pattern""";"Remoção";"^[a-z0-9.!#$&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$";""
-"/business/identifications/";"get/responses/200/data/items/contacts/emails/items/email";"Adicionado - ""format""";"Adição";"";"email"
-"/personal/identifications/";"get/responses/200/data/items/contacts/emails/items/email";"Removido - ""pattern""";"Remoção";"^[a-z0-9.!#$&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$";""
-"/personal/identifications/";"get/responses/200/data/items/contacts/emails/items/email";"Adicionado - ""format""";"Adição";"";"email"
-"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.1.0-rc.1";"2.1.0-rc.2"

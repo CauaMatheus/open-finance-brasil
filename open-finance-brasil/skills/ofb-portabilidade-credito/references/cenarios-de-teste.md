@@ -1,10 +1,10 @@
 # Cenários de teste
 
-Caminhos relativos à raiz do plugin.
-- CP: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/qualidade-dto-api-portabilidade-de-credito/cenario-de-testes-api-portabilidade-de-credit/` (31/07/2026)
-- CF: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/documentacao-tecnica-cf/qualidade-dto-cf/cenarios-de-teste-cf/` (01/12/2025, anterior à RC.1)
-- FVP imediato: `conhecimento/docs/diretrizes-tecnicas-e-operacionais/guia-de-operacao-da-ferramenta-de-validacao-e/fvp-manual/monitoramento-fvp-ciclos/planos-e-suas-configuracoes/planos-de-execucao-imediata/portabilidade-de-credito-credito-pessoal-sem-consignacao.md`
-- FVP longa duração: `conhecimento/docs/diretrizes-tecnicas-e-operacionais/guia-de-operacao-da-ferramenta-de-validacao-e/fvp-manual/monitoramento-fvp-ciclos/planos-e-suas-configuracoes/planos-de-execucao-agendada-longa-duracao/portabilidade-de-credito-credito-pessoal-sem-consignacao-testes-de-lon.md`
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
+- CP: `conhecimento/docs/pc/cenario-de-testes-api-portabilid/` (31/07/2026)
+- CF: `conhecimento/docs/pc/cenarios-de-teste-cf/` (01/12/2025, anterior à RC.1)
+- FVP imediato: `conhecimento/docs/ops/planos-de-execucao-imediata/portabilidade-de-credito-credito-pessoal-sem.md`
+- FVP longa duração: `conhecimento/docs/ops/planos-de-execucao-agendada-long/portabilidade-de-credito-credito-pessoal-sem.md`
 
 ## Crédito pessoal (1 a 16)
 

@@ -1,6 +1,0 @@
-endpoint;path;description;changeType;oldValue;currentValue
-"/business/identifications/";"get/responses/200/data/items/contacts/emails/items/email";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^[a-z0-9.!#$&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$"
-"/personal/financial-relations/";"get/responses/200/data/properties";"Adicionado - ""portabilitiesReceived""";"Adição";"";""
-"/personal/financial-relations/";"get/responses/200/data/properties";"Adicionado - ""paychecksBankLink""";"Adição";"";""
-"/personal/identifications/";"get/responses/200/data/items/contacts/emails/items/email";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^[a-z0-9.!#$&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$"
-"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.0.1";"2.2.0"

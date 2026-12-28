@@ -1,4 +1,0 @@
-endpoint;path;description;changeType;oldValue;currentValue
-"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/data/items/billPostDate";"Alterado - ""description""";"Alteração";"Data em que a transação foi inserida na fatura";"Data em que a transação foi inserida na fatura. Preencher o campo com a data dummy: 0001-01-01, apenas para os casos nos quais ainda não houver a data de inserção na fatura.
-"
-"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.2.1";"2.3.0"

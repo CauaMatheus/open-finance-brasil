@@ -1,6 +1,6 @@
 # Webhook 1.3.0
 
-Caminhos relativos à raiz do plugin. Fontes: `conhecimento/specs/webhook-1.3.0.md`; `conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/endpoints-suportados-webhook-v1.3.0/pagamentos-webhook-v1.3.0.md`; `conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/endpoints-suportados-webhook-v1.3.0/pagamentos-automaticos-webhook-v1.3.0.md`; `conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/endpoints-suportados-webhook-v1.3.0/pagamentos-sem-redirecionamento-webhook-v1.3.0.md`; `conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/registro-do-webhook-webhook-v1.3.0.md`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes: `conhecimento/specs/webhook-1.3.0.md`; `conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-webhook-v1.3.0.md`; `conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-automaticos-webhook-v1.3.0.md`; `conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-sem-redirecionamento-webhook-v1.3.md`; `conhecimento/docs/webhook/informacoes-gerais-webhook-v1.3/registro-do-webhook-webhook-v1.3.0.md`.
 
 A detentora chama a iniciadora. Obrigatório para a detentora, opcional para a iniciadora. A notificação não traz o status: a iniciadora consulta o recurso.
 
@@ -43,4 +43,4 @@ Redirecionamento (HTTP 3XX) é erro. Quem recebe não deve processar nem validar
 
 - Cadastrar as URIs no diretório; elas aparecem no SSA em `software_api_webhook_uris` e são enviadas no DCR/DCM em `webhook_uris`.
 - As notificações começam em até 10 minutos após o DCR/DCM.
-- A URL cadastrada é a base; o caminho segue `/open-banking/webhook/...` (`conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/versionamento-webhook-v1.3.0.md`).
+- A URL cadastrada é a base; o caminho segue `/open-banking/webhook/...` (`conhecimento/docs/webhook/informacoes-gerais-webhook-v1.3/versionamento-webhook-v1.3.0.md`).

@@ -1,6 +1,6 @@
 # Sinais de risco, limites e edição do vínculo
 
-Caminhos relativos à raiz do plugin. Fontes: `conhecimento/specs/enrollments-2.3.0.md` (FICHA); `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/informacoes-gerais-sv-vinculo-de-dispositivo/edicao-do-vinculo-de-dispositivo-v2.3.0-sv-vinculo-de-dispositivo.md` (EDICAO); `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/informacoes-gerais-sv-vinculo-de-dispositivo/faq-jsr-v2.3.0-sv-vinculo-de-dispositivo.md` (FAQ).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes: `conhecimento/specs/enrollments-2.3.0.md` (FICHA); `conhecimento/docs/sv/informacoes-gerais-sv-vinculo-de/edicao-do-vinculo-de-dispositivo-v2.3.0-sv-v.md` (EDICAO); `conhecimento/docs/sv/informacoes-gerais-sv-vinculo-de/faq-jsr-v2.3.0-sv-vinculo-de-dispositivo.md` (FAQ).
 
 ## Sinais (FICHA)
 

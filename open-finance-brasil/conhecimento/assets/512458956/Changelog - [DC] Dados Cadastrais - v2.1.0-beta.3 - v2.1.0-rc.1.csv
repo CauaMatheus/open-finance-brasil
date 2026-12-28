@@ -1,6 +1,0 @@
-endpoint;path;description;changeType;oldValue;currentValue
-"/personal/financial-relations/";"get/responses/200/data/paychecksBankLink";"Alterado - ""minItems""";"Alteração";"";"1"
-"/personal/financial-relations/";"get/responses/200/data/paychecksBankLink/items/employerName";"Removido - ""minLength""";"Remoção";"2";""
-"/personal/financial-relations/";"get/responses/200/data/portabilitiesReceived";"Alterado - ""minItems""";"Alteração";"";"1"
-"/personal/financial-relations/";"get/responses/200/data/portabilitiesReceived/items/employerName";"Removido - ""minLength""";"Remoção";"2";""
-"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.1.0-beta.3";"2.1.0-rc.1"

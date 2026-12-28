@@ -1,8 +1,8 @@
 # Câmbio do cliente (exchanges 1.1.0)
 
-Caminhos relativos à raiz do plugin. Abreviação: `CAM/` = `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-cambio/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 Spec: `conhecimento/specs/exchanges-1.1.0.md`, OpenAPI `conhecimento/openapi/exchanges/1.1.0.yaml`.
-Orientações: `CAM/orientacoes-dc-cambio.md` (2025-04-23). Gerais: `CAM/1.1.0-dc-cambio/informacoes-gerais-dc-cambio-1.1.0.md`.
+Orientações: `conhecimento/docs/dc/dc-api-cambio/orientacoes-dc-cambio.md` (2025-04-23). Gerais: `conhecimento/docs/dc/1.1.0-dc-cambio/informacoes-gerais-dc-cambio-1.1.0.md`.
 Não confundir com `exchange` (singular, sem consentimento), que é Dados Abertos: skill `ofb-dados-abertos`.
 
 ## Endpoints
@@ -61,4 +61,4 @@ Atenção: em Dados Abertos os valores são outros (`CARTAO_PRE_PAGO`, `TELETRAN
 
 ## Mudanças da 1.1.0 (x 1.0.0)
 
-CNPJ alfanumérico; `foreignPartieName` de 80 para 120 caracteres. Fonte: `CAM/1.1.0-dc-cambio/changelog-dc-cambio-v1.1.0-v1.0.0.md`.
+CNPJ alfanumérico; `foreignPartieName` de 80 para 120 caracteres. Fonte: `conhecimento/docs/dc/1.1.0-dc-cambio/changelog-dc-cambio-v1.1.0-v1.0.0.md`.

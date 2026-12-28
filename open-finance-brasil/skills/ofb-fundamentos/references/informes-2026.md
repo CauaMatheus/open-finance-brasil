@@ -1,6 +1,6 @@
 # Linha do tempo dos informes técnicos de 2026
 
-Caminhos relativos à raiz do plugin. Fonte única: `conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md` (atualizado em 2026-12-23).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte única: `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` (atualizado em 2026-12-23).
 
 Como ler:
 - A base tem **só título, data e link** de cada informe. O conteúdo (datas de marco, prazos, escopo) **não está na base**: abra o link ou peça o texto ao usuário.

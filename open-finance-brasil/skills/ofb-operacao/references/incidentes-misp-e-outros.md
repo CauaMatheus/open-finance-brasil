@@ -1,6 +1,6 @@
 # Incidentes, MISP, fraudes, ITP e boas práticas
 
-Caminhos relativos à raiz do plugin. `OPS` = `conhecimento/docs/diretrizes-tecnicas-e-operacionais`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## Que canal usar
 
@@ -12,7 +12,7 @@ Caminhos relativos à raiz do plugin. `OPS` = `conhecimento/docs/diretrizes-tecn
 | Interrupção ampla, perda financeira ou dano à reputação | plano de incidente crítico: chamado + telefone + e-mail à DTO |
 | Incidente de segurança da informação | MISP; em contingência, Incidentes > Segurança da Informação > Notificação (1 dia útil) |
 
-## Incidente crítico (`OPS/plano-de-resposta-a-incidentes-criticos-de-ne/`)
+## Incidente crítico (`conhecimento/docs/ops/plano-de-resposta-a-incidentes-c/`)
 
 | Etapa | O que acontece | Arquivo |
 |---|---|---|
@@ -24,7 +24,7 @@ Caminhos relativos à raiz do plugin. `OPS` = `conhecimento/docs/diretrizes-tecn
 
 A instituição precisa manter representantes autorizados a decidir, indicados na Matriz de Escalonamento.
 
-## MISP (`conhecimento/docs/especificacoes-de-integracao/misp/`, 2023-06-06)
+## MISP (`conhecimento/docs/integ/misp/`, 2023-06-06)
 
 | Tema | Regra |
 |---|---|
@@ -43,25 +43,25 @@ Credenciamento por Service Desk (Solicitação de Acessos > MISP, 5 dias úteis)
 
 A Authkey é segredo: confirme o meio de envio antes de anexá-la a um chamado.
 
-## Prevenção a fraudes (`OPS/guia-de-prevencao-a-fraudes.md`, 2025-04-15)
+## Prevenção a fraudes (`conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/guia-de-prevencao-a-fraudes.md`, 2025-04-15)
 
 Recomendações, não norma, com foco em iniciação de pagamento. Quatro pilares: Prevenção, Detecção, Remediação, Repressão. O conteúdo detalhado está só no PDF `20250225_Guia_Prev_Fraudes_Consolidado.pdf`, ligado na página; o texto da wiki não traz controles específicos.
 
-## Onboarding de ITP (`OPS/faq-onboarding-itp.md`, 2024-12-02)
+## Onboarding de ITP (`conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/faq-onboarding-itp.md`, 2024-12-02)
 
 - Antes do ticket, a ITP cumpre os requisitos do Manual de Onboarding ligado na página.
 - O onboarding vale para o conglomerado se o software for o mesmo, com autodeclaração no Diretório e mesmo link de certificação RP.
 - A Caixa consta na página entre as detentoras voluntárias.
 - Categoria: Processo de Onboarding > Solicitação de Interesse em Participação > Iniciadora (sem SLA).
-- Critérios de onboarding e piloto mais novos: `OPS/politica-de-testes-em-producao/` (skill `ofb-monitoramento`).
+- Critérios de onboarding e piloto mais novos: `conhecimento/docs/ops/politica-de-testes-em-producao/` (skill `ofb-monitoramento`).
 
-## Boas práticas de implementação (`OPS/guia-de-boas-praticas.md`, 2024-11-22)
+## Boas práticas de implementação (`conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/guia-de-boas-praticas.md`, 2024-11-22)
 
 - **OCSP**: a resposta pode ser cacheada, conforme a política de risco da instituição.
 - **Callback do authorization code**: página mínima, sem captcha, analytics, imagens ou dependência externa ao domínio; sem cache no usuário.
 - **Payload**: pode ser cacheado no gateway se a arquitetura invalidar registros desatualizados.
-- Navegadores no Android e hybrid flow: `OPS/solucao-de-contorno-de-hybrid-flow-em-navegadores-no-android.md`.
+- Navegadores no Android e hybrid flow: `conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/solucao-de-contorno-de-hybrid-flow-em-navega.md`.
 
-## Lançamento escalonado (`OPS/lancamento-escalonado/`, 2022-10-27): histórico
+## Lançamento escalonado (`conhecimento/docs/hist/ops/lancamento-escalonado/`, 2022-10-27): histórico
 
 Restrições da estreia da Fase 3: 422 `DETALHE_PGTO_INVALIDO` acima de R$ 1.000,00, 422 `FORMA_PGTO_INVALIDA` por funcionalidade, 425 fora do horário, 429 por limite de público. Para limites atuais, use `ofb-pagamentos` e `ofb-monitoramento`.

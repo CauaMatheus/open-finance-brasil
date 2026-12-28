@@ -1,14 +1,14 @@
 # MQD e Dashboard do Cidadão
 
-Caminhos relativos à raiz do plugin. `MQD/` = `conhecimento/docs/especificacoes-de-integracao/motor-de-qualidade-de-dados/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## MQD: o que é
-Aplicação de código aberto (`mqd-client`) instalada **na instituição**. Valida respostas GET contra JSON Schemas derivados dos OpenAPI oficiais e envia ao servidor central relatórios agregados que alimentam os tickets semanais e o IQD (`MQD/faq-mqd.md`). A fórmula do IQD está na skill `ofb-monitoramento`. O FAQ diz que o IQD é calculado no dia 15; a página do item 2.5 (27/11/2026), mais nova, diz a partir do dia 10 e prevalece.
+Aplicação de código aberto (`mqd-client`) instalada **na instituição**. Valida respostas GET contra JSON Schemas derivados dos OpenAPI oficiais e envia ao servidor central relatórios agregados que alimentam os tickets semanais e o IQD (`conhecimento/docs/integ/motor-de-qualidade-de-dados/faq-mqd.md`). A fórmula do IQD está na skill `ofb-monitoramento`. O FAQ diz que o IQD é calculado no dia 15; a página do item 2.5 (27/11/2026), mais nova, diz a partir do dia 10 e prevalece.
 
-Valida: tipos, obrigatórios, `pattern`, tamanhos, `enum`, `additionalProperties: false`. **Não** valida regra de negócio, consistência entre campos nem limites de negócio (`MQD/mqd-troubleshooting-mqd.md`).
+Valida: tipos, obrigatórios, `pattern`, tamanhos, `enum`, `additionalProperties: false`. **Não** valida regra de negócio, consistência entre campos nem limites de negócio (`conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-troubleshooting-mqd.md`).
 
 ## API local: `POST /ValidateResponse` (2.4.0)
-Fonte: `MQD/mqd-documentacao-da-api.md`
+Fonte: `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-documentacao-da-api.md`
 
 | Header | Obrig. | Regra |
 |---|---|---|
@@ -24,7 +24,7 @@ Corpo: o JSON completo da resposta original. Retorno 200 `{}` só confirma a fil
 Em convivência de versões, **sempre** envie `versionHeader`: sem ele, uma resposta correta da versão anterior é validada contra a mais nova e conta como erro.
 
 ## Instalação
-Fonte: `MQD/mqd-manual-de-instalacao.md`
+Fonte: `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-manual-de-instalacao.md`
 
 | Variável | Valores |
 |---|---|
@@ -37,16 +37,16 @@ Fonte: `MQD/mqd-manual-de-instalacao.md`
 | `REPORT_EXECUTION_WINDOW` | > 0, < 60; opcional |
 | `REPORT_EXECUTION_NUMBER` | > 0, < 2000000; opcional |
 
-- Proxy (`MQD/mqd-especificacao-tecnica/mqq-arquitetura/mqd-proxy-reverso.md`): transparente, mTLS com certificado ICP-Brasil, rotas `/token`, `/report`, `/settings` em `mqd.openfinancebrasil.org.br` (sandbox: `mqd.sandbox.openfinancebrasil.org.br`).
+- Proxy (`conhecimento/docs/integ/mqq-arquitetura/mqd-proxy-reverso.md`): transparente, mTLS com certificado ICP-Brasil, rotas `/token`, `/report`, `/settings` em `mqd.openfinancebrasil.org.br` (sandbox: `mqd.sandbox.openfinancebrasil.org.br`).
 - Schemas: baixados via `GET /settings` na inicialização e a cada 6 horas. Não atualize à mão.
 - Retentativas sugeridas na chamada ao MQD: 3, em 10 s, 30 s e 1 min, com jitter.
 - Envio em tempo real: a página cita resultado a cada 15 minutos; não acumule transações.
-- Disponibilidade esperada do client: 90%. Abaixo disso, menos relatórios e risco no Fator de Consistência do IQD (`MQD/faq-mqd.md`).
+- Disponibilidade esperada do client: 90%. Abaixo disso, menos relatórios e risco no Fator de Consistência do IQD (`conhecimento/docs/integ/motor-de-qualidade-de-dados/faq-mqd.md`).
 - Sem estado local: reiniciar perde o que não foi enviado.
 - Falha de envio: o relatório fica em memória e vai na próxima janela.
 
 ## Endpoints validados
-Só GET. Fonte: `MQD/tabela-de-endpoints-validados-pelo-motor-de-qualidade-de-dados-mqd.md` (2026-06-18)
+Só GET. Fonte: `conhecimento/docs/integ/motor-de-qualidade-de-dados/tabela-de-endpoints-validados-pelo-motor-de.md` (2026-06-18)
 
 | Grupo | Versão do schema |
 |---|---|
@@ -82,7 +82,7 @@ Vários trechos da especificação técnica do MQD aparecem só como "Sync Block
 ---
 
 # Dashboard do Cidadão: planilhas semanais
-Fonte: `conhecimento/docs/diretrizes-tecnicas-e-operacionais/processo-de-coleta-de-dados-de-indicadores-para-o-dashboard-do-cidadao.md` (2024-10-31). Processo **separado** da PCM e simultâneo a ela.
+Fonte: `conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/processo-de-coleta-de-dados-de-indicadores-p.md` (2024-10-31). Processo **separado** da PCM e simultâneo a ela.
 
 | Dia | Etapa |
 |---|---|

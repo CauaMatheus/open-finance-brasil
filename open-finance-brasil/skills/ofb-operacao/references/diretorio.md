@@ -1,32 +1,32 @@
 # Diretório Central: cadastros
 
-Caminhos relativos à raiz do plugin. `DIR` = `conhecimento/docs/diretrizes-tecnicas-e-operacionais/guia-de-operacao-do-diretorio-central`; `ETP` = `DIR/etapas-operacionais`. Quase tudo de 2025-05-03; telas podem ter mudado.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Quase tudo de 2025-05-03; telas podem ter mudado.
 
 ## Quem é quem
 
 | Conceito | Representa | Onde |
 |---|---|---|
-| Organisation | pessoa jurídica participante | `DIR/organizacao.md` |
-| Organização filha | empresa do conglomerado; `Parent Organisation Reference ID` = CNPJ da mãe | `DIR/organizacao.md` |
-| Role claim | papel regulatório, autodeclarado e monitorado | `DIR/papeis-regulatorios.md` |
-| Authorisation Server | marca que provê dados ou conta | `DIR/organizacoes-provedoras-de-dados-transmissoras-detentoras.md` |
-| API Resource | API e versão publicada em um AS | `ETP/organizacoes-provedoras-de-dados-e-servicos/10.-cadastrando-recursos-de-uma-api.md` |
-| Software Statement | aplicação consumidora | `ETP/organizacoes-consumidoras-de-dados-e-servicos/12.-criando-um-software-statements.md` |
+| Organisation | pessoa jurídica participante | `conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/organizacao.md` |
+| Organização filha | empresa do conglomerado; `Parent Organisation Reference ID` = CNPJ da mãe | `conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/organizacao.md` |
+| Role claim | papel regulatório, autodeclarado e monitorado | `conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/papeis-regulatorios.md` |
+| Authorisation Server | marca que provê dados ou conta | `conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/organizacoes-provedoras-de-dados-transmissor.md` |
+| API Resource | API e versão publicada em um AS | `conhecimento/docs/ops/organizacoes-provedoras-de-dados/10.-cadastrando-recursos-de-uma-api.md` |
+| Software Statement | aplicação consumidora | `conhecimento/docs/ops/organizacoes-consumidoras-de-dad/12.-criando-um-software-statements.md` |
 
 Marca comum a várias empresas do grupo: um único AS, em uma das organizações. Filha sem marca própria presume-se atendida pela mãe.
 
-## Usuários e contatos (`DIR/usuarios-e-contatos-de-notificacao.md`, 2026-05-28)
+## Usuários e contatos (`conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/usuarios-e-contatos-de-notificacao.md`, 2026-05-28)
 
 - **Administrador**: gerencia todo o cadastro da organização.
 - **Usuário de domínio**: primário acessa o Diretório e cadastra secundários; secundário não acessa.
 - **Contato de notificação**: Negócio, Técnico, Cobrança, Incidente, Segurança, Monitoramento, Diretor de Open Finance.
 - Função **PSDC** ou **SSDC** dá perfil N2 no Service Desk por acesso via Diretório.
 
-## Papel regulatório (`ETP/papeis-regulatorios/03.-cadastrando-reivindicacoes-de-autoridade.md`)
+## Papel regulatório (`conhecimento/docs/ops/papeis-regulatorios/03.-cadastrando-reivindicacoes-de-autoridade.md`)
 
 Authority Domain Role Claims > New Role Claim. Campos: `Authority Name*` (Banco Central do Brasil), `Authorisation Domain Name*` (Open Finance Brasil), `Role*` (CONTA, DADOS, CCORR ou PAGTO), `Registration ID*` (`[ISPB]-OBB-[FUNÇÃO]`; ISPB = 8 primeiros dígitos do CNPJ).
 
-## Authorisation Server (`ETP/organizacoes-provedoras-de-dados-e-servicos/09.-cadastrando-um-authorisation-server.md`)
+## Authorisation Server (`conhecimento/docs/ops/organizacoes-provedoras-de-dados/09.-cadastrando-um-authorisation-server.md`)
 
 | Campo | Obrig. | Regra |
 |---|---|---|

@@ -1,0 +1,83 @@
+---
+id: "17370003"
+titulo: "[DC] API - Dados Cadastrais"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17370003/DC+API+-+Dados+Cadastrais"
+atualizado: "2023-12-06"
+versao_pagina: 2
+caminho: "Especificações de APIs > Dados Cadastrais e Transacionais - DC"
+historico: false
+---
+
+# [DC] API - Dados Cadastrais
+
+- [Orientações - [DC] Dados Cadastrais](orientacoes-dc-dados-cadastrais.md)
+- [v2.3.0 - [DC] Dados Cadastrais](../v2.3.0-dc-dados-cadastrais/_index.md)
+  - [Informações Gerais - [DC] Dados Cadastrais - v2.3.0](../v2.3.0-dc-dados-cadastrais/informacoes-gerais-dc-dados-cadastrais-v2.3.md)
+  - [Informações Técnicas - [DC] Dados Cadastrais - v2.3.0](../v2.3.0-dc-dados-cadastrais/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+  - [Changelog - [DC] Dados Cadastrais - v2.3.0 - v2.3.0-beta.1](../v2.3.0-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.3.0-v2.3.0.md)
+  - [Changelog - [DC] Dados Cadastrais - v2.3.0 - v2.2.1](../v2.3.0-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.3.0-v2.2.1.md)
+- [Histórico de Especificações - [DC] Dados Cadastrais](../../hist/dc/historico-de-especificacoes-dc-d/_index.md)
+  - [v1.0.0 - Dados Cadastrais](../../hist/dc/v1.0.0-dados-cadastrais/_index.md)
+    - [Informações Técnicas - Dados Cadastrais - v.1.0.0](../../hist/dc/v1.0.0-dados-cadastrais/informacoes-tecnicas-dados-cadastrais-v.1.0.md)
+  - [v1.0.1 - Dados Cadastrais](../../hist/dc/v1.0.1-dados-cadastrais/_index.md)
+    - [Informações Técnicas - Dados Cadastrais - v1.0.1](../../hist/dc/v1.0.1-dados-cadastrais/informacoes-tecnicas-dados-cadastrais-v1.0.1.md)
+  - [v1.0.2 - Dados Cadastrais](../../hist/dc/v1.0.2-dados-cadastrais/_index.md)
+    - [Informações Técnicas - Dados Cadastrais - v1.0.2](../../hist/dc/v1.0.2-dados-cadastrais/informacoes-tecnicas-dados-cadastrais-v1.0.2.md)
+  - [v1.0.3 - Dados Cadastrais](../../hist/dc/v1.0.3-dados-cadastrais/_index.md)
+    - [Informações Gerais - Dados Cadastrais - V1.0.3](../../hist/dc/v1.0.3-dados-cadastrais/informacoes-gerais-dados-cadastrais-v1.0.3.md)
+    - [Informações Técnicas - Dados Cadastrais - v1.0.3](../../hist/dc/v1.0.3-dados-cadastrais/informacoes-tecnicas-dados-cadastrais-v1.0.3.md)
+  - [v2.0.0 - Dados Cadastrais](../../hist/dc/v2.0.0-dados-cadastrais/_index.md)
+    - [Informações Gerais - Dados Cadastrais - v2.0.0](../../hist/dc/v2.0.0-dados-cadastrais/informacoes-gerais-dados-cadastrais-v2.0.0.md)
+    - [Informações Técnicas - Dados Cadastrais - v2.0.0](../../hist/dc/v2.0.0-dados-cadastrais/informacoes-tecnicas-dados-cadastrais-v2.0.0.md)
+    - [Changelog - Dados Cadastrais - v2.0.0](../../hist/dc/v2.0.0-dados-cadastrais/changelog-dados-cadastrais-v2.0.0.md)
+  - [v2.1.0-beta.1 - [DC] Dados Cadastrais](../../hist/dc/v2.1.0-beta.1-dc-dados-cadastrai/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.1.0-beta.1](../../hist/dc/v2.1.0-beta.1-dc-dados-cadastrai/informacoes-gerais-dc-dados-cadastrais-v2.1.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.1.0-beta.1](../../hist/dc/v2.1.0-beta.1-dc-dados-cadastrai/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0-beta.1 - v2.0.1](../../hist/dc/v2.1.0-beta.1-dc-dados-cadastrai/changelog-dc-dados-cadastrais-v2.1.0-beta.1.md)
+  - [v2.1.0-beta.2 - [DC] Dados Cadastrais](../../hist/dc/v2.1.0-beta.2-dc-dados-cadastrai/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.1.0-beta.2](../../hist/dc/v2.1.0-beta.2-dc-dados-cadastrai/informacoes-gerais-dc-dados-cadastrais-v2.1.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.1.0-beta.2](../../hist/dc/v2.1.0-beta.2-dc-dados-cadastrai/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0-beta.2 - v2.0.1](../../hist/dc/v2.1.0-beta.2-dc-dados-cadastrai/changelog-dc-dados-cadastrais-v2.1.0-beta.2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0-beta.2 - v2.1.0-beta.1](../../hist/dc/v2.1.0-beta.2-dc-dados-cadastrai/changelog-dc-dados-cadastrais-v2.1.0-beta.2-400752880.md)
+  - [v2.1.0-beta.3 - [DC] Dados Cadastrais](../../hist/dc/v2.1.0-beta.3-dc-dados-cadastrai/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.1.0-beta.3](../../hist/dc/v2.1.0-beta.3-dc-dados-cadastrai/informacoes-gerais-dc-dados-cadastrais-v2.1.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.1.0-beta.3](../../hist/dc/v2.1.0-beta.3-dc-dados-cadastrai/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0-beta.2 - v2.1.0-beta.3](../../hist/dc/v2.1.0-beta.3-dc-dados-cadastrai/changelog-dc-dados-cadastrais-v2.1.0-beta.2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.0.1 - v2.1.0-beta.3](../../hist/dc/v2.1.0-beta.3-dc-dados-cadastrai/changelog-dc-dados-cadastrais-v2.0.1-v2.1.0.md)
+  - [v2.1.0-rc.1 - [DC] Dados Cadastrais](../../hist/dc/v2.1.0-rc.1-dc-dados-cadastrais/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.1.0-rc.1](../../hist/dc/v2.1.0-rc.1-dc-dados-cadastrais/informacoes-gerais-dc-dados-cadastrais-v2.1.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.1.0-rc.1](../../hist/dc/v2.1.0-rc.1-dc-dados-cadastrais/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0-rc.1 - v2.1.0-beta.3](../../hist/dc/v2.1.0-rc.1-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.1.0-rc.1-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0-rc.1 - v2.0.1](../../hist/dc/v2.1.0-rc.1-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.1.0-rc.1-v2-480576050.md)
+  - [v2.1.0-rc.2 - [DC] Dados Cadastrais](../../hist/dc/v2.1.0-rc.2-dc-dados-cadastrais/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.1.0-rc.2](../../hist/dc/v2.1.0-rc.2-dc-dados-cadastrais/informacoes-gerais-dc-dados-cadastrais-v2.1.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.1.0-rc.2](../../hist/dc/v2.1.0-rc.2-dc-dados-cadastrais/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0-rc.2 - v2.1.0-rc.1](../../hist/dc/v2.1.0-rc.2-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.1.0-rc.2-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0-rc.2 - v2.0.1](../../hist/dc/v2.1.0-rc.2-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.1.0-rc.2-v2-492175628.md)
+  - [v2.0.1 - [DC] Dados Cadastrais](../../hist/dc/v2.0.1-dc-dados-cadastrais/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.0.1](../../hist/dc/v2.0.1-dc-dados-cadastrais/informacoes-gerais-dc-dados-cadastrais-v2.0.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.0.1](../../hist/dc/v2.0.1-dc-dados-cadastrais/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.0.1](../../hist/dc/v2.0.1-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.0.1.md)
+  - [v2.1.0 - [DC] Dados Cadastrais](../../hist/dc/v2.1.0-dc-dados-cadastrais/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.1.0](../../hist/dc/v2.1.0-dc-dados-cadastrais/informacoes-gerais-dc-dados-cadastrais-v2.1.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.1.0](../../hist/dc/v2.1.0-dc-dados-cadastrais/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0 - v2.1.0-rc.2](../../hist/dc/v2.1.0-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.1.0-v2.1.0.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.1.0 - v2.0.1](../../hist/dc/v2.1.0-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.1.0-v2.0.1.md)
+  - [v2.2.0 - [DC] Dados Cadastrais](../../hist/dc/v2.2.0-dc-dados-cadastrais/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.2.0](../../hist/dc/v2.2.0-dc-dados-cadastrais/informacoes-gerais-dc-dados-cadastrais-v2.2.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.2.0](../../hist/dc/v2.2.0-dc-dados-cadastrais/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.2.0 - v2.1.0](../../hist/dc/v2.2.0-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.2.0-v2.1.0.md)
+  - [v2.2.1 - [DC] Dados Cadastrais](../../hist/dc/v2.2.1-dc-dados-cadastrais/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.2.1](../../hist/dc/v2.2.1-dc-dados-cadastrais/informacoes-gerais-dc-dados-cadastrais-v2.2.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.2.1](../../hist/dc/v2.2.1-dc-dados-cadastrais/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.2.1 - v2.2.0](../../hist/dc/v2.2.1-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.2.1-v2.2.0.md)
+  - [v2.3.0-beta.1 - [DC] Dados Cadastrais](../../hist/dc/v2.3.0-beta.1-dc-dados-cadastrai/_index.md)
+    - [Informações Gerais - [DC] Dados Cadastrais - v2.3.0-beta.1](../../hist/dc/v2.3.0-beta.1-dc-dados-cadastrai/informacoes-gerais-dc-dados-cadastrais-v2.3.md)
+    - [Informações Técnicas - [DC] Dados Cadastrais - v2.3.0-beta.1](../../hist/dc/v2.3.0-beta.1-dc-dados-cadastrai/informacoes-tecnicas-dc-dados-cadastrais-v2.md)
+    - [Changelog - [DC] Dados Cadastrais - v2.3.0-beta.1 - v2.2.1](../../hist/dc/v2.3.0-beta.1-dc-dados-cadastrai/changelog-dc-dados-cadastrais-v2.3.0-beta.1.md)
+
+## Páginas desta seção
+
+- [Histórico de Especificações - [DC] Dados Cadastrais](../../hist/dc/historico-de-especificacoes-dc-d/_index.md)
+- [Orientações - [DC] Dados Cadastrais](orientacoes-dc-dados-cadastrais.md)
+- [v2.3.0 - [DC] Dados Cadastrais](../v2.3.0-dc-dados-cadastrais/_index.md)

@@ -1,6 +1,6 @@
 # Endpoints, campos, enums e erros
 
-Caminhos relativos à raiz do plugin. Fontes: `conhecimento/specs/credit-portability-1.1.0.md`, `conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md` e os YAML em `conhecimento/openapi/credit-portability/1.1.0.yaml` e `conhecimento/openapi/payroll-credit-portability/1.0.0-RC.1.yaml`. Confira tipo, tamanho e regex no YAML.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes: `conhecimento/specs/credit-portability-1.1.0.md`, `conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md` e os YAML em `conhecimento/openapi/credit-portability/1.1.0.yaml` e `conhecimento/openapi/payroll-credit-portability/1.0.0-RC.1.yaml`. Confira tipo, tamanho e regex no YAML.
 
 ## Endpoints
 
@@ -54,14 +54,14 @@ Note a diferença de grafia: na elegibilidade é `MODALIDADE_OPERACAO_INCOMPATIV
 - `name`, `companyCnpj` e `accountNumber` obrigatórios se `hasFinancialAgent = true`.
 
 ## Assinatura (JWS)
-Fonte: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/como-assinar-o-payload-api-portabilidade-de-credito.md`.
+Fonte: `conhecimento/docs/pc/documentacao-tecnica-api-portabi/como-assinar-o-payload-api-portabilidade-de.md`.
 - Cabeçalho: `alg` PS256, `kid`, `typ` JWT.
 - `aud`: na requisição, o endpoint; na resposta, o `organisationId` do destinatário. `iss`: organização emissora.
 - `jti`: UUID v4, único por 86.400 s. `iat`: tolerância de 60 s para mais ou para menos.
 - Erros: certificado inválido 401 `INVALID_CLIENT`; token inválido 401 `UNAUTHORIZED`; assinatura inválida 400 `BAD_SIGNATURE`; claims inválidas ou `jti` repetido 403 `INVALID_CLIENT`.
 
 ## Idempotência
-Fonte: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/idempotencia-api-portabilidade-de-credito.md`.
+Fonte: `conhecimento/docs/pc/documentacao-tecnica-api-portabi/idempotencia-api-portabilidade-de-credito.md`.
 - Validar assinatura e claims **antes** da idempotência.
 - Janela de 24 horas, por endpoint; guardar resultados 202 e 422.
 - Mesma chave e mesmo `data`: mesmo recurso, com o status atual (202).
@@ -82,10 +82,10 @@ Fonte: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-
 No CP, `errors[].code` não tem enum formal: os códigos vêm da descrição.
 
 ## Dependências na API Empréstimos
-Fonte: `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-apis-operacoes-de-credito/orientacoes-dc-operacoes-de-credito.md`.
+Fonte: `conhecimento/docs/dc/dc-apis-operacoes-de-credito/orientacoes-dc-operacoes-de-credito.md`.
 - Campos ligados à portabilidade: `hasInsuranceContracted`, `nextInstalmentAmount` (`GET /contracts/{contractId}`); `totalRemainingAmount`, `lastUpdatedContractOutstandingBalance` (`GET /contracts/{contractId}/payments`). Na loans 2.7.0 são obrigatórios quando `productSubType = CREDITO_PESSOAL_SEM_CONSIGNACAO`; opcionais para contratos já liquidados.
 - `/payments` tem limite de 120 consultas por mês; a recomendação é reservar o máximo para o fluxo de portabilidade.
 - Contrato portado vira `UNAVAILABLE` na API Resources e sai de novos consentimentos.
 
 ## Métricas (PCM)
-Regras em `conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/especificacoes-por-dominio/especificacoes-por-dominio-portabilidade-de-c/`. Campos do domínio incluem `creditPortabilityStatus`, `portabilityId`, `rejectedBy`, `rejectionReason`, `statusUpdateDateTime`.
+Regras em `conhecimento/docs/pcm/especificacoes-por-dominio-porta/`. Campos do domínio incluem `creditPortabilityStatus`, `portabilityId`, `rejectedBy`, `rejectionReason`, `statusUpdateDateTime`.

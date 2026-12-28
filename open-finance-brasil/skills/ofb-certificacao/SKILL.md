@@ -5,20 +5,23 @@ description: "Certificação de conformidade no Open Finance Brasil: motor de co
 
 # Certificação de conformidade
 
-Base: `${CLAUDE_PLUGIN_ROOT}/conhecimento/`. `CERT` = `docs/certificacao-de-conformidade`.
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
+Base: `conhecimento/`. 
 
 ## 1. Versões e datas dos documentos
 
 | Documento | Atualizado | Uso |
 |---|---|---|
-| `CERT/diretrizes-gerais-de-certificacao-de-conformidade.md` | 2026-08-07 | **referência principal**: tipos de certificação e fluxo |
-| `CERT/guia-de-uso-do-motor-de-conformidade-ciba.md` | 2026-08-13 | configuração do motor CIBA, etapa preparatória |
-| `CERT/guia-de-certificacao-de-conformidade.md` | 2024-08-14 | passo a passo, validade, status; partes antigas |
-| `CERT/faq-testes-e-homologacao.md` | 2023-09-12 | dúvidas; prevalecem os documentos mais novos |
-| `CERT/diretrizes-tecnicas-de-certificacao-de-conformidade.md` | 2023-08-10 | links e materiais |
-| `docs/especificacoes-de-apis/politica-de-versionamento/certificacao.md` | 2023-04-14 | marcos P1 a P5 e certificação por tipo de versão |
+| `conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conform.md` | 2026-08-07 | **referência principal**: tipos de certificação e fluxo |
+| `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md` | 2026-08-13 | configuração do motor CIBA, etapa preparatória |
+| `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md` | 2024-08-14 | passo a passo, validade, status; partes antigas |
+| `conhecimento/docs/cert/certificacao-de-conformidade/faq-testes-e-homologacao.md` | 2023-09-12 | dúvidas; prevalecem os documentos mais novos |
+| `conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-tecnicas-de-certificacao-de-confo.md` | 2023-08-10 | links e materiais |
+| `conhecimento/docs/apis/politica-de-versionamento/certificacao.md` | 2023-04-14 | marcos P1 a P5 e certificação por tipo de versão |
 
-Informes de 2026 que mudam o que está acima (a base **só tem título e data**, em `docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`):
+Informes de 2026 que mudam o que está acima (a base **só tem título e data**, em `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`):
 
 | Data | Título |
 |---|---|
@@ -40,7 +43,7 @@ Para prazo atual de submissão à OIDF ou de Consents/CIBA, responda que a base 
 | Iniciadora (RP) | não | RP de **Payments** | |
 | Quem oferta CIBA | | certificação CIBA | oferta é opcional, certificação é obrigatória para quem oferta |
 
-Fontes: tabela 2.2.2 de `CERT/guia-de-certificacao-de-conformidade.md`; `CERT/faq-testes-e-homologacao.md` itens 1 e 5. A Caixa, atuando em todos os papéis, precisa das duas colunas; para RP, a de Payments já cobre dados.
+Fontes: tabela 2.2.2 de `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md`; `conhecimento/docs/cert/certificacao-de-conformidade/faq-testes-e-homologacao.md` itens 1 e 5. A Caixa, atuando em todos os papéis, precisa das duas colunas; para RP, a de Payments já cobre dados.
 
 ## 3. Regras essenciais
 
@@ -58,7 +61,7 @@ Fontes: tabela 2.2.2 de `CERT/guia-de-certificacao-de-conformidade.md`; `CERT/fa
 
 ## 4. Fluxos
 
-### Tipos de certificação funcional (`CERT/diretrizes-gerais-de-certificacao-de-conformidade.md`)
+### Tipos de certificação funcional (`conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conform.md`)
 
 | Tipo | Quando | Ticket? | O que fazer |
 |---|---|---|---|
@@ -102,7 +105,7 @@ Alias, clientes e formato de `description` têm regras próprias: [references/mo
 | Recertificar também quando | mudança em documentos OIDF ou FAPI-BR exigida pela Estrutura; troca de plataforma de hospedagem; troca de tecnologia da plataforma OFB | nova versão da API; mudança interna de arquitetura (a instituição avalia); exigência do ecossistema |
 | Prazo | submeter **e pagar até a expiração**; concluir em até **60 dias** depois | definido em comunicado |
 
-Fonte: `CERT/guia-de-certificacao-de-conformidade.md`, seção 2.3.3. Por tipo de versão da API: major completa; minor simplificada; patch não exige, entra na próxima certificação planejada.
+Fonte: `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md`, seção 2.3.3. Por tipo de versão da API: major completa; minor simplificada; patch não exige, entra na próxima certificação planejada.
 
 ## 6. Status do pedido funcional e o que fazer
 
@@ -126,19 +129,19 @@ Fonte: `CERT/guia-de-certificacao-de-conformidade.md`, seção 2.3.3. Por tipo d
 
 ## 8. Mapa de documentos
 
-| Pergunta | Arquivo (em `${CLAUDE_PLUGIN_ROOT}/conhecimento/`) |
+| Pergunta | Arquivo (em `conhecimento/`) |
 |---|---|
-| Qual tipo de certificação se aplica? | `docs/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conformidade.md` |
-| Quando vence, o que obriga a renovar? | `docs/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md` (2.3.3) |
-| Campos dos planos de teste | `docs/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md` (3.3.1) |
-| Marca, issuer, conglomerado, provedor | `docs/certificacao-de-conformidade/faq-testes-e-homologacao.md` |
-| Configurar CIBA | `docs/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md` |
-| Marcos e tipos de versão | `docs/especificacoes-de-apis/politica-de-versionamento/certificacao.md` |
-| Recertificação e novidades 2026 | `docs/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
+| Qual tipo de certificação se aplica? | `conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conform.md` |
+| Quando vence, o que obriga a renovar? | `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md` (2.3.3) |
+| Campos dos planos de teste | `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md` (3.3.1) |
+| Marca, issuer, conglomerado, provedor | `conhecimento/docs/cert/certificacao-de-conformidade/faq-testes-e-homologacao.md` |
+| Configurar CIBA | `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md` |
+| Marcos e tipos de versão | `conhecimento/docs/apis/politica-de-versionamento/certificacao.md` |
+| Recertificação e novidades 2026 | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
 
 ## 9. Como buscar
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "recertificação validade submissão" --em certificacao-de-conformidade
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "motor de conformidade estável" --em repositorio-de-informes
+python3 "<raiz>/scripts/buscar.py" "recertificação validade submissão" --em certificacao-de-conformidade
+python3 "<raiz>/scripts/buscar.py" "motor de conformidade estável" --em repositorio-de-informes
 ```

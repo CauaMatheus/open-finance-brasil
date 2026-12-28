@@ -1,6 +1,6 @@
 # Permissions e agrupamentos (Consents 3.4.0)
 
-Caminhos relativos à raiz do plugin. Fontes: `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-tecnica-api-consentimento/orientacoes-dc-consentimento.md` (2026-11-26) e a tabela da ficha `conhecimento/specs/consents-3.4.0.md`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes: `conhecimento/docs/dc/documentacao-tecnica-api-consent/orientacoes-dc-consentimento.md` (2026-11-26) e a tabela da ficha `conhecimento/specs/consents-3.4.0.md`.
 
 ## Grupos válidos
 Todo grupo inclui `RESOURCES_READ`.
@@ -57,4 +57,4 @@ A receptora deve ler as permissions da resposta, que podem ser menos do que as p
 - Consequência no AS: o well-known declara os escopos de crédito, investimento e câmbio mesmo sem produto (skill `ofb-seguranca`).
 
 ## Marcas na jornada
-PJ só vê marcas com "Suporta Contas PJ" ou ambos; PF, o equivalente. A informação vem da flag de seleção de público no Diretório (`conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-tecnica-api-consentimento/orientacoes-dc-consentimento.md`, itens 7 e 8).
+PJ só vê marcas com "Suporta Contas PJ" ou ambos; PF, o equivalente. A informação vem da flag de seleção de público no Diretório (`conhecimento/docs/dc/documentacao-tecnica-api-consent/orientacoes-dc-consentimento.md`, itens 7 e 8).

@@ -1,6 +1,6 @@
 # Edição, revogação, cancelamento e limites
 
-Caminhos relativos à raiz do plugin. Fontes: `conhecimento/specs/automatic-payments-2.2.1.md` (FICHA); `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/informacoes-gerais-sv-pagamentos-automaticos/edicao-do-consentimento-v2.2.1-sv-pagamentos-automaticos.md` (EDICAO); `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/informacoes-gerais-sv-pagamentos-automaticos/maquina-de-estados-v2.2.1-sv-pagamentos-automaticos.md` (ESTADOS); `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-guias-de-implement/pix-automatico.md` (GUIA-PA).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes: `conhecimento/specs/automatic-payments-2.2.1.md` (FICHA); `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/edicao-do-consentimento-v2.2.1-sv-pagamentos.md` (EDICAO); `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/maquina-de-estados-v2.2.1-sv-pagamentos-auto.md` (ESTADOS); `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-guias/pix-automatico.md` (GUIA-PA).
 
 ## O que pode ser editado (EDICAO)
 
@@ -19,7 +19,7 @@ Caminhos relativos à raiz do plugin. Fontes: `conhecimento/specs/automatic-paym
 - Omitir `expirationDateTime` ou `maximumVariableAmount` significa indeterminado, exceto na edição só do nome.
 - Com `fixedAmount`, não editar `maximumVariableAmount`. O novo máximo não pode ficar abaixo de `minimumVariableAmount`.
 - `expirationDateTime` mínimo: o próprio dia, 23:59:59 UTC. Encurtar cancela os agendados posteriores.
-- A edição gera webhook `DATA_CHANGED` (`conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/endpoints-suportados-webhook-v1.3.0/pagamentos-automaticos-webhook-v1.3.0.md`). EDICAO traz "-" na coluna de webhook; prevalece a API Webhook 1.3.0.
+- A edição gera webhook `DATA_CHANGED` (`conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-automaticos-webhook-v1.3.0.md`). EDICAO traz "-" na coluna de webhook; prevalece a API Webhook 1.3.0.
 - A detentora deve notificar o cliente ao alterar valor máximo ou uso do limite de crédito (GUIA-PA).
 
 ## Revogação e pagamentos agendados (FICHA)
@@ -54,7 +54,7 @@ ESTADOS e GUIA-PA acrescentam: o pagamento do próprio dia da revogação é liq
 
 ## Consentimento da v1 na v2.2.1
 
-Fonte: `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/informacoes-gerais-sv-pagamentos-automaticos/adaptacoes-para-consultas-de-recursos-entre-as-versoes-1.0.0-e-2.2.1-o.md`.
+Fonte: `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/adaptacoes-para-consultas-de-recursos-entre.md`.
 
 - Consentimento v1 aceita pagamento v2 e é revogado pelo PATCH da v2.
 - Consentimento v2 com pagamento v1: 422 `PAGAMENTO_RECUSADO_DETENTORA`.

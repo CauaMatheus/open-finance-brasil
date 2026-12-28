@@ -5,15 +5,10 @@ description: "Monitoramento, NFR e testes em produção do Open Finance Brasil: 
 
 # Monitoramento, NFR, FVP e testes em produção
 
-Abreviações das fontes (dentro de `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/`):
-- `NFR/` = `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/`
-- `G/` = `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/`
-- `MGC/` = `G/monitoramento-e-gestao-de-consequencias/`
-- `PN/` = `MGC/paineis-de-monitoramento-e-metricas-de-itens/`
-- `POP/` = `MGC/procedimento-operacional-padrao-instituicoes/`
-- `FVP/` = `G/guia-de-operacao-da-ferramenta-de-validacao-e/`
-- `TP/` = `G/politica-de-testes-em-producao/`
-- `UX/` = `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/monitoramento-da-jornada-do-cliente/`
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
+Abreviações das fontes (dentro de `conhecimento/docs/`):
 
 Detalhe por assunto (leia só o necessário):
 - `references/requisitos-nao-funcionais.md`: limites por endpoint, TPM, TPS, pagination-key, indisponibilidade programada
@@ -27,20 +22,20 @@ Detalhe por assunto (leia só o necessário):
 
 | Tema | Versão na base | Página |
 |---|---|---|
-| Itens monitorados | IN BCB nº 706, de 29/01/2026 (Manual de Monitoramento 3.0) | `MGC/_index.md`, `POP/_index.md` |
-| POP das instituições | 002, 02/10/2026 | `POP/_index.md` |
-| 2.1.I Tempo de resposta | v5, 01/06/2026 | `PN/bsc-resiliencia-de-apis/2.1.i-tempo-de-resposta-de-apis.md` |
-| 2.1.II Disponibilidade | v5, 26/05/2026 | `PN/bsc-resiliencia-de-apis/2.1.ii-disponibilidade-das-apis.md` |
-| 2.1.III HTTP 529 | v3, 01/06/2026 | `PN/bsc-resiliencia-de-apis/2.1.iii-volume-de-requisicoes-com-status-code-http-529.md` |
-| 2.4 Reporte | v4, 01/06/2026 | `PN/bsc-resiliencia-de-apis/2.4-reporte-de-informacoes.md` |
-| 2.6.2 Taxa de conversão | v4 vigente, 06/11/2026 | `PN/bsc-produtos/2.6.2-taxa-de-conversao/2.6.2-taxa-de-conversao-v4-vigente.md` |
-| Efetivação de pagamento | v2 vigente, 07/12/2026 | `PN/bsc-produtos/efetivacao-de-pagamento/efetivacao-de-pagamento-v2-vigente.md` |
-| NFR por endpoint | página de 28/10/2026 | `NFR/referencia.md` |
-| Indisponibilidade programada | página de 21/05/2026 | `NFR/indisponibilidade-programada.md` |
-| FVP Manual restrita | ciclo de Dezembro de 2026 | `FVP/fvp-manual/monitoramento-fvp-ciclos/fvp-manual-fornecedor/_index.md` |
-| Ciclo de UX | 17º, Dez/2026 a Jan/2027 | `UX/ciclo-monitoramento-da-jornada-do-cliente/17o-ciclo-de-monitoramento-da-jornada-ux.md` |
+| Itens monitorados | IN BCB nº 706, de 29/01/2026 (Manual de Monitoramento 3.0) | `conhecimento/docs/monit/monitoramento-e-gestao-de-conseq/_index.md`, `conhecimento/docs/monit/procedimento-operacional-padrao/_index.md` |
+| POP das instituições | 002, 02/10/2026 | `conhecimento/docs/monit/procedimento-operacional-padrao/_index.md` |
+| 2.1.I Tempo de resposta | v5, 01/06/2026 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.1.i-tempo-de-resposta-de-apis.md` |
+| 2.1.II Disponibilidade | v5, 26/05/2026 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.1.ii-disponibilidade-das-apis.md` |
+| 2.1.III HTTP 529 | v3, 01/06/2026 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.1.iii-volume-de-requisicoes-com-status-cod.md` |
+| 2.4 Reporte | v4, 01/06/2026 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.4-reporte-de-informacoes.md` |
+| 2.6.2 Taxa de conversão | v4 vigente, 06/11/2026 | `conhecimento/docs/monit/2.6.2-taxa-de-conversao/2.6.2-taxa-de-conversao-v4-vigente.md` |
+| Efetivação de pagamento | v2 vigente, 07/12/2026 | `conhecimento/docs/monit/efetivacao-de-pagamento/efetivacao-de-pagamento-v2-vigente.md` |
+| NFR por endpoint | página de 28/10/2026 | `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` |
+| Indisponibilidade programada | página de 21/05/2026 | `conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md` |
+| FVP Manual restrita | ciclo de Dezembro de 2026 | `conhecimento/docs/ops/fvp-manual-fornecedor/_index.md` |
+| Ciclo de UX | 17º, Dez/2026 a Jan/2027 | `conhecimento/docs/geral/ciclo-monitoramento-da-jornada-d/17o-ciclo-de-monitoramento-da-jornada-ux.md` |
 
-Este tema não tem OpenAPI próprio. As fichas das APIs ficam em `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/`.
+Este tema não tem OpenAPI próprio. As fichas das APIs ficam em `conhecimento/specs/`.
 
 ## 2. Regras essenciais
 
@@ -52,9 +47,9 @@ Este tema não tem OpenAPI próprio. As fichas das APIs ficam em `${CLAUDE_PLUGI
 | Média | 2.000 ms | 1.500 | 30 |
 | Baixa | 4.000 ms | 1.000 (500 em Dados Abertos) | 8 |
 
-Fontes: `NFR/desempenho.md`, `NFR/limites-de-trafego.md`, `NFR/limites-operacionais.md`, `NFR/referencia.md`.
-- Timeout do cliente: 15 segundos (`NFR/timeout.md`).
-- TPS global mínimo: 300, com acréscimo de 150 a cada vez que o limite é atingido (`NFR/limites-de-trafego.md`).
+Fontes: `conhecimento/docs/geral/requisitos-nao-funcionais/desempenho.md`, `conhecimento/docs/geral/requisitos-nao-funcionais/limites-de-trafego.md`, `conhecimento/docs/geral/requisitos-nao-funcionais/limites-operacionais.md`, `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`.
+- Timeout do cliente: 15 segundos (`conhecimento/docs/geral/requisitos-nao-funcionais/timeout.md`).
+- TPS global mínimo: 300, com acréscimo de 150 a cada vez que o limite é atingido (`conhecimento/docs/geral/requisitos-nao-funcionais/limites-de-trafego.md`).
 - TPM não se aplica a Token, DCR/DCM, Consents, Resources e Serviços. Limite operacional também não se aplica a Segurança, Dados Abertos e Serviços.
 - Limite operacional é opcional para a transmissora; se existir, nunca abaixo do mínimo. Só conta resposta 2XX, e paginação não conta.
 
@@ -77,20 +72,20 @@ Cálculo, exclusões e notas: `references/itens-monitorados.md` e `references/co
 - Pagamentos na 2.1.II seguem a categoria do participante no Pix, por média mensal, e não os 95%/99,5% (mesma página da 2.1.II).
 - A avaliação é por **conglomerado**, com exceções descritas em cada página. Uma marca ou servidor ruim derruba o grupo.
 
-### Indisponibilidade programada (`NFR/indisponibilidade-programada.md`)
+### Indisponibilidade programada (`conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md`)
 - Avisar por `/outages` ou Service Desk com pelo menos 12 horas de antecedência.
 - Sábado, domingo ou feriado: até as 12h00 do último dia útil anterior, quando isso resultar em antecedência maior.
 - Notificação incompleta é tratada como ausente, e a janela vira "não programada".
 - Programada ou não, **toda** indisponibilidade conta no SLA.
 
 ### FVP e testes
-- Clients dos Software Statements `44ffd907-2318-496b-ad91-07bbb0a836da` e `25402dd0-7553-477b-b635-b9ce79da18f2` **nunca** são apagados (`FVP/fvp-automatica/escopos-de-testes-e-base-teorica.md`).
-- Contestação de FVP só existe para Testes Restritos (`FVP/fvp-manual/tratamento-de-tickets-e-falhas/reexecucao-e-contestacao.md`).
-- Testes em produção são obrigatórios antes de disponibilizar nova marca, produto ou serviço (`TP/diretrizes-gerais-dos-testes-em-producao.md`).
+- Clients dos Software Statements `44ffd907-2318-496b-ad91-07bbb0a836da` e `25402dd0-7553-477b-b635-b9ce79da18f2` **nunca** são apagados (`conhecimento/docs/ops/fvp-automatica/escopos-de-testes-e-base-teorica.md`).
+- Contestação de FVP só existe para Testes Restritos (`conhecimento/docs/ops/tratamento-de-tickets-e-falhas/reexecucao-e-contestacao.md`).
+- Testes em produção são obrigatórios antes de disponibilizar nova marca, produto ou serviço (`conhecimento/docs/ops/politica-de-testes-em-producao/diretrizes-gerais-dos-testes-em-producao.md`).
 
 ## 3. Fluxos
 
-**Ticket mensal de gestão de consequência** (`POP/`)
+**Ticket mensal de gestão de consequência** (`conhecimento/docs/monit/procedimento-operacional-padrao/`)
 ```
 ticket consolidador
   |- contestação (5 dias úteis) -- aceita --> métrica retirada ou ticket cancelado
@@ -101,7 +96,7 @@ ticket consolidador
 taxa de conversão inferior a 60% --> avaliação específica (10 dias úteis), fluxo à parte
 ```
 
-**Ticket de não conformidade de UX** (SLA de 10 dias úteis; `UX/ciclo-monitoramento-da-jornada-do-cliente/gestao-dos-tickets-de-nao-conformidade.md`)
+**Ticket de não conformidade de UX** (SLA de 10 dias úteis; `conhecimento/docs/geral/ciclo-monitoramento-da-jornada-d/gestao-dos-tickets-de-nao-conformidade.md`)
 ```
 ENCAMINHADO N2 ATENDIMENTO -> EM ANÁLISE N2 -> EM ATENDIMENTO N2
  -> AGUARDANDO IMPLEMENTAÇÃO N2 -> CORREÇÃO IMPLEMENTADA
@@ -124,14 +119,14 @@ Restrito: ticket -> corrige -> ticket de Reexecução (SLA pausado) -> fornecedo
 | 423 | excedeu o limite operacional mensal | excluído da 2.1.I |
 | 429 | excedeu o TPM; uso exclusivo | excluído da 2.1.I; 4XX não é indisponibilidade |
 | 529 | excedeu o TPS global | excluído da 2.1.I; mede a 2.1.III |
-| 504 | timeout segundo `NFR/timeout.md` (página de 2022) | 5XX: erro na 2.1.II |
+| 504 | timeout segundo `conhecimento/docs/geral/requisitos-nao-funcionais/timeout.md` (página de 2022) | 5XX: erro na 2.1.II |
 | 408 | timeout no reporte do cliente à PCM | erro na 2.1.II |
 | 5XX | erro do servidor | erro na 2.1.II |
 | 422 | erro de negócio | **sucesso** na 2.1.II |
 
 ## 5. Armadilhas
 
-1. **Duas disponibilidades.** `NFR/disponibilidade.md` (2024) descreve consulta a `GET /discovery/status` a cada 30 segundos. A 2.1.II (05/2026) calcula por minuto com dados da PCM. Para apuração regulatória, prevalece a mais nova.
+1. **Duas disponibilidades.** `conhecimento/docs/geral/requisitos-nao-funcionais/disponibilidade.md` (2024) descreve consulta a `GET /discovery/status` a cada 30 segundos. A 2.1.II (05/2026) calcula por minuto com dados da PCM. Para apuração regulatória, prevalece a mais nova.
 2. **O tempo de resposta apurado é o do CLIENT.** O valor do SERVER só vale se a chamada estiver UNPAIRED. Latência de rede entra na conta.
 3. **Não reportar à PCM afeta mais de um item.** Reduz a 2.4 e retira a chamada não pareada do denominador da conversão.
 4. **`dropReason` mudou em 10/10/2026.** Antes só `NONE` e nulo entravam no denominador; agora só `NO_CREDENTIAL` sai. Falha técnica pesa contra a detentora ou transmissora.
@@ -148,31 +143,31 @@ Restrito: ticket -> corrige -> ticket de Reexecução (SLA pausado) -> fornecedo
 
 | Pergunta | Arquivo |
 |---|---|
-| Limite de um endpoint específico | `NFR/referencia.md` |
-| Quando ampliar TPS | `NFR/limites-de-trafego.md` |
-| Como avisar manutenção | `NFR/indisponibilidade-programada.md` |
-| Por que fiquei desconforme em 2.1 | `PN/bsc-resiliencia-de-apis/` |
-| Marcos, versões, modalidades, tickets | `PN/governanca/` |
-| Cálculo do IQD | `PN/indice-de-qualidade-de-dados-iqd/2.5.-indice-de-qualidade-dos-dados-iqd.md` |
-| Item de UX | `PN/experiencia-do-usuario/2.6.i.-experiencia-do-cliente-jornada-do-cliente.md` |
-| Tempo de autorização e efetivação | `PN/bsc-payment-status/` |
-| Recortes PF e PJ | `PN/bsc-monitoramento-pf-pj/` |
-| Contestar uma desconformidade | `POP/analise-da-desconformidade-apontada-e-contestacao.md` |
-| Preencher o Plano | `POP/plano-de-adequacao/guia-de-preenchimento-do-modelo-de-plano-de-adequacao.md` |
-| Painel consolidador | `MGC/painel-consolidador-metricas-regulatorias/` |
-| Módulos exigidos no ciclo | `FVP/fvp-manual/monitoramento-fvp-ciclos/fvp-manual-instituicao.md` e `.../fvp-manual-fornecedor/_index.md` |
-| Campos e JSON de um plano de teste | `FVP/fvp-manual/monitoramento-fvp-ciclos/planos-e-suas-configuracoes/` |
-| Waiver | `FVP/fvp-manual/solicitacoes-de-dispensas-waiver.md` |
-| Critérios de onboarding e piloto | `TP/criterios-de-onboarding/`, `TP/criterios-de-piloto/`, `TP/criterios-para-novas-versoes/` |
-| Painel unificado e acesso ao QuickSight | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/painel-unificado-de-produtos.md` |
-| Modelo em branco para especificar painel | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/modelo-de-especificacao-do-painel.md` |
+| Limite de um endpoint específico | `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` |
+| Quando ampliar TPS | `conhecimento/docs/geral/requisitos-nao-funcionais/limites-de-trafego.md` |
+| Como avisar manutenção | `conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md` |
+| Por que fiquei desconforme em 2.1 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/` |
+| Marcos, versões, modalidades, tickets | `conhecimento/docs/monit/governanca/` |
+| Cálculo do IQD | `conhecimento/docs/monit/indice-de-qualidade-de-dados-iqd/2.5.-indice-de-qualidade-dos-dados-iqd.md` |
+| Item de UX | `conhecimento/docs/monit/experiencia-do-usuario/2.6.i.-experiencia-do-cliente-jornada-do-cli.md` |
+| Tempo de autorização e efetivação | `conhecimento/docs/monit/bsc-payment-status/` |
+| Recortes PF e PJ | `conhecimento/docs/monit/bsc-monitoramento-pf-pj/` |
+| Contestar uma desconformidade | `conhecimento/docs/monit/procedimento-operacional-padrao/analise-da-desconformidade-apontada-e-contes.md` |
+| Preencher o Plano | `conhecimento/docs/monit/plano-de-adequacao/guia-de-preenchimento-do-modelo-de-plano-de.md` |
+| Painel consolidador | `conhecimento/docs/monit/painel-consolidador-metricas-reg/` |
+| Módulos exigidos no ciclo | `conhecimento/docs/ops/monitoramento-fvp-ciclos/fvp-manual-instituicao.md` e `.../fvp-manual-fornecedor/_index.md` |
+| Campos e JSON de um plano de teste | `conhecimento/docs/ops/planos-e-suas-configuracoes/` |
+| Waiver | `conhecimento/docs/ops/fvp-manual/solicitacoes-de-dispensas-waiver.md` |
+| Critérios de onboarding e piloto | `conhecimento/docs/ops/criterios-de-onboarding/`, `conhecimento/docs/ops/criterios-de-piloto/`, `conhecimento/docs/ops/criterios-para-novas-versoes/` |
+| Painel unificado e acesso ao QuickSight | `conhecimento/docs/geral/painel-unificado-de-produtos.md` |
+| Modelo em branco para especificar painel | `conhecimento/docs/geral/modelo-de-especificacao-do-painel.md` |
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "disponibilidade longa 99,5" -n 5
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "plano de adequação prazo" --em monitoramento-e-gestao
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "reexecução longa duração" --em guia-de-operacao-da-ferramenta
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "pagination-key" --em requisitos-nao-funcionais
+python3 "<raiz>/scripts/buscar.py" "disponibilidade longa 99,5" -n 5
+python3 "<raiz>/scripts/buscar.py" "plano de adequação prazo" --em monitoramento-e-gestao
+python3 "<raiz>/scripts/buscar.py" "reexecução longa duração" --em guia-de-operacao-da-ferramenta
+python3 "<raiz>/scripts/buscar.py" "pagination-key" --em requisitos-nao-funcionais
 ```
 Várias fórmulas das páginas de métricas são imagens e não aparecem na busca. Se o texto não trouxer a fórmula, abra a página pela `url` do frontmatter.

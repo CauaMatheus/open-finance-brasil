@@ -5,13 +5,16 @@ description: "Guia de Experiência do Usuário (Guia de UX) v26.00.00 do Open Fi
 
 # Guia de Experiência do Usuário (v26.00.00)
 
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
 Siglas: IR Receptora, IT Transmissora, ITP Iniciadora, ID Detentora, IP Proponente, IC Credora.
 
 ## 1. Versões
 
 | Documento | Versão | Situação segundo a base | Página |
 |---|---|---|---|
-| Guia de UX | 26.00.00 | mais recente; informe de 29/10/2026; versão do 17º ciclo de monitoramento | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/_index.md` |
+| Guia de UX | 26.00.00 | mais recente; informe de 29/10/2026; versão do 17º ciclo de monitoramento | `conhecimento/docs/ux/v.26.00.00-guia-de-experiencia-d/_index.md` |
 | Guia de UX | 25.00.00 | informe de 08/10/2026; **não está na base** | sem página |
 | Guia de UX | 24.00.00 e 23.00.00 | superadas; só para comparação | pastas `v.24.00.00-*` e `v.23.00.00-*` |
 
@@ -103,16 +106,16 @@ Textos de exemplo nas references.
 | Oferta, contraproposta, gestão da portabilidade | `references/portabilidade.md` |
 | Marca, logotipo, termos, glossário, desktop | `references/marca-termos-desktop.md` |
 | O que mudou, prazos, monitoramento e tickets | `references/mudancas-v24-v26.md` |
-| Changelog oficial | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-sobre-o-guia/v.26.00.00-changelog.md` |
+| Changelog oficial | `conhecimento/docs/ux/v.26.00.00-sobre-o-guia/v.26.00.00-changelog.md` |
 
 Ao responder: cite o ID, o papel (IR, IT, ITP, ID, IP, IC) e a página. Diga se é REQ ou REC. Em revisão de tela, liste por ID: atende, não atende, não se aplica, sem evidência.
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "múltiplos aprovadores prazo" --em v.26.00.00
-grep -rn "REQ.DC-06760" "${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/"
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "REQ.VC-08405" --tudo
+python3 "<raiz>/scripts/buscar.py" "múltiplos aprovadores prazo" --em v.26.00.00
+grep -rn "REQ.DC-06760" "conhecimento/docs/ux/v.26.00.00-guia-de-experiencia-d/"
+python3 "<raiz>/scripts/buscar.py" "REQ.VC-08405" --tudo
 ```
 
 O mesmo ID aparece em várias páginas; confira a do produto e da variação (hybrid, JSR, CIBA, hand-off) em questão. `--tudo` inclui v23 e v24.

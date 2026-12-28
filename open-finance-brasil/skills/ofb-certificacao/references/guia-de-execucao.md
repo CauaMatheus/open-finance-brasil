@@ -1,6 +1,6 @@
 # Execução dos testes: funcional e segurança
 
-Caminhos relativos à raiz do plugin. Fonte, salvo indicação: `conhecimento/docs/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md` (2024-08-14). O texto é anterior ao FAPI-BR 2.2.1; confira o perfil em `ofb-seguranca`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte, salvo indicação: `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md` (2024-08-14). O texto é anterior ao FAPI-BR 2.2.1; confira o perfil em `ofb-seguranca`.
 
 ## Ferramentas
 
@@ -66,9 +66,9 @@ Nunca coloque chave de produção nesses campos: os artefatos do teste ficam vis
 
 1. 100% no motor hospedado. 2. Log público. 3. Ticket com os resultados. 4. Link aprovado vai ao Diretório.
 
-O processamento tem automação; se discordar do resultado, a orientação é **abrir novo ticket** (`conhecimento/docs/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conformidade.md`).
+O processamento tem automação; se discordar do resultado, a orientação é **abrir novo ticket** (`conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conform.md`).
 
-Categorias do Service Desk (`conhecimento/docs/diretrizes-tecnicas-e-operacionais/service-desk-open-finance-brasil/anexos-listas.md`):
+Categorias do Service Desk (`conhecimento/docs/ops/service-desk-open-finance-brasil/anexos-listas.md`):
 
 | Categoria | Subcategoria | 3º nível | SLA (dias úteis) |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # O que mudou da v24 para a v26, e o monitoramento
 
-Caminhos relativos à raiz do plugin.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## Linha do tempo
 
@@ -10,7 +10,7 @@ Caminhos relativos à raiz do plugin.
 | 25.00.00 | 08/10/2026 | **não está na base** |
 | 26.00.00 | 29/10/2026 | PUX-295, 296 e 297: compartilhamento de dados PF e PJ |
 
-Fontes: `conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`; changelogs `conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-sobre-o-guia/v.26.00.00-changelog.md` (compara v25 e v26) e `conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.24.00.00-sobre-o-guia/v.24.00.00-changelog.md` (compara v23 e v24).
+Fontes: `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`; changelogs `conhecimento/docs/ux/v.26.00.00-sobre-o-guia/v.26.00.00-changelog.md` (compara v25 e v26) e `conhecimento/docs/hist/ux/v.24.00.00-sobre-o-guia/v.24.00.00-changelog.md` (compara v23 e v24).
 
 **Prazo de adequação**: a partir da v26 o versionamento é por produto, para "definir os respectivos prazos para adequação e Monitoramento de UX". As datas por produto não aparecem no changelog. Não afirme uma data de obrigatoriedade; consulte o ciclo de monitoramento e os informes.
 
@@ -44,7 +44,7 @@ Portabilidade (`REQ.PC`): nenhuma diferença de texto entre v24 e v26.
 - Descrição do pagamento e checagens de saldo e limite retiradas de algumas jornadas (não do catálogo): confira a página do produto.
 
 ## Monitoramento da Jornada do Cliente
-Fontes: `conhecimento/docs/monitoramento-da-jornada-do-cliente/ciclo-monitoramento-da-jornada-do-cliente/17o-ciclo-de-monitoramento-da-jornada-ux.md` e `conhecimento/docs/monitoramento-da-jornada-do-cliente/ciclo-monitoramento-da-jornada-do-cliente/gestao-dos-tickets-de-nao-conformidade.md`.
+Fontes: `conhecimento/docs/geral/ciclo-monitoramento-da-jornada-d/17o-ciclo-de-monitoramento-da-jornada-ux.md` e `conhecimento/docs/geral/ciclo-monitoramento-da-jornada-d/gestao-dos-tickets-de-nao-conformidade.md`.
 
 - 17º ciclo: dez/2026 a jan/2027, Guia v26.00.00, jornada **compartilhamento de dados PF via hybrid flow com hand-off**, transmissoras PF, alçada simples. A **CAIXA** está na lista de marcas.
 - Não conformidade gera ticket. Prazo da instituição para corrigir: **10 dias úteis**. Reteste: 5 dias úteis.

@@ -1,6 +1,6 @@
 # enrollments 2.3.0: endpoints, FIDO e códigos
 
-Caminhos relativos à raiz do plugin. Fonte: `conhecimento/specs/enrollments-2.3.0.md` (YAML: `conhecimento/openapi/enrollments/2.3.0.yaml`).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte: `conhecimento/specs/enrollments-2.3.0.md` (YAML: `conhecimento/openapi/enrollments/2.3.0.yaml`).
 
 `PARAMETRO_NAO_INFORMADO`, `PARAMETRO_INVALIDO` e `ERRO_IDEMPOTENCIA` valem em todos os 422 abaixo e não são repetidos.
 

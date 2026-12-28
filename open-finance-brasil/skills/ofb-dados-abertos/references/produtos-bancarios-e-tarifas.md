@@ -1,7 +1,7 @@
 # Produtos bancários e tarifas (opendata-accounts, creditcards, loans, financings, invoicefinancings, unarranged 1.1.0)
 
-Caminhos relativos à raiz do plugin. Abreviação: `DA/` = `conhecimento/docs/especificacoes-de-apis/dados-abertos-da/`.
-Método de cálculo: `DA/_index.md` (2023-12-07). Tarifas: `DA/tabela-verdade-para-envio-de-informacoes-relativo-a-servicos-e-tarifas.md` (2023-11-28).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
+Método de cálculo: `conhecimento/docs/da/dados-abertos-da/_index.md` (2023-12-07). Tarifas: `conhecimento/docs/da/dados-abertos-da/tabela-verdade-para-envio-de-informacoes-rel.md` (2023-11-28).
 
 ## Endpoints
 
@@ -88,5 +88,5 @@ Os nomes diferem dos `productSubType` de Dados do Cliente (`CREDITO_PESSOAL_COM_
 
 ## Campos regulatórios
 
-Cada API de produto tem página com os campos exigidos pela regulação, por exemplo `DA/da-api-contas/campos-regulatorios-da-contas.md`, `DA/da-api-cartao-de-credito/campos-regulatorios-da-cartao-de-credito.md`, `DA/da-api-emprestimos/campos-regulatorios-da-emprestimos.md`, `DA/da-api-financiamentos/campos-regulatorios-da-financiamentos.md`.
-"Regulatório" e "required no swagger" são coisas distintas: ver `conhecimento/docs/especificacoes-de-apis/padroes/obrigatoriedade-de-campos.md`.
+Cada API de produto tem página com os campos exigidos pela regulação, por exemplo `conhecimento/docs/da/da-api-contas/campos-regulatorios-da-contas.md`, `conhecimento/docs/da/da-api-cartao-de-credito/campos-regulatorios-da-cartao-de-credito.md`, `conhecimento/docs/da/da-api-emprestimos/campos-regulatorios-da-emprestimos.md`, `conhecimento/docs/da/da-api-financiamentos/campos-regulatorios-da-financiamentos.md`.
+"Regulatório" e "required no swagger" são coisas distintas: ver `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md`.

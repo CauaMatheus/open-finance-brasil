@@ -1,6 +1,6 @@
 # Motor de conformidade CIBA
 
-Caminhos relativos à raiz do plugin. Fonte: `conhecimento/docs/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md` (2026-08-13).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte: `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md` (2026-08-13).
 
 **Situação**: o guia descreve uma etapa **preparatória** ("A certificação será conduzida posteriormente na versão estável do motor"). Depois dele vieram informes de que a base só tem o título: errata de padronização dos testes FAPI-CIBA (27/10/2026), pagamento (04/11/2026), novos planos para o marco de 100% (19/11/2026) e motor estável com orientações de certificação (18/12/2026). Peça o conteúdo desses informes antes de executar a certificação oficial.
 

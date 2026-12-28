@@ -1,7 +1,7 @@
 # Operações de Crédito (loans 2.7.0, financings 2.4.0, invoice-financings 2.4.0, unarranged-accounts-overdraft 2.5.0)
 
-Caminhos relativos à raiz do plugin. Abreviação: `CRED/` = `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-apis-operacoes-de-credito/`.
-Orientações comuns: `CRED/orientacoes-dc-operacoes-de-credito.md` (2025-09-25, **anteriores** à loans 2.6.0 e 2.7.0).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
+Orientações comuns: `conhecimento/docs/dc/dc-apis-operacoes-de-credito/orientacoes-dc-operacoes-de-credito.md` (2025-09-25, **anteriores** à loans 2.6.0 e 2.7.0).
 Specs: `conhecimento/specs/loans-2.7.0.md`, `conhecimento/specs/financings-2.4.0.md`, `conhecimento/specs/invoice-financings-2.4.0.md`, `conhecimento/specs/unarranged-accounts-overdraft-2.5.0.md`.
 
 ## Endpoints e permissions
@@ -16,7 +16,7 @@ As quatro APIs têm a mesma estrutura, em `/open-banking/<api>/v2`.
 | `/contracts/{contractId}/scheduled-instalments` | `_SCHEDULED_INSTALMENTS_READ` | 30 | 30 |
 | `/contracts/{contractId}/payments` | `_PAYMENTS_READ` | 120 | 30 |
 
-Prefixos: `LOANS`, `FINANCINGS`, `INVOICE_FINANCINGS`, `UNARRANGED_ACCOUNTS_OVERDRAFT`. Limites em `conhecimento/docs/requisitos-nao-funcionais/referencia.md`.
+Prefixos: `LOANS`, `FINANCINGS`, `INVOICE_FINANCINGS`, `UNARRANGED_ACCOUNTS_OVERDRAFT`. Limites em `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`.
 O teto de 120 em `/payments` de loans existe para o fluxo de portabilidade; fora dele, as orientações consideram suficiente uma consulta diária.
 
 ## Qual API para qual produto
@@ -111,13 +111,13 @@ Contratos já liquidados no go-live da 2.5.0: envio opcional desses campos (orie
 
 | Mudança | Fonte |
 |---|---|
-| 2.7.0 x 2.6.0: removido `productSubTypeCategory`; gatilho da obrigatoriedade passou a ser `productSubType` | `CRED/dc-api-operacoes-de-credito-emprestimos/v2.7.0-dc-emprestimos/changelog-dc-emprestimos-v2.7.0-2.6.0.md` |
-| 2.6.0 x 2.5.0: `cnpjConsignee` virou `cnpjConsignor`; `CONSIGNADO_SIAPE`; regra de soma das parcelas | `CRED/dc-api-operacoes-de-credito-emprestimos/v2.6.0-dc-emprestimos/changelog-dc-emprestimos-v2.6.0-2.5.0.md` |
+| 2.7.0 x 2.6.0: removido `productSubTypeCategory`; gatilho da obrigatoriedade passou a ser `productSubType` | `conhecimento/docs/dc/v2.7.0-dc-emprestimos/changelog-dc-emprestimos-v2.7.0-2.6.0.md` |
+| 2.6.0 x 2.5.0: `cnpjConsignee` virou `cnpjConsignor`; `CONSIGNADO_SIAPE`; regra de soma das parcelas | `conhecimento/docs/dc/v2.6.0-dc-emprestimos/changelog-dc-emprestimos-v2.6.0-2.5.0.md` |
 
 Cuidado: as orientações (2025-09-25) ainda mandam enviar `productSubtypeCategory` = "OUTRO". Na 2.7.0 o campo não existe; prevalece a spec. O changelog 2.7.0 também cita o campo antigo na linha de `totalRemainingAmount`; o YAML usa `productSubType`.
 A tabela de rotativos cita `lastUpdatedcontractOutstandingBalanceDateTime`; o nome na spec é `lastUpdatedContractOutstandingBalance`.
 
-Go live: a loans 2.7.0 foi publicada como estável em 01/10/2026. O informe de 30/10/2026 lembra do go live junto com a Portabilidade v1.1.0, e a data 03/11/2026 está em `conhecimento/docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-para-novas-versoes/portabilidade-de-credito-sem-consignacao-v1.1.0.md` (referente à portabilidade).
+Go live: a loans 2.7.0 foi publicada como estável em 01/10/2026. O informe de 30/10/2026 lembra do go live junto com a Portabilidade v1.1.0, e a data 03/11/2026 está em `conhecimento/docs/ops/criterios-para-novas-versoes/portabilidade-de-credito-sem-consignacao-v1.md` (referente à portabilidade).
 
 ## Financiamentos, Direitos Creditórios e Adiantamento
 
@@ -125,4 +125,4 @@ Go live: a loans 2.7.0 foi publicada como estável em 01/10/2026. O informe de 3
 - Mudanças da última versão (2.4.0 / 2.4.0 / 2.5.0): CNPJ alfanumérico; paginação removida de `/payments` e `/scheduled-instalments`; `feeRate` em `^\d{1}\.\d{6}$`; `hasInsuranceContracted`.
 - `releases[].overParcel.fees[].feeAmount` aceita negativo nas quatro APIs; `contractedFees[].feeAmount` não.
 - Unarranged 2.5.0: `contractAmount` não aceita negativo; `CET` opcional; `instalmentPeriodicityAdditionalInfo` e `amortizationScheduledAdditionalInfo` já são opcionais. Não mandar string vazia, como dizia o BCLOG-218.
-- Changelogs: `CRED/dc-api-operacoes-de-credito-financiamento/v2.4.0-dc-financiamento/changelog-dc-financiamento-v2.4.0-v2.3.0.md`, `CRED/dc-api-operacoes-de-credito-direitos-creditor/v2.4.0-dc-direitos-creditorios-descontados/changelog-dc-direitos-creditorios-descontados-v2.4.0-v2.3.0.md`, `CRED/dc-api-operacoes-de-credito-adiantamento-a-de/v2.5.0-dc-adiantamento-a-depositantes/changelog-dc-adiantamento-a-depositantes-v2.5.0-v2.4.0.md`.
+- Changelogs: `conhecimento/docs/dc/v2.4.0-dc-financiamento/changelog-dc-financiamento-v2.4.0-v2.3.0.md`, `conhecimento/docs/dc/v2.4.0-dc-direitos-creditorios-d/changelog-dc-direitos-creditorios-descontado.md`, `conhecimento/docs/dc/v2.5.0-dc-adiantamento-a-deposit/changelog-dc-adiantamento-a-depositantes-v2.md`.

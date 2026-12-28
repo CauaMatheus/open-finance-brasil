@@ -1,3 +1,0 @@
-endpoint;path;description;changeType;oldValue;currentValue
-"/investments/{investmentId}/balances/";"get/responses/200/data/quantity";"Alterado - ""pattern""";"Alteração";"^\d{1,15}\.\d{2,8}$ ";"^\d{1,15}\.\d{2,8}$"
-"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"1.0.1";"1.0.2"

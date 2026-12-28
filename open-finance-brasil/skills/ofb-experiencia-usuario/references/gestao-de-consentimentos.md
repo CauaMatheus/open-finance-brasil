@@ -1,11 +1,11 @@
 # Jornada: gestão de consentimentos de dados
 
-Caminhos relativos à raiz do plugin. Guia de UX v26.00.00.
-G = `conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario`
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Guia de UX v26.00.00.
+G = `conhecimento/docs/ux/v.26.00.00-guia-de-experiencia-d/`
 
-- PF: `G/v.26.00.00-compartilhamento-de-dados/v.26.00.00-compartilhamento-de-dados-pf/v.26.00.00-gestao-de-compartilhamento-de-dados-pf.md`
-- PJ: `G/v.26.00.00-compartilhamento-de-dados/v.26.00.00-compartilhamento-de-dados-pj/v.26.00.00-gestao-de-compartilhamento-de-dados-pj.md`
-- Ambiente: `G/v.26.00.00-ambiente-open-finance/v.26.00.00-acesso-e-gestao-do-open-finance.md`
+- PF: `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219246380/v.26.00.00-gestao-de-compartilhamento-de-dad.md`
+- PJ: `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219247848/v.26.00.00-gestao-de-compartilhamento-de-dad.md`
+- Ambiente: `conhecimento/docs/ux/v.26.00.00-ambiente-open-finance/v.26.00.00-acesso-e-gestao-do-open-finance.md`
 
 ## O que cada papel oferece
 

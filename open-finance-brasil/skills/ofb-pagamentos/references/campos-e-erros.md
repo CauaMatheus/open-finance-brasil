@@ -1,6 +1,6 @@
 # payments 5.0.0: campos, 422 e rejectionReason
 
-Caminhos relativos à raiz do plugin. Fonte de tudo, salvo indicação: `conhecimento/specs/payments-5.0.0.md` (YAML: `conhecimento/openapi/payments/5.0.0.yaml`).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte de tudo, salvo indicação: `conhecimento/specs/payments-5.0.0.md` (YAML: `conhecimento/openapi/payments/5.0.0.yaml`).
 
 ## Headers
 
@@ -123,7 +123,7 @@ Em JSR (seção 5.3), a rejeição do consentimento só usa `TEMPO_EXPIRADO_AUTO
 
 ## Recurso da v4 consultado na v5
 
-Fonte: `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos/v5.0.0-sv-pagamentos/informacoes-gerais-sv-pagamentos-v5.0.0/adaptacoes-para-consultas-de-recursos-na-api-pagamentos-entre-versoes.md` (2026-06-08).
+Fonte: `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/adaptacoes-para-consultas-de-recursos-na-api.md` (2026-06-08).
 
 | Campo | Como preencher |
 |---|---|

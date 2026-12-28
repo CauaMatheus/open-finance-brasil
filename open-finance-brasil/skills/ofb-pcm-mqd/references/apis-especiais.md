@@ -1,6 +1,6 @@
 # APIs da PCM fora do reporte privado padrão
 
-Caminhos relativos à raiz do plugin. `DOM/` = `conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/especificacoes-por-dominio/`. Rotas conforme `conhecimento/specs/pcm-3.9.3.md`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Rotas conforme `conhecimento/specs/pcm-3.9.3.md`.
 
 | Domínio | Rota | Quem reporta | Pareia? |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Caminhos relativos à raiz do plugin. `DOM/` = `conhecimento/docs/especificacoes
 Instituição-mãe que reporta por uma filha informa o `organisationId` da **filha** (Hybrid Flow e CIBA).
 
 ## Hybrid Flow v2
-Fonte: `DOM/especificacoes-por-dominio-hybridflow/campos-obrigatorios-e-opcionais-hf.md` (v1.0.2)
+Fonte: `conhecimento/docs/pcm/especificacoes-por-dominio-hybri/campos-obrigatorios-e-opcionais-hf.md` (v1.0.2)
 
 | Ordem | Rota | Campos específicos |
 |---|---|---|
@@ -32,7 +32,7 @@ Fonte: `DOM/especificacoes-por-dominio-hybridflow/campos-obrigatorios-e-opcionai
 - `timestamp` no futuro é descartado (`Timestamp is in the future`).
 
 ## CIBA
-Fontes: `DOM/documentacoes-auxiliares/reportes-ciba-na-pcm-guia-de-implementacao.md` (2026-12-24), `DOM/especificacoes-por-dominio-ciba/campos-obrigatorios-e-opcionais-ciba.md` (v1.0.2), `conhecimento/specs/pcm-3.9.3.md`
+Fontes: `conhecimento/docs/pcm/documentacoes-auxiliares/reportes-ciba-na-pcm-guia-de-implementacao.md` (2026-12-24), `conhecimento/docs/pcm/especificacoes-por-dominio-ciba/campos-obrigatorios-e-opcionais-ciba.md` (v1.0.2), `conhecimento/specs/pcm-3.9.3.md`
 
 Todas são `POST /report-api/v2/ciba/<rota>`, com corpo em **array** (até 5.000 itens; a 3.9.3 não declara o limite em `client/bc-authorize`). Respostas: 200, 207, 400, 401, 403, 406, 413, 415, 429, 500. A base não confirma de forma expressa a ingestão em produção: ver SKILL.md, seção 1.
 
@@ -67,7 +67,7 @@ Onde a OpenAPI 3.9.3 (página de 2026-11-18) diverge da wiki CIBA (2026-12-22, p
 Em `server/bc-authorize` as fontes não se conciliam (`loginHint` exigido por uma, `authReqId` pela outra). A base não diz se propriedade extra é descartada nessa rota: teste no sandbox.
 
 ## Estados de Pagamento
-Fontes: `DOM/especificacoes-por-dominio-estados-de-pagamen/` (`campos-obrigatorios-e-opcionais-ep.md`, `regras-de-descarte-ep.md`, `regras-de-validacao-ep/`)
+Fontes: `conhecimento/docs/pcm/especificacoes-por-dominio-estad/` (`conhecimento/docs/pcm/especificacoes-por-dominio-estad/campos-obrigatorios-e-opcionais-ep.md`, `conhecimento/docs/pcm/especificacoes-por-dominio-estad/regras-de-descarte-ep.md`, `regras-de-validacao-ep/`)
 
 Campos: `eventDateTime` (UTC-0), `consentId`, `clientOrgId` (a iniciadora), `paymentId`, `paymentStatus`, `paymentType`, `statusReasonCode`.
 
@@ -77,7 +77,7 @@ Campos: `eventDateTime` (UTC-0), `consentId`, `clientOrgId` (a iniciadora), `pay
 - Até 60 `paymentId` por `consentId`.
 - Descartes: mais de 7 dias, mais de 5 minutos no futuro, propriedade fora do contrato.
 
-Cruzamento com Pagamentos (`regras-de-validacao-ep/comportamento-e-qualidade-pagamentos-x-estados-de-pagamento-ep.md`, v1.0.2): chave `serverOrgId + paymentId + clientOrgId` (Pagamentos) com `orgId + paymentId + clientOrgId` (Estados). Geram ticket:
+Cruzamento com Pagamentos (`conhecimento/docs/pcm/regras-de-validacao-ep/comportamento-e-qualidade-pagamentos-x-estad.md`, v1.0.2): chave `serverOrgId + paymentId + clientOrgId` (Pagamentos) com `orgId + paymentId + clientOrgId` (Estados). Geram ticket:
 
 | Crítica | Causa |
 |---|---|
@@ -90,7 +90,7 @@ Cruzamento com Pagamentos (`regras-de-validacao-ep/comportamento-e-qualidade-pag
 O `paymentId` do lado Pagamentos sai do `paymentList` ou do `recurringPaymentId`.
 
 ## Estoque de Consentimentos
-Fontes: `DOM/especificacoes-por-dominio-consentimentos/` (`estoque-de-consentimentos-ativos.md`, `campos-obrigatorios-e-opcionais-co.md`, `regras-de-validacao-co.md`)
+Fontes: `conhecimento/docs/pcm/especificacoes-por-dominio-conse/` (`conhecimento/docs/pcm/especificacoes-por-dominio-conse/estoque-de-consentimentos-ativos.md`, `conhecimento/docs/pcm/especificacoes-por-dominio-conse/campos-obrigatorios-e-opcionais-co.md`, `conhecimento/docs/pcm/especificacoes-por-dominio-conse/regras-de-validacao-co.md`)
 
 - Corpo: `date` (YYYY-MM-DD), `orgId`, `role` (CLIENT, SERVER), `scope` (`DADOS`), `consentsStockList` com itens `clientOrgId`, `serverOrgId`, `totalActiveConsents`; opcionais `totalCustomerPF`, `totalCustomerPJ`.
 - Envio **diário**, até 08h00 do dia seguinte. Quem atua nos dois papéis envia os dois.
@@ -100,23 +100,23 @@ Fontes: `DOM/especificacoes-por-dominio-consentimentos/` (`estoque-de-consentime
 - Sem consentimentos: a página orienta lista vazia; a OpenAPI 3.9.3 mantém `minItems=1` em `consentsStockList`. Confirme no sandbox.
 
 ## Portabilidade de Crédito
-Fontes: `DOM/especificacoes-por-dominio-portabilidade-de-c/` (`campos-obrigatorios-e-opcionais-pc.md` v1.0.9, `funcionalidade-e-campos-pc.md`, `regras-de-descarte-pc.md`)
+Fontes: `conhecimento/docs/pcm/especificacoes-por-dominio-porta/` (`conhecimento/docs/pcm/especificacoes-por-dominio-porta/campos-obrigatorios-e-opcionais-pc.md` v1.0.9, `conhecimento/docs/pcm/especificacoes-por-dominio-porta/funcionalidade-e-campos-pc.md`, `conhecimento/docs/pcm/especificacoes-por-dominio-porta/regras-de-descarte-pc.md`)
 
 - Não usa `additionalInfo`: os campos de negócio ficam na raiz do item.
 - `creditPortabilityStatus`: RECEIVED, PENDING, ACCEPTED_SETTLEMENT_IN_PROGRESS, ACCEPTED_SETTLEMENT_COMPLETED, PAYMENT_ISSUE, PORTABILITY_COMPLETED, REJECTED, CANCELLED. No GET por id, dos dois lados, sem erro.
-- `rejectedBy`: CREDORA, PROPONENTE, USUARIO. `rejectedBy` e `rejectionReason` só com REJECTED ou CANCELLED (desde a 2026C). A OpenAPI 3.9.3 já segue isso em `rejectedBy`, mas em `rejectionReason` ainda cita PAYMENT_ISSUE, como `funcionalidade-e-campos-pc.md`.
+- `rejectedBy`: CREDORA, PROPONENTE, USUARIO. `rejectedBy` e `rejectionReason` só com REJECTED ou CANCELLED (desde a 2026C). A OpenAPI 3.9.3 já segue isso em `rejectedBy`, mas em `rejectionReason` ainda cita PAYMENT_ISSUE, como `conhecimento/docs/pcm/especificacoes-por-dominio-porta/funcionalidade-e-campos-pc.md`.
 - `errorCode` (singular): só CLIENT, em 4xx e 5xx. Não é a regra do 422 de Pagamentos.
 - `consentId`: nos POST de `/portabilities` e em `portability-eligibility`, sem erro.
 - `creationDateTime` só CLIENT.
 - `timestamp`: descarte acima de 7 dias ou de 5 minutos no futuro.
 
 ## Dados Abertos
-Fonte: `DOM/especificacoes-por-dominio-dados-abertos/campos-obrigatorios-e-opcionais-da.md`
+Fonte: `conhecimento/docs/pcm/especificacoes-por-dominio-dados/campos-obrigatorios-e-opcionais-da.md`
 - Só o SERVER reporta. Campos: `additionalInfo`, `endpoint`, `httpMethod` (GET), `processTimespan`, `statusCode`, `timestamp`.
-- Descartado se levar `role`, `correlationId`, `fapiInteractionId`, `clientOrgId`, `serverOrgId`, `clientSSId` ou `endpointUriPrefix` (`DOM/especificacoes-por-dominio-dados-abertos/regras-de-descarte-da.md`).
+- Descartado se levar `role`, `correlationId`, `fapiInteractionId`, `clientOrgId`, `serverOrgId`, `clientSSId` ou `endpointUriPrefix` (`conhecimento/docs/pcm/especificacoes-por-dominio-dados/regras-de-descarte-da.md`).
 - `additionalInfo.clientIp` obrigatório.
 
 ## Segurança
-Fonte: `DOM/especificacoes-por-dominio-seguranca/campos-obrigatorios-e-opcionais-sg.md`
+Fonte: `conhecimento/docs/pcm/especificacoes-por-dominio-segur/campos-obrigatorios-e-opcionais-sg.md`
 - Só o CLIENT reporta `/token` e `/register`.
 - `fapiInteractionId` é opcional nesse domínio, mas a regra de descarte o exige com status 408 e 500.

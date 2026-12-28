@@ -5,34 +5,37 @@ description: "APIs [DC] de produto do Open Finance Brasil, com consentimento do 
 
 # APIs de dados do cliente [DC]
 
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
 ## 1. Versões
 
-"Atual" = versão estável mais recente publicada na wiki. As datas de obrigatoriedade ficam no calendário oficial externo; onde a base não traz data, **a base não define** se já é obrigatória. Datas vêm de títulos em `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`.
+"Atual" = versão estável mais recente publicada na wiki. As datas de obrigatoriedade ficam no calendário oficial externo; onde a base não traz data, **a base não define** se já é obrigatória. Datas vêm de títulos em `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`.
 
 | API | Versão | Base do path | Marcos na base | Ficha | Detalhe |
 |---|---|---|---|---|---|
-| Dados Cadastrais | 2.3.0 | `customers/v2` | publicada 09/02/2026; marco 100% 23/04/2026 | `customers-2.3.0.md` | `references/cadastro.md` |
-| Contas | 2.5.1 | `accounts/v2` | 2.5.0: marco 100% 26/05/2026; 2.5.1 publicada 10/07/2026 | `accounts-2.5.1.md` | `references/contas.md` |
-| Cartão de Crédito | 2.4.0 | `credit-cards-accounts/v2` | publicada 24/04/2026; marco 100% 26/05/2026 | `credit-cards-2.4.0.md` | `references/cartoes.md` |
-| Empréstimos | 2.7.0 | `loans/v2` | estável 01/10/2026; lembrete de go live 30/10/2026 | `loans-2.7.0.md` | `references/credito.md` |
-| Financiamentos | 2.4.0 | `financings/v2` | marco 100% 19/01/2026 | `financings-2.4.0.md` | `references/credito.md` |
-| Direitos Creditórios | 2.4.0 | `invoice-financings/v2` | marco 100% 19/01/2026 | `invoice-financings-2.4.0.md` | `references/credito.md` |
-| Adiantamento a Depositantes | 2.5.0 | `unarranged-accounts-overdraft/v2` | marco 100% 19/01/2026 | `unarranged-accounts-overdraft-2.5.0.md` | `references/credito.md` |
-| Renda Fixa Bancária | 1.1.0 | `bank-fixed-incomes/v1` | publicada 19/12/2025; marco 100% 02/03/2026 | `bank-fixed-incomes-1.1.0.md` | `references/investimentos.md` |
-| Renda Fixa Crédito | 1.1.0 | `credit-fixed-incomes/v1` | idem | `credit-fixed-incomes-1.1.0.md` | `references/investimentos.md` |
-| Fundos | 1.1.0 | `funds/v1` | idem | `funds-1.1.0.md` | `references/investimentos.md` |
-| Tesouro Direto | 1.1.0 | `treasure-titles/v1` | idem | `treasure-titles-1.1.0.md` | `references/investimentos.md` |
-| Renda Variável | 1.3.0 | `variable-incomes/v1` | idem | `variable-incomes-1.3.0.md` | `references/investimentos.md` |
-| Câmbio | 1.1.0 | `exchanges/v1` | publicada 09/02/2026; marco 100% 23/04/2026 | `exchanges-1.1.0.md` | `references/cambio.md` |
+| Dados Cadastrais | 2.3.0 | `customers/v2` | publicada 09/02/2026; marco 100% 23/04/2026 | `conhecimento/specs/customers-2.3.0.md` | `references/cadastro.md` |
+| Contas | 2.5.1 | `accounts/v2` | 2.5.0: marco 100% 26/05/2026; 2.5.1 publicada 10/07/2026 | `conhecimento/specs/accounts-2.5.1.md` | `references/contas.md` |
+| Cartão de Crédito | 2.4.0 | `credit-cards-accounts/v2` | publicada 24/04/2026; marco 100% 26/05/2026 | `conhecimento/specs/credit-cards-2.4.0.md` | `references/cartoes.md` |
+| Empréstimos | 2.7.0 | `loans/v2` | estável 01/10/2026; lembrete de go live 30/10/2026 | `conhecimento/specs/loans-2.7.0.md` | `references/credito.md` |
+| Financiamentos | 2.4.0 | `financings/v2` | marco 100% 19/01/2026 | `conhecimento/specs/financings-2.4.0.md` | `references/credito.md` |
+| Direitos Creditórios | 2.4.0 | `invoice-financings/v2` | marco 100% 19/01/2026 | `conhecimento/specs/invoice-financings-2.4.0.md` | `references/credito.md` |
+| Adiantamento a Depositantes | 2.5.0 | `unarranged-accounts-overdraft/v2` | marco 100% 19/01/2026 | `conhecimento/specs/unarranged-accounts-overdraft-2.5.0.md` | `references/credito.md` |
+| Renda Fixa Bancária | 1.1.0 | `bank-fixed-incomes/v1` | publicada 19/12/2025; marco 100% 02/03/2026 | `conhecimento/specs/bank-fixed-incomes-1.1.0.md` | `references/investimentos.md` |
+| Renda Fixa Crédito | 1.1.0 | `credit-fixed-incomes/v1` | idem | `conhecimento/specs/credit-fixed-incomes-1.1.0.md` | `references/investimentos.md` |
+| Fundos | 1.1.0 | `funds/v1` | idem | `conhecimento/specs/funds-1.1.0.md` | `references/investimentos.md` |
+| Tesouro Direto | 1.1.0 | `treasure-titles/v1` | idem | `conhecimento/specs/treasure-titles-1.1.0.md` | `references/investimentos.md` |
+| Renda Variável | 1.3.0 | `variable-incomes/v1` | idem | `conhecimento/specs/variable-incomes-1.3.0.md` | `references/investimentos.md` |
+| Câmbio | 1.1.0 | `exchanges/v1` | publicada 09/02/2026; marco 100% 23/04/2026 | `conhecimento/specs/exchanges-1.1.0.md` | `references/cambio.md` |
 
-Fichas em `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/`; YAML em `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/<api>/<versao>.yaml` (pastas têm versões antigas e beta: abrir a versão exata da tabela). Paths completos: `/open-banking/` + base.
+Fichas em `conhecimento/specs/`; YAML em `conhecimento/openapi/<api>/<versao>.yaml` (pastas têm versões antigas e beta: abrir a versão exata da tabela). Paths completos: `/open-banking/` + base.
 
 Leia a reference da família antes de responder sobre campo. Ao citar regra, cite o arquivo de origem.
 
 ## 2. Regras essenciais
 
 1. **Schema válido não basta.** Muitas obrigatoriedades estão só na descrição, como `[Restrição]`: `branchCode` e `checkDigit` em contas, campos de portabilidade em loans, `issuerInstitutionCnpjNumber` em RV. Ler a descrição do campo, não só `required`.
-2. **Campo sem informação**: opcional ausente é omitido. Vetados nulo, string vazia, "NA" e valor fora do domínio. Fonte: `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/padroes/obrigatoriedade-de-campos.md`.
+2. **Campo sem informação**: opcional ausente é omitido. Vetados nulo, string vazia, "NA" e valor fora do domínio. Fonte: `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md`.
 3. **CNPJ é alfanumérico** nas versões atuais: `^[0-9A-Z]{12}[0-9]{2}$`. Tratar como texto. ISPB em customers e em `codeISPB` de contas: `^[0-9A-Z]{8}$`.
 4. **Filtros de data vão em par.** Em contas (transactions) e cartão (transactions), sem filtro a resposta é o dia atual, não os 12 meses.
 5. **`transactions-current` cobre 7 dias (D-6)**; em contas, mais 12 meses futuros. Usar `-current` no dia a dia: o limite é muito maior.
@@ -44,7 +47,7 @@ Leia a reference da família antes de responder sobre campo. Ao citar regra, cit
 11. **Cadastro não gera recurso** em Resources; os 403 de múltipla alçada vêm da própria API.
 
 ### Tempestividade
-Até cinco minutos em relação aos canais para saldo e transações de contas; até uma hora nas demais (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/_index.md`). Renda Variável: D-1, podendo ser D-2. Saldo devedor de loans: ajustado até as 10:00 do dia.
+Até cinco minutos em relação aos canais para saldo e transações de contas; até uma hora nas demais (`conhecimento/docs/dc/dados-cadastrais-e-transacionais/_index.md`). Renda Variável: D-1, podendo ser D-2. Saldo devedor de loans: ajustado até as 10:00 do dia.
 
 ### Limites operacionais
 Contados por mês, por endpoint, no objeto mais granular, por cliente e por receptora. Só respostas 2XX contam. São opcionais para a transmissora, mas quem os aplica tem de garantir o mínimo; excedente recebe **423**. Não valem para Consents e Resources.
@@ -57,7 +60,7 @@ Contados por mês, por endpoint, no objeto mais granular, por cliente e por rece
 | 30 | cartão: bills e bills/transactions; crédito: contracts, scheduled-instalments, payments (exceto loans); loans: `/contracts/{contractId}`; investimentos: lista; RV: balances, transactions-current, broker-notes; câmbio: operations, events |
 | 8 | todo o cadastro; contas e cartão: lista e transactions; contas: `/accounts/{accountId}`; warranties; detalhe dos demais |
 
-`pagination-key`: evita que páginas seguintes da mesma consulta contem de novo; validade máxima de 60 minutos; inválida ou expirada, a transmissora gera outra, responde com sucesso e contabiliza. Fontes: `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/limites-operacionais.md` e `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/referencia.md`.
+`pagination-key`: evita que páginas seguintes da mesma consulta contem de novo; validade máxima de 60 minutos; inválida ou expirada, a transmissora gera outra, responde com sucesso e contabiliza. Fontes: `conhecimento/docs/geral/requisitos-nao-funcionais/limites-operacionais.md` e `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`.
 `page-size`: 1 a 1000, padrão 25.
 
 ## 3. Fluxos e máquinas de estado
@@ -121,28 +124,28 @@ Corpo de erro: `errors[]` com `code`, `title`, `detail`. Os códigos usam maiús
 
 ## 6. Mapa de documentos
 
-Raiz `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/`.
+Raiz `conhecimento/docs/apis/especificacoes-de-apis/`.
 
 | Pergunta | Arquivo |
 |---|---|
-| Cadastro: alçada, portabilidade de salário | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-dados-cadastrais/orientacoes-dc-dados-cadastrais.md` |
-| Contas: contraparte, imutabilidade, reservas | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-contas/documentacao-tecnica-api-contas/orientacoes-dc-contas.md` |
-| Contas: escopo negocial | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-contas/documentacao-negocial-api-de-contas/documento-de-requisito-do-produto-prd-api-de-contas-v2.5.0.md` |
-| Cartão: faturas, avulsos, limites | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-cartao-de-credito/documentacao-tecnica-api-cartao/orientacoes-dc-cartao-de-credito.md` |
-| Crédito: modalidades, rotativos, portabilidade | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-apis-operacoes-de-credito/orientacoes-dc-operacoes-de-credito.md` |
-| O que mudou na loans 2.7.0 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-apis-operacoes-de-credito/dc-api-operacoes-de-credito-emprestimos/v2.7.0-dc-emprestimos/changelog-dc-emprestimos-v2.7.0-2.6.0.md` |
-| Investimentos: status, movimentações | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-apis-investimentos/orientacoes-dc-investimentos.md` |
-| Câmbio: eventos, escopo | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-cambio/orientacoes-dc-cambio.md` |
-| Problemas conhecidos, fase 2 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/problemas-conhecidos-das-especificacoes/problemas-conhecidos-fase-2/v2.0.1-problemas-conhecidos.md` |
-| Problemas conhecidos, investimentos e câmbio (antigos) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/problemas-conhecidos-das-especificacoes/problemas-conhecidos-fase-4b/1.x.x-problemas-conhecidos.md` |
-| Tipos comuns (datas, valores, ids) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/padroes/tipos-de-dados-comuns.md` |
+| Cadastro: alçada, portabilidade de salário | `conhecimento/docs/dc/dc-api-dados-cadastrais/orientacoes-dc-dados-cadastrais.md` |
+| Contas: contraparte, imutabilidade, reservas | `conhecimento/docs/dc/documentacao-tecnica-api-contas/orientacoes-dc-contas.md` |
+| Contas: escopo negocial | `conhecimento/docs/dc/documentacao-negocial-api-de-con/documento-de-requisito-do-produto-prd-api-de.md` |
+| Cartão: faturas, avulsos, limites | `conhecimento/docs/dc/documentacao-tecnica-api-cartao/orientacoes-dc-cartao-de-credito.md` |
+| Crédito: modalidades, rotativos, portabilidade | `conhecimento/docs/dc/dc-apis-operacoes-de-credito/orientacoes-dc-operacoes-de-credito.md` |
+| O que mudou na loans 2.7.0 | `conhecimento/docs/dc/v2.7.0-dc-emprestimos/changelog-dc-emprestimos-v2.7.0-2.6.0.md` |
+| Investimentos: status, movimentações | `conhecimento/docs/dc/dc-apis-investimentos/orientacoes-dc-investimentos.md` |
+| Câmbio: eventos, escopo | `conhecimento/docs/dc/dc-api-cambio/orientacoes-dc-cambio.md` |
+| Problemas conhecidos, fase 2 | `conhecimento/docs/apis/problemas-conhecidos-fase-2/v2.0.1-problemas-conhecidos.md` |
+| Problemas conhecidos, investimentos e câmbio (antigos) | `conhecimento/docs/apis/problemas-conhecidos-fase-4b/1.x.x-problemas-conhecidos.md` |
+| Tipos comuns (datas, valores, ids) | `conhecimento/docs/apis/padroes/tipos-de-dados-comuns.md` |
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "portabilitiesReceived" --em dados-cadastrais
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "billForecastDate" --spec
-grep -n -A12 'hasReservedBalance:' "${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/accounts/2.5.1.yaml"
+python3 "<raiz>/scripts/buscar.py" "portabilitiesReceived" --em dados-cadastrais
+python3 "<raiz>/scripts/buscar.py" "billForecastDate" --spec
+grep -n -A12 'hasReservedBalance:' "conhecimento/openapi/accounts/2.5.1.yaml"
 ```
 
 Para regra de campo, a ordem é: YAML da versão atual, orientações da família, problemas conhecidos. `--tudo` inclui páginas históricas: usar só para comparar versões.

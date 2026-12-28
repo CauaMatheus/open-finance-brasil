@@ -5,29 +5,32 @@ description: "Iniciação de Pagamentos Pix do Open Finance Brasil, API payments
 
 # Iniciação de Pagamentos (payments) e Webhook
 
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
 ## 1. Versões
 
 | API | Versão na base | Ficha técnica | Página |
 |---|---|---|---|
-| payments | 5.0.0 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/payments-5.0.0.md` | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos/v5.0.0-sv-pagamentos/_index.md` (2026-05-05) |
-| webhook | 1.3.0 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/webhook-1.3.0.md` | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/_index.md` (2026-01-12) |
+| payments | 5.0.0 | `conhecimento/specs/payments-5.0.0.md` | `conhecimento/docs/sv/v5.0.0-sv-pagamentos/_index.md` (2026-05-05) |
+| webhook | 1.3.0 | `conhecimento/specs/webhook-1.3.0.md` | `conhecimento/docs/webhook/v1.3.0-webhook/_index.md` (2026-01-12) |
 
-Vigência: a API Pagamentos v5.0.0 teve go live informado em 20/05/2026 e "Encerramento do período de convivência da API Pagamentos" informado em 19/08/2026 (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`). O corpo dos informes não está na base: a data exata de desligamento da v4.0.1 **não é definida pela base**.
+Vigência: a API Pagamentos v5.0.0 teve go live informado em 20/05/2026 e "Encerramento do período de convivência da API Pagamentos" informado em 19/08/2026 (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`). O corpo dos informes não está na base: a data exata de desligamento da v4.0.1 **não é definida pela base**.
 
 Siglas de fonte usadas abaixo:
 
 | Sigla | Arquivo |
 |---|---|
-| FICHA | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/payments-5.0.0.md` |
-| ESTADOS | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos/v5.0.0-sv-pagamentos/informacoes-gerais-sv-pagamentos-v5.0.0/maquina-de-estados-v5.0.0-sv-pagamentos.md` |
-| DICT | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos/v5.0.0-sv-pagamentos/informacoes-gerais-sv-pagamentos-v5.0.0/validacao-de-informacoes-no-dict-v5.0.0-sv-pagamentos.md` |
-| CONVIV | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos/v5.0.0-sv-pagamentos/informacoes-gerais-sv-pagamentos-v5.0.0/adaptacoes-para-consultas-de-recursos-na-api-pagamentos-entre-versoes.md` |
-| QR | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-guias-de-implement/liquidacao-de-qr-codes-via-api-pagamentos.md` |
-| ASSIN | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-conteudo-comum-ent/sv-como-assinar-o-payload.md` |
-| IDEMP | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-conteudo-comum-ent/sv-idempotencia.md` |
-| POLL | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-conteudo-comum-ent/sv-recomendacao-uso-de-polling-e-controle-de-acesso.md` |
-| DATAS | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-conteudo-comum-ent/sv-convencoes-de-formatacao-e-fuso-horario-de-campos-de-data-e-hora.md` |
-| WHPAG | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/endpoints-suportados-webhook-v1.3.0/pagamentos-webhook-v1.3.0.md` |
+| FICHA | `conhecimento/specs/payments-5.0.0.md` |
+| ESTADOS | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/maquina-de-estados-v5.0.0-sv-pagamentos.md` |
+| DICT | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/validacao-de-informacoes-no-dict-v5.0.0-sv-p.md` |
+| CONVIV | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/adaptacoes-para-consultas-de-recursos-na-api.md` |
+| QR | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-guias/liquidacao-de-qr-codes-via-api-pagamentos.md` |
+| ASSIN | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-como-assinar-o-payload.md` |
+| IDEMP | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-idempotencia.md` |
+| POLL | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-recomendacao-uso-de-polling-e-controle-de.md` |
+| DATAS | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-convencoes-de-formatacao-e-fuso-horario-d.md` |
+| WHPAG | `conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-webhook-v1.3.0.md` |
 
 Referências desta skill:
 - `references/campos-e-erros.md`: campos do consentimento e do pagamento, todos os 422 e `rejectionReason`, prioridade.
@@ -53,7 +56,7 @@ Base: `/open-banking/payments/v5`.
 - Claims: `aud`, `iss`, `jti`, `iat`. Na requisição, `aud` é o endpoint acionado; na resposta, o `organisationId` do cliente. `iss` é o `organisationId` do emissor.
 - `iat` em GMT+0, tolerância de +/- 60 segundos. `jti` é UUID v4, único por clientId em 86.400 segundos; reuso leva a 403.
 - Falha de assinatura: 400 `BAD_SIGNATURE`.
-- `jti` não é chave de idempotência: gerar novo `jti` a cada requisição, inclusive no replay (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-conteudo-comum-ent/sv-assinatura-de-mensagem-vs-idempotencia.md`).
+- `jti` não é chave de idempotência: gerar novo `jti` a cada requisição, inclusive no replay (`conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-assinatura-de-mensagem-vs-idempotencia.md`).
 
 ### Idempotência (IDEMP)
 
@@ -103,7 +106,7 @@ Base: `/open-banking/payments/v5`.
 
 ### Requisitos não funcionais
 
-Endpoints de pagamentos: SLA de 1500 ms, timeout de 15 s, 300 TPS (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/referencia.md`). A tabela não lista `/consents/{consentId}/pix/payments` nem webhook: para eles a base não define.
+Endpoints de pagamentos: SLA de 1500 ms, timeout de 15 s, 300 TPS (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`). A tabela não lista `/consents/{consentId}/pix/payments` nem webhook: para eles a base não define.
 
 ## 3. Fluxos e máquinas de estado
 
@@ -162,39 +165,39 @@ Fontes: FICHA, DICT. A FICHA diz que os tipos de validação listados não deter
 2. **422 no pagamento consome o consentimento**; é preciso novo consentimento para tentar de novo. Exceção: `CONSENTIMENTO_PENDENTE_AUTORIZACAO` (ESTADOS, FICHA).
 3. **PDNG no cancelamento em lote.** A FICHA se contradiz: um trecho geral cita `PDNG` e `SCHD`; a descrição do endpoint diz que `PDNG` não é passível de cancelamento ali. Seguir a do endpoint, mais específica.
 4. **Agendamento recorrente com APES.** O guia QR (2026-06-01) lista `RECURRENT_SCHEDULED` para `APES`, mas ele mesmo e a FICHA restringem a `MANU`, `DICT` e `QRES`. Seguir a restrição.
-5. **Diagrama v5 desatualizado.** `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos/v5.0.0-sv-pagamentos/informacoes-gerais-sv-pagamentos-v5.0.0/diagrama-de-sequencia-v5.0.0-sv-pagamentos.md` ainda diz que Saque/Troco e agendamento de QR com vencimento não são ofertados. Prevalecem `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos/v5.0.0-sv-pagamentos/informacoes-gerais-sv-pagamentos-v5.0.0/escopo-da-api-de-pagamentos-v5.0.0-sv-pagamentos.md`, a FICHA e o guia QR.
-6. **`agendamento-recorrente.md` é de 2023**, escrito para a v4.0.0-beta. Exemplos JSON e prazo de cancelamento estão superados pela FICHA.
+5. **Diagrama v5 desatualizado.** `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/diagrama-de-sequencia-v5.0.0-sv-pagamentos.md` ainda diz que Saque/Troco e agendamento de QR com vencimento não são ofertados. Prevalecem `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/escopo-da-api-de-pagamentos-v5.0.0-sv-pagame.md`, a FICHA e o guia QR.
+6. **`conhecimento/docs/hist/sv/sv-iniciacao-de-pagamentos-guias/agendamento-recorrente.md` é de 2023**, escrito para a v4.0.0-beta. Exemplos JSON e prazo de cancelamento estão superados pela FICHA.
 7. **`SALDO_INSUFICIENTE` em agendado** só na liquidação, nunca no consentimento (FICHA).
 8. **`paymentId` é diferente de `endToEndId`** (FICHA).
 9. **`FALHA_INFRAESTRUTURA` e `CONTAS_ORIGEM_DESTINO_IGUAIS` no pagamento** existem só por retrocompatibilidade; usar os códigos específicos (FICHA).
-10. **Cancelamento que exige mais de um autorizador**: 422 `PAGAMENTO_NAO_PERMITE_CANCELAMENTO`, orientando fazer direto na detentora. A fonte é um problema conhecido da v2 (2023-07-13); a base não confirma a regra para a v5 (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/problemas-conhecidos-das-especificacoes/problemas-conhecidos-fase-3/v2.0.0-problemas-conhecidos.md`).
+10. **Cancelamento que exige mais de um autorizador**: 422 `PAGAMENTO_NAO_PERMITE_CANCELAMENTO`, orientando fazer direto na detentora. A fonte é um problema conhecido da v2 (2023-07-13); a base não confirma a regra para a v5 (`conhecimento/docs/hist/apis/problemas-conhecidos-fase-3/v2.0.0-problemas-conhecidos.md`).
 11. **Webhook não traz o status**: só avisa. A iniciadora deve consultar o recurso (WHPAG).
 
 ## 6. Mapa de documentos
 
 | Pergunta | Arquivo |
 |---|---|
-| Campo, enum, header, schema | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/payments-5.0.0.md`; YAML em `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/payments/5.0.0.yaml` |
-| O que mudou da v4.0.1 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos/v5.0.0-sv-pagamentos/changelog-sv-pagamentos-v5.0.0-v4.0.1.md` |
-| Escopo, Saque e Troco | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos/v5.0.0-sv-pagamentos/informacoes-gerais-sv-pagamentos-v5.0.0/escopo-da-api-de-pagamentos-v5.0.0-sv-pagamentos.md` |
+| Campo, enum, header, schema | `conhecimento/specs/payments-5.0.0.md`; YAML em `conhecimento/openapi/payments/5.0.0.yaml` |
+| O que mudou da v4.0.1 | `conhecimento/docs/sv/v5.0.0-sv-pagamentos/changelog-sv-pagamentos-v5.0.0-v4.0.1.md` |
+| Escopo, Saque e Troco | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/escopo-da-api-de-pagamentos-v5.0.0-sv-pagame.md` |
 | Estados | ESTADOS |
 | Validação DICT | DICT |
 | Recursos entre versões | CONVIV |
 | QR Codes | QR |
-| Agendamento recorrente (histórico conceitual) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-guias-de-implement/agendamento-recorrente.md` |
+| Agendamento recorrente (histórico conceitual) | `conhecimento/docs/hist/sv/sv-iniciacao-de-pagamentos-guias/agendamento-recorrente.md` |
 | Assinatura, idempotência, polling, datas | ASSIN, IDEMP, POLL, DATAS |
-| Webhook | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/webhook-1.3.0.md` e `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/_index.md` |
-| Telas e textos da jornada | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-pagamentos/_index.md` (skill ofb-experiencia-usuario) |
-| Requisitos de detentora em produção | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-onboarding/onboarding-de-detentores-de-conta.md` |
-| Informes e datas | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
+| Webhook | `conhecimento/specs/webhook-1.3.0.md` e `conhecimento/docs/webhook/informacoes-gerais-webhook-v1.3/_index.md` |
+| Telas e textos da jornada | `conhecimento/docs/ux/v.26.00.00-pagamentos/_index.md` (skill ofb-experiencia-usuario) |
+| Requisitos de detentora em produção | `conhecimento/docs/ops/criterios-de-onboarding/onboarding-de-detentores-de-conta.md` |
+| Informes e datas | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "cancelamento pagamento agendado" -n 8
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "endToEndId" --em v5.0.0-sv-pagamentos
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "rejectionReason" --spec
-grep -n "QRCODE_INVALIDO" "${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/payments-5.0.0.md"
+python3 "<raiz>/scripts/buscar.py" "cancelamento pagamento agendado" -n 8
+python3 "<raiz>/scripts/buscar.py" "endToEndId" --em v5.0.0-sv-pagamentos
+python3 "<raiz>/scripts/buscar.py" "rejectionReason" --spec
+grep -n "QRCODE_INVALIDO" "conhecimento/specs/payments-5.0.0.md"
 ```
 
 Usar `--tudo` só para comparar com versões históricas, e dizer que são históricas.

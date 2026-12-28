@@ -1,5 +1,0 @@
-endpoint;path;description;changeType;oldValue;currentValue
-"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"1.2.0";"1.3.0-beta.1"
-"Alterações realizadas fora do endpoint";"/tags";"Alterado - ""length""";"Alteração";"3";"4"
-"Alterações realizadas fora do endpoint";"/tags";"Adicionado - ""3""";"Adição";"";""
-"Alterações realizadas fora do endpoint";"paths";"Adicionado - ""/customer-data/events""";"Adição";"";""

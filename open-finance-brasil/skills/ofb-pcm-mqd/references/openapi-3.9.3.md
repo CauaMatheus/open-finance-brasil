@@ -1,8 +1,8 @@
 # OpenAPI da PCM: da 3.9.0 para a 3.9.3
 
-Fontes: `conhecimento/openapi/pcm/3.9.0.yaml`, `conhecimento/openapi/pcm/3.9.3.yaml` e as fichas `conhecimento/specs/pcm-3.9.0.md`, `conhecimento/specs/pcm-3.9.3.md`. Comparação feita entre os dois YAML. `DOM/` e `PCM/` como no SKILL.md.
+Fontes: `conhecimento/openapi/pcm/3.9.0.yaml`, `conhecimento/openapi/pcm/3.9.3.yaml` e as fichas `conhecimento/specs/pcm-3.9.0.md`, `conhecimento/specs/pcm-3.9.3.md`. Comparação feita entre os dois YAML. `conhecimento/docs/pcm/especificacoes-por-dominio/` e `conhecimento/docs/pcm/plataforma-de-coleta-de-metricas/` como no SKILL.md.
 
-Origem da 3.9.3: link da página `conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/integracao-tecnica/documentacao-da-api-pcm/informacoes-tecnicas-pcm-telemetria-v3.9.3.md` (branch `feature/correct-paths`).
+Origem da 3.9.3: link da página `conhecimento/docs/pcm/documentacao-da-api-pcm/informacoes-tecnicas-pcm-telemetria-v3.9.3.md` (branch `feature/correct-paths`).
 
 ## Rotas e respostas
 - **Novas (6)**: `POST /report-api/v2/ciba/` + `client/bc-authorize`, `server/bc-authorize`, `server/notification`, `server/approval`, `server/cb`, `client/cb`. Campos em `apis-especiais.md`.

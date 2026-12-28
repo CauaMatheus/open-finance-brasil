@@ -1,7 +1,7 @@
 # API Comum (Discovery) 2.0.1 e API Admin 2.0.1
 
-Caminhos relativos à raiz do plugin. Abreviação: `REL/` = `conhecimento/docs/especificacoes-de-apis/relatorios-e-metricas/`.
-Páginas: `REL/api-comum-discovery/v2.0.1-api-comum-discovery/informacoes-gerais-api-comum-discovery-v2.0.1.md` (2024-06-03) e `REL/api-admin/v2.0.1-api-admin/informacoes-gerais-api-admin-v2.0.1.md` (2025-11-11).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
+Páginas: `conhecimento/docs/apis/v2.0.1-api-comum-discovery/informacoes-gerais-api-comum-discovery-v2.0.md` (2024-06-03) e `conhecimento/docs/apis/v2.0.1-api-admin/informacoes-gerais-api-admin-v2.0.1.md` (2025-11-11).
 Specs: `conhecimento/specs/common-2.0.1.md`, `conhecimento/specs/admin-2.0.1.md`.
 
 Obrigatórias para **todas** as instituições participantes, em qualquer fase. Devem cobrir todas as APIs que a instituição oferece e ser atualizadas a cada API lançada ou atualizada.
@@ -31,7 +31,7 @@ Datas com segundos e `Z`, sem milissegundos, como `2020-07-21T08:30:00Z`. Mandar
 
 ### `GET /discovery/v2/outages`
 
-Indisponibilidades **programadas**, publicadas com antecedência. `outageTime`, `duration` (exemplo `PT2H30M`), `isPartial` (true = só alguns endpoints; false = todos) e `explanation`, todos required. Regras de antecedência e cálculo de disponibilidade: `conhecimento/docs/requisitos-nao-funcionais/disponibilidade.md`.
+Indisponibilidades **programadas**, publicadas com antecedência. `outageTime`, `duration` (exemplo `PT2H30M`), `isPartial` (true = só alguns endpoints; false = todos) e `explanation`, todos required. Regras de antecedência e cálculo de disponibilidade: `conhecimento/docs/geral/requisitos-nao-funcionais/disponibilidade.md`.
 
 ## Admin
 
@@ -60,5 +60,5 @@ Restringir é opcional. Quem restringe deve liberar (lista de 2025-11-11; confer
 
 ## Mudança da 2.0.1 (x 2.0.0)
 
-Nas duas APIs, o pattern de `links.*` foi removido e ficou o formato de URL. Fontes: `REL/api-comum-discovery/v2.0.1-api-comum-discovery/changelog-comum-discovery-v2.0.1-v2.0.0.md` e `REL/api-admin/v2.0.1-api-admin/changelog-admin-v2.0.1-v2.0.0.md`.
-O item antigo sobre unidade de `averageResponse` em `conhecimento/docs/especificacoes-de-apis/problemas-conhecidos-das-especificacoes/problemas-conhecidos-fase-1.md` (2022-12-01) já está na 2.0.1.
+Nas duas APIs, o pattern de `links.*` foi removido e ficou o formato de URL. Fontes: `conhecimento/docs/apis/v2.0.1-api-comum-discovery/changelog-comum-discovery-v2.0.1-v2.0.0.md` e `conhecimento/docs/apis/v2.0.1-api-admin/changelog-admin-v2.0.1-v2.0.0.md`.
+O item antigo sobre unidade de `averageResponse` em `conhecimento/docs/hist/apis/problemas-conhecidos-das-especif/problemas-conhecidos-fase-1.md` (2022-12-01) já está na 2.0.1.

@@ -1,9 +1,9 @@
 # Dados Cadastrais (customers 2.3.0)
 
-Caminhos relativos à raiz do plugin. Abreviação: `DC/` = `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 Spec: `conhecimento/specs/customers-2.3.0.md`, OpenAPI em `conhecimento/openapi/customers/2.3.0.yaml`.
-Regras gerais: `DC/dc-api-dados-cadastrais/v2.3.0-dc-dados-cadastrais/informacoes-gerais-dc-dados-cadastrais-v2.3.0.md` (2026-02-09).
-Orientações: `DC/dc-api-dados-cadastrais/orientacoes-dc-dados-cadastrais.md` (2024-09-04, anteriores à 2.3.0).
+Regras gerais: `conhecimento/docs/dc/v2.3.0-dc-dados-cadastrais/informacoes-gerais-dc-dados-cadastrais-v2.3.md` (2026-02-09).
+Orientações: `conhecimento/docs/dc/dc-api-dados-cadastrais/orientacoes-dc-dados-cadastrais.md` (2024-09-04, anteriores à 2.3.0).
 
 ## Endpoints e permissions
 
@@ -46,7 +46,7 @@ Na página de informações gerais os dois primeiros aparecem com um espaço ap�
 - `maritalStatusCode`: `SOLTEIRO`, `CASADO`, `VIUVO`, `SEPARADO_JUDICIALMENTE`, `DIVORCIADO`, `UNIAO_ESTAVEL`, `OUTRO`. Com `OUTRO`, preencher `maritalStatusAdditionalInfo`.
 - `otherDocuments[].type`: `CNH`, `RG`, `NIF`, `RNE`, `OUTROS`. `filiation[].type`: `MAE`, `PAI`.
 - Telefones: `type` `FIXO`, `MOVEL`, `OUTRO` (complementar com `additionalInfo`); `countryCallingCode` obrigatório quando diferente de 55; `number` com pattern `^([0-9]{6,13})$`.
-- Um BCLOG antigo (216, em `conhecimento/docs/especificacoes-de-apis/problemas-conhecidos-das-especificacoes/problemas-conhecidos-fase-2/v2.0.1-problemas-conhecidos.md`, 2024-06-03) mandava não compartilhar telefone com DDI diferente de 55. A 2.3.0 trata DDI estrangeiro: prevalece a spec.
+- Um BCLOG antigo (216, em `conhecimento/docs/apis/problemas-conhecidos-fase-2/v2.0.1-problemas-conhecidos.md`, 2024-06-03) mandava não compartilhar telefone com DDI diferente de 55. A 2.3.0 trata DDI estrangeiro: prevalece a spec.
 
 ### Identificação PJ
 - `companyName` passou de 70 para 144 caracteres na 2.3.0.
@@ -84,7 +84,7 @@ Cenários (orientações; A = banco-folha, B = banco destino):
 
 ## O que mudou na 2.3.0 (x 2.2.1)
 
-Fonte: `DC/dc-api-dados-cadastrais/v2.3.0-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.3.0-v2.2.1.md`.
+Fonte: `conhecimento/docs/dc/v2.3.0-dc-dados-cadastrais/changelog-dc-dados-cadastrais-v2.3.0-v2.2.1.md`.
 
 - CNPJ alfanumérico (`^[0-9A-Z]{12}[0-9]{2}$`) e ISPB alfanumérico (`^[0-9A-Z]{8}$`).
 - `companyName` 144; `employers[]`; header `x-v`.
@@ -94,5 +94,5 @@ Fonte: `DC/dc-api-dados-cadastrais/v2.3.0-dc-dados-cadastrais/changelog-dc-dados
 
 - Exemplos da documentação usam `companyCnpj`; o campo da spec em customers é `companiesCnpj` (array).
 - BCLOG-F02-219 mandava criar endereço dummy (`countryCode` "XXX") em `/business/identifications`, porque a 2.0.1 exigia ao menos um. Na 2.3.0, `postalAddresses` tem minItems 0 em PF e PJ: enviar lista vazia, não endereço fictício.
-- String vazia, "NA" e nulo são vetados: `conhecimento/docs/especificacoes-de-apis/padroes/obrigatoriedade-de-campos.md`.
-- Limite operacional baixo: 8 chamadas por mês por endpoint (`conhecimento/docs/requisitos-nao-funcionais/referencia.md`).
+- String vazia, "NA" e nulo são vetados: `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md`.
+- Limite operacional baixo: 8 chamadas por mês por endpoint (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`).

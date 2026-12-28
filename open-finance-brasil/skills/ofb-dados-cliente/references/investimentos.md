@@ -1,7 +1,7 @@
 # Investimentos (bank-fixed-incomes, credit-fixed-incomes, funds, treasure-titles 1.1.0; variable-incomes 1.3.0)
 
-Caminhos relativos à raiz do plugin. Abreviação: `INV/` = `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-apis-investimentos/`.
-Orientações comuns: `INV/orientacoes-dc-investimentos.md` (2025-12-19).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
+Orientações comuns: `conhecimento/docs/dc/dc-apis-investimentos/orientacoes-dc-investimentos.md` (2025-12-19).
 Specs: `conhecimento/specs/bank-fixed-incomes-1.1.0.md`, `conhecimento/specs/credit-fixed-incomes-1.1.0.md`, `conhecimento/specs/funds-1.1.0.md`, `conhecimento/specs/treasure-titles-1.1.0.md`, `conhecimento/specs/variable-incomes-1.3.0.md`.
 
 ## Endpoints
@@ -80,10 +80,10 @@ As orientações citam `EVENTO_PROGRAMADO` como exemplo de `transactionType`; es
 
 ## Mudanças da última versão
 
-- `INV/dc-api-investimentos-renda-fixa-bancaria/v1.1.0-dc-renda-fixa-bancaria/changelog-dc-renda-fixa-bancaria-v1.1.0-v1.0.4.md`
-- `INV/dc-api-investimentos-renda-fixa-credito/v1.1.0-dc-renda-fixa-credito/changelog-dc-renda-fixa-credito-v1.1.0-v1.0.3.md`
-- `INV/dc-api-investimentos-fundos-de-investimento/v1.1.0-dc-fundos-de-investimento/changelog-dc-fundos-de-investimento-v1.1.0-v1.0.2.md`
-- `INV/dc-api-investimentos-titulos-do-tesouro-diret/v1.1.0-dc-titulos-do-tesouro-direto/changelog-dc-titulos-do-tesouro-direto-v1.1.0-v1.0.2.md`
-- `INV/dc-api-investimentos-renda-variavel/v1.3.0-dc-renda-variavel/changelog-dc-renda-variavel-v1.3.0-v1.2.1.md`
+- `conhecimento/docs/dc/v1.1.0-dc-renda-fixa-bancaria/changelog-dc-renda-fixa-bancaria-v1.1.0-v1.0.md`
+- `conhecimento/docs/dc/v1.1.0-dc-renda-fixa-credito/changelog-dc-renda-fixa-credito-v1.1.0-v1.0.md`
+- `conhecimento/docs/dc/v1.1.0-dc-fundos-de-investimento/changelog-dc-fundos-de-investimento-v1.1.0-v.md`
+- `conhecimento/docs/dc/v1.1.0-dc-titulos-do-tesouro-dir/changelog-dc-titulos-do-tesouro-direto-v1.1-1394934068.md`
+- `conhecimento/docs/dc/v1.3.0-dc-renda-variavel/changelog-dc-renda-variavel-v1.3.0-v1.2.1.md`
 
-Datas (só títulos de informe, em `conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`): estáveis em 19/12/2025, "Marco 100%" em 02/03/2026, go live comunicado em 13/03/2026.
+Datas (só títulos de informe, em `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`): estáveis em 19/12/2025, "Marco 100%" em 02/03/2026, go live comunicado em 13/03/2026.

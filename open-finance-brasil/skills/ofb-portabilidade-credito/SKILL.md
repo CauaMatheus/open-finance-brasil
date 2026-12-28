@@ -5,6 +5,9 @@ description: "Portabilidade de crédito no Open Finance Brasil: crédito pessoal
 
 # Portabilidade de Crédito no Open Finance Brasil
 
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
 Dois produtos, duas APIs, mesma espinha dorsal. **CP** = crédito pessoal sem consignação; **CF** = consignado federal. As siglas entre colchetes (`[ME-CP]`) são as fontes da seção 6.
 
 Papéis: **proponente** (oferece o novo contrato, chama a API, liquida) e **credora** (detém o contrato original, expõe a API, atualiza a máquina de estados). Quem expõe todos os endpoints é a credora; a proponente descobre mudanças por consulta (GET), a base não define webhook para portabilidade.
@@ -13,8 +16,8 @@ Papéis: **proponente** (oferece o novo contrato, chama a API, liquida) e **cred
 
 | API | Versão | Situação segundo a base | Ficha | Página |
 |---|---|---|---|---|
-| credit-portability (CP) | 1.1.0 | Go live regulatório em **03/11/2026** [VIG-CP] | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/credit-portability-1.1.0.md` | [SW-CP] |
-| payroll-credit-portability (CF) | 1.0.0-RC.1 | Publicada como *release candidate*; **cronograma suspenso**, sem data de obrigatoriedade [IDX-CF] | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md` | [SW-CF] |
+| credit-portability (CP) | 1.1.0 | Go live regulatório em **03/11/2026** [VIG-CP] | `conhecimento/specs/credit-portability-1.1.0.md` | [SW-CP] |
+| payroll-credit-portability (CF) | 1.0.0-RC.1 | Publicada como *release candidate*; **cronograma suspenso**, sem data de obrigatoriedade [IDX-CF] | `conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md` | [SW-CF] |
 
 - CP: v1.0.0 rodou o piloto (03/11/2025 a 01/02/2026) e foi sucedida pela 1.1.0. Diferenças: `totalNumberOfInstallments` virou `totalNumberOfInstalments`, `installmentAmount` virou `instalmentAmount` (POST e GET) e a descrição de `isEligible` mudou para incluir contratos com garantia [CL-CP].
 - CF: a suspensão visa a integração com a averbadora e será "retomado oportunamente" [IDX-CF]. Nunca diga que CF está em produção. Reconfira a página antes de afirmar datas.
@@ -128,33 +131,33 @@ Detalhes, ordem de validação e enums: `references/campos-e-erros.md`. Nunca mo
 
 ## 6. Mapa de documentos
 
-Prefixo de todos: `${CLAUDE_PLUGIN_ROOT}/conhecimento/`.
+Prefixo de todos: `conhecimento/`.
 
 | Sigla | Pergunta | Arquivo |
 |---|---|---|
-| IDX-CP | FAQ do CP | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/_index.md` |
-| PRD-CP | Regras de negócio CP 1.1.0 | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-negocial-api-portabilidade-de-cr/documento-de-requisitos-do-produto-prd-api-portabilidade-de-credito-v1.md` |
-| ME-CP | Estados e prazos CP | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/maquina-de-estados-api-portabilidade-de-credito.md` |
-| ID-CP | Idempotência | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/idempotencia-api-portabilidade-de-credito.md` |
-| JWS-CP | Assinatura e claims | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/como-assinar-o-payload-api-portabilidade-de-credito.md` |
-| CL-CP | O que mudou na 1.1.0 | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/changelog-api-portabilidade-de-credito-v1.1.0-v1.0.0.md` |
-| SW-CP | Swagger CP | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/swagger-api-portabilidade-de-credito-v1.1.0.md` |
-| FICHA-CP | Campos e endpoints CP | `specs/credit-portability-1.1.0.md` (YAML em `openapi/credit-portability/1.1.0.yaml`) |
-| CT-CP | Cenários de teste CP | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/qualidade-dto-api-portabilidade-de-credito/cenario-de-testes-api-portabilidade-de-credit/` |
-| VIG-CP | Vigência e testes em produção | `docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-para-novas-versoes/portabilidade-de-credito-sem-consignacao-v1.1.0.md` |
-| PIL-CP | Piloto e abertura gradual | `docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-piloto/piloto-de-portabilidade-de-credito-sem-consignacao-v1.0.0.md` |
-| ONB-C / ONB-P | Onboarding de credora / proponente | `docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-onboarding/onboarding-de-credora-de-credito.md` / `docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-onboarding/onboarding-de-proponente-de-credito.md` |
-| IDX-CF | Situação e FAQ do consignado | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/_index.md` |
-| PRD-CF | Regras de negócio CF | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/documentacao-negocial-cf/documento-de-requisitos-do-produto-prd-cf.md` |
-| ME-CF | Estados CF | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/documentacao-tecnica-cf/maquina-de-estados-v1.0.0-rc.1-pc-portabilidade-de-credito-cf.md` |
-| TEC-CF | Visão técnica CF (com trechos da beta) | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/documentacao-tecnica-cf/_index.md` |
-| SW-CF | Swagger CF | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/documentacao-tecnica-cf/swagger-v1.0.0-rc.1-pc-portabilidade-de-credito-cf.md` |
-| FICHA-CF | Campos CF | `specs/payroll-credit-portability-1.0.0-RC.1.md` |
-| CT-CF | Cenários CF | `docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/documentacao-tecnica-cf/qualidade-dto-cf/cenarios-de-teste-cf/` |
-| RNF | SLA, TPS | `docs/requisitos-nao-funcionais/referencia.md` |
-| CL-LOANS | Remoção de `productSubTypeCategory` na Empréstimos 2.7.0 | `docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-apis-operacoes-de-credito/dc-api-operacoes-de-credito-emprestimos/v2.7.0-dc-emprestimos/changelog-dc-emprestimos-v2.7.0-2.6.0.md` |
-| LOANS | Campos usados na portabilidade | `docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-apis-operacoes-de-credito/orientacoes-dc-operacoes-de-credito.md` |
-| PCM | Métricas a reportar | `docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/especificacoes-por-dominio/especificacoes-por-dominio-portabilidade-de-c/` |
+| IDX-CP | FAQ do CP | `conhecimento/docs/pc/pc-api-credito-pessoal-sem-consi/_index.md` |
+| PRD-CP | Regras de negócio CP 1.1.0 | `conhecimento/docs/pc/documentacao-negocial-api-portab/documento-de-requisitos-do-produto-prd-api-p.md` |
+| ME-CP | Estados e prazos CP | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/maquina-de-estados-api-portabilidade-de-cred.md` |
+| ID-CP | Idempotência | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/idempotencia-api-portabilidade-de-credito.md` |
+| JWS-CP | Assinatura e claims | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/como-assinar-o-payload-api-portabilidade-de.md` |
+| CL-CP | O que mudou na 1.1.0 | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/changelog-api-portabilidade-de-credito-v1.1.md` |
+| SW-CP | Swagger CP | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/swagger-api-portabilidade-de-credito-v1.1.0.md` |
+| FICHA-CP | Campos e endpoints CP | `conhecimento/specs/credit-portability-1.1.0.md` (YAML em `conhecimento/openapi/credit-portability/1.1.0.yaml`) |
+| CT-CP | Cenários de teste CP | `conhecimento/docs/pc/cenario-de-testes-api-portabilid/` |
+| VIG-CP | Vigência e testes em produção | `conhecimento/docs/ops/criterios-para-novas-versoes/portabilidade-de-credito-sem-consignacao-v1.md` |
+| PIL-CP | Piloto e abertura gradual | `conhecimento/docs/ops/criterios-de-piloto/piloto-de-portabilidade-de-credito-sem-consi.md` |
+| ONB-C / ONB-P | Onboarding de credora / proponente | `conhecimento/docs/ops/criterios-de-onboarding/onboarding-de-credora-de-credito.md` / `conhecimento/docs/ops/criterios-de-onboarding/onboarding-de-proponente-de-credito.md` |
+| IDX-CF | Situação e FAQ do consignado | `conhecimento/docs/pc/pc-api-credito-consignado-federa/_index.md` |
+| PRD-CF | Regras de negócio CF | `conhecimento/docs/pc/documentacao-negocial-cf/documento-de-requisitos-do-produto-prd-cf.md` |
+| ME-CF | Estados CF | `conhecimento/docs/pc/documentacao-tecnica-cf/maquina-de-estados-v1.0.0-rc.1-pc-portabilid.md` |
+| TEC-CF | Visão técnica CF (com trechos da beta) | `conhecimento/docs/pc/documentacao-tecnica-cf/_index.md` |
+| SW-CF | Swagger CF | `conhecimento/docs/pc/documentacao-tecnica-cf/swagger-v1.0.0-rc.1-pc-portabilidade-de-cred.md` |
+| FICHA-CF | Campos CF | `conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md` |
+| CT-CF | Cenários CF | `conhecimento/docs/pc/cenarios-de-teste-cf/` |
+| RNF | SLA, TPS | `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` |
+| CL-LOANS | Remoção de `productSubTypeCategory` na Empréstimos 2.7.0 | `conhecimento/docs/dc/v2.7.0-dc-emprestimos/changelog-dc-emprestimos-v2.7.0-2.6.0.md` |
+| LOANS | Campos usados na portabilidade | `conhecimento/docs/dc/dc-apis-operacoes-de-credito/orientacoes-dc-operacoes-de-credito.md` |
+| PCM | Métricas a reportar | `conhecimento/docs/pcm/especificacoes-por-dominio-porta/` |
 
 Referências desta skill:
 - `references/regras-e-prazos.md`: participação, proposta, contraproposta, liquidação, cancelamento, disputas, piloto e onboarding.
@@ -165,9 +168,9 @@ Referências desta skill:
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "contraproposta terceiro dia útil" --em portabilidade-de-credito-pc
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "statusReason reasonType" --spec -n 5
-grep -n "AWAITING_CONTRACT_DISCHARGE" -r "${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/payroll-credit-portability/"
+python3 "<raiz>/scripts/buscar.py" "contraproposta terceiro dia útil" --em portabilidade-de-credito-pc
+python3 "<raiz>/scripts/buscar.py" "statusReason reasonType" --spec -n 5
+grep -n "AWAITING_CONTRACT_DISCHARGE" -r "conhecimento/openapi/payroll-credit-portability/"
 ```
 
 Use `--tudo` apenas para comparar com versões históricas (beta, rc, 1.0.0).

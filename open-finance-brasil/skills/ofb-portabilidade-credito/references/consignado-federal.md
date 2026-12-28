@@ -1,10 +1,10 @@
 # Consignado federal: diferenças em relação ao crédito pessoal
 
-Caminhos relativos à raiz do plugin. Fontes:
-- IDX-CF: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/_index.md` (30/11/2026)
-- PRD-CF: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/documentacao-negocial-cf/documento-de-requisitos-do-produto-prd-cf.md` (06/05/2026)
-- ME-CF: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/documentacao-tecnica-cf/maquina-de-estados-v1.0.0-rc.1-pc-portabilidade-de-credito-cf.md` (06/05/2026)
-- TEC-CF: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/documentacao-tecnica-cf/_index.md` (01/12/2025, anterior à RC.1)
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes:
+- IDX-CF: `conhecimento/docs/pc/pc-api-credito-consignado-federa/_index.md` (30/11/2026)
+- PRD-CF: `conhecimento/docs/pc/documentacao-negocial-cf/documento-de-requisitos-do-produto-prd-cf.md` (06/05/2026)
+- ME-CF: `conhecimento/docs/pc/documentacao-tecnica-cf/maquina-de-estados-v1.0.0-rc.1-pc-portabilid.md` (06/05/2026)
+- TEC-CF: `conhecimento/docs/pc/documentacao-tecnica-cf/_index.md` (01/12/2025, anterior à RC.1)
 - FICHA-CF: `conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md`
 
 **Situação: cronograma suspenso (IDX-CF).** Trate a RC.1 como especificação em preparação. Não há data de entrada em produção na base.
@@ -52,4 +52,4 @@ Caminhos relativos à raiz do plugin. Fontes:
 | Endpoint de desaverbação | TEC-CF: `/payment-reversal` | FICHA-CF: `/request-discharge` | usar a RC.1 |
 | Rejeição após PAYMENT_ISSUE | ME-CF: `DECURSO_DO_PRAZO_PARA_PAGAMENTO` | cenário 12: `DIVERGENCIA_DE_PAGAMENTO_EFETUADO` | a base não decide; o ambiente de teste segue o cenário |
 
-O histórico das betas está em `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-consignado-federal-cf/historico-das-especificacoes-pc-portabilidade/`.
+O histórico das betas está em `conhecimento/docs/hist/pc/historico-das-especificacoes-pc/`.

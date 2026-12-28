@@ -1,6 +1,6 @@
 # Taxa de conversão, efetivação e tempos de experiência
 
-Caminhos relativos à raiz do plugin. `PN/` = `conhecimento/docs/diretrizes-tecnicas-e-operacionais/monitoramento-e-gestao-de-consequencias/paineis-de-monitoramento-e-metricas-de-itens/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## Regras comuns
 - Mês = semanas de sábado a sexta cuja sexta-feira cai no mês. Junho/2026 vai de 30/05/2026 a 26/06/2026.
@@ -18,7 +18,7 @@ Caminhos relativos à raiz do plugin. `PN/` = `conhecimento/docs/diretrizes-tecn
 Exemplo: TOP 3 = 80%. Tolerância = 64 - 3 = 61%. Diagnóstico = 38,4%.
 
 ## Conversão (item 2.6.2)
-Fonte: `PN/bsc-produtos/2.6.2-taxa-de-conversao/2.6.2-taxa-de-conversao-v4-vigente.md` (v4, 06/11/2026)
+Fonte: `conhecimento/docs/monit/2.6.2-taxa-de-conversao/2.6.2-taxa-de-conversao-v4-vigente.md` (v4, 06/11/2026)
 
 Taxa = consentimentos autorizados / solicitações válidas.
 
@@ -42,12 +42,12 @@ Numerador: `/token` com `AUTHORIZATION_CODE` e 2xx, ou uso em API de negócio. V
 - Pagamentos = média ponderada, pelo volume válido, entre redirecionamento, Pix Automático e Transferências Inteligentes. JSR (FIDO) fica fora.
 - TOP 3: as três maiores taxas em janela de três meses, entre os conglomerados que somam 99% da base do produto.
 - Desde o fechamento de setembro/2026 só vale a PCM; a planilha acabou.
-- Histórico: `PN/bsc-produtos/2.6.2-taxa-de-conversao/2.6.2-taxa-de-conversao-v3.md` e `-v2.md` estão superadas.
+- Histórico: `conhecimento/docs/hist/monit/2.6.2-taxa-de-conversao/2.6.2-taxa-de-conversao-v3.md` e `-v2.md` estão superadas.
 
 Para melhorar a taxa: reporte o Hybrid Flow completo e o `dropReason` correto (skill `ofb-pcm-mqd`) e use o Coeficiente de Impacto (válidas menos autorizadas) para achar a contraparte que mais pesa.
 
 ## Efetivação de pagamento
-Fonte: `PN/bsc-produtos/efetivacao-de-pagamento/efetivacao-de-pagamento-v2-vigente.md` (v2, 07/12/2026)
+Fonte: `conhecimento/docs/monit/efetivacao-de-pagamento/efetivacao-de-pagamento-v2-vigente.md` (v2, 07/12/2026)
 
 Taxa = pagamentos liquidados / solicitações válidas. Liquidado = status consolidado `ACSC`.
 
@@ -68,7 +68,7 @@ Status consolidado, desde o fechamento de novembro/2026:
 - Pagamento pendente continua no denominador e conta como não liquidado.
 
 ## Tempos de experiência (Payment Status)
-Fontes: `PN/bsc-payment-status/tempo-de-experiencia-de-autorizacao.md` e `tempo-de-experiencia-de-efetivacao.md` (v1, 25/09/2026)
+Fontes: `conhecimento/docs/monit/bsc-payment-status/tempo-de-experiencia-de-autorizacao.md` e `conhecimento/docs/monit/bsc-payment-status/tempo-de-experiencia-de-efetivacao.md` (v1, 25/09/2026)
 
 | Medida | P50 | P99 | P100 |
 |---|---|---|---|
@@ -83,6 +83,6 @@ Fontes: `PN/bsc-payment-status/tempo-de-experiencia-de-autorizacao.md` e `tempo-
 - As páginas não dizem que essas medidas sejam item da IN 706.
 
 ## Painel PF e PJ
-Pasta `PN/bsc-monitoramento-pf-pj/` (dezembro/2026): visão geral, funil de conversão, funil de efetivação, uso de consentimento, completude.
+Pasta `conhecimento/docs/monit/bsc-monitoramento-pf-pj/` (dezembro/2026): visão geral, funil de conversão, funil de efetivação, uso de consentimento, completude.
 - Classifica como PJ se `personType` for PJ, **ou** o porte estiver preenchido (diferente de vazio e 00), **ou** a natureza jurídica estiver preenchida (diferente de vazio e 0000).
-- Completude (`completude-campos-pj.md`): cada ponto percentual abaixo de 100% tira 3 pontos da nota. 94,1% de preenchimento já dá nota 0.
+- Completude (`conhecimento/docs/monit/bsc-monitoramento-pf-pj/completude-campos-pj.md`): cada ponto percentual abaixo de 100% tira 3 pontos da nota. 94,1% de preenchimento já dá nota 0.

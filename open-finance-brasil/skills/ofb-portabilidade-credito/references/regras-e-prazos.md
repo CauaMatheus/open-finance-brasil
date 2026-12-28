@@ -1,11 +1,11 @@
 # Regras de negócio e prazos
 
-Caminhos relativos à raiz do plugin. Fontes principais:
-- PRD-CP: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-negocial-api-portabilidade-de-cr/documento-de-requisitos-do-produto-prd-api-portabilidade-de-credito-v1.md` (v1.1.0, 02/10/2026)
-- ME-CP: `conhecimento/docs/especificacoes-de-apis/portabilidade-de-credito-pc/pc-api-credito-pessoal-sem-consignacao/documentacao-tecnica-api-portabilidade-de-cre/maquina-de-estados-api-portabilidade-de-credito.md` (22/09/2026)
-- VIG-CP: `conhecimento/docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-para-novas-versoes/portabilidade-de-credito-sem-consignacao-v1.1.0.md` (15/10/2026)
-- PIL-CP: `conhecimento/docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-piloto/piloto-de-portabilidade-de-credito-sem-consignacao-v1.0.0.md`
-- ONB-C: `conhecimento/docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-onboarding/onboarding-de-credora-de-credito.md`; ONB-P: `conhecimento/docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-onboarding/onboarding-de-proponente-de-credito.md`
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes principais:
+- PRD-CP: `conhecimento/docs/pc/documentacao-negocial-api-portab/documento-de-requisitos-do-produto-prd-api-p.md` (v1.1.0, 02/10/2026)
+- ME-CP: `conhecimento/docs/pc/documentacao-tecnica-api-portabi/maquina-de-estados-api-portabilidade-de-cred.md` (22/09/2026)
+- VIG-CP: `conhecimento/docs/ops/criterios-para-novas-versoes/portabilidade-de-credito-sem-consignacao-v1.md` (15/10/2026)
+- PIL-CP: `conhecimento/docs/ops/criterios-de-piloto/piloto-de-portabilidade-de-credito-sem-consi.md`
+- ONB-C: `conhecimento/docs/ops/criterios-de-onboarding/onboarding-de-credora-de-credito.md`; ONB-P: `conhecimento/docs/ops/criterios-de-onboarding/onboarding-de-proponente-de-credito.md`
 
 ## Quem participa
 - Credora obrigatória: S1, S2 e instituições com mais de 5 milhões de clientes (PRD-CP). O índice da API escreve "S1, S2 com mais de 5M", o que pode ser lido como condição cumulativa; o PRD lista os casos em separado.

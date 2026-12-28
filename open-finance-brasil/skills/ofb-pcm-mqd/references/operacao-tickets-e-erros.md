@@ -1,9 +1,9 @@
 # Operação da PCM: SLAs, tickets e descartes
 
-Caminhos relativos à raiz do plugin. `TK/` = `conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/gestao-operacional/notificacoes-via-ticket/`. `DOM/` = `conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/especificacoes-por-dominio/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## SLA de 95% (D+1, 08:00 de Brasília = 11:00 UTC)
-Fonte: `TK/sla-de-envio-de-reportes-95-ate-08-00h-de-d-1.md` (v1.0.5)
+Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-95-ate-08-00h-de-d.md` (v1.0.5)
 
 - Escopo: dados cadastrais e transacionais, Pagamentos, Estoque de Consentimentos.
 - Por **endpoint e método**, em cada dia: `SLA = [1 - (faltantes / esperados)] * 100`
@@ -11,10 +11,10 @@ Fonte: `TK/sla-de-envio-de-reportes-95-ate-08-00h-de-d-1.md` (v1.0.5)
   - esperados: recebidos até D+1 08:00 + faltantes
 - Um único endpoint abaixo de 95% já abre ticket, seja qual for o total do dia.
 - Exemplo da página: 18 recebidos, 2 faltantes: `[1 - (2/20)] * 100 = 90%`, abre ticket.
-- Tolerância citada na FAQ (`conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/gestao-operacional/faq-pcm.md`): a meta diária pode ser infringida até 4 vezes em 30 dias corridos e até 10 vezes em 90 dias. A página do ticket não menciona a tolerância. Para a apuração regulatória vale o item 2.4: desconforme acima de 3 dias no mês (skill `ofb-monitoramento`).
+- Tolerância citada na FAQ (`conhecimento/docs/pcm/gestao-operacional/faq-pcm.md`): a meta diária pode ser infringida até 4 vezes em 30 dias corridos e até 10 vezes em 90 dias. A página do ticket não menciona a tolerância. Para a apuração regulatória vale o item 2.4: desconforme acima de 3 dias no mês (skill `ofb-monitoramento`).
 
 ## SLA de 99% (7 dias)
-Fonte: `TK/sla-de-envio-de-reportes-99-ate-7-dias-da-transacao.md` (v1.0.2)
+Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-99-ate-7-dias-da-tr.md` (v1.0.2)
 
 - Escopo: dados cadastrais e transacionais e Pagamentos. Mesma granularidade: endpoint e método.
 - Contam como **enviados**: `PAIRED`; e `PAIRED_INCONSISTENT` com role CLIENT, `statusCode` 408 e `processTimeSpan` de 15.000 ms ou mais (vale para os dois lados da interação).
@@ -23,12 +23,12 @@ Fonte: `TK/sla-de-envio-de-reportes-99-ate-7-dias-da-transacao.md` (v1.0.2)
 - Até 08/12/2026 a página dizia "inferior a 15.000 ms"; foi corrigida.
 
 ## Estados de Pagamento
-Fonte: `TK/sla-de-envio-estados-de-pagamento-sv.md` (v1.0.2)
+Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-estados-de-pagamento-sv.md` (v1.0.2)
 - Sem percentual mínimo. Cada reporte recebido após D+1 08:00 abre ticket. Apuração em D+2.
 - Data de referência: `eventDateTime`. Um estado final descoberto tarde ainda conta pela data do evento.
 
 ## Não pareados
-Fonte: `TK/reportes-nao-pareados.md` (v1.0.1)
+Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/reportes-nao-pareados.md` (v1.0.1)
 - Escopo inclui Portabilidade de Crédito. Mínimo de 95% de pareamento desde 01/07/2025, citando a Normativa 575.
 - O exemplo da página é inconsistente: 5 reportes contra A, só 2 enviados por A, e calcula "não pareamento" de 2/5 = 40%. Pela definição, seriam 3/5 = 60%.
 
@@ -36,12 +36,12 @@ Fonte: `TK/reportes-nao-pareados.md` (v1.0.1)
 
 | Ticket | Página | Chaves da evidência |
 |---|---|---|
-| SLA 95% | `TK/sla-de-envio-de-reportes-95-ate-08-00h-de-d-1.md` | `org_faltante`, `endpoint`, `httpmethod`, `perc_sla`, `evidencias_de_xfapi` |
-| SLA 99% | `TK/sla-de-envio-de-reportes-99-ate-7-dias-da-transacao.md` | consolidado: `percentual_sla_endpoint_metodo`, `total_unpaired`, `total_paired_inconsistent`; detalhamento lado a lado: `statuscode_reportada` x `statuscode_reportadora`, `processtimespan_*` |
-| Estados de Pagamento | `TK/sla-de-envio-estados-de-pagamento-sv.md` | `qtd_reportes_fora_sla`, `evidencias_reports` |
-| Qualidade | `TK/qualidade-de-dados.md` | `message`, `fapi_ids` (Hybrid Flow: `reportId`) |
-| Descartados | `TK/reportes-descartados.md` | `error1` a `error6`, `evidencias_de_fapi_discarded`, `evidencias_de_reportid_discarded` |
-| Não pareados | `TK/reportes-nao-pareados.md` | `contagem_unpaired_referencia`, `perc_unpaired_referencia`, `evidencias_de_xfapi` |
+| SLA 95% | `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-95-ate-08-00h-de-d.md` | `org_faltante`, `endpoint`, `httpmethod`, `perc_sla`, `evidencias_de_xfapi` |
+| SLA 99% | `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-99-ate-7-dias-da-tr.md` | consolidado: `percentual_sla_endpoint_metodo`, `total_unpaired`, `total_paired_inconsistent`; detalhamento lado a lado: `statuscode_reportada` x `statuscode_reportadora`, `processtimespan_*` |
+| Estados de Pagamento | `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-estados-de-pagamento-sv.md` | `qtd_reportes_fora_sla`, `evidencias_reports` |
+| Qualidade | `conhecimento/docs/pcm/notificacoes-via-ticket/qualidade-de-dados.md` | `message`, `fapi_ids` (Hybrid Flow: `reportId`) |
+| Descartados | `conhecimento/docs/pcm/notificacoes-via-ticket/reportes-descartados.md` | `error1` a `error6`, `evidencias_de_fapi_discarded`, `evidencias_de_reportid_discarded` |
+| Não pareados | `conhecimento/docs/pcm/notificacoes-via-ticket/reportes-nao-pareados.md` | `contagem_unpaired_referencia`, `perc_unpaired_referencia`, `evidencias_de_xfapi` |
 
 Cada caso traz até 5 identificadores de exemplo por dia, não a lista completa: use-os para achar a causa, depois varra os próprios logs.
 
@@ -53,7 +53,7 @@ Cada caso traz até 5 identificadores de exemplo por dia, não a lista completa:
 5. Passados 7 dias da transação não há como reenviar; corrija a causa e registre no ticket.
 
 ## Mensagens de descarte (API privada)
-Fontes: `DOM/especificacoes-por-dominio-dados-cadastrais-e/regras-de-descarte-dc.md`, `DOM/especificacoes-por-dominio-pagamentos/regras-de-descarte-sv.md`, `conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/gestao-operacional/troubleshooting-pcm.md`
+Fontes: `conhecimento/docs/pcm/especificacoes-por-dominio-dados-1279426561/regras-de-descarte-dc.md`, `conhecimento/docs/pcm/especificacoes-por-dominio-pagam/regras-de-descarte-sv.md`, `conhecimento/docs/pcm/gestao-operacional/troubleshooting-pcm.md`
 
 Formato: `<tipo do erro>: <detalhe do erro>`, vários separados por `;`.
 
@@ -75,7 +75,7 @@ Formato: `<tipo do erro>: <detalhe do erro>`, vários separados por `;`.
 A página de troubleshooting sugere, para `Report is too old`, alterar o `timestamp`. O campo é o momento em que a chamada foi disparada: não o altere para contornar o prazo; isso falsifica o dado regulatório. Só corrija se o valor estava errado (ex.: fuso).
 
 ## Mudanças recentes que quebram implementações
-Fonte: `conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/controle-de-versoes/changelog-completo.md`
+Fonte: `conhecimento/docs/pcm/controle-de-versoes/changelog-completo.md`
 
 | Release | Mudança |
 |---|---|

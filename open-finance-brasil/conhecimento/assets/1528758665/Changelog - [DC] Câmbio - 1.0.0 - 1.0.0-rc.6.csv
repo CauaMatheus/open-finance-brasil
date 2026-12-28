@@ -1,3 +1,0 @@
-endpoint;path;description;changeType;oldValue;currentValue
-"/operations/{operationId}/";"get/responses/200/data/operationOutstandingBalance";"Alterado - ""description""";"Alteração";"Valor do saldo da operação a liquidar em moeda estrangeira. Objeto de envio obrigatório nos casos de operações de câmbio com liquidação futura.";"Valor do saldo da operação a liquidar em moeda estrangeira. Objeto de envio obrigatório para eventos criados (eventDate) a partir de 15/04/2024 nos casos de operações de câmbio com liquidação futura."
-"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"1.0.0-rc.6";"1.0.0"

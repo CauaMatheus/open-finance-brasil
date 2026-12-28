@@ -5,6 +5,9 @@ description: "API Consents 3.4.0 e API Resources 3.1.0 do Open Finance Brasil (d
 
 # Consentimento e recursos (dados do cliente)
 
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
 As siglas entre colchetes apontam para os arquivos da seção 6. Detalhe em `references/`:
 - `references/permissoes-agrupamentos.md`: grupos exatos de permissions, escopos e como validar.
 - `references/renovacao-revogacao.md`: /extends, /extensions, DELETE e motivos de rejeição.
@@ -15,8 +18,8 @@ As siglas entre colchetes apontam para os arquivos da seção 6. Detalhe em `ref
 
 | API / documento | Versão | Ficha | Página |
 |---|---|---|---|
-| Consents | **3.4.0** estável (2026-11-26) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/consents-3.4.0.md` | [SWAGGER-C] |
-| Resources | **3.1.0** estável (2025-11-14) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/resources-3.1.0.md` | [TEC-R] |
+| Consents | **3.4.0** estável (2026-11-26) | `conhecimento/specs/consents-3.4.0.md` | [SWAGGER-C] |
+| Resources | **3.1.0** estável (2025-11-14) | `conhecimento/specs/resources-3.1.0.md` | [TEC-R] |
 | PRD Consentimento | v3.4.0 (2026-11-26) | - | [PRD-C] |
 | PRD Recursos | v3.1.0 (2026-09-11) | - | [PRD-R] |
 | PRD CIBA | sem número (2026-11-26) | - | [PRD-CIBA] |
@@ -119,35 +122,35 @@ Não existem estados `CONSUMED`, `REVOKED` ou `EXPIRED` nesta API: revogado e ve
 
 | Sigla | Pergunta | Arquivo |
 |---|---|---|
-| SPEC-C | Campos, enums e erros da Consents | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/consents-3.4.0.md` |
-| - | OpenAPI da Consents | `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/consents/3.4.0.yaml` |
-| SWAGGER-C | Página do swagger 3.4.0 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-tecnica-api-consentimento/swagger-api-consentimento-v3.4.0.md` |
-| ORIENT-C | Agrupamentos, casos de erro, mapa de 422 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-tecnica-api-consentimento/orientacoes-dc-consentimento.md` |
-| ESTADOS | Máquina de estados do consentimento | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-tecnica-api-consentimento/maquina-de-estados-api-consentimento.md` |
-| PRD-C | Regras de negócio: criar, revogar, renovar | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-negocial-api-de-consentimento/documento-de-requisito-do-produto-prd-api-de-consentimento-v3.4.0.md` |
-| - | Mudanças rc.1 para 3.4.0 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-tecnica-api-consentimento/changelog-dc-consentimento-v3.4.0-v3.4.0-rc.1.md` |
-| - | Mudanças 3.3.1 para 3.4.0-rc.1 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-tecnica-api-consentimento/changelog-dc-consentimento-v3.4.0-rc.1-v3.3.1.md` |
-| - | Sequência da jornada CIBA | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/diagrama-de-sequencia-da-jornada-ciba.md` |
-| - | Sequência da jornada FAPI | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/diagrama-de-sequencia-da-jornada-fapi.md` |
-| - | Campos obrigatórios por regulação | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/campos-regulatorios-dc-consentimento.md` |
-| SPEC-R | Campos e enums da Resources | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/resources-3.1.0.md` |
-| TEC-R | Página técnica da Resources 3.1.0 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-recursos/v3.1.0-dc-recursos/informacoes-tecnicas-dc-recursos-v3.1.0.md` |
-| ORIENT-R | Estados, polling, 202, uso recomendado | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-recursos/orientacoes-dc-recursos.md` |
-| PRD-R | Alçadas, SLA de 15 dias, ADRs | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-recursos/documentacao-negocial-api-de-recursos/documento-de-requisito-do-produto-prd-api-de-recursos-v3.1.0.md` |
-| PRD-CIBA | Papéis, obrigatoriedade, prazos do CIBA | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-regras-de-negocios-para-ciba-no-compartilh/documentacao-negocial/requisito-do-produto-prd-ciba.md` |
-| - | Workshop CIBA (18/09/2026) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-regras-de-negocios-para-ciba-no-compartilh/workshop-ciba/workshop-ciba-18-09-2026.md` |
-| ERROS | Casos de erro do fluxo (2023) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/seguranca/casos-de-erro/v1.0-casos-de-erro.md` |
-| FAQ | FAQ de testes e homologação (2023) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/certificacao-de-conformidade/faq-testes-e-homologacao.md` |
-| INFORMES | Datas de publicação e marcos | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
+| SPEC-C | Campos, enums e erros da Consents | `conhecimento/specs/consents-3.4.0.md` |
+| - | OpenAPI da Consents | `conhecimento/openapi/consents/3.4.0.yaml` |
+| SWAGGER-C | Página do swagger 3.4.0 | `conhecimento/docs/dc/documentacao-tecnica-api-consent/swagger-api-consentimento-v3.4.0.md` |
+| ORIENT-C | Agrupamentos, casos de erro, mapa de 422 | `conhecimento/docs/dc/documentacao-tecnica-api-consent/orientacoes-dc-consentimento.md` |
+| ESTADOS | Máquina de estados do consentimento | `conhecimento/docs/dc/documentacao-tecnica-api-consent/maquina-de-estados-api-consentimento.md` |
+| PRD-C | Regras de negócio: criar, revogar, renovar | `conhecimento/docs/dc/documentacao-negocial-api-de-con-2122743821/documento-de-requisito-do-produto-prd-api-de.md` |
+| - | Mudanças rc.1 para 3.4.0 | `conhecimento/docs/dc/documentacao-tecnica-api-consent/changelog-dc-consentimento-v3.4.0-v3.4.0-rc.md` |
+| - | Mudanças 3.3.1 para 3.4.0-rc.1 | `conhecimento/docs/dc/documentacao-tecnica-api-consent/changelog-dc-consentimento-v3.4.0-rc.1-v3.3.md` |
+| - | Sequência da jornada CIBA | `conhecimento/docs/dc/dc-api-consentimento/diagrama-de-sequencia-da-jornada-ciba.md` |
+| - | Sequência da jornada FAPI | `conhecimento/docs/dc/dc-api-consentimento/diagrama-de-sequencia-da-jornada-fapi.md` |
+| - | Campos obrigatórios por regulação | `conhecimento/docs/dc/dc-api-consentimento/campos-regulatorios-dc-consentimento.md` |
+| SPEC-R | Campos e enums da Resources | `conhecimento/specs/resources-3.1.0.md` |
+| TEC-R | Página técnica da Resources 3.1.0 | `conhecimento/docs/dc/v3.1.0-dc-recursos/informacoes-tecnicas-dc-recursos-v3.1.0.md` |
+| ORIENT-R | Estados, polling, 202, uso recomendado | `conhecimento/docs/dc/dc-api-recursos/orientacoes-dc-recursos.md` |
+| PRD-R | Alçadas, SLA de 15 dias, ADRs | `conhecimento/docs/dc/documentacao-negocial-api-de-rec/documento-de-requisito-do-produto-prd-api-de.md` |
+| PRD-CIBA | Papéis, obrigatoriedade, prazos do CIBA | `conhecimento/docs/dc/documentacao-negocial/requisito-do-produto-prd-ciba.md` |
+| - | Workshop CIBA (18/09/2026) | `conhecimento/docs/dc/workshop-ciba/workshop-ciba-18-09-2026.md` |
+| ERROS | Casos de erro do fluxo (2023) | `conhecimento/docs/seg/casos-de-erro/v1.0-casos-de-erro.md` |
+| FAQ | FAQ de testes e homologação (2023) | `conhecimento/docs/cert/certificacao-de-conformidade/faq-testes-e-homologacao.md` |
+| INFORMES | Datas de publicação e marcos | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
 
-Telas das jornadas PF e PJ via CIBA: `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-compartilhamento-de-dados/` e skill `ofb-experiencia-usuario`.
+Telas das jornadas PF e PJ via CIBA: `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d/` e skill `ofb-experiencia-usuario`.
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "DEPENDE_MULTIPLA_ALCADA" --spec
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "renovação consentimento múltiplas alçadas" --em dc-api-consentimento
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "PENDING_AUTHORISATION" --em dc-api-recursos
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "Consentimento v3" --em comunicados -n 15
+python3 "<raiz>/scripts/buscar.py" "DEPENDE_MULTIPLA_ALCADA" --spec
+python3 "<raiz>/scripts/buscar.py" "renovação consentimento múltiplas alçadas" --em dc-api-consentimento
+python3 "<raiz>/scripts/buscar.py" "PENDING_AUTHORISATION" --em dc-api-recursos
+python3 "<raiz>/scripts/buscar.py" "Consentimento v3" --em comunicados -n 15
 ```
-Se a pessoa usa outra versão (ex.: 3.3.1), acrescente `--tudo` e compare com `openapi/consents/<versao>.yaml`.
+Se a pessoa usa outra versão (ex.: 3.3.1), acrescente `--tudo` e compare com `conhecimento/openapi/consents/<versao>.yaml`.

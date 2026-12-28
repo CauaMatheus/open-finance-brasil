@@ -1,6 +1,6 @@
 # Gestão de consequências: do ticket ao Plano
 
-Caminhos relativos à raiz do plugin. `POP/` = `conhecimento/docs/diretrizes-tecnicas-e-operacionais/monitoramento-e-gestao-de-consequencias/procedimento-operacional-padrao-instituicoes/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## Prazos
 
@@ -16,7 +16,7 @@ Caminhos relativos à raiz do plugin. `POP/` = `conhecimento/docs/diretrizes-tec
 Em todas as entregas: anexar ao ticket, mudar o status para `ENCAMINHADO PARA OPERAÇÃO DE MONITORAMENTO` e **salvar**. Sem salvar, nada é registrado.
 
 ## Tipos de ticket
-Fonte: `POP/analise-da-desconformidade-apontada-e-contestacao.md` (02/10/2026)
+Fonte: `conhecimento/docs/monit/procedimento-operacional-padrao/analise-da-desconformidade-apontada-e-contes.md` (02/10/2026)
 
 | Ticket | Categoria inicial |
 |---|---|
@@ -31,13 +31,13 @@ Fonte: `POP/analise-da-desconformidade-apontada-e-contestacao.md` (02/10/2026)
 - Aceita: o ticket é cancelado, ou só a métrica contestada sai. Recusada ou sem manifestação: segue para Relatório ou Plano.
 
 ## Relatório
-Fonte: `POP/relatorio-de-situacoes-de-desconformidade.md`
+Fonte: `conhecimento/docs/monit/procedimento-operacional-padrao/relatorio-de-situacoes-de-desconformidade.md`
 - Conteúdo: descrição do ocorrido, solução adotada, ciência do diretor responsável (ou outro diretor estatutário).
 - Ajustes voltam em `ENCAMINHADO N2 ATENDIMENTO`, no mesmo documento. O SLA para na fila da Associação e volta com o saldo.
 - Não entregue: vira pedido de Plano.
 
 ## Plano de Adequação
-Fonte: `POP/plano-de-adequacao/_index.md` (versão 003, 29/10/2026). Modelo e guia na mesma pasta.
+Fonte: `conhecimento/docs/monit/plano-de-adequacao/_index.md` (versão 003, 29/10/2026). Modelo e guia na mesma pasta.
 
 Quando: Relatório não entregue, ou ocorrência reiterada (nesse caso o Relatório nem é pedido).
 
@@ -57,7 +57,7 @@ Conteúdo: contexto, causa raiz, soluções, cronograma por métrica, controles 
 Cada métrica reiterada gera ticket e Plano próprios.
 
 ## Comunicação ao Banco Central
-Fonte: `POP/_index.md`. Ocorre quando:
+Fonte: `conhecimento/docs/monit/procedimento-operacional-padrao/_index.md`. Ocorre quando:
 1. o Plano não é apresentado no prazo;
 2. o Plano está em execução sem resultado condizente;
 3. há 2ª ocorrência reiterada.
@@ -65,7 +65,7 @@ Fonte: `POP/_index.md`. Ocorre quando:
 A base não define multa nem valor de penalidade. Se perguntarem, diga isso e aponte a IN BCB 706.
 
 ## Avaliação específica e diagnóstico
-Fonte: `POP/avaliacao-especifica-diagnostico.md`
+Fonte: `conhecimento/docs/monit/procedimento-operacional-padrao/avaliacao-especifica-diagnostico.md`
 - Gatilho no texto: taxa de conversão "inferior a 60%". Pode ser análise interna.
 - Sem erro encontrado, encerra. Com erro técnico ou de jornada, exige diagnóstico de empresa independente, válido por 12 meses.
 - Não é independente a empresa que presta serviço à instituição capaz de afetar o item avaliado.

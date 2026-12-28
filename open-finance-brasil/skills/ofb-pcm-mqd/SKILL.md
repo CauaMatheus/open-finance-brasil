@@ -5,10 +5,8 @@ description: "PCM (Plataforma de Coleta de Métricas) e MQD (Motor de Qualidade 
 
 # PCM, MQD e Dashboard do Cidadão
 
-Abreviações usadas nas fontes desta página (todas dentro de `${CLAUDE_PLUGIN_ROOT}/conhecimento/`):
-- `PCM/` = `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-integracao/plataforma-de-coleta-de-metricas/`
-- `DOM/` = `PCM/especificacoes-por-dominio/`
-- `MQD/` = `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-integracao/motor-de-qualidade-de-dados/`
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 
 Detalhe por assunto (leia só o necessário):
 - `references/additionalinfo-por-api.md`: campos por API, método, código HTTP e domínio
@@ -21,23 +19,23 @@ Detalhe por assunto (leia só o necessário):
 
 | API / documento | Versão na base | Ficha / OpenAPI | Página |
 |---|---|---|---|
-| PCM (OpenAPI) | **3.9.3** (também 3.9.0 e 3.1.0) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/pcm-3.9.3.md`, `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/pcm/3.9.3.yaml` | `PCM/integracao-tecnica/documentacao-da-api-pcm/informacoes-tecnicas-pcm-telemetria-v3.9.3.md` |
-| Documentação funcional | release 2026D (17/11/2026), com ajustes até 08/12/2026 | - | `PCM/controle-de-versoes/release-notes.md`, `PCM/controle-de-versoes/changelog-completo.md` |
-| Lista de endpoints aceitos | 1.0.6 (só Pagamentos v5; v4 removida) | - | `PCM/primeiros-passos/endpoints-aceitos-pela-pcm.md` |
-| MQD Client (API) | 2.4.0 (OpenAPI embutido na página) | - | `MQD/mqd-documentacao-da-api.md` |
+| PCM (OpenAPI) | **3.9.3** (também 3.9.0 e 3.1.0) | `conhecimento/specs/pcm-3.9.3.md`, `conhecimento/openapi/pcm/3.9.3.yaml` | `conhecimento/docs/pcm/documentacao-da-api-pcm/informacoes-tecnicas-pcm-telemetria-v3.9.3.md` |
+| Documentação funcional | release 2026D (17/11/2026), com ajustes até 08/12/2026 | - | `conhecimento/docs/pcm/controle-de-versoes/release-notes.md`, `conhecimento/docs/pcm/controle-de-versoes/changelog-completo.md` |
+| Lista de endpoints aceitos | 1.0.6 (só Pagamentos v5; v4 removida) | - | `conhecimento/docs/pcm/primeiros-passos/endpoints-aceitos-pela-pcm.md` |
+| MQD Client (API) | 2.4.0 (OpenAPI embutido na página) | - | `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-documentacao-da-api.md` |
 
-A 3.9.3 vem do link "Download da Especificação" da página oficial (2026-11-18), que aponta para o branch `feature/correct-paths` do repositório `pcm-specs`, não para o principal. O `info.version` do YAML diz `1.0.0`: identifique a versão pelo nome do arquivo. Ela acrescenta 6 rotas CIBA (24 operações no total), mas **não acompanhou toda a release 2026D**: ver `references/openapi-3.9.3.md`. Onde divergir das tabelas por domínio em `DOM/` (atualizadas até 22/12/2026), prevalece a wiki.
+A 3.9.3 vem do link "Download da Especificação" da página oficial (2026-11-18), que aponta para o branch `feature/correct-paths` do repositório `pcm-specs`, não para o principal. O `info.version` do YAML diz `1.0.0`: identifique a versão pelo nome do arquivo. Ela acrescenta 6 rotas CIBA (24 operações no total), mas **não acompanhou toda a release 2026D**: ver `references/openapi-3.9.3.md`. Onde divergir das tabelas por domínio em `conhecimento/docs/pcm/especificacoes-por-dominio/` (atualizadas até 22/12/2026), prevalece a wiki.
 
-**CIBA em produção**: as release notes (`PCM/controle-de-versoes/release-notes.md`, 2026-11-19) listam a "Ingestão dos reportes CIBA" na release 2026D, de 17/11/2026. Já `release-candidate.md` (2026-11-16, mais antiga) traz "Em desenvolvimento", e `DOM/especificacoes-por-dominio-ciba/regras-de-descarte-ciba.md` (2026-12-22) ainda se declara "Rascunho", a confirmar contra a implementação. A base não confirma de forma expressa a ingestão ativa em produção: teste no sandbox e confirme com a PCM.
+**CIBA em produção**: as release notes (`conhecimento/docs/pcm/controle-de-versoes/release-notes.md`, 2026-11-19) listam a "Ingestão dos reportes CIBA" na release 2026D, de 17/11/2026. Já `conhecimento/docs/pcm/controle-de-versoes/release-candidate.md` (2026-11-16, mais antiga) traz "Em desenvolvimento", e `conhecimento/docs/pcm/especificacoes-por-dominio-ciba/regras-de-descarte-ciba.md` (2026-12-22) ainda se declara "Rascunho", a confirmar contra a implementação. A base não confirma de forma expressa a ingestão ativa em produção: teste no sandbox e confirme com a PCM.
 
 ## 2. Regras essenciais
 
 ### Quem reporta o quê
-1. **Os dois lados** de cada chamada a API privada (fases 2, 3 e 4b) reportam: `role: CLIENT` quem chamou (receptora/iniciadora), `role: SERVER` quem respondeu (transmissora/detentora). Inclui 4xx, 408 e 5xx. Fonte: `PCM/integracao-tecnica/especificacoes-de-reporte/reporte.md`, `DOM/especificacoes-por-dominio-dados-cadastrais-e/campos-obrigatorios-e-opcionais-dc.md`.
+1. **Os dois lados** de cada chamada a API privada (fases 2, 3 e 4b) reportam: `role: CLIENT` quem chamou (receptora/iniciadora), `role: SERVER` quem respondeu (transmissora/detentora). Inclui 4xx, 408 e 5xx. Fonte: `conhecimento/docs/pcm/especificacoes-de-reporte/reporte.md`, `conhecimento/docs/pcm/especificacoes-por-dominio-dados-1279426561/campos-obrigatorios-e-opcionais-dc.md`.
 2. Só um lado reporta: **Dados Abertos** (só o SERVER, sem pareamento), **Estados de Pagamento** (só a detentora), **Segurança** `/token` e `/register` (só o CLIENT, status `SINGLE`), **Hybrid Flow e CIBA** (cada parte reporta as próprias etapas, com o próprio orgId). Ver `references/apis-especiais.md`.
 3. **Estoque de consentimentos**: receptora e transmissora enviam a sua visão, todo dia.
 
-### Autenticação (`PCM/primeiros-passos/manual-de-integracao.md`)
+### Autenticação (`conhecimento/docs/pcm/primeiros-passos/manual-de-integracao.md`)
 4. `POST /token/` com a **barra final**, mTLS com certificado de transporte, `grant_type=client_credentials` e `client_id`; sem `client_secret`. Token de 21600 s (6 h): reutilize. `/token-fresh/` ignora o cache na leitura.
 5. O envio do reporte não exige mTLS, só `Bearer`. A organização é conferida contra o certificado usado no token.
 6. Hosts: produção `api.pcm.openfinancebrasil.org.br` e `auth.pcm.openfinancebrasil.org.br`; sandbox `api.pcm.sandbox.openfinancebrasil.org.br` e `auth.pcm.sandbox.openfinancebrasil.org.br`.
@@ -45,26 +43,26 @@ A 3.9.3 vem do link "Download da Especificação" da página oficial (2026-11-18
 ### Montagem do reporte (`POST /report-api/v1/private/report/`)
 7. O corpo é **sempre um array**, máximo de 5.000 itens; pode misturar CLIENT e SERVER.
 8. Campos: `fapiInteractionId`, `endpoint`, `statusCode` (200 a 599), `httpMethod`, `timestamp`, `processTimespan`, `clientOrgId`, `serverOrgId`, `role`, `additionalInfo`; **só no CLIENT**: `clientSSId` e `endpointUriPrefix`. `additionalInfo` vazio vai como `{}`.
-9. `endpoint` é o **template da lista aceita**, nunca o path real: `/open-banking/accounts/v2/accounts/{accountId}`. Fonte: `PCM/primeiros-passos/endpoints-aceitos-pela-pcm.md`.
+9. `endpoint` é o **template da lista aceita**, nunca o path real: `/open-banking/accounts/v2/accounts/{accountId}`. Fonte: `conhecimento/docs/pcm/primeiros-passos/endpoints-aceitos-pela-pcm.md`.
 10. `fapiInteractionId` é único por par requisição/resposta. Não reutilize na paginação nem na jornada; UUID zerado é descartado. A tabela de campos (v1.0.3, 2026-11-18) o exige dos dois lados; a OpenAPI 3.9.3 não o lista em `required` em nenhum dos papéis (na 3.9.0, era obrigatório no SERVER), mas a descrição o exige sempre que o `x-fapi-interaction-id` foi gerado ou recebido, inclusive em 4xx, 408 e 5xx. Passar no schema não basta: envie sempre.
-11. `processTimespan` em ms, **maior que zero**. CLIENT: de imediatamente antes da requisição até o **último byte recebido**. SERVER: da chegada no gateway até o **último byte enviado** (release 2026D). Tipo `number`, com decimais (na 3.9.0 era `integer`). A descrição do CLIENT na OpenAPI 3.9.3 e em `reporte.md` (2026-08-26) ainda diz "primeiro byte": prevalece a regra da 2026D.
+11. `processTimespan` em ms, **maior que zero**. CLIENT: de imediatamente antes da requisição até o **último byte recebido**. SERVER: da chegada no gateway até o **último byte enviado** (release 2026D). Tipo `number`, com decimais (na 3.9.0 era `integer`). A descrição do CLIENT na OpenAPI 3.9.3 e em `conhecimento/docs/pcm/especificacoes-de-reporte/reporte.md` (2026-08-26) ainda diz "primeiro byte": prevalece a regra da 2026D.
 12. Timeout: o CLIENT pode encerrar com 15 s ou mais e reporta **408**. O SERVER que encerra por requisição incompleta também reporta 408.
 13. `additionalInfo` é quase todo do CLIENT; do SERVER só `dropReason`, no POST que cria consentimento ou vínculo, em **todos** os códigos HTTP, mesmo sem drop (`NONE`).
 
 ### Prazos
-14. **95% até 08:00 (Brasília) de D+1**, por endpoint e método. **99% em até 7 dias**; depois disso o reporte é descartado (`Report is too old`). Fonte: `PCM/gestao-operacional/notificacoes-via-ticket/`.
+14. **95% até 08:00 (Brasília) de D+1**, por endpoint e método. **99% em até 7 dias**; depois disso o reporte é descartado (`Report is too old`). Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/`.
 15. Estados de Pagamento: sem percentual; **qualquer** reporte depois das 08:00 de D+1 gera ticket. Estoque: até 08h00 do dia seguinte.
-16. Limite de taxa: "atualmente, 300 req/s"; acima disso, 429. Fonte: respostas 429 em `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/pcm-3.9.3.md`.
+16. Limite de taxa: "atualmente, 300 req/s"; acima disso, 429. Fonte: respostas 429 em `conhecimento/specs/pcm-3.9.3.md`.
 
 ### MQD
-17. Instalação obrigatória no modo **TRANSMITTER**; o modo RECEIVER é opcional e exige uma segunda instalação (`MQD/mqd-manual-de-instalacao.md`). A FAQ diz que todas as participantes devem instalar e manter operacional.
+17. Instalação obrigatória no modo **TRANSMITTER**; o modo RECEIVER é opcional e exige uma segunda instalação (`conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-manual-de-instalacao.md`). A FAQ diz que todas as participantes devem instalar e manter operacional.
 18. A cada resposta GET, chame `POST /ValidateResponse` com headers `x-fapi-interaction-id`, `serverOrgId`, `endpointName` e o corpo original da resposta. `serverOrgId` é a **contraparte**: no modo TRANSMITTER, é a receptora.
 19. O MQD valida só estrutura (JSON Schema), não regra de negócio nem consistência entre campos.
 
 ## 3. Fluxos e estados
 
 ### Ciclo de vida do reporte
-Fonte: `PCM/integracao-tecnica/especificacoes-de-reporte/processamento.md`
+Fonte: `conhecimento/docs/pcm/especificacoes-de-reporte/processamento.md`
 
 | De | Para | Quando |
 |---|---|---|
@@ -92,7 +90,7 @@ Resposta GET -> `POST /ValidateResponse` -> 200 `{}` (só enfileirou) -> valida�
 
 ## 4. Erros
 
-### HTTP da PCM (`${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/pcm-3.9.3.md`)
+### HTTP da PCM (`conhecimento/specs/pcm-3.9.3.md`)
 
 | HTTP | Quando |
 |---|---|
@@ -105,7 +103,7 @@ Resposta GET -> `POST /ValidateResponse` -> 200 `{}` (só enfileirou) -> valida�
 | 429 | limite de requisições |
 | 500 | erro interno |
 
-O manual (`PCM/primeiros-passos/manual-de-integracao.md`, 2026-12-09) mostra 400 com `DISCARDED` para reporte com campo ausente ou inválido. A OpenAPI 3.9.3 mantém o que dizia a 3.9.0: item inválido é **207**, mesmo se todos falharem, e 400 é só corpo que não é array. A base não diz qual reflete a implementação. Trate os dois: em 400, leia o corpo antes de reenviar o lote.
+O manual (`conhecimento/docs/pcm/primeiros-passos/manual-de-integracao.md`, 2026-12-09) mostra 400 com `DISCARDED` para reporte com campo ausente ou inválido. A OpenAPI 3.9.3 mantém o que dizia a 3.9.0: item inválido é **207**, mesmo se todos falharem, e 400 é só corpo que não é array. A base não diz qual reflete a implementação. Trate os dois: em 400, leia o corpo antes de reenviar o lote.
 
 ### Mensagens de descarte mais comuns
 
@@ -126,7 +124,7 @@ Lista por campo: `references/operacao-tickets-e-erros.md`.
 
 ## 5. Armadilhas
 - **Tratar 207 como sucesso.** É a principal causa de SLA perdido sem alarme.
-- **`dropReason` de falha técnica**: até a 2026C era `NO_CREDENTIAL`; desde a 2026D é `CREDENTIAL_UNAVAILABLE`. `NO_CREDENTIAL` só com ausência **comprovada** de credencial. Isso afeta quem conta como cliente na IN 706. Fonte: `DOM/documentacoes-auxiliares/campo-dropreason-documentacao-funcional-para-organizacoes.md`.
+- **`dropReason` de falha técnica**: até a 2026C era `NO_CREDENTIAL`; desde a 2026D é `CREDENTIAL_UNAVAILABLE`. `NO_CREDENTIAL` só com ausência **comprovada** de credencial. Isso afeta quem conta como cliente na IN 706. Fonte: `conhecimento/docs/pcm/documentacoes-auxiliares/campo-dropreason-documentacao-funcional-para.md`.
 - **Enums de fluxo diferentes**: em consents v3, `authorisationFlowIntent` aceita `HYBRID_FLOW` e `CIBA`; em payments e automatic-payments, `CIBA_FLOW`, `FIDO_FLOW`, `HYBRID_FLOW`.
 - **Caixa dos booleanos**: `journeyIsLinked`, `isRetryAccepted` e `nfcPayment` usam `true`/`false`; `hasMinimumAmount`, `isFirstPayment` e `webhookEnable` usam `TRUE`/`FALSE`. As páginas de Jornada Otimizada ainda dizem TRUE/FALSE.
 - **UUID fixo no caminho**: a OpenAPI 3.9.3 publica `GET /report-api/v1/private/report/8b74b673-272c-48ce-8967-fd34ca85a45a`, sem parâmetro. Tudo indica um exemplo gravado no lugar de `{fapiInteractonId}`, como estava na 3.9.0. Cliente gerado do YAML consultaria sempre o mesmo reporte: troque pelo parâmetro. O mesmo ocorre em `GET /report-api/v1/credit-portabilities/d78fc4e5-37ca-4da3-adf2-9b082bf92285`, já na 3.9.0.
@@ -144,31 +142,31 @@ Lista por campo: `references/operacao-tickets-e-erros.md`.
 
 | Pergunta | Arquivo |
 |---|---|
-| Como integrar e autenticar? | `PCM/primeiros-passos/manual-de-integracao.md` |
-| Este endpoint é aceito? | `PCM/primeiros-passos/endpoints-aceitos-pela-pcm.md` |
-| Que campos envio (cadastrais e transacionais / pagamentos)? | `DOM/especificacoes-por-dominio-dados-cadastrais-e/campos-obrigatorios-e-opcionais-dc.md`, `DOM/especificacoes-por-dominio-pagamentos/campos-obrigatorios-e-opcionais-sv.md` |
-| additionalInfo de dados | `DOM/especificacoes-por-dominio-dados-cadastrais-e/regras-de-obrigatoriedade-additionalinfo-dc/` |
-| additionalInfo de pagamentos, JSR, Pix Automático | `DOM/especificacoes-por-dominio-pagamentos/regras-de-obrigatoriedade-additionalinfo-sv/` |
-| Por que levei ticket de qualidade? | `regras-de-validacao-*` do domínio, em `DOM/` |
-| Por que foi descartado? | `regras-de-descarte-*` do domínio, em `DOM/`; `PCM/gestao-operacional/troubleshooting-pcm.md` |
-| Como é o pareamento? | `PCM/integracao-tecnica/especificacoes-de-reporte/processamento.md` |
-| SLA de 95% / 99% / Estados de Pagamento | `PCM/gestao-operacional/notificacoes-via-ticket/sla-de-envio-de-reportes-95-ate-08-00h-de-d-1.md`, `.../sla-de-envio-de-reportes-99-ate-7-dias-da-transacao.md`, `.../sla-de-envio-estados-de-pagamento-sv.md` |
-| O que mudou e quando? | `PCM/controle-de-versoes/changelog-completo.md`, `release-notes.md`, `release-candidate.md` (mesma pasta) |
-| dropReason | `DOM/documentacoes-auxiliares/campo-dropreason-documentacao-funcional-para-organizacoes.md` |
-| CIBA | `DOM/documentacoes-auxiliares/reportes-ciba-na-pcm-guia-de-implementacao.md`, `DOM/especificacoes-por-dominio-ciba/` |
-| Instalar / depurar o MQD | `MQD/mqd-manual-de-instalacao.md`, `MQD/mqd-troubleshooting-mqd.md` |
-| Endpoints do MQD | `MQD/tabela-de-endpoints-validados-pelo-motor-de-qualidade-de-dados-mqd.md` |
+| Como integrar e autenticar? | `conhecimento/docs/pcm/primeiros-passos/manual-de-integracao.md` |
+| Este endpoint é aceito? | `conhecimento/docs/pcm/primeiros-passos/endpoints-aceitos-pela-pcm.md` |
+| Que campos envio (cadastrais e transacionais / pagamentos)? | `conhecimento/docs/pcm/especificacoes-por-dominio-dados-1279426561/campos-obrigatorios-e-opcionais-dc.md`, `conhecimento/docs/pcm/especificacoes-por-dominio-pagam/campos-obrigatorios-e-opcionais-sv.md` |
+| additionalInfo de dados | `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/` |
+| additionalInfo de pagamentos, JSR, Pix Automático | `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/` |
+| Por que levei ticket de qualidade? | `regras-de-validacao-*` do domínio, em `conhecimento/docs/pcm/especificacoes-por-dominio/` |
+| Por que foi descartado? | `regras-de-descarte-*` do domínio, em `conhecimento/docs/pcm/especificacoes-por-dominio/`; `conhecimento/docs/pcm/gestao-operacional/troubleshooting-pcm.md` |
+| Como é o pareamento? | `conhecimento/docs/pcm/especificacoes-de-reporte/processamento.md` |
+| SLA de 95% / 99% / Estados de Pagamento | `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-95-ate-08-00h-de-d.md`, `.../sla-de-envio-de-reportes-99-ate-7-dias-da-transacao.md`, `.../sla-de-envio-estados-de-pagamento-sv.md` |
+| O que mudou e quando? | `conhecimento/docs/pcm/controle-de-versoes/changelog-completo.md`, `conhecimento/docs/pcm/controle-de-versoes/release-notes.md`, `conhecimento/docs/pcm/controle-de-versoes/release-candidate.md` (mesma pasta) |
+| dropReason | `conhecimento/docs/pcm/documentacoes-auxiliares/campo-dropreason-documentacao-funcional-para.md` |
+| CIBA | `conhecimento/docs/pcm/documentacoes-auxiliares/reportes-ciba-na-pcm-guia-de-implementacao.md`, `conhecimento/docs/pcm/especificacoes-por-dominio-ciba/` |
+| Instalar / depurar o MQD | `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-manual-de-instalacao.md`, `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-troubleshooting-mqd.md` |
+| Endpoints do MQD | `conhecimento/docs/integ/motor-de-qualidade-de-dados/tabela-de-endpoints-validados-pelo-motor-de.md` |
 | Fórmula do IQD | skill `ofb-monitoramento` |
-| Planilhas semanais | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/processo-de-coleta-de-dados-de-indicadores-para-o-dashboard-do-cidadao.md` |
+| Planilhas semanais | `conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/processo-de-coleta-de-dados-de-indicadores-p.md` |
 
-Não use como regra vigente nada em `PCM/arquivo-historico/` nem em `MQD/mqd-arquivo-historico/`, mesmo com `historico: false` no frontmatter.
+Não use como regra vigente nada em `conhecimento/docs/hist/pcm/arquivo-historico/` nem em `conhecimento/docs/hist/integ/mqd-arquivo-historico/`, mesmo com `historico: false` no frontmatter.
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "dropReason CREDENTIAL_UNAVAILABLE" -n 8
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "paymentList" --em plataforma-de-coleta-de-metricas
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "ValidateResponse" --em motor-de-qualidade-de-dados
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "consentsStockList" --spec
+python3 "<raiz>/scripts/buscar.py" "dropReason CREDENTIAL_UNAVAILABLE" -n 8
+python3 "<raiz>/scripts/buscar.py" "paymentList" --em plataforma-de-coleta-de-metricas
+python3 "<raiz>/scripts/buscar.py" "ValidateResponse" --em motor-de-qualidade-de-dados
+python3 "<raiz>/scripts/buscar.py" "consentsStockList" --spec
 ```
 Para um campo específico, `grep -rn "| nomeDoCampo |"` na pasta do domínio traz a linha de obrigatoriedade e a de validação.

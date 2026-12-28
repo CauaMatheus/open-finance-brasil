@@ -13,14 +13,46 @@ for f in glob.glob(R+'/raw/pages/*.json'):
 root='17367041'
 def folder(a): return slug(a['title'],45)
 kids={p['ancestors'][-1]['id'] for p in P.values() if p['ancestors']}
-paths={};used=set()
+longo={};used=set()   # caminho longo: só para reconhecer páginas (lista SUP); não vai para o disco
 for i,p in P.items():
     anc=[folder(a) for a in p['ancestors'] if a['id']!=root]
-    s=slug(p['title']); 
+    s=slug(p['title'])
     b='/'.join(anc+([slug(p['title'],45),'_index'] if i in kids and i!=root else [s]))
     if p['type']=='blogpost': b='blog/'+p['version']['when'][:10]+'-'+s
     if b in used: b+='-'+i
-    used.add(b);paths[i]=b+'.md'
+    used.add(b);longo[i]=b+'.md'
+HISTRE=re.compile(r'(?i)hist[óo]rico d(e|as) (espec|guias|seguran)|hist[óo]rico da p[áa]gina|.*arquivo hist[óo]rico')
+def titulos(p): return [a['title'] for a in p['ancestors'] if a['id']!=root]+[p['title']]
+def superado(i): return next((b for a,b in SUP if a.search('/'+longo[i])),None)
+def historico(i): return bool(superado(i)) or any(HISTRE.match(b) or 'Versões Anteriores' in b or re.match(r'v\.2[0-5]\.',b.strip()) for b in titulos(P[i]))
+# Caminho em disco: docs/[hist/]<área>/<seção>/<página>.md, curto o bastante para o limite de 260 caracteres do Windows
+AREAS=[(r'especificacoes-de-apis/dados-cadastrais','dc'),(r'especificacoes-de-apis/dados-abertos','da'),(r'especificacoes-de-apis/servicos-sv','sv'),(r'especificacoes-de-apis/portabilidade','pc'),(r'especificacoes-de-apis/webhook','webhook'),(r'especificacoes-de-apis/','apis'),
+ (r'especificacoes-de-integracao/plataforma-de-coleta','pcm'),(r'especificacoes-de-integracao/','integ'),(r'diretrizes-tecnicas-e-operacionais/v\.2\d\.','ux'),(r'diretrizes-tecnicas-e-operacionais/monitoramento','monit'),(r'diretrizes-tecnicas-e-operacionais/','ops'),
+ (r'seguranca/','seg'),(r'certificacao','cert'),(r'blog/','blog')]
+def area(l): return next((n for r,n in AREAS if re.match(r,l)),'geral')
+def montar():
+    pastas={};usadas={};paths={};nomes=set()
+    sec={i:(P[i]['title'],historico(i),area(longo[i])) for i in kids&set(P) if i!=root}
+    for i,p in P.items():   # pastas do Confluence não têm página própria, mas também são seções
+        for n,a in enumerate(p['ancestors']):
+            if a['id'] in P or a['id']==root: continue
+            t=[x['title'] for x in p['ancestors'][:n+1] if x['id']!=root]
+            sec.setdefault(a['id'],(a['title'],any(HISTRE.match(b) or 'Versões Anteriores' in b or re.match(r'v\.2[0-5]\.',b.strip()) for b in t),area(longo[i])))
+    for i in sorted(sec,key=int):
+        t,velha,ar=sec[i];d=('hist/' if velha else '')+ar+'/'+slug(t,32)
+        if d in usadas: d+='-'+i
+        usadas[d]=i;pastas[i]=d
+    for i in sorted(P,key=int):
+        p=P[i];h='hist/' if historico(i) else '';pai=p['ancestors'][-1]['id'] if p['ancestors'] else None
+        if i in pastas and i in P: b=pastas[i]+'/_index'
+        elif p['type']=='blogpost': b='blog/'+p['version']['when'][:10]+'-'+slug(p['title'],44)
+        else:
+            d=pastas.get(pai) or h+area(longo[i])
+            if h and not d.startswith('hist/'): d='hist/'+d
+            b=d+'/'+slug(p['title'],44)
+        if b in nomes: b+='-'+i
+        nomes.add(b);paths[i]=b+'.md'
+    return paths
 def speclocal(u):
     m=re.search(r'openapi/(?:swagger-apis/)?([\w-]+)/\?urls\.primaryName=([\w.\-]+)',u) or re.search(r'swagger-apis/([\w-]+)/([\w.\-]+)\.ya?ml',u)
     n=re.search(r'all-services-repo/api_([^/]+)/\?urls\.primaryName=([\w.\-]+)',u)
@@ -39,11 +71,14 @@ SUP=[(re.compile(a),b) for a,b in [
  (r'/2\.6\.2-taxa-de-conversao-v[23]\.md','2.6.2 Taxa de conversão v4 (vigente)'),
  (r'/efetivacao-de-pagamento-v1\.md','Efetivação de pagamento v2 (vigente)'),
  (r'proximos-ciclos-de-monitoramento-da-jornada','17º ciclo de monitoramento da jornada')]]
+paths=montar()
+sys.path.insert(0,R+'/scripts');import nomes
 AMAP=json.load(open(R+'/raw/meta/asset_map.json')) if os.path.exists(R+'/raw/meta/asset_map.json') else {}
 AUS={(x[0],x[1]) for x in json.load(open(R+'/raw/meta/asset_ausentes.json'))} if os.path.exists(R+'/raw/meta/asset_ausentes.json') else set()
 def destino(p,n,here):
-    if (p,n) in AUS: return f'https://openfinancebrasil.atlassian.net/wiki/download/attachments/{p}/{U.quote(n)}'
-    return U.quote(os.path.relpath(AMAP.get(f'{p}/{n}',f'assets/{p}/{n}'),'docs/'+here))
+    if (p,n) in AUS or n.lower().endswith(('.mp4','.mov','.webm')):   # ausente na wiki ou vídeo: link para o original
+        return f'https://openfinancebrasil.atlassian.net/wiki/download/attachments/{p}/{U.quote(n)}'
+    return U.quote(os.path.relpath(AMAP.get(f'{p}/{n}',f'assets/{p}/{nomes.anexo(n)}'),'docs/'+here))
 class C(MarkdownConverter):
     def convert_pre(self,el,text,parent_tags=None,**k): return '\n\n```\n'+el.get_text().strip('\n')+'\n```\n\n'
 def conv(p):
@@ -110,27 +145,33 @@ def conv(p):
     return re.sub(r'\n{3,}','\n\n',re.sub(r'[ \t]+\n','\n',md)).strip()
 import hashlib
 SIG=hashlib.sha1(open(os.path.abspath(__file__),'rb').read()+open(R+'/scripts/specs.py','rb').read()+(open(R+'/raw/meta/asset_map.json','rb').read() if AMAP else b'')+repr(sorted(AUS)).encode()).hexdigest()
+PSIG=hashlib.sha1((repr(sorted(paths.items()))+open(R+'/scripts/nomes.py').read()).encode()).hexdigest()
 def one(i):
-    h=hashlib.sha1((SIG+paths[i]+json.dumps(P[i],sort_keys=True)).encode()).hexdigest();cf=f'{R}/raw/cache/{i}.json'
+    h=hashlib.sha1((SIG+PSIG+paths[i]+json.dumps(P[i],sort_keys=True)).encode()).hexdigest();cf=f'{R}/raw/cache/{i}.json'
     if os.path.exists(cf):
         c=json.load(open(cf))
         if c['h']==h:
             o=f'{K}/docs.novo/{paths[i]}';os.makedirs(os.path.dirname(o),exist_ok=True);open(o,'w').write(c['t']);return c['m'],[tuple(b) for b in c['b']],set(c['mi']),{tuple(a) for a in c['a']}
     r=_one(i);m,b,mi,a=r
     json.dump(dict(h=h,m=m,b=b,mi=sorted(mi),a=sorted(a),t=open(f'{K}/docs.novo/{paths[i]}').read()),open(cf,'w'),ensure_ascii=False);return r
+FILHAS={}
+for i in sorted(P,key=lambda i:(longo[i],int(i))):
+    if P[i]['ancestors']: FILHAS.setdefault(P[i]['ancestors'][-1]['id'],[]).append(i)
+def filhas(i):
+    if i not in FILHAS or i==root: return ''
+    here=os.path.dirname(paths[i]);return '\n## Páginas desta seção\n\n'+''.join(f"- [{P[f]['title'].strip()}]({U.quote(os.path.relpath(paths[f],here))})\n" for f in FILHAS[i])
 def _one(i):
     p=P[i];bad=[];missing.clear();assets.clear()
     md=conv(p);bc=[a['title'] for a in p['ancestors'] if a['id']!=root]
-    T=bc+[p['title']];hist=any(re.match(r'(?i)hist[óo]rico d(e|as) (espec|guias|seguran)|hist[óo]rico da p[áa]gina|.*arquivo hist[óo]rico',b) or 'Versões Anteriores' in b or re.match(r'v\.2[0-5]\.',b.strip()) for b in T)
+    hist=historico(i)
     meta=dict(id=i,titulo=p['title'].strip(),url=H+'/wiki'+p['_links']['webui'],atualizado=p['version']['when'][:10],versao_pagina=p['version']['number'],caminho=' > '.join(bc),historico=hist)
-    sp=next((b for a,b in SUP if a.search('/'+paths[i])),None)
-    if sp: meta['historico']=True;meta['superado_por']=sp
+    if superado(i): meta['superado_por']=superado(i)
     o=f'{K}/docs.novo/{paths[i]}';os.makedirs(os.path.dirname(o),exist_ok=True)
-    open(o,'w').write('---\n'+''.join(f'{k}: {json.dumps(v,ensure_ascii=False)}\n' for k,v in meta.items())+'---\n\n# '+meta['titulo']+'\n\n'+md+'\n')
+    open(o,'w').write('---\n'+''.join(f'{k}: {json.dumps(v,ensure_ascii=False)}\n' for k,v in meta.items())+'---\n\n# '+meta['titulo']+'\n\n'+md+'\n'+filhas(i))
     words=lambda t:set(re.findall(r'\w{4,}',t))
     q=BeautifulSoup(p['body']['export_view']['value'],'lxml');[t.decompose() for t in q(['style','script'])];[t.decompose() for t in q.select('.toc-macro')]
     a=words(q.get_text(' '));miss=a-words(md)
-    if a and len(miss)/len(a)>.02: bad.append((round(len(miss)/len(a),2),paths[i],sorted(miss)[:5]))
+    if a and len(miss)/len(a)>.02: bad.append((round(len(miss)/len(a),2),longo[i],sorted(miss)[:5]))
     if not md and len(p['body']['storage']['value'])>0: bad.append((1,'VAZIA '+paths[i],re.findall(r'ac:name="(\w+)"',p['body']['storage']['value'])[:3]))
     return meta|{'arquivo':paths[i],'chars':len(md)},bad,set(missing),set(assets)
 if __name__=='__main__':

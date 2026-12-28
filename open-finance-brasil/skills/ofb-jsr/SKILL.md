@@ -5,24 +5,27 @@ description: "Jornada sem Redirecionamento (JSR) e vínculo de dispositivo do Op
 
 # Jornada sem Redirecionamento (enrollments) e Jornada Otimizada
 
+> **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
+> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+
 ## 1. Versões
 
 | API ou documento | Versão na base | Ficha técnica | Página |
 |---|---|---|---|
-| enrollments (vínculo de dispositivo) | 2.3.0 | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/enrollments-2.3.0.md` | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/_index.md` (2026-09-24) |
-| Jornada Otimizada | v1.0 | Não tem API própria | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/jornada-otimizada/orientacoes-gerais-jo-jornada-otimizada-v1.0.md` (2025-09-15) |
+| enrollments (vínculo de dispositivo) | 2.3.0 | `conhecimento/specs/enrollments-2.3.0.md` | `conhecimento/docs/sv/v2.3.0-sv-vinculo-de-dispositivo/_index.md` (2026-09-24) |
+| Jornada Otimizada | v1.0 | Não tem API própria | `conhecimento/docs/apis/jornada-otimizada/orientacoes-gerais-jo-jornada-otimizada-v1.0.md` (2025-09-15) |
 
-- A 2.3.0 foi publicada em 24/09/2026 (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`). Em relação à 2.2.0, mudam só descrições (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/changelog-sv-vinculo-de-dispositivo-v2.3.0-v2.2.0.md`).
-- Detentoras: "A publicação da API Vínculo de dispositivo será obrigatória a partir de fev/2026" (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-onboarding/onboarding-de-detentores-de-conta.md`).
-- Jornada Otimizada: oferta ao público em geral a partir de 22/06/2026 (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-piloto/piloto-de-jornada-otimizada-diretrizes-gerais.md`).
+- A 2.3.0 foi publicada em 24/09/2026 (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`). Em relação à 2.2.0, mudam só descrições (`conhecimento/docs/sv/v2.3.0-sv-vinculo-de-dispositivo/changelog-sv-vinculo-de-dispositivo-v2.3.0-v.md`).
+- Detentoras: "A publicação da API Vínculo de dispositivo será obrigatória a partir de fev/2026" (`conhecimento/docs/ops/criterios-de-onboarding/onboarding-de-detentores-de-conta.md`).
+- Jornada Otimizada: oferta ao público em geral a partir de 22/06/2026 (`conhecimento/docs/ops/criterios-de-piloto/piloto-de-jornada-otimizada-diretrizes-gerai.md`).
 
 | Sigla | Arquivo |
 |---|---|
-| FICHA | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/enrollments-2.3.0.md` |
-| ESTADOS | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/informacoes-gerais-sv-vinculo-de-dispositivo/maquina-de-estados-v2.3.0-sv-vinculo-de-dispositivo.md` |
-| DIAG | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/informacoes-gerais-sv-vinculo-de-dispositivo/diagrama-de-sequencia-v2.3.0-sv-vinculo-de-dispositivo.md` |
-| EDICAO | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/informacoes-gerais-sv-vinculo-de-dispositivo/edicao-do-vinculo-de-dispositivo-v2.3.0-sv-vinculo-de-dispositivo.md` |
-| FAQ | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/informacoes-gerais-sv-vinculo-de-dispositivo/faq-jsr-v2.3.0-sv-vinculo-de-dispositivo.md` |
+| FICHA | `conhecimento/specs/enrollments-2.3.0.md` |
+| ESTADOS | `conhecimento/docs/sv/informacoes-gerais-sv-vinculo-de/maquina-de-estados-v2.3.0-sv-vinculo-de-disp.md` |
+| DIAG | `conhecimento/docs/sv/informacoes-gerais-sv-vinculo-de/diagrama-de-sequencia-v2.3.0-sv-vinculo-de-d.md` |
+| EDICAO | `conhecimento/docs/sv/informacoes-gerais-sv-vinculo-de/edicao-do-vinculo-de-dispositivo-v2.3.0-sv-v.md` |
+| FAQ | `conhecimento/docs/sv/informacoes-gerais-sv-vinculo-de/faq-jsr-v2.3.0-sv-vinculo-de-dispositivo.md` |
 
 Referências desta skill:
 - `references/endpoints-fido-e-erros.md`: cada endpoint, FIDO, 422, motivos de rejeição e revogação.
@@ -70,7 +73,7 @@ Base: `/open-banking/enrollments/v2`. `x-idempotency-key` é obrigatório, até 
 
 ### Requisitos não funcionais
 
-SLA de 1500 ms, timeout de 15 s, 300 TPS (`${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/referencia.md`).
+SLA de 1500 ms, timeout de 15 s, 300 TPS (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`).
 
 ## 3. Fluxos e máquina de estados
 
@@ -123,8 +126,8 @@ Fonte: FICHA. Em risk-signals e fido-registration, a falha também rejeita o ví
 
 ## 5. Armadilhas
 
-1. **`RP_ID_HASH_INVALIDO` ou `RP_INVALIDA`.** No 422 de fido-registration, o enum tem o primeiro e a descrição fala do segundo. Pelo schema, só `RP_ID_HASH_INVALIDO` é válido ali. Em fido-registration-options e fido-sign-options é `RP_INVALIDA` (`${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/enrollments/2.3.0.yaml`).
-2. **Conta divergente.** FICHA manda rejeitar o consentimento com `CONTA_NAO_PERMITE_PAGAMENTO`; a seção 5.3 de `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/payments-5.0.0.md` lista só três motivos em JSR, sem esse. Contradição; a ficha de enrollments é a mais nova e específica.
+1. **`RP_ID_HASH_INVALIDO` ou `RP_INVALIDA`.** No 422 de fido-registration, o enum tem o primeiro e a descrição fala do segundo. Pelo schema, só `RP_ID_HASH_INVALIDO` é válido ali. Em fido-registration-options e fido-sign-options é `RP_INVALIDA` (`conhecimento/openapi/enrollments/2.3.0.yaml`).
+2. **Conta divergente.** FICHA manda rejeitar o consentimento com `CONTA_NAO_PERMITE_PAGAMENTO`; a seção 5.3 de `conhecimento/specs/payments-5.0.0.md` lista só três motivos em JSR, sem esse. Contradição; a ficha de enrollments é a mais nova e específica.
 3. **Limites do vínculo em Pix Automático.** Um trecho da FICHA diz que não são validados nem no ciclo de vida; outro, que valem para o pagamento inicial avulso. Nos dois, não valem para as recorrências.
 4. **FAQ com respostas antigas.** Diz que todo vínculo terá limite obrigatoriamente. A resposta sobre 01/10/2026 prevalece.
 5. **Limite indefinido não é zero** (EDICAO).
@@ -138,24 +141,24 @@ Fonte: FICHA. Em risk-signals e fido-registration, a falha também rejeita o ví
 
 | Pergunta | Arquivo |
 |---|---|
-| Campo, enum, schema | `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/enrollments-2.3.0.md`; YAML em `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/enrollments/2.3.0.yaml` |
+| Campo, enum, schema | `conhecimento/specs/enrollments-2.3.0.md`; YAML em `conhecimento/openapi/enrollments/2.3.0.yaml` |
 | Estados e prazos | ESTADOS |
 | Sequência completa | DIAG |
 | Edição do vínculo | EDICAO |
 | Dúvidas, certificação, limites | FAQ |
-| Informações técnicas | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-sem-redirecionamento/v2.3.0-sv-vinculo-de-dispositivo/informacoes-tecnicas-sv-vinculo-de-dispositivo-v2.3.0.md` |
-| Webhook do vínculo | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/webhook/v1.3.0-webhook/informacoes-gerais-webhook-v1.3.0/endpoints-suportados-webhook-v1.3.0/pagamentos-sem-redirecionamento-webhook-v1.3.0.md` |
-| Telas e textos | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario/v.26.00.00-vinculacao-de-conta-jsr/_index.md` (skill ofb-experiencia-usuario) |
-| Jornada Otimizada: regras gerais | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/jornada-otimizada/orientacoes-gerais-jo-jornada-otimizada-v1.0.md` |
-| Jornada Otimizada com TI | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/jornada-otimizada/transferencias-inteligentes-jo-jornada-otimizada-v1.0.md` |
-| Jornada Otimizada com vínculo | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/jornada-otimizada/jornada-sem-redirecionamento-jo-jornada-otimizada-v1.0.md` |
-| Piloto da JSR | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/diretrizes-tecnicas-e-operacionais/politica-de-testes-em-producao/criterios-de-piloto/piloto-de-jornada-sem-redirecionamento-jsr-2.2.0.md` |
+| Informações técnicas | `conhecimento/docs/sv/v2.3.0-sv-vinculo-de-dispositivo/informacoes-tecnicas-sv-vinculo-de-dispositi.md` |
+| Webhook do vínculo | `conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-sem-redirecionamento-webhook-v1.3.md` |
+| Telas e textos | `conhecimento/docs/ux/v.26.00.00-vinculacao-de-conta-j/_index.md` (skill ofb-experiencia-usuario) |
+| Jornada Otimizada: regras gerais | `conhecimento/docs/apis/jornada-otimizada/orientacoes-gerais-jo-jornada-otimizada-v1.0.md` |
+| Jornada Otimizada com TI | `conhecimento/docs/apis/jornada-otimizada/transferencias-inteligentes-jo-jornada-otimi.md` |
+| Jornada Otimizada com vínculo | `conhecimento/docs/apis/jornada-otimizada/jornada-sem-redirecionamento-jo-jornada-otim.md` |
+| Piloto da JSR | `conhecimento/docs/ops/criterios-de-piloto/piloto-de-jornada-sem-redirecionamento-jsr-2.md` |
 
 ## 7. Como buscar
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "vínculo de dispositivo limite" -n 8
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "challenge FIDO" --em v2.3.0-sv-vinculo-de-dispositivo
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "fidoAssertion" --spec
-grep -n "ORIGEM_FIDO_INVALIDA" "${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/enrollments-2.3.0.md"
+python3 "<raiz>/scripts/buscar.py" "vínculo de dispositivo limite" -n 8
+python3 "<raiz>/scripts/buscar.py" "challenge FIDO" --em v2.3.0-sv-vinculo-de-dispositivo
+python3 "<raiz>/scripts/buscar.py" "fidoAssertion" --spec
+grep -n "ORIGEM_FIDO_INVALIDA" "conhecimento/specs/enrollments-2.3.0.md"
 ```

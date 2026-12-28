@@ -1,8 +1,8 @@
 # Service Desk: categorias, SLA, status
 
-Caminhos relativos à raiz do plugin. `SD` = `conhecimento/docs/diretrizes-tecnicas-e-operacionais/service-desk-open-finance-brasil`. Regra de cálculo: `SD/modelo-de-atendimento-e-gestao-de-slas.md` (2026-11-26). Lista completa de categorias e status: `SD/anexos-listas.md` (2026-11-24).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Regra de cálculo: `conhecimento/docs/ops/service-desk-open-finance-brasil/modelo-de-atendimento-e-gestao-de-slas.md` (2026-11-26). Lista completa de categorias e status: `conhecimento/docs/ops/service-desk-open-finance-brasil/anexos-listas.md` (2026-11-24).
 
-## Acesso (`SD/visao-geral-do-service-desk.md`, 2026-12-09)
+## Acesso (`conhecimento/docs/ops/service-desk-open-finance-brasil/visao-geral-do-service-desk.md`, 2026-12-09)
 
 - Níveis: N1 triagem; N2 instituições, Associação e fornecedores; N3 especialistas da Estrutura.
 - Entrar: conta local, via Diretório ou API. Via Diretório, função **PSDC** ou **SSDC** dá perfil N2.
@@ -100,13 +100,13 @@ Fechados: 4 ATENDIMENTO ENCERRADO, 11 ENCERRADO PELO REQUISITANTE, 14 CANCELADO 
 - `AGUARDANDO IMPLEMENTAÇÃO N3`: não pausa no modelo; nos anexos, pausa em Solicitação de Melhorias.
 - Prevalece o modelo, que é mais novo e descreve o cálculo. Confira o vencimento exibido no chamado.
 
-## Atender bem como N2 (`SD/guia-de-atendimento-de-chamados.md`)
+## Atender bem como N2 (`conhecimento/docs/ops/service-desk-open-finance-brasil/guia-de-atendimento-de-chamados.md`)
 
 - Se a data de implementação passar do SLA, justifique e devolva em `ENCAMINHADO N1 ANÁLISE`.
 - Reclassificação para "Demais erros": pela aba Atividades, com o trecho da documentação não previsto, divergente ou ambíguo.
 - Encerramento: aba Solução com causa-raiz e se a reclamação procede.
 
-## Prazos do requisitante (`SD/abertura-e-acompanhamento-de-chamados.md`, 2026-11-24)
+## Prazos do requisitante (`conhecimento/docs/ops/service-desk-open-finance-brasil/abertura-e-acompanhamento-de-chamados.md`, 2026-11-24)
 
 - `AGUARDANDO REQUISITANTE`: 5 dias úteis sem resposta encerram o chamado.
 - Reabertura: até 3 dias úteis após o encerramento.

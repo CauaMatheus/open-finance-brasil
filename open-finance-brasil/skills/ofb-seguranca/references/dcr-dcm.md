@@ -1,6 +1,6 @@
 # DCR-BR / DCM-BR 2.1.0
 
-Caminhos relativos à raiz do plugin. Fonte, salvo indicação: `conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/dcr-dynamic-client-registration/dcr-br-v2.1.0-open-financebrasil-dynamic-clie/pt-open-finance-brasil-dynamic-client-registration-v2.1.0.md` (2.1.0, 2026-11-26). Texto normativo em inglês: `conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/dcr-dynamic-client-registration/dcr-br-v2.1.0-open-financebrasil-dynamic-clie/en-open-finance-brasil-dynamic-client-registration-v2.1.0.md`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte, salvo indicação: `conhecimento/docs/seg/dcr-br-v2.1.0-open-financebrasil/pt-open-finance-brasil-dynamic-client-regist.md` (2.1.0, 2026-11-26). Texto normativo em inglês: `conhecimento/docs/seg/dcr-br-v2.1.0-open-financebrasil/en-open-finance-brasil-dynamic-client-regist.md`.
 Mudança da 2.0.0 para a 2.1.0: `credit-portability` entrou na role DADOS; na página atual, CONTA também lista `payments`, `recurring-payments` e `nrp-consents` (na página da 2.0.0, só `openid`).
 
 ## POST /register: checagens do AS
@@ -47,7 +47,7 @@ Escopo omitido no pedido: conceder o conjunto completo das roles do SSA (§7.1.1
 
 - `registration_access_token` **não rotaciona** (§6.1.7). Perder o token impede a manutenção; a base não descreve recuperação no perfil.
 - Nova role, novo escopo ou webhook: atualizar o Software Statement no Diretório, gerar SSA novo e fazer PUT.
-- O informe de 28/03/2024 alerta para riscos do DELETE em clientes OAuth (`conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`; só o título está na base).
+- O informe de 28/03/2024 alerta para riscos do DELETE em clientes OAuth (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`; só o título está na base).
 
 ## Clientes CIBA
 Campos adicionais e recusas em `references/ciba-perfil.md`: `backchannel_token_delivery_mode: ping`, `backchannel_client_notification_endpoint`, `backchannel_authentication_request_signing_alg`.
@@ -60,4 +60,4 @@ Campos adicionais e recusas em `references/ciba-perfil.md`: `backchannel_token_d
 - O exemplo do §9.1 usa `/reg`, `implicit` e `require_pushed_authorization_requests: false`: não copie. A FAPI-BR 2.2.1 exige PAR.
 - O documento ainda referencia "Financial-grade API 1.0"; para o perfil atual, use a FAPI-BR 2.2.1.
 - Alteração sistêmica exige recertificar FAPI e DCR na OIDF (§7.1.15). Ver `ofb-certificacao`.
-- AS que atende várias marcas deve aceitar mais de um client_id por software statement (`conhecimento/docs/seguranca/guia-do-usuario/v1.0-guia-do-usuario/instituicao-transmissora/pt-guia-do-usuario-para-entidades-transmissoras-de-dados-aspsp.md` §1.2, 2023). Isso conflita com o §9.3.1.4 da 2.1.0 (2026), que prevalece por ser mais novo; se a instituição tem várias marcas num AS, confirme com o GT Segurança.
+- AS que atende várias marcas deve aceitar mais de um client_id por software statement (`conhecimento/docs/seg/instituicao-transmissora/pt-guia-do-usuario-para-entidades-transmisso.md` §1.2, 2023). Isso conflita com o §9.3.1.4 da 2.1.0 (2026), que prevalece por ser mais novo; se a instituição tem várias marcas num AS, confirme com o GT Segurança.

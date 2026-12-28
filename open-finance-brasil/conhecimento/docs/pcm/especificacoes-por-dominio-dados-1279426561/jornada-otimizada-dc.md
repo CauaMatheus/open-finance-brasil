@@ -1,0 +1,38 @@
+---
+id: "1275232257"
+titulo: "Jornada Otimizada - DC"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1275232257/Jornada+Otimizada+-+DC"
+atualizado: "2026-10-27"
+versao_pagina: 4
+caminho: "Especificações de Integração > Plataforma de Coleta de Métricas > Especificações por domínio > Especificações por domínio - Dados Cadastrais e Transacionais"
+historico: false
+---
+
+# Jornada Otimizada - DC
+
+v 1.0.0
+
+## **Objetivo**
+
+Com o intuito de monitorar a Jornada Otimizada, faz-se necessária a inclusão de dois novos additionalInfo nos reportes da PCM, de forma a diferenciar consentimentos primários e secundários, e relacionar consentimentos vinculados.
+
+Para consultar os detalhes técnicos da implementação destes additilnalInfo, por favor consultar a página [Documentação da API - PCM](../documentacao-da-api-pcm/_index.md)
+
+## **journeyIsLinked**
+
+- **Descrição:** indica que o consentimento é vinculado a outro em uma Jornada Otimizada
+- **Dados Cadastrais e Transacionais**
+
+  - ⁠**Regra de preenchimento:** Deve ser preenchido com a string obtida no campo journey.isLinked, após a chamada inicial na API “POST /consents” (Pagamentos Automáticos) ou “POST /enrollments” (Jornada Otimizada)se o parâmetro isLinked estiver preenchido na requisição no contexto de Jornada Otimizada. Em casos em que a informação não está disponível espera-se o envio do valor FALSE.
+  - **Exemplo:** TRUE
+  - **Roles:** CLIENT
+  - **Métodos:** POST e GET
+  - **Http Code:** Todos
+  - **endpoints:**
+
+    - /open-banking/consents/v3/consents
+    - /open-banking/consents/v3/consents/{consentId}
+
+**Importante:**
+
+- Para estes endpoints o campo journeyIsLinked deve ser preenchido. Caso se trate de uma Jornada Otimizada, em journeyIsLinked enviar TRUE; caso contrário, enviar FALSE.

@@ -1,15 +1,15 @@
 # Jornada: portabilidade de crédito
 
-Caminhos relativos à raiz do plugin. Guia de UX v26.00.00.
-G = `conhecimento/docs/diretrizes-tecnicas-e-operacionais/v.26.00.00-guia-de-experiencia-do-usuario`
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Guia de UX v26.00.00.
+G = `conhecimento/docs/ux/v.26.00.00-guia-de-experiencia-d/`
 
 IP = Proponente, IC = Credora, CP = crédito pessoal sem consignação, CF = consignado federal. API, estados e prazos de liquidação: skill `ofb-portabilidade-credito`.
 
 | Produto | Jornada, gestão e notificações |
 |---|---|
-| CP | `G/v.26.00.00-portabilidade-de-credito/v.26.00.00-credito-pessoal-sem-consignacao` |
-| CF | `G/v.26.00.00-portabilidade-de-credito/v.26.00.00-consignado-federal` |
-| Motivos de cancelamento | `G/v.26.00.00-anexos/v.26.00.00-motivos-de-cancelamento-do-pedido-de-portabilidade-ux.md` |
+| CP | `conhecimento/docs/ux/v.26.00.00-credito-pessoal-sem-c/` |
+| CF | `conhecimento/docs/ux/v.26.00.00-consignado-federal/` |
+| Motivos de cancelamento | `conhecimento/docs/ux/v.26.00.00-anexos/v.26.00.00-motivos-de-cancelamento-do-pedido.md` |
 
 Os requisitos `REQ.PC` não mudaram entre v24 e v26. As páginas de UX dentro da documentação das APIs apontam para versões antigas do Guia: use a v26.
 

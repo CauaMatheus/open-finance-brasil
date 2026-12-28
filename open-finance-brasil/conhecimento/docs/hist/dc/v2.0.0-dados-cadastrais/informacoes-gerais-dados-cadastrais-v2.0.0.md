@@ -1,0 +1,171 @@
+---
+id: "17370730"
+titulo: "Informações Gerais - Dados Cadastrais - v2.0.0"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17370730/Informa+es+Gerais+-+Dados+Cadastrais+-+v2.0.0"
+atualizado: "2022-10-27"
+versao_pagina: 1
+caminho: "Especificações de APIs > Dados Cadastrais e Transacionais - DC > [DC] API - Dados Cadastrais > Histórico de Especificações - [DC] Dados Cadastrais > v2.0.0 - Dados Cadastrais"
+historico: true
+---
+
+# Informações Gerais - Dados Cadastrais - v2.0.0
+
+## **Visão geral**
+
+A API Customers permite a consulta aos dados cadastrais de clientes, incluindo também dados de qualificação e de relacionamento financeiro.
+
+## **Identificação pessoa natural** : (*GET* /customers/v2/personal/identifications)
+
+Obtém os registros de identificação da pessoa natural.
+
+Esta especificação inclui todos os itens relevantes que permitam a ação e o efeito de identificar de forma única a pessoa natural através de seus dados cadastrais.
+
+### Visão de alto nível das estruturas de dados
+
+![TLD_Personal_Identification-e45ae8d0.png](../../../../assets/17370003/tld_personal_identification-e45ae8d0-4ad238.png)
+
+### DER - Diagramas de Entidade e Relacionamento
+
+- DER Conceitual
+
+![DER_Personal-b3b3472b.png](../../../../assets/17370003/der_personal-b3b3472b-558310.png)
+
+- DER Lógico
+
+![DER_Personal_Identification-638481f8.png](../../../../assets/17370003/der_personal_identification-638481f8-7a30f4.png)
+
+### **Dicionário de dados**
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/customersGetPersonalIdentifications_v2.csv)
+
+[Fazer download dos exemplos](https://openfinancebrasil.atlassian.net/wiki/download/attachments/6127799/examples_personal_identification.csv)
+
+## **Identificação pessoa jurídica** : (*GET* /customers/v2/business/identifications)
+
+Obtém os registros de identificação da pessoa jurídica.
+
+Esta especificação inclui todos os itens relevantes que permitam a ação e o efeito de identificar de forma única a pessoa jurídica através de seus dados cadastrais.
+
+### Visão de alto nível das estruturas de dados
+
+![TLD_Business_Identification_v3-b494d90f.png](../../../../assets/17370003/tld_business_identification_v3-b494d90f-bb757c.png)
+
+### DER - Diagramas de Entidade e Relacionamento
+
+- DER Conceitual
+
+![DER_Business.v1-9078d6c8.png](../../../../assets/17370003/der_business.v1-9078d6c8-529bba.png)
+
+- DER Lógico
+
+![DER_Busines_Identification.v1-65c3e452.png](../../../../assets/17370003/der_busines_identification.v1-65c3e452-cf3296.png)
+
+### Dicionário de dados
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/customersGetBusinessIdentifications_v2.csv)
+
+[Fazer download dos exemplos](https://openfinancebrasil.atlassian.net/wiki/download/attachments/6127799/examples_business_identification.csv)
+
+## **Qualificação pessoa natural** : (*GET* /customers/v2/personal/qualifications)
+
+Obtém os registros de qualificação da pessoa natural.
+
+Esta especificação inclui todos os itens relevantes, que permitam as instituições apreciar, avaliar, caracterizar e classificar o cliente com a finalidade de conhecer o seu perfil de risco e sua capacidade econômico-financeira.
+
+### Visão de alto nível das estruturas de dados
+
+![TLD_Personal_Qualification-35e5512a.png](../../../../assets/17370003/tld_personal_qualification-35e5512a-9d3a66.png)
+
+### DER - Diagramas de Entidade e Relacionamento
+
+- DER Conceitual
+
+![DER_Personal-b3b3472b.png](../../../../assets/17370003/der_personal-b3b3472b-558310.png)
+
+- DER Lógico
+
+![DER_Personal_Qualification-599a52d7.png](../../../../assets/17370003/der_personal_qualification-599a52d7-3ed519.png)
+
+### Dicionário de dados
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/customersGetPersonalQualifications_v2.csv)
+
+[Fazer download dos exemplos](https://openfinancebrasil.atlassian.net/wiki/download/attachments/6127799/examples_personal_qualification.csv)
+
+## **Qualificação pessoa jurídica** : (*GET* /customers/v2/business/qualifications)
+
+Obtém os registros de qualificação da pessoa jurídica.
+
+Esta especificação inclui todos os itens relevantes, que permitam as instituições apreciar, avaliar, caracterizar e classificar o cliente com a finalidade de conhecer o seu perfil de risco e sua capacidade econômico-financeira.
+
+### Visão de alto nível das estruturas de dados
+
+![TLD_Business_Qualification_v3-b2372f2a.png](../../../../assets/17370003/tld_business_qualification_v3-b2372f2a-8fa94c.png)
+
+### DER - Diagramas de Entidade e Relacionamento
+
+- DER Conceitual
+
+![DER_Business.v1-9078d6c8.png](../../../../assets/17370003/der_business.v1-9078d6c8-529bba.png)
+
+- DER Lógico
+
+![DER_Business_Qualification.v1-07c2d32e.png](../../../../assets/17370003/der_business_qualification.v1-07c2d32e-e7c136.png)
+
+### Dicionário de dados
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/customersGetBusinessQualifications_v2.csv)
+
+[Fazer download dos exemplos](https://openfinancebrasil.atlassian.net/wiki/download/attachments/6127799/examples_business_qualification.csv)
+
+## **Relacionamento pessoa natural** : (*GET* /customers/v2/personal/financial-relations)
+
+Obtém os registros de relacionamentos com a instituição financeira e de representantes da pessoa natural.
+
+Considera-se relacionamento as informações que permitam conhecer desde quando a pessoa consultada é cliente da instituição, bem como um indicador dos produtos e serviços que ela consome atualmente.
+
+### Visão de alto nível das estruturas de dados
+
+![TLD_Personal_Financial_Relation-b682e5ec.png](../../../../assets/17370003/tld_personal_financial_relation-b682e5ec-356722.png)
+
+### DER - Diagramas de Entidade e Relacionamento
+
+- DER Conceitual
+
+![DER_Personal-b3b3472b.png](../../../../assets/17370003/der_personal-b3b3472b-558310.png)
+
+- DER Lógico
+
+![DER_Personal_FinancialRelation-a515c8c7.png](../../../../assets/17370003/der_personal_financialrelation-a515c8c7-6cb443.png)
+
+### Dicionário de dados
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/customersGetPersonalFinancialRelations_v2.csv)
+
+[Fazer download dos exemplos](https://openfinancebrasil.atlassian.net/wiki/download/attachments/6127799/examples_personal_financial_relation.csv)
+
+## **Relacionamento pessoa jurídica** : (*GET* /customers/v2/business/financial-relations)
+
+Obtém os registros de relacionamentos com a instituição financeira e de representantes da pessoa jurídica.
+
+Considera-se relacionamento as informações que permitam conhecer desde quando a pessoa consultada é cliente da instituição, bem como um indicador dos produtos e serviços que ela consome atualmente
+
+### Visão de alto nível das estruturas de dados
+
+![TLD_Business_Financial_Relation_v3-b682e5ec.png](../../../../assets/17370003/tld_business_financial_relation_v3-b682e5ec-9f43c1.png)
+
+### DER - Diagramas de Entidade e Relacionamento
+
+- DER Conceitual
+
+![DER_Business.v1-9078d6c8.png](../../../../assets/17370003/der_business.v1-9078d6c8-529bba.png)
+
+- DER Lógico
+
+![DER_Business_FinancialRelation.v1-0e82ab78.png](../../../../assets/17370003/der_business_financialrelation.v1-0e82ab78-318910.png)
+
+### Dicionário de dados
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/customersGetBusinessFinancialRelations_v2.csv)
+
+[Fazer download dos exemplos](https://openfinancebrasil.atlassian.net/wiki/download/attachments/6127799/examples_business_financial_relation.csv)

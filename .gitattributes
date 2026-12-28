@@ -1,0 +1,2 @@
+# Mesmos bytes em qualquer sistema: evita CRLF no Windows
+* -text

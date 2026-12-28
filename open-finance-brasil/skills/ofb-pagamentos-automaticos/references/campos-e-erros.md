@@ -1,6 +1,6 @@
 # automatic-payments 2.2.1: campos e códigos
 
-Caminhos relativos à raiz do plugin. Fonte: `conhecimento/specs/automatic-payments-2.2.1.md` (YAML: `conhecimento/openapi/automatic-payments/2.2.1.yaml`).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte: `conhecimento/specs/automatic-payments-2.2.1.md` (YAML: `conhecimento/openapi/automatic-payments/2.2.1.yaml`).
 
 ## Consentimento
 

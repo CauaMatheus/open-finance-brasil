@@ -1,52 +1,76 @@
-# Open Finance Brasil para o Claude Code
+# Open Finance Brasil para assistentes de código
 
-Plugin que faz o Claude responder sobre regras e APIs do Open Finance Brasil com base na documentação oficial, citando a versão e a página de origem.
+Skills e agentes que respondem sobre regras e APIs do Open Finance Brasil com base na documentação oficial, citando a versão e a página de origem. Funciona no **Claude Code**, no **GitHub Copilot** e no **Codex**, em **Windows, macOS e Linux**.
 
 Inclui 14 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor e das especificações OpenAPI. Base coletada em **28/12/2026**.
 
 ## Instalação
 
-**Você precisa de:** [Claude Code](https://code.claude.com/docs) com login feito, Git, Python 3 e cerca de 5 GB livres. O repositório é privado, então sua conta do GitHub precisa ter acesso a ele.
+**Você precisa de:** acesso a este repositório no GitHub (ele é privado), Git e cerca de 1 GB livre. Python 3.8 ou mais novo é recomendado, para a busca na base.
 
-**1. Baixe o repositório** (cerca de 2,2 GB, quase tudo imagens):
+Escolha a sua ferramenta. Os comandos são os mesmos nos três sistemas.
 
-```bash
-git clone --depth 1 git@github.com:CauaMatheus/open-finance-brasil.git
-```
-
-**2. Entre na pasta:**
+### Claude Code
 
 ```bash
-cd open-finance-brasil
+claude plugin marketplace add CauaMatheus/open-finance-brasil
 ```
-
-**3. Registre o plugin:**
-
-```bash
-claude plugin marketplace add ./
-```
-
-**4. Instale:**
 
 ```bash
 claude plugin install open-finance-brasil@ofb-local
 ```
 
-**5. Confira.** O `open-finance-brasil` deve aparecer na lista:
+### GitHub Copilot CLI
 
 ```bash
-claude plugin list
+copilot plugin marketplace add CauaMatheus/open-finance-brasil
 ```
-
-Abra uma nova sessão do Claude Code para usar. Mantenha a pasta clonada no lugar: o registro aponta para ela.
-
-### Só experimentar, sem instalar
-
-Dentro da pasta clonada:
 
 ```bash
-claude --plugin-dir ./open-finance-brasil
+copilot plugin install open-finance-brasil@ofb-local
 ```
+
+### Codex
+
+```bash
+codex plugin marketplace add CauaMatheus/open-finance-brasil
+```
+
+```bash
+codex plugin add open-finance-brasil@ofb-local
+```
+
+O Codex não recebe agentes por plugin. As 14 skills funcionam normalmente; para ter também os 6 agentes, use o instalador abaixo no lugar do plugin.
+
+### Copilot no VS Code e em outros editores
+
+Use o instalador. Ele copia as skills para `~/.agents/skills`, pasta lida pelo Copilot e pelo Codex, e os agentes para a pasta de cada um.
+
+```bash
+git clone --depth 1 https://github.com/CauaMatheus/open-finance-brasil.git
+```
+
+```bash
+cd open-finance-brasil
+```
+
+No Windows:
+
+```powershell
+py -3 instalar.py
+```
+
+No macOS e no Linux:
+
+```bash
+python3 instalar.py
+```
+
+A base continua na pasta clonada: não a apague nem mova depois de instalar. Para desfazer, rode o mesmo comando com `--remover`. Não use o instalador junto com o plugin na mesma ferramenta, para as skills não aparecerem em dobro.
+
+No VS Code também dá para instalar como plugin: ative `chat.plugins.enabled`, abra a Paleta de Comandos, escolha **Chat: Install Plugin from Source** e aponte para a pasta `open-finance-brasil` dentro do clone.
+
+Depois de instalar, abra uma nova sessão.
 
 ## Como usar
 
@@ -56,9 +80,7 @@ Pergunte normalmente. A skill certa é acionada pelo assunto:
 - "Recebi CLIENT 408 e SERVER 200 na PCM. Isso conta no SLA de 99%?"
 - "O que vai no UID do BRSEAL?"
 
-Para revisar código, peça: "use o agente ofb-revisor-implementacao para revisar o `ConsentService.java` contra a Consents 3.4.0".
-
-### Agentes
+Para revisar código: "use o agente ofb-revisor-implementacao para revisar o `ConsentService.java` contra a Consents 3.4.0".
 
 | Agente | Para quê |
 |---|---|
@@ -69,11 +91,9 @@ Para revisar código, peça: "use o agente ofb-revisor-implementacao para revisa
 | `ofb-especialista-ux` | Guia de Experiência do Usuário |
 | `ofb-revisor-implementacao` | Compara código com as regras e especificações |
 
-### Skills
+**Skills:** `ofb-fundamentos` (comece por ela), `ofb-seguranca`, `ofb-consentimento`, `ofb-dados-cliente`, `ofb-dados-abertos`, `ofb-pagamentos`, `ofb-pagamentos-automaticos`, `ofb-jsr`, `ofb-portabilidade-credito`, `ofb-experiencia-usuario`, `ofb-pcm-mqd`, `ofb-monitoramento`, `ofb-certificacao` e `ofb-operacao`.
 
-`ofb-fundamentos` (comece por ela), `ofb-seguranca`, `ofb-consentimento`, `ofb-dados-cliente`, `ofb-dados-abertos`, `ofb-pagamentos`, `ofb-pagamentos-automaticos`, `ofb-jsr`, `ofb-portabilidade-credito`, `ofb-experiencia-usuario`, `ofb-pcm-mqd`, `ofb-monitoramento`, `ofb-certificacao` e `ofb-operacao`.
-
-### Busca direta na base
+**Busca direta na base**, a partir da pasta clonada (no Windows, `py -3` no lugar de `python3`):
 
 ```bash
 python3 open-finance-brasil/scripts/buscar.py "SALDO_INSUFICIENTE extradia"
@@ -83,24 +103,24 @@ python3 open-finance-brasil/scripts/buscar.py "SALDO_INSUFICIENTE extradia"
 
 | Sintoma | O que fazer |
 |---|---|
-| `Permission denied (publickey)` no clone | Configure uma chave SSH no GitHub ou use `gh repo clone CauaMatheus/open-finance-brasil -- --depth 1` |
-| `Repository not found` | Peça acesso ao repositório |
-| `OAuth session expired` | Rode `claude auth login` |
-| A skill não é acionada | Abra uma nova sessão e confira `claude plugin list` |
-
-Para remover: `claude plugin uninstall open-finance-brasil@ofb-local`.
+| `Repository not found` ou `Permission denied` | Peça acesso ao repositório e entre no GitHub com `gh auth login` |
+| `Filename too long` ou `invalid path` no Windows | É de uma versão anterior a 1.1.0. Apague o clone e baixe de novo |
+| `python3` não é reconhecido no Windows | Use `py -3` ou `python` |
+| A skill não é acionada | Abra uma nova sessão e confira a lista: `claude plugin list`, `copilot plugin list` ou `codex plugin list` |
+| `Access denied by policy settings` no Copilot | A organização precisa liberar o Copilot CLI para a sua conta |
 
 ## Limites
 
 - A versão mais recente na base não é necessariamente a obrigatória em produção. Várias datas de obrigatoriedade só saem nos informes, dos quais a base tem apenas título, data e link.
 - A base tem a CIBA 2.1.0-beta2; a versão estável não foi encontrada na wiki pública.
-- Protótipos do Figma estão só como links, e as normas do Banco Central não estão por inteiro. Em caso de divergência, valem as normas e a fonte oficial.
+- As imagens foram compactadas, e só estão aqui as que as páginas citam. Os originais ficam na tag `v1.0.0`. Vídeos e protótipos do Figma estão só como links.
+- As normas do Banco Central não estão por inteiro. Em caso de divergência, valem as normas e a fonte oficial.
 
 ## Manutenção
 
-`scripts/atualizar.sh` baixa de novo a wiki e as especificações, a no máximo 1 requisição por segundo, como pede o site. A primeira execução em um clone novo é demorada. As skills são texto escrito à mão: revise as dos assuntos que mudaram.
+`scripts/atualizar.sh` baixa de novo a wiki e as especificações, a no máximo 1 requisição por segundo, como pede o site. Roda em Linux, macOS ou WSL. As skills são texto escrito à mão: revise as dos assuntos que mudaram. Se a alteração mudar o plugin, aumente a versão nos dois `plugin.json`.
 
 - `open-finance-brasil/`: o plugin ([detalhes](open-finance-brasil/README.md)).
-- `scripts/`: coleta, conversão e verificação da base.
+- `scripts/`: coleta, conversão, verificação e testes. `scripts/testar.py --clis` testa a instalação nas três ferramentas.
 
 A documentação pertence ao Open Finance Brasil e às instituições autoras. Os certificados e chaves que aparecem nela são exemplos publicados na própria wiki.

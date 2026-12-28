@@ -1,9 +1,9 @@
 # Certificados: BRCAC, BRSeal, transição e revogação
 
-Caminhos relativos à raiz do plugin.
-- Padrão 3.0: `conhecimento/docs/seguranca/padrao-de-certificados/v3.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasil-3.0.md` (2026-09-15). Em conflito entre exemplo e requisito, vale o requisito (§7).
-- Validação 1.0.0: `conhecimento/docs/seguranca/padrao-de-certificados/v1.0.0-diretrizes-para-validacao-de-certificados-digitais-no-open-fina.md` (2026-05-19)
-- Padrão anterior 2.1: `conhecimento/docs/seguranca/padrao-de-certificados/historico-da-pagina-padrao-de-certificados/v2.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasil-2.1.md` (2025-05-09), útil para reconhecer BRCAC antigos
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
+- Padrão 3.0: `conhecimento/docs/seg/v3.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasi.md` (2026-09-15). Em conflito entre exemplo e requisito, vale o requisito (§7).
+- Validação 1.0.0: `conhecimento/docs/seg/padrao-de-certificados/v1.0.0-diretrizes-para-validacao-de-certific.md` (2026-05-19)
+- Padrão anterior 2.1: `conhecimento/docs/hist/seg/v2.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasi.md` (2025-05-09), útil para reconhecer BRCAC antigos
 
 ## Perfis
 | | BRCAC (transporte) | BRSeal (assinatura) |
@@ -29,7 +29,7 @@ BRCAC e BRSeal são perfis do Open Finance, não tipos de certificado da ICP-Bra
 | 2 Coexistência | **Aceitar ambos**; proibido implementar validação que rejeite a nova cadeia |
 | 3 Exclusiva | Novas emissões e renovações em AE; antigos aceitos até o marco formal |
 
-O cronograma distingue quatro marcos que podem não coincidir: início da emissão, início da aceitação obrigatória, fim da emissão antiga e fim da aceitação antiga. **As datas não estão na base.** Informes relacionados: 15/09/2026 (atualização do padrão BRCAC) e 16/11/2026 (renovação antecipada e transição), só títulos em `conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`.
+O cronograma distingue quatro marcos que podem não coincidir: início da emissão, início da aceitação obrigatória, fim da emissão antiga e fim da aceitação antiga. **As datas não estão na base.** Informes relacionados: 15/09/2026 (atualização do padrão BRCAC) e 16/11/2026 (renovação antecipada e transição), só títulos em `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`.
 
 BRSeal: até instrução específica, emitir e renovar em V5; não exigir Família SE nem V12 (§5.7.3.3).
 
@@ -57,7 +57,7 @@ Não dependa da formatação textual do Subject DN. Extraia os atributos.
 - ACs integradas na 3.0: CertiSign, Serpro, Soluti, Valid (§8.7). A 2.1 também listava Serasa.
 
 ## Trocar de Autoridade Certificadora
-Mudar caixa, cidade ou razão social altera o `subjectDN` e pode bloquear o acesso se o cliente não fizer DCM. Guia em `conhecimento/docs/seguranca/padrao-de-certificados/historico-da-pagina-padrao-de-certificados/v2.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasil-2.1.md` §8.5.
+Mudar caixa, cidade ou razão social altera o `subjectDN` e pode bloquear o acesso se o cliente não fizer DCM. Guia em `conhecimento/docs/hist/seg/v2.0-padrao-de-certificados/pt-padrao-de-certificados-open-finance-brasi.md` §8.5.
 
 ## Revogação (validação 1.0.0)
 Base regulatória citada: **IN BCB nº 720, de 2 de abril de 2026** (Manual de Segurança 5.0), itens 3.28 a 3.30 e 6.18, com vigência a partir de **3 de novembro de 2026**.

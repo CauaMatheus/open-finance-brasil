@@ -1,0 +1,45 @@
+"""Testes de compatibilidade (Windows, macOS, Linux). python scripts/testar.py [--clis] [--remoto dono/repo]"""
+import json,os,re,shutil,subprocess,sys,tempfile
+from pathlib import Path
+for s in(sys.stdout,sys.stderr): s.reconfigure(encoding='utf-8',errors='replace')
+R=Path(__file__).resolve().parent.parent;P=R/'open-finance-brasil';T=Path(tempfile.mkdtemp());falhas=[]
+def ok(nome,cond,det=''):
+    print(('ok    ' if cond else 'FALHA ')+nome+(f'  {det}' if det else ''),flush=True)
+    if not cond: falhas.append(nome)
+def roda(cmd,env=None,t=600):
+    exe=shutil.which(cmd[0]) or cmd[0]
+    r=subprocess.run([exe,*map(str,cmd[1:])],capture_output=True,text=True,encoding='utf-8',errors='replace',env={**os.environ,**(env or {})},timeout=t,stdin=subprocess.DEVNULL)
+    return r.returncode,r.stdout+r.stderr
+arq=[f.relative_to(P).as_posix() for f in P.rglob('*') if f.is_file()]
+ok('caminhos curtos',max(map(len,arq))<=140,f'{len(arq)} arquivos, maior com {max(map(len,arq))}')
+ruim=[a for a in arq if re.search(r'[<>:"|?*\\]',a) or not a.isascii() or any(p!=p.rstrip(' .') or re.match(r'(?i)(con|prn|aux|nul|com\d|lpt\d)(\.|$)',p) for p in a.split('/'))]
+ok('nomes válidos no Windows',not ruim,str(ruim[:3]) if ruim else '')
+ok('sem nomes que só diferem em maiúsculas',len({a.lower() for a in arq})==len(arq))
+ok('índice bate com os arquivos',all((P/'conhecimento/docs'/x['arquivo']).is_file() for x in json.loads((P/'conhecimento/docs/index.json').read_text(encoding='utf-8'))))
+c,s=roda([sys.executable,P/'scripts/buscar.py','SALDO_INSUFICIENTE extradia','-n','2'],{'XDG_CACHE_HOME':str(T/'cache')});ok('busca',c==0 and s.startswith('## Tentativas'),s[:90].replace('\n',' '))
+c,s=roda([sys.executable,P/'scripts/buscar.py','pagination-key','--em','requisitos-nao-funcionais'],{'XDG_CACHE_HOME':str(T/'cache')});ok('busca por seção',c==0 and s.startswith('## '))
+casa=T/'casa';amb={'COPILOT_HOME':'','CODEX_HOME':''}
+c,s=roda([sys.executable,R/'instalar.py','--casa',casa],amb);sk=list((casa/'.agents/skills').glob('ofb-*/SKILL.md'))
+ok('instalador',c==0 and len(sk)==14 and len(list((casa/'.copilot/agents').iterdir()))==6 and len(list((casa/'.codex/agents').iterdir()))==6 and P.as_posix() in sk[0].read_text(encoding='utf-8'),s[-120:] if c else '')
+c,s=roda([sys.executable,R/'instalar.py','--casa',casa,'--remover'],amb);ok('desinstalador',c==0 and not [f for f in casa.rglob('*') if f.is_file()])
+def agentes_copilot(env):
+    """Pergunta ao servidor do Copilot CLI o que ele carregou; não precisa de login."""
+    import threading,time
+    p=subprocess.Popen([shutil.which('copilot'),'--headless','--stdio','--no-auto-update'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,**env});buf=[]
+    th=threading.Thread(target=lambda:[buf.append(b) for b in iter(lambda:p.stdout.read1(65536),b'')],daemon=True);th.start()
+    b=json.dumps({'jsonrpc':'2.0','id':1,'method':'session.create','params':{'workingDirectory':str(T),'enableConfigDiscovery':True}}).encode();p.stdin.write(b'Content-Length: %d\r\n\r\n'%len(b)+b);p.stdin.flush()
+    fim=time.time()+40
+    while time.time()<fim and b'custom_agents_updated' not in b''.join(buf): time.sleep(.5)
+    time.sleep(1);p.kill();return len(set(re.findall(rb'"name":"open-finance-brasil:(ofb-[\w-]+)"',b''.join(buf))))
+if '--clis' in sys.argv:
+    fonte=sys.argv[sys.argv.index('--remoto')+1] if '--remoto' in sys.argv else str(R)
+    print('origem:','GitHub' if '--remoto' in sys.argv else 'pasta local')
+    H={k:str(T/k) for k in('CLAUDE_CONFIG_DIR','COPILOT_HOME','CODEX_HOME')};[Path(v).mkdir() for v in H.values()];N='open-finance-brasil@ofb-local'
+    for cli,inst in(('claude','install'),('copilot','install'),('codex','add')):
+        c,s=roda([cli,'plugin','marketplace','add',fonte],H);ok(f'{cli}: registrar',c==0,s[-300:] if c else '')
+        c,s=roda([cli,'plugin',inst,N],H);ok(f'{cli}: instalar',c==0,s[-300:] if c else '')
+        c,s=roda([cli,'plugin','list'],H);ok(f'{cli}: aparece na lista','open-finance-brasil' in s and 'not installed' not in s.split('open-finance-brasil@ofb-local')[-1][:40])
+    c,s=roda(['copilot','skill','list'],H);ok('copilot: 14 skills',len(set(re.findall(r'\bofb-[a-z-]+',s)))==14,str(len(set(re.findall(r'\bofb-[a-z-]+',s)))))
+    n=agentes_copilot(H);ok('copilot: 6 agentes',n==6,str(n))
+    k=[f for f in Path(H['CODEX_HOME']).rglob('SKILL.md') if 'open-finance-brasil' in f.as_posix() and f.parent.name.startswith('ofb-') and 'cache' in f.parts];ok('codex: 14 skills com a base junto',len(k)==14 and (k[0].parent/'../../conhecimento/docs/index.json').resolve().is_file(),str(len(k)))
+shutil.rmtree(T,ignore_errors=True);print('\nFALHAS: '+', '.join(falhas) if falhas else '\nTudo certo.');sys.exit(bool(falhas))

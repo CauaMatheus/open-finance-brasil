@@ -1,5 +1,0 @@
-endpoint;path;description;changeType;oldValue;currentValue
-"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/data/items/properties";"Removido obrigatóriedade no campo 'transactionDate'";"Remoção";"required";""
-"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/properties";"Removido obrigatóriedade no campo 'transactionDate'";"Remoção";"required";""
-"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/properties";"Removido obrigatóriedade no campo 'transactionDate'";"Remoção";"required";""
-"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.3.0";"2.3.1"

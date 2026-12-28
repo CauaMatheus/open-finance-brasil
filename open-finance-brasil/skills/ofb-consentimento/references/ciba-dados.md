@@ -1,6 +1,6 @@
 # CIBA no compartilhamento de dados: regras de negócio
 
-Caminhos relativos à raiz do plugin. Fontes: `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-regras-de-negocios-para-ciba-no-compartilh/documentacao-negocial/requisito-do-produto-prd-ciba.md` e `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-api-consentimento/documentacao-negocial-api-de-consentimento/documento-de-requisito-do-produto-prd-api-de-consentimento-v3.4.0.md` (2026-11-26). Protocolo, erros e callback: skill `ofb-seguranca`, `references/ciba-perfil.md`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes: `conhecimento/docs/dc/documentacao-negocial/requisito-do-produto-prd-ciba.md` e `conhecimento/docs/dc/documentacao-negocial-api-de-con-2122743821/documento-de-requisito-do-produto-prd-api-de.md` (2026-11-26). Protocolo, erros e callback: skill `ofb-seguranca`, `references/ciba-perfil.md`.
 
 ## Obrigatoriedade (PRD CIBA §3.2)
 | Perfil | CIBA |
@@ -8,7 +8,7 @@ Caminhos relativos à raiz do plugin. Fontes: `conhecimento/docs/especificacoes-
 | Transmissora | **Obrigatório**, coexistindo com o hybrid flow |
 | Receptora (PF ou PJ) | Opcional; mas a seleção de várias instituições (até 5) **só** por CIBA |
 
-O PRD não traz a data de início. O informe de 6/11/2026 cita a postergação do marco de 100% e o de 18/12/2026 trata de "pré-piloto" (`conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`): não afirme que já vale em produção. O FAQ que diz "opcional" é de 2023.
+O PRD não traz a data de início. O informe de 6/11/2026 cita a postergação do marco de 100% e o de 18/12/2026 trata de "pré-piloto" (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`): não afirme que já vale em produção. O FAQ que diz "opcional" é de 2023.
 
 ## Papéis
 | Papel | Onde | PF | PJ |

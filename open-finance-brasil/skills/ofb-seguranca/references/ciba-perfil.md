@@ -1,12 +1,12 @@
 # CIBA-BR: perfil de segurança
 
-Caminhos relativos à raiz do plugin.
-- Perfil: `conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/ciba-client-initiated-backchannel-authenticat/ciba-br-v2.1.0-beta2-open-finance-brasil-clie/pt-open-finance-brasil-client-initiated-backchannel-authentication-v2.md` (**2.1.0-beta2**, 2026-08-28)
-- Guia de implementação: `conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/ciba-client-initiated-backchannel-authenticat/ciba-br-v2.1.0-beta2-guia-de-implantacao/guia-de-implementacao-ciba-openid-provider-rp-v1.0.0-beta2.md` (1.0.0-beta2)
-- Jornada de dados: `conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/ciba-client-initiated-backchannel-authenticat/ciba-br-v2.1.0-beta2-guia-de-implantacao/jornada-de-dados-do-cliente-com-ciba-v1.0.0-beta2.md` (1.0.0-beta2)
-- PRD de dados: `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/dc-regras-de-negocios-para-ciba-no-compartilh/documentacao-negocial/requisito-do-produto-prd-ciba.md` (2026-11-26)
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
+- Perfil: `conhecimento/docs/seg/ciba-br-v2.1.0-beta2-open-financ/pt-open-finance-brasil-client-initiated-back.md` (**2.1.0-beta2**, 2026-08-28)
+- Guia de implementação: `conhecimento/docs/seg/ciba-br-v2.1.0-beta2-guia-de-imp/guia-de-implementacao-ciba-openid-provider-r.md` (1.0.0-beta2)
+- Jornada de dados: `conhecimento/docs/seg/ciba-br-v2.1.0-beta2-guia-de-imp/jornada-de-dados-do-cliente-com-ciba-v1.0.0.md` (1.0.0-beta2)
+- PRD de dados: `conhecimento/docs/dc/documentacao-negocial/requisito-do-produto-prd-ciba.md` (2026-11-26)
 
-O informe de 26/11/2026 publica o CIBA v2.1.0 e o de 18/12/2026 traz orientações de certificação (`conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`). O texto 2.1.0 estável **não está na base**: avise isso ao responder. O CIBA-Core e o FAPI-CIBA da OIDF também não estão.
+O informe de 26/11/2026 publica o CIBA v2.1.0 e o de 18/12/2026 traz orientações de certificação (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`). O texto 2.1.0 estável **não está na base**: avise isso ao responder. O CIBA-Core e o FAPI-CIBA da OIDF também não estão.
 Regras de negócio (quem aprova, SLA, fallback do hybrid): skill `ofb-consentimento`.
 
 ## Servidor de Autorização
@@ -21,7 +21,7 @@ Regras de negócio (quem aprova, SLA, fallback do hybrid): skill `ofb-consentime
 | Fraude | Pode negar (ex.: `access_denied`), sem expor o motivo | 6.2.7 |
 | PING | Implementar retentativas; pode duplicar | 6.2.8 |
 
-Em **dados cadastrais e transacionais**, o RP não deve enviar `binding_message`: o contexto vem do consentimento (`conhecimento/docs/seguranca/perfil-de-seguranca-do-open-finance-brasil/ciba-client-initiated-backchannel-authenticat/ciba-br-v2.1.0-beta2-guia-de-implantacao/jornada-de-dados-do-cliente-com-ciba-v1.0.0-beta2.md` §4.4).
+Em **dados cadastrais e transacionais**, o RP não deve enviar `binding_message`: o contexto vem do consentimento (`conhecimento/docs/seg/ciba-br-v2.1.0-beta2-guia-de-imp/jornada-de-dados-do-cliente-com-ciba-v1.0.0.md` §4.4).
 
 Discovery: `backchannel_authentication_endpoint`, `backchannel_token_delivery_modes_supported: ["ping"]` e o grant `urn:openid:params:grant-type:ciba`.
 

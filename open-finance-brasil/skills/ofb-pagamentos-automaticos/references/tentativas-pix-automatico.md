@@ -1,6 +1,6 @@
 # Tentativas do Pix Automático
 
-Caminhos relativos à raiz do plugin. Fontes: `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos/sv-api-pagamentos-automaticos/v2.2.1-sv-pagamentos-automaticos/informacoes-gerais-sv-pagamentos-automaticos/tentativas-intradia-e-extradia-para-pix-automatico-v2.2.1-sv-pagamento.md` (TENT) e `conhecimento/docs/especificacoes-de-apis/servicos-sv/sv-iniciacao-de-pagamentos-guias-de-implement/pix-automatico.md`. O retry é exclusivo de Pix Automático: para outro tipo de pagamento, 422 `NAO_PERMITIDO` (`conhecimento/specs/automatic-payments-2.2.1.md`).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fontes: `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/tentativas-intradia-e-extradia-para-pix-auto.md` (TENT) e `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-guias/pix-automatico.md`. O retry é exclusivo de Pix Automático: para outro tipo de pagamento, 422 `NAO_PERMITIDO` (`conhecimento/specs/automatic-payments-2.2.1.md`).
 
 ## Intradia
 

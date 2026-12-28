@@ -1,0 +1,155 @@
+---
+id: "17375216"
+titulo: "Informações Gerais - Direitos Creditórios Descontados - v2.0.1"
+url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17375216/Informa+es+Gerais+-+Direitos+Credit+rios+Descontados+-+v2.0.1"
+atualizado: "2022-10-27"
+versao_pagina: 1
+caminho: "Especificações de APIs > Dados Cadastrais e Transacionais - DC > [DC] APIs -  Operações de Crédito > [DC] API - Operações de Crédito - Direitos Creditórios Descontados > Histórico de Especificações -  [DC] Direitos Creditórios Descontados > v2.0.1 - Direitos Creditórios Descontados"
+historico: true
+---
+
+# Informações Gerais - Direitos Creditórios Descontados - v2.0.1
+
+Visão Geral
+
+A API Invoice-financings viabiliza o compartilhamento de informações das Operações de Crédito do tipo Direitos Creditórios Descontados.
+
+## **Direitos Creditórios Descontados**: (GET /invoice-financings/v2/contracts)
+
+**Visão Geral**
+
+Conjunto de informações de contratos de direitos creditórios descontados mantidos pelo cliente na instituição transmissora e para os quais ele tenha fornecido consentimento
+
+Tags: [Direito Creditório Descontado (Invoice Financing)](../../../geral/suporte/glossario.md) e [Identificador padronizado da operação de crédito – Ipoc Code](../../../geral/suporte/glossario.md).
+
+**Visão de alto de nível das estruturas de dados**
+
+![TLD_InvoiceFinancings_List-36daf724.png](../../../../assets/17375055/tld_invoicefinancings_list-36daf724-c58735.png)
+
+**DER - Diagramas de Entidade e Relacionamento**
+
+- DER Conceitual
+
+![DER_InvoiceFinancings_List_Conceitual-cbb2adbb.png](../../../../assets/17375055/der_invoicefinancings_list_conceitual-cbb2adbb-4641bb.png)
+
+- DER Lógico
+
+![DER_InvoiceFinancings_List-c771a67f.png](../../../../assets/17375055/der_invoicefinancings_list-c771a67f-e657f9.png)
+
+**Dicionário de dados**
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/invoiceFinancingsGetContracts_v2.csv)
+
+[Fazer download dos exemplos](../../../../assets/10059965/invoicefinancingsgetcontracts-32f37a.csv)
+
+## **Direitos Creditórios Descontados - Contrato**: (GET /invoice-financings/v2/contracts/{contractId})
+
+**Visão Geral**
+
+Obtém dados referentes à identificação da operação de crédito de Direitos Creditórios Descontados
+
+Tags: [Custo Efetivo Total (CET)](../../../geral/suporte/glossario.md), [Direito Creditório Descontado (Invoice Financing)](../../../geral/suporte/glossario.md), [Encargo (Charge)](../../../geral/suporte/glossario.md), [Ente Consignante (CnpjConsignee)](../../../geral/suporte/glossario.md), [Identificador padronizado da operação de crédito – Ipoc Code](../../../geral/suporte/glossario.md), [Indexador (Indexer)](../../../geral/suporte/glossario.md), [Tarifa (Fee)](../../../geral/suporte/glossario.md), [Taxa Efetiva (EffectiveTax)](../../../geral/suporte/glossario.md) e [Taxa nominal (NominalTax)](../../../geral/suporte/glossario.md).
+
+**Visão de alto de nível das estruturas de dados**
+
+![TLD_InvoiceFinancings_Contract-c63c2a6b.png](../../../../assets/17375055/tld_invoicefinancings_contract-c63c2a6b-b1cdb6.png)
+
+**DER - Diagramas de Entidade e Relacionamento**
+
+- DER Conceitual
+
+![DER_InvoiceFinancings-11ff0d5b.png](../../../../assets/17375055/der_invoicefinancings-11ff0d5b-b3a259.png)
+
+- DER Lógico
+
+![DER_InvoiceFinancings_Contract-c0c084b4.png](../../../../assets/17375055/der_invoicefinancings_contract-c0c084b4-f33966.png)
+
+**Dicionário de dados**
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/invoiceFinancingsGetContractsContractId_v2.csv)
+
+[Fazer download dos exemplos](../../../../assets/10059965/invoicefinancingsgetcontractscontractid-e1d4e2.csv)
+
+## **Direitos Creditórios Descontados - Garantias do Contrato**: (GET /invoice-financings/v2/contracts/{contractId}/warranties)
+
+**Visão Geral**
+
+Obtém dados referentes às garantias que avalizam a operação de crédito de Direitos Creditórios Descontados contratada
+
+Tags: [Direito Creditório Descontado (Invoice Financing)](../../../geral/suporte/glossario.md) e [Garantia (Warranty)](../../../geral/suporte/glossario.md).
+
+**Visão de alto de nível das estruturas de dados**
+
+![TLD_InvoiceFinancings_Warranties-09b45d1c.png](../../../../assets/17375055/tld_invoicefinancings_warranties-09b45d1c-55923f.png)
+
+**DER - Diagramas de Entidade e Relacionamento**
+
+- DER Conceitual
+
+![DER_InvoiceFinancings-11ff0d5b.png](../../../../assets/17375055/der_invoicefinancings-11ff0d5b-b3a259.png)
+
+- DER Lógico
+
+![DER_InvoiceFinancings_Warranties-f69e122e.png](../../../../assets/17375055/der_invoicefinancings_warranties-f69e122e-4ab789.png)
+
+**Dicionário de dados**
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/invoiceFinancingsGetContractsContractIdWarranties_v2.csv)
+
+[Fazer download dos exemplos](../../../../assets/10059965/invoicefinancingsgetcontractscontractidwarrantie-309f33.csv)
+
+## **Direitos Creditórios Descontados - Pagamentos do Contrato**: (GET /invoice-financings/v2/contracts/{contractId}/payments)
+
+**Visão Geral**
+
+Obtém dados dos pagamentos referentes às operações de crédito de Direitos Creditórios Descontados contratadas
+
+Tags: [Direito Creditório Descontado (Invoice Financing)](../../../geral/suporte/glossario.md), [Encargo (Charge)](../../../geral/suporte/glossario.md), [Saldo Devedor (Outstanding Balance)](../../../geral/suporte/glossario.md) e [Tarifa (Fee)](../../../geral/suporte/glossario.md).
+
+**Visão de alto de nível das estruturas de dados**
+
+![TLD_InvoiceFinancings_Payments-b8984bfa.png](../../../../assets/17375055/tld_invoicefinancings_payments-b8984bfa-3ab996.png)
+
+**DER - Diagramas de Entidade e Relacionamento**
+
+- DER Conceitual
+
+![DER_InvoiceFinancings-11ff0d5b.png](../../../../assets/17375055/der_invoicefinancings-11ff0d5b-b3a259.png)
+
+- DER Lógico
+
+![DER_InvoiceFinancings_Payments-98fc0ede.png](../../../../assets/17375055/der_invoicefinancings_payments-98fc0ede-ccbbef.png)
+
+**Dicionário de dados**
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/invoiceFinancingsGetContractsContractIdPayments_v2.csv)
+
+[Fazer download dos exemplos](../../../../assets/10059965/invoicefinancingsgetcontractscontractidpayments-dc011f.csv)
+
+## **Direitos Creditórios Descontados - Parcelas do Contrato**: (GET /invoice-financings/v2/contracts/{contractId}/scheduled-instalments)
+
+**Visão Geral**
+
+Obtém dados referentes às parcelas / prestações da operação de crédito de Direitos Creditórios Descontados contratadas
+
+Tags: [Direito Creditório Descontado (Invoice Financing)](../../../geral/suporte/glossario.md).
+
+**Visão de alto de nível das estruturas de dados**
+
+![TLD_InvoiceFinancings_Instalments-77a8dcb2.png](../../../../assets/17375055/tld_invoicefinancings_instalments-77a8dcb2-0650b9.png)
+
+**DER - Diagramas de Entidade e Relacionamento**
+
+- DER Conceitual
+
+![DER_InvoiceFinancings-11ff0d5b.png](../../../../assets/17375055/der_invoicefinancings-11ff0d5b-b3a259.png)
+
+- DER Lógico
+
+![DER_InvoiceFinancings_Instalments-cfaf8413.png](../../../../assets/17375055/der_invoicefinancings_instalments-cfaf8413-b90969.png)
+
+**Dicionário de dados**
+
+[Fazer download do dicionário de dados](https://openbanking-brasil.github.io/openapi/dictionary/invoiceFinancingsGetContractsContractIdScheduledInstalments_v2.csv)
+
+[Fazer download dos exemplos](../../../../assets/10059965/invoicefinancingsgetcontractscontractidscheduled-c630f8.csv)

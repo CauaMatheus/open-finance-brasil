@@ -1,9 +1,9 @@
 # Requisitos não funcionais
 
-Caminhos relativos à raiz do plugin. `NFR/` = `conhecimento/docs/requisitos-nao-funcionais/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## Classificação por endpoint
-Fonte: `NFR/referencia.md` (28/10/2026). Todos têm timeout de 15 s e TPS de 300, salvo Admin e Discovery.
+Fonte: `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` (28/10/2026). Todos têm timeout de 15 s e TPS de 300, salvo Admin e Discovery.
 
 | API | Endpoints por frequência (limite operacional mensal) |
 |---|---|
@@ -24,7 +24,7 @@ Fonte: `NFR/referencia.md` (28/10/2026). Todos têm timeout de 15 s e TPS de 300
 Para um endpoint exato, confira a linha na página: a tabela acima é um resumo.
 
 ## TPM (por minuto e por origem)
-Fonte: `NFR/limites-de-trafego.md` (13/06/2025)
+Fonte: `conhecimento/docs/geral/requisitos-nao-funcionais/limites-de-trafego.md` (13/06/2025)
 
 - Origem: IP nos endpoints sem autenticação; `organizationId` nos autenticados. O limite é por endpoint.
 - Alta frequência, por quantidade de consentimentos ativos (QCA) entre a receptora e a transmissora:
@@ -50,7 +50,7 @@ Mesma fonte.
 - Adequação em no máximo 2 meses após o gatilho. Evidências à disposição do BCB por doze meses.
 
 ## Limites operacionais
-Fonte: `NFR/limites-operacionais.md` (13/06/2025)
+Fonte: `conhecimento/docs/geral/requisitos-nao-funcionais/limites-operacionais.md` (13/06/2025)
 - Contagem por mês, endpoint, objeto mais granular da chamada, cliente (CPF ou CNPJ) e instituição consumidora.
 - Excedeu: 423. Só conta 2XX.
 - `x-fapi-interaction-id` obrigatório na requisição e copiado na resposta.
@@ -61,17 +61,17 @@ Fonte: `NFR/limites-operacionais.md` (13/06/2025)
 - Inválido ou expirado: a transmissora gera outro e responde com sucesso, mas a chamada **conta** no limite. Não devolva erro.
 
 ## Desempenho e timeout
-- P95 por endpoint, medido do recebimento à resposta completa (`NFR/desempenho.md`, 2024).
-- Cliente espera até 15 segundos (`NFR/timeout.md`, 2022). A página define 504 como resposta do timeout. Já no reporte à PCM o cliente usa 408: ver skill `ofb-pcm-mqd`.
+- P95 por endpoint, medido do recebimento à resposta completa (`conhecimento/docs/geral/requisitos-nao-funcionais/desempenho.md`, 2024).
+- Cliente espera até 15 segundos (`conhecimento/docs/geral/requisitos-nao-funcionais/timeout.md`, 2022). A página define 504 como resposta do timeout. Já no reporte à PCM o cliente usa 408: ver skill `ofb-pcm-mqd`.
 
 ## Disponibilidade
-Fonte: `NFR/disponibilidade.md` (03/06/2024)
+Fonte: `conhecimento/docs/geral/requisitos-nao-funcionais/disponibilidade.md` (03/06/2024)
 - 95% a cada 24 horas e 99,5% a cada 3 meses, por endpoint. Serviços: a mesma do arranjo associado.
 - Checagem de `GET /discovery/status` a cada 30 segundos, com timeout de 1s. Uptime só com `OK`. `PARTIAL_FAILURE`, `SCHEDULED_OUTAGE` e `UNAVAILABLE` contam como downtime. Base de 86.400 segundos.
 - A apuração regulatória vigente usa outro método: item 2.1.II em `itens-monitorados.md`.
 
 ## Indisponibilidade programada
-Fonte: `NFR/indisponibilidade-programada.md` (21/05/2026)
+Fonte: `conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md` (21/05/2026)
 
 Conteúdo mínimo: data e hora de início, duração prevista, classificação de impacto (sem impacto, parcial, total), escopo (obrigatório no parcial) e motivo. Em `/outages`: `outageTime`, `duration`, `isPartial`, `explanation`.
 

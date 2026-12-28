@@ -1,9 +1,9 @@
 # Cartão de Crédito (credit-cards 2.4.0)
 
-Caminhos relativos à raiz do plugin. Abreviação: `DC/` = `conhecimento/docs/especificacoes-de-apis/dados-cadastrais-e-transacionais-dc/`.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 Spec: `conhecimento/specs/credit-cards-2.4.0.md`, OpenAPI `conhecimento/openapi/credit-cards/2.4.0.yaml`.
-Orientações: `DC/dc-api-cartao-de-credito/documentacao-tecnica-api-cartao/orientacoes-dc-cartao-de-credito.md` (2026-04-24).
-PRD: `DC/dc-api-cartao-de-credito/documentacao-negocial-api-de-cartao-de-credit/documento-de-requisito-do-produto-prd-api-de-cartao-de-credito-v2.4.0.md`.
+Orientações: `conhecimento/docs/dc/documentacao-tecnica-api-cartao/orientacoes-dc-cartao-de-credito.md` (2026-04-24).
+PRD: `conhecimento/docs/dc/documentacao-negocial-api-de-car/documento-de-requisito-do-produto-prd-api-de.md`.
 
 ## Endpoints
 
@@ -92,4 +92,4 @@ Exemplo das orientações: na fatura que fecha em 15/05/2025 constam o avulso de
 
 ## Mudanças da 2.4.0
 
-`billClosingDate`, `billForecastDate`, `PAGAMENTO_FATURA`, `paymentMethod` podendo ser vazio, CNPJ alfanumérico, `x-v`. Na wiki, o changelog publicado compara com o beta.2: `DC/dc-api-cartao-de-credito/documentacao-tecnica-api-cartao/changelog-dc-cartao-de-credito-v2.4.0-v2.4.0-beta.2.md`.
+`billClosingDate`, `billForecastDate`, `PAGAMENTO_FATURA`, `paymentMethod` podendo ser vazio, CNPJ alfanumérico, `x-v`. Na wiki, o changelog publicado compara com o beta.2: `conhecimento/docs/dc/documentacao-tecnica-api-cartao/changelog-dc-cartao-de-credito-v2.4.0-v2.4.0.md`.
