@@ -1,0 +1,27 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/consents/{consentId}/authorise/";"post/requestBody/data/fidoAssertion/response/userHandle";"Alterado - ""description""";"Alteração";"Nome de usuário que foi enviado durante a criação da credencial. Deve ser enviado no formato base64url para a detentora de conta.";"Nome de usuário que foi enviado durante a criação da credencial. Deve ser enviado no formato base64url para a detentora de conta. 
+Caso o autenticador FIDO2 não retorne este campo, a iniciadora deve enviar uma string vazia à detentora de conta.
+"
+"/enrollments/{enrollmentId}/";"get/responses/200/data/dailyLimit";"Alterado - ""description""";"Alteração";"Limite diário cumulativo para este vínculo de conta. Este limite não garante a autorização de iniciações de pagamento;
+servindo como referência para a iniciadora evitar a criação de consentimentos para valores tais que, garantidamente, não serão autorizados.
+
+[Restrição] Campo de preenchimento obrigatório pelos participantes quando o campo `status` for preenchido com os valores `AUTHORISED` ou `AWAITING_ENROLLMENT`.
+";"Limite diário cumulativo para este vínculo de conta. Este limite não garante a autorização de iniciações de pagamento;
+servindo como referência para a iniciadora evitar a criação de consentimentos para valores tais que, garantidamente, não serão autorizados.
+Este campo só estará presente quando o usuário, durante a autorização do vínculo, definir um valor máximo diário diferente do seu limite Pix disponível para o dia.
+"
+"/enrollments/{enrollmentId}/fido-registration-options/";"post/responses/201/data/rp/name";"Alterado - ""description""";"Alteração";"Nome amigável da Relying Party para exibição aos usuários. Pode ser obtido através do Software Statement Assertion, atributo software_client_name.";"Nome amigável da Relying Party para exibição aos usuários. Deve ser obtido através do Software Statement Assertion, atributo software_client_name."
+"/enrollments/{enrollmentId}/fido-registration-options/";"post/responses/201/data/user/displayName";"Alterado - ""description""";"Alteração";"Identificador do usuário para fins de apresentação.";"Identificador do usuário para fins de apresentação. Deve ser formado pelo nome social, se existente, ou nome e sobrenome do cadastro do cliente no detentor de contas."
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""description""";"Alteração";"Família de API para permitir o pagamento sem redirecionamento via Open Finance Brasil.  
+Permite tanto o gerenciamento dos dispositivos vinculados as contas quanto a autorização de consentimentos criados via fluxo sem redirecionamento.
+";"Família de API para permitir o pagamento sem redirecionamento via Open Finance Brasil.  
+Permite tanto o gerenciamento dos dispositivos vinculados as contas quanto a autorização de consentimentos criados via fluxo sem redirecionamento.
+
+## Validação de origin nos endpoints FIDO
+
+Durante o cadastro do cliente (DCR/DCM), o software statement assertion possui um atributo nomeado software_origin_uris. 
+Esse atributo armazena as origens permitidas para utilização do protocolo FIDO. 
+Nas chamadas que possuem o argumento clientDataJSON (fido-registration e authorise), o atributo origin deve ser extraído do clientDataJSON e deve ser realizada a verificação se a origin do mesmo está contida no software_origin_uris informado no momento do DCR/DCM. 
+Caso a instituição iniciadora altere ou inclua o valor do atributo software_origin_uris, será necessária realização de um novo processo de DCM com as detentoras
+"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.0.0";"2.1.0"

@@ -1,0 +1,252 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/consents/{consentId}/authorise/";"post/requestBody/data/riskSignals";"Alterado - ""description""";"Alteração";"Conjunto de sinais extraídos do dispositivo do usuário para ativação do consentimento de pagamento.
+A obrigatoriedade das informações variam de acordo com a plataforma utilizada.
+";"Conjunto de sinais extraídos do dispositivo do usuário para ativação do consentimento de pagamento.  
+Em casos de autenticação cross-platform, deve ser considerado o dispositivo utilizado para acesso ao canal da instituição, não o autenticador externo utilizado para assinatura.   
+A obrigatoriedade das informações variam de acordo com a plataforma utilizada.  
+"
+"/consents/{consentId}/authorise/";"post/requestBody/data/riskSignals/elapsedTimeSinceBoot";"Alterado - ""description""";"Alteração";"Indica por quanto tempo (em milissegundos) o dispositivo está ligado.
+
+[Android] Informação obtida através do [link](https://developer.android.com/reference/android/os/SystemClock#elapsedRealtime%28%29).
+
+[iOS] Informação obtida através do [link](https://developer.apple.com/documentation/kernel/kern/).
+
+[Restrição] Campos de envio obrigatório quando o sistema operacional utilizado pelo usuário durante a vinculação de conta ou realização do pagamento for Android ou iOS.
+";"Indica por quanto tempo (em milissegundos) o dispositivo está ligado.
+
+[Android] Informação obtida através do [link](https://developer.android.com/reference/android/os/SystemClock#elapsedRealtime%28%29).
+
+[iOS] Informação obtida através do [link](https://developer.apple.com/documentation/kernel/kern/).
+
+[Restrição] Campos de envio obrigatório quando o usuário utilizar uma aplicação nativa para Android ou iOS.  
+"
+"/consents/{consentId}/authorise/";"post/requestBody/data/riskSignals/isRootedDevice";"Alterado - ""description""";"Alteração";"Indica se o dispositivo atualmente está com permissão de “root”.
+
+[Restrição] Campos de envio obrigatório quando o sistema operacional utilizado pelo usuário durante a vinculação de conta ou realização do pagamento for Android ou iOS.
+";"Indica se o dispositivo atualmente está com permissão de “root”.
+
+[Restrição] Campos de envio obrigatório quando o usuário utilizar uma aplicação nativa para Android ou iOS.  
+"
+"/consents/{consentId}/authorise/";"post/requestBody/data/riskSignals/screenBrightness";"Alterado - ""description""";"Alteração";"Indica o nível de brilho da tela do dispositivo.
+
+[Android] O valor é inteiro, tipicamente entre 0 a 255, podendo a faixa de valores variar de acordo com o fabricante do celular. Referência no [link](https://developer.android.com/reference/android/provider/Settings.System#SCREEN_BRIGHTNESS).
+
+[iOS] O valor é ponto flutuante entre “0.0” e “1.0”. Referência no [link](https://developer.apple.com/documentation/uikit/uiscreen/).
+
+[Restrição] Campos de envio obrigatório quando o sistema operacional utilizado pelo usuário durante a vinculação de conta ou realização do pagamento for Android ou iOS.
+";"Indica o nível de brilho da tela do dispositivo.
+
+[Android] O valor é inteiro, tipicamente entre 0 a 255, podendo a faixa de valores variar de acordo com o fabricante do celular. Referência no [link](https://developer.android.com/reference/android/provider/Settings.System#SCREEN_BRIGHTNESS).
+
+[iOS] O valor é ponto flutuante entre “0.0” e “1.0”. Referência no [link](https://developer.apple.com/documentation/uikit/uiscreen/).
+
+[Restrição] Campos de envio obrigatório quando o usuário utilizar uma aplicação nativa para Android ou iOS.  
+"
+"/consents/{consentId}/authorise/";"post/responses";"Adicionado - ""504""";"Adição";"";""
+"/consents/{consentId}/authorise/";"post/security";"Alterado - ""length""";"Alteração";"1";"3"
+"/consents/{consentId}/authorise/";"post/security";"Adicionado - ""1""";"Adição";"";""
+"/consents/{consentId}/authorise/";"post/security";"Adicionado - ""2""";"Adição";"";""
+"/consents/{consentId}/authorise/";"post/security/0";"Removido - ""OAuth2AuthorizationCode""";"Remoção";"";""
+"/consents/{consentId}/authorise/";"post/security/0";"Adicionado - ""OAuth2AuthorizationCodePayments""";"Adição";"";""
+"/enrollments/";"post/responses";"Adicionado - ""504""";"Adição";"";""
+"/enrollments/";"post/security";"Alterado - ""length""";"Alteração";"1";"3"
+"/enrollments/";"post/security";"Adicionado - ""1""";"Adição";"";""
+"/enrollments/";"post/security";"Adicionado - ""2""";"Adição";"";""
+"/enrollments/";"post/security/0";"Removido - ""OAuth2ClientCredentials""";"Remoção";"";""
+"/enrollments/";"post/security/0";"Adicionado - ""OAuth2ClientCredentialsPayments""";"Adição";"";""
+"/enrollments/{enrollmentId}/";"get/responses";"Adicionado - ""504""";"Adição";"";""
+"/enrollments/{enrollmentId}/";"get/security";"Alterado - ""length""";"Alteração";"1";"3"
+"/enrollments/{enrollmentId}/";"get/security";"Adicionado - ""1""";"Adição";"";""
+"/enrollments/{enrollmentId}/";"get/security";"Adicionado - ""2""";"Adição";"";""
+"/enrollments/{enrollmentId}/";"get/security/0";"Removido - ""OAuth2ClientCredentials""";"Remoção";"";""
+"/enrollments/{enrollmentId}/";"get/security/0";"Adicionado - ""OAuth2ClientCredentialsPayments""";"Adição";"";""
+"/enrollments/{enrollmentId}/";"patch/responses";"Adicionado - ""415""";"Adição";"";""
+"/enrollments/{enrollmentId}/";"patch/responses";"Adicionado - ""504""";"Adição";"";""
+"/enrollments/{enrollmentId}/";"patch/security";"Alterado - ""length""";"Alteração";"1";"3"
+"/enrollments/{enrollmentId}/";"patch/security";"Adicionado - ""1""";"Adição";"";""
+"/enrollments/{enrollmentId}/";"patch/security";"Adicionado - ""2""";"Adição";"";""
+"/enrollments/{enrollmentId}/";"patch/security/0";"Removido - ""OAuth2ClientCredentials""";"Remoção";"";""
+"/enrollments/{enrollmentId}/";"patch/security/0";"Adicionado - ""OAuth2ClientCredentialsPayments""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-registration-options/";"post/responses";"Adicionado - ""504""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-registration-options/";"post/security";"Alterado - ""length""";"Alteração";"1";"3"
+"/enrollments/{enrollmentId}/fido-registration-options/";"post/security";"Adicionado - ""1""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-registration-options/";"post/security";"Adicionado - ""2""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-registration-options/";"post/security/0";"Removido - ""OAuth2AuthorizationCode""";"Remoção";"";""
+"/enrollments/{enrollmentId}/fido-registration-options/";"post/security/0";"Adicionado - ""OAuth2AuthorizationCodePaymentsAndRecurring""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-registration/";"post/responses";"Adicionado - ""504""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-registration/";"post/security";"Alterado - ""length""";"Alteração";"1";"3"
+"/enrollments/{enrollmentId}/fido-registration/";"post/security";"Adicionado - ""1""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-registration/";"post/security";"Adicionado - ""2""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-registration/";"post/security/0";"Removido - ""OAuth2AuthorizationCode""";"Remoção";"";""
+"/enrollments/{enrollmentId}/fido-registration/";"post/security/0";"Adicionado - ""OAuth2AuthorizationCodePayments""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-sign-options/";"post/responses";"Adicionado - ""504""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-sign-options/";"post/security";"Alterado - ""length""";"Alteração";"1";"3"
+"/enrollments/{enrollmentId}/fido-sign-options/";"post/security";"Adicionado - ""1""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-sign-options/";"post/security";"Adicionado - ""2""";"Adição";"";""
+"/enrollments/{enrollmentId}/fido-sign-options/";"post/security/0";"Removido - ""OAuth2ClientCredentials""";"Remoção";"";""
+"/enrollments/{enrollmentId}/fido-sign-options/";"post/security/0";"Adicionado - ""OAuth2ClientCredentialsPayments""";"Adição";"";""
+"/enrollments/{enrollmentId}/risk-signals/";"post/requestBody/data";"Alterado - ""description""";"Alteração";"Informa a integridade do dispositivo e app";"Conjunto de sinais extraídos do dispositivo do usuário para ativação do consentimento de pagamento.  
+Em casos de autenticação cross-platform, deve ser considerado o dispositivo utilizado para acesso ao canal da instituição, não o autenticador externo utilizado para assinatura.   
+A obrigatoriedade das informações variam de acordo com a plataforma utilizada.  
+"
+"/enrollments/{enrollmentId}/risk-signals/";"post/requestBody/data/elapsedTimeSinceBoot";"Alterado - ""description""";"Alteração";"Indica por quanto tempo (em milissegundos) o dispositivo está ligado.
+
+[Android] Informação obtida através do [link](https://developer.android.com/reference/android/os/SystemClock#elapsedRealtime%28%29).
+
+[iOS] Informação obtida através do [link](https://developer.apple.com/documentation/kernel/kern/).
+
+[Restrição] Campos de envio obrigatório quando o sistema operacional utilizado pelo usuário durante a vinculação de conta ou realização do pagamento for Android ou iOS.
+";"Indica por quanto tempo (em milissegundos) o dispositivo está ligado.
+
+[Android] Informação obtida através do [link](https://developer.android.com/reference/android/os/SystemClock#elapsedRealtime%28%29).
+
+[iOS] Informação obtida através do [link](https://developer.apple.com/documentation/kernel/kern/).
+
+[Restrição] Campos de envio obrigatório quando o usuário utilizar uma aplicação nativa para Android ou iOS.  
+"
+"/enrollments/{enrollmentId}/risk-signals/";"post/requestBody/data/isRootedDevice";"Alterado - ""description""";"Alteração";"Indica se o dispositivo atualmente está com permissão de “root”.
+
+[Restrição] Campos de envio obrigatório quando o sistema operacional utilizado pelo usuário durante a vinculação de conta ou realização do pagamento for Android ou iOS.
+";"Indica se o dispositivo atualmente está com permissão de “root”.
+
+[Restrição] Campos de envio obrigatório quando o usuário utilizar uma aplicação nativa para Android ou iOS.  
+"
+"/enrollments/{enrollmentId}/risk-signals/";"post/requestBody/data/screenBrightness";"Alterado - ""description""";"Alteração";"Indica o nível de brilho da tela do dispositivo.
+
+[Android] O valor é inteiro, tipicamente entre 0 a 255, podendo a faixa de valores variar de acordo com o fabricante do celular. Referência no [link](https://developer.android.com/reference/android/provider/Settings.System#SCREEN_BRIGHTNESS).
+
+[iOS] O valor é ponto flutuante entre “0.0” e “1.0”. Referência no [link](https://developer.apple.com/documentation/uikit/uiscreen/).
+
+[Restrição] Campos de envio obrigatório quando o sistema operacional utilizado pelo usuário durante a vinculação de conta ou realização do pagamento for Android ou iOS.
+";"Indica o nível de brilho da tela do dispositivo.
+
+[Android] O valor é inteiro, tipicamente entre 0 a 255, podendo a faixa de valores variar de acordo com o fabricante do celular. Referência no [link](https://developer.android.com/reference/android/provider/Settings.System#SCREEN_BRIGHTNESS).
+
+[iOS] O valor é ponto flutuante entre “0.0” e “1.0”. Referência no [link](https://developer.apple.com/documentation/uikit/uiscreen/).
+
+ [Restrição] Campos de envio obrigatório quando o usuário utilizar uma aplicação nativa para Android ou iOS.  
+"
+"/enrollments/{enrollmentId}/risk-signals/";"post/responses";"Adicionado - ""504""";"Adição";"";""
+"/enrollments/{enrollmentId}/risk-signals/";"post/security";"Alterado - ""length""";"Alteração";"1";"3"
+"/enrollments/{enrollmentId}/risk-signals/";"post/security";"Adicionado - ""1""";"Adição";"";""
+"/enrollments/{enrollmentId}/risk-signals/";"post/security";"Adicionado - ""2""";"Adição";"";""
+"/enrollments/{enrollmentId}/risk-signals/";"post/security/0";"Removido - ""OAuth2ClientCredentials""";"Remoção";"";""
+"/enrollments/{enrollmentId}/risk-signals/";"post/security/0";"Adicionado - ""OAuth2ClientCredentialsPayments""";"Adição";"";""
+"/recurring-consents/{recurringConsentId}/authorise/";"post/requestBody/data/riskSignals";"Alterado - ""description""";"Alteração";"Conjunto de sinais extraídos do dispositivo do usuário para ativação do consentimento de pagamento.
+A obrigatoriedade das informações variam de acordo com a plataforma utilizada.
+";"Conjunto de sinais extraídos do dispositivo do usuário para ativação do consentimento de pagamento.  
+Em casos de autenticação cross-platform, deve ser considerado o dispositivo utilizado para acesso ao canal da instituição, não o autenticador externo utilizado para assinatura.   
+A obrigatoriedade das informações variam de acordo com a plataforma utilizada.  
+"
+"/recurring-consents/{recurringConsentId}/authorise/";"post/requestBody/data/riskSignals/elapsedTimeSinceBoot";"Alterado - ""description""";"Alteração";"Indica por quanto tempo (em milissegundos) o dispositivo está ligado.
+
+[Android] Informação obtida através do [link](https://developer.android.com/reference/android/os/SystemClock#elapsedRealtime%28%29).
+
+[iOS] Informação obtida através do [link](https://developer.apple.com/documentation/kernel/kern/).
+
+[Restrição] Campos de envio obrigatório quando o sistema operacional utilizado pelo usuário durante a vinculação de conta ou realização do pagamento for Android ou iOS.
+";"Indica por quanto tempo (em milissegundos) o dispositivo está ligado.
+
+[Android] Informação obtida através do [link](https://developer.android.com/reference/android/os/SystemClock#elapsedRealtime%28%29).
+
+[iOS] Informação obtida através do [link](https://developer.apple.com/documentation/kernel/kern/).
+
+[Restrição] Campos de envio obrigatório quando o usuário utilizar uma aplicação nativa para Android ou iOS.  
+"
+"/recurring-consents/{recurringConsentId}/authorise/";"post/requestBody/data/riskSignals/isRootedDevice";"Alterado - ""description""";"Alteração";"Indica se o dispositivo atualmente está com permissão de “root”.
+
+[Restrição] Campos de envio obrigatório quando o sistema operacional utilizado pelo usuário durante a vinculação de conta ou realização do pagamento for Android ou iOS.
+";"Indica se o dispositivo atualmente está com permissão de “root”.
+
+[Restrição] Campos de envio obrigatório quando o usuário utilizar uma aplicação nativa para Android ou iOS.  
+"
+"/recurring-consents/{recurringConsentId}/authorise/";"post/requestBody/data/riskSignals/screenBrightness";"Alterado - ""description""";"Alteração";"Indica o nível de brilho da tela do dispositivo.
+
+[Android] O valor é inteiro, tipicamente entre 0 a 255, podendo a faixa de valores variar de acordo com o fabricante do celular. Referência no [link](https://developer.android.com/reference/android/provider/Settings.System#SCREEN_BRIGHTNESS).
+
+[iOS] O valor é ponto flutuante entre “0.0” e “1.0”. Referência no [link](https://developer.apple.com/documentation/uikit/uiscreen/).
+
+[Restrição] Campos de envio obrigatório quando o sistema operacional utilizado pelo usuário durante a vinculação de conta ou realização do pagamento for Android ou iOS.
+";"Indica o nível de brilho da tela do dispositivo.
+
+[Android] O valor é inteiro, tipicamente entre 0 a 255, podendo a faixa de valores variar de acordo com o fabricante do celular. Referência no [link](https://developer.android.com/reference/android/provider/Settings.System#SCREEN_BRIGHTNESS).
+
+[iOS] O valor é ponto flutuante entre “0.0” e “1.0”. Referência no [link](https://developer.apple.com/documentation/uikit/uiscreen/).
+
+[Restrição] Campos de envio obrigatório quando o usuário utilizar uma aplicação nativa para Android ou iOS.  
+"
+"/recurring-consents/{recurringConsentId}/authorise/";"post/responses";"Adicionado - ""415""";"Adição";"";""
+"/recurring-consents/{recurringConsentId}/authorise/";"post/responses";"Adicionado - ""504""";"Adição";"";""
+"/recurring-consents/{recurringConsentId}/authorise/";"post/responses/422/errors/items/code";"Alterado - ""description""";"Alteração";"Códigos de erros previstos:
+
+- STATUS_VINCULO_INVALIDO: O vínculo de conta não possui status AUTHORISED.
+- STATUS_CONSENTIMENTO_INVALIDO: O consentimento de pagamentos não possui status AWAITING_AUTHORISATION.
+- RISCO: Validação síncrona dos sinais de risco impediram a ativação do consentimento.                  
+- FALTAM_SINAIS_OBRIGATORIOS_DA_PLATAFORMA: Os sinais obrigatórios para a plataforma do usuário não foram enviados em sua totalidade.
+- CONTA_DEBITO_DIVERGENTE_CONSENTIMENTO_VINCULO: A conta de débito informada pelo iniciador não condiz com a conta de débito vinculada ao dispositivo.
+- PARAMETRO_NAO_INFORMADO: Parâmetro não informado.
+- PARAMETRO_INVALIDO: Parâmetro inválido.
+- ERRO_IDEMPOTENCIA: Erro idempotência.
+";"Códigos de erros previstos:
+
+- STATUS_VINCULO_INVALIDO: O vínculo de conta não possui status AUTHORISED.
+- STATUS_CONSENTIMENTO_INVALIDO: O consentimento de pagamentos não possui status AWAITING_AUTHORISATION.
+- ORIGEM_FIDO_INVALIDA: O valor contido no campo ```fidoAssertion.response.clientDataJSON.origin``` não pode ser verificado.
+- RISCO: Validação síncrona dos sinais de risco impediram a ativação do consentimento.                  
+- FALTAM_SINAIS_OBRIGATORIOS_DA_PLATAFORMA: Os sinais obrigatórios para a plataforma do usuário não foram enviados em sua totalidade.
+- CONTA_DEBITO_DIVERGENTE_CONSENTIMENTO_VINCULO: A conta de débito informada pelo iniciador não condiz com a conta de débito vinculada ao dispositivo.
+- PARAMETRO_NAO_INFORMADO: Parâmetro não informado.
+- PARAMETRO_INVALIDO: Parâmetro inválido.
+- ERRO_IDEMPOTENCIA: Erro idempotência.
+"
+"/recurring-consents/{recurringConsentId}/authorise/";"post/responses/422/errors/items/code/enum";"Adicionado - ""ORIGEM_FIDO_INVALIDA""";"Adição";"";"enum"
+"/recurring-consents/{recurringConsentId}/authorise/";"post/responses/422/errors/items/detail";"Alterado - ""description""";"Alteração";"Descrição específica do erro de acordo com o código reportado:
+
+- STATUS_VINCULO_INVALIDO: O vínculo de conta não possui status AUTHORISED.
+- STATUS_CONSENTIMENTO_INVALIDO: O consentimento de pagamentos não possui status AWAITING_AUTHORISATION.
+- RISCO: Validação síncrona dos sinais de risco impediram a ativação do consentimento.
+- FALTAM_SINAIS_OBRIGATORIOS_DA_PLATAFORMA: Os sinais obrigatórios para a plataforma do usuário não foram enviados em sua totalidade.
+- CONTA_DEBITO_DIVERGENTE_CONSENTIMENTO_VINCULO: A conta de débito informada pelo iniciador não condiz com a conta de débito vinculada ao dispositivo.
+- PARAMETRO_NAO_INFORMADO: Parâmetro [nome_campo] obrigatório não informado.
+- PARAMETRO_INVALIDO: Parâmetro [nome_campo] não obedece as regras de formatação esperadas.
+- ERRO_IDEMPOTENCIA: Conteúdo da mensagem (claim data) diverge do conteúdo associado a esta chave de idempotência (x-idempotency-key).
+";"Descrição específica do erro de acordo com o código reportado:
+
+- STATUS_VINCULO_INVALIDO: O vínculo de conta não possui status AUTHORISED.
+- STATUS_CONSENTIMENTO_INVALIDO: O consentimento de pagamentos não possui status AWAITING_AUTHORISATION.
+- RISCO: Validação síncrona dos sinais de risco impediram a ativação do consentimento.
+- ORIGEM_FIDO_INVALIDA: O valor contido no campo [response.clientDataJSON.origin](https://www.w3.org/TR/webauthn-2/#dom-authenticatorresponse-clientdatajson) não pode ser verificado.
+- FALTAM_SINAIS_OBRIGATORIOS_DA_PLATAFORMA: Os sinais obrigatórios para a plataforma do usuário não foram enviados em sua totalidade.
+- CONTA_DEBITO_DIVERGENTE_CONSENTIMENTO_VINCULO: A conta de débito informada pelo iniciador não condiz com a conta de débito vinculada ao dispositivo.
+- PARAMETRO_NAO_INFORMADO: Parâmetro [nome_campo] obrigatório não informado.
+- PARAMETRO_INVALIDO: Parâmetro [nome_campo] não obedece as regras de formatação esperadas.
+- ERRO_IDEMPOTENCIA: Conteúdo da mensagem (claim data) diverge do conteúdo associado a esta chave de idempotência (x-idempotency-key).
+"
+"/recurring-consents/{recurringConsentId}/authorise/";"post/responses/422/errors/items/title";"Alterado - ""description""";"Alteração";"Título específico do erro reportado, de acordo com o código enviado:
+
+- STATUS_VINCULO_INVALIDO: Status do vínculo de conta inválido.
+- STATUS_CONSENTIMENTO_INVALIDO: Status do consentimento inválido.
+- RISCO: Validação síncrona dos sinais de risco impediram a ativação do consentimento.
+- FALTAM_SINAIS_OBRIGATORIOS_DA_PLATAFORMA: Falta de sinais obrigatórios para a plataforma do usuário.
+- CONTA_DEBITO_DIVERGENTE_CONSENTIMENTO_VINCULO: A conta de débito informada pelo iniciador não condiz com a conta de débito vinculada ao dispositivo.
+- PARAMETRO_NAO_INFORMADO: Parâmetro não informado.
+- PARAMETRO_INVALIDO: Parâmetro inválido.
+- ERRO_IDEMPOTENCIA: Erro idempotência.
+";"Título específico do erro reportado, de acordo com o código enviado:
+
+- STATUS_VINCULO_INVALIDO: Status do vínculo de conta inválido.
+- STATUS_CONSENTIMENTO_INVALIDO: Status do consentimento inválido.
+- ORIGEM_FIDO_INVALIDA: ""Origin"" não pode ser verificada.
+- RISCO: Validação síncrona dos sinais de risco impediram a ativação do consentimento.
+- FALTAM_SINAIS_OBRIGATORIOS_DA_PLATAFORMA: Falta de sinais obrigatórios para a plataforma do usuário.
+- CONTA_DEBITO_DIVERGENTE_CONSENTIMENTO_VINCULO: A conta de débito informada pelo iniciador não condiz com a conta de débito vinculada ao dispositivo.
+- PARAMETRO_NAO_INFORMADO: Parâmetro não informado.
+- PARAMETRO_INVALIDO: Parâmetro inválido.
+- ERRO_IDEMPOTENCIA: Erro idempotência.
+"
+"/recurring-consents/{recurringConsentId}/authorise/";"post/security";"Alterado - ""length""";"Alteração";"1";"3"
+"/recurring-consents/{recurringConsentId}/authorise/";"post/security";"Adicionado - ""1""";"Adição";"";""
+"/recurring-consents/{recurringConsentId}/authorise/";"post/security";"Adicionado - ""2""";"Adição";"";""
+"/recurring-consents/{recurringConsentId}/authorise/";"post/security/0";"Removido - ""OAuth2AuthorizationCode""";"Remoção";"";""
+"/recurring-consents/{recurringConsentId}/authorise/";"post/security/0";"Adicionado - ""OAuth2AuthorizationCodePayments""";"Adição";"";""
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.2.0-rc.3";"2.2.0"
