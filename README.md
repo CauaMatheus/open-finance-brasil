@@ -2,7 +2,7 @@
 
 Plugin que faz o Claude responder sobre regras e APIs do Open Finance Brasil com base na documentação oficial, citando a versão e a página de origem.
 
-Inclui 14 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor e das especificações OpenAPI. Base coletada em **23/12/2026**.
+Inclui 14 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor e das especificações OpenAPI. Base coletada em **28/12/2026**.
 
 ## Instalação
 

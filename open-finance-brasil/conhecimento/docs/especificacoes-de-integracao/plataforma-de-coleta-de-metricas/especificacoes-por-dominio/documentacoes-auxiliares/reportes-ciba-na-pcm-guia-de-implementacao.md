@@ -2,8 +2,8 @@
 id: "2216984595"
 titulo: "Reportes CIBA na PCM — Guia de Implementação"
 url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2216984595/Reportes+CIBA+na+PCM+Guia+de+Implementa+o"
-atualizado: "2026-12-22"
-versao_pagina: 5
+atualizado: "2026-12-24"
+versao_pagina: 6
 caminho: "Especificações de Integração > Plataforma de Coleta de Métricas > Especificações por domínio > Documentações auxiliares"
 historico: false
 ---
@@ -65,9 +65,9 @@ Esta seção é a instrução de implementação: o que cada participante envia 
 | `httpMethod` | string: POST, GET, PATCH, DELETE | CLIENT, SERVER | Sim | client/bc-authorize, server/bc-authorize, client/cb, server/cb | — |
 | `loginHint` | string | CLIENT | Sim | client/bc-authorize | No OFB, é o próprio `consentId`. |
 | `notificationTimeStamp` | date-time | SERVER | Sim | server/notification, server/approval | Momento em que a transmissora disparou a notificação ao cliente ou aos aprovadores. Em server/notification, o valor de cada reporte corresponde ao momento da respectiva notificação. |
-| `os` | enum: ANDROID, IOS, LINUX, MACOS, OTHER, UNIX, WINDOWS | CLIENT, SERVER | CLIENT: Sim<br>SERVER: Não | client/bc-authorize, server/bc-authorize, client/cb, server/cb | Quando informado, deve seguir o domínio indicado. |
-| `osVersion` | string | CLIENT, SERVER | CLIENT: Sim<br>SERVER: Não | client/bc-authorize, server/bc-authorize, client/cb, server/cb |  |
-| `platform` | enum: APP, BROWSER | CLIENT, SERVER | CLIENT: Sim<br>SERVER: Não | client/bc-authorize, server/bc-authorize, client/cb, server/cb | Quando informado, deve seguir o domínio indicado. |
+| `os` | enum: ANDROID, IOS, LINUX, MACOS, OTHER, UNIX, WINDOWS | CLIENT, SERVER | Não | client/bc-authorize, server/bc-authorize, client/cb, server/cb | Quando informado, deve seguir o domínio indicado. |
+| `osVersion` | string | CLIENT, SERVER | Não | client/bc-authorize, server/bc-authorize, client/cb, server/cb |  |
+| `platform` | enum: APP, BROWSER | CLIENT, SERVER | Não | client/bc-authorize, server/bc-authorize, client/cb, server/cb | Quando informado, deve seguir o domínio indicado. |
 | `serverOrgId` | string <uuid> | SERVER | Sim | server/bc-authorize, server/cb, server/notification, server/approval | Identificador da organização do role SERVER. |
 | `statusCode` | integer <int32> (200–599) | CLIENT, SERVER | Sim | client/bc-authorize, server/bc-authorize, client/cb, server/cb | — |
 | `timestamp` | date-time | CLIENT, SERVER | Sim | todas | Momento em que a chamada foi disparada. |

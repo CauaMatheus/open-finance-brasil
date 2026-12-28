@@ -17,7 +17,8 @@ c=collections.Counter(pri(k)[0] for k in order);print('no espaço OF',sum(map(le
 print('tipos',collections.Counter(k[2] for k in order).most_common(12));print('maiores',[(k[0],k[1]//10**6) for k in sorted(order,key=lambda k:-k[1])[:8]],flush=True)
 M={};plan=[]
 for k in order:
-    p,a=next(((p,a) for p,a in G[k] if not idx[p]['historico']),G[k][0]);dst=f'assets/{p}/{safe(k[0])}'
+    # mantém o arquivo já baixado, para não duplicar quando a ordem do inventário muda
+    p,a=min(G[k],key=lambda t:(not os.path.exists(f'{K}/assets/{t[0]}/{safe(k[0])}'),idx[t[0]]['historico'],int(t[0])));dst=f'assets/{p}/{safe(k[0])}'
     for q,_ in G[k]: M[f'{q}/{k[0]}']=dst
     plan.append((dst,a,k[1]))
 json.dump(M,open(R+'/raw/meta/asset_map.json','w'),ensure_ascii=False)
@@ -25,7 +26,7 @@ if '--plan' in sys.argv or tot>10e9: sys.exit()
 last=0;fail=[];n=0
 for dst,a,size in plan:
     o=K+'/'+dst
-    if os.path.exists(o) and os.path.getsize(o)==size: continue
+    if os.path.exists(o) and (os.path.getsize(o)==size or (not size and os.path.getsize(o))): continue
     os.makedirs(os.path.dirname(o),exist_ok=True)
     for i in range(5):
         time.sleep(max(0,1-(time.time()-last)));last=time.time()

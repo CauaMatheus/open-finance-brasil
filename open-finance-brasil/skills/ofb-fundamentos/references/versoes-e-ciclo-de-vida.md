@@ -68,7 +68,7 @@ Extraído de `conhecimento/specs/versoes.json` e das páginas da wiki. "Estável
 | common | 2.0.1 | - | `common-2.0.1.md` | `especificacoes-de-apis/relatorios-e-metricas/api-comum-discovery/v2.0.1-api-comum-discovery/_index.md` | 2024-06-03 |
 | admin | 2.0.1 | - | `admin-2.0.1.md` | `especificacoes-de-apis/relatorios-e-metricas/api-admin/v2.0.1-api-admin/_index.md` | 2024-06-03 |
 | participants | 1.0.0 | - | `participants-1.0.0.md` | `especificacoes-de-integracao/apis-do-diretorio/lista-de-participantes.md` | 2022-10-27 |
-| pcm | 3.9.0 | - | `pcm-3.9.0.md` | `especificacoes-de-integracao/plataforma-de-coleta-de-metricas/_index.md` | 2026-06-11 |
+| pcm | 3.9.3 | - | `pcm-3.9.3.md` | `especificacoes-de-integracao/plataforma-de-coleta-de-metricas/_index.md` | 2026-06-11 |
 
 Notas:
 - **Contas, cartão, consentimento e portabilidade** não têm pasta por versão na wiki: a vigente fica em "documentação técnica" e as antigas em `historico-de-especificacoes-*`.

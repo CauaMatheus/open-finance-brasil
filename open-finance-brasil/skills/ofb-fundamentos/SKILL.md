@@ -41,7 +41,7 @@ Se a pergunta cruza áreas, comece pela skill da API e volte aqui só para o pad
 | Pagamentos | payments 5.0.0, automatic-payments 2.2.1 (pré: 3.0.0-beta.1), enrollments 2.3.0, webhook 1.3.0 |
 | Portabilidade | credit-portability 1.1.0, payroll-credit-portability (só pré: 1.0.0-RC.1) |
 | Dados Abertos | channels 2.1.0, capitalization-bonds 2.1.0, insurances 2.1.0, pension 2.1.0, acquiring-services 1.1.0, exchange 1.1.0, investments 1.1.0, opendata-accounts, opendata-creditcards, opendata-financings, opendata-invoicefinancings, opendata-loans, opendata-unarranged (todas 1.1.0) |
-| Comuns e apoio | common 2.0.1 (status/outages), admin 2.0.1 (métricas), participants 1.0.0, pcm 3.9.0 |
+| Comuns e apoio | common 2.0.1 (status/outages), admin 2.0.1 (métricas), participants 1.0.0, pcm 3.9.3 |
 
 Fonte: `specs/versoes.json`. Fichas: `specs/<api>-<versao>.md`.
 

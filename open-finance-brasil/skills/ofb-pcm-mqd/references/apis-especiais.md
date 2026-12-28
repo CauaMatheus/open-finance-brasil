@@ -32,7 +32,7 @@ Fonte: `DOM/especificacoes-por-dominio-hybridflow/campos-obrigatorios-e-opcionai
 - `timestamp` no futuro é descartado (`Timestamp is in the future`).
 
 ## CIBA
-Fontes: `DOM/documentacoes-auxiliares/reportes-ciba-na-pcm-guia-de-implementacao.md` (2026-12-22), `DOM/especificacoes-por-dominio-ciba/campos-obrigatorios-e-opcionais-ciba.md` (v1.0.2), `conhecimento/specs/pcm-3.9.3.md`
+Fontes: `DOM/documentacoes-auxiliares/reportes-ciba-na-pcm-guia-de-implementacao.md` (2026-12-24), `DOM/especificacoes-por-dominio-ciba/campos-obrigatorios-e-opcionais-ciba.md` (v1.0.2), `conhecimento/specs/pcm-3.9.3.md`
 
 Todas são `POST /report-api/v2/ciba/<rota>`, com corpo em **array** (até 5.000 itens; a 3.9.3 não declara o limite em `client/bc-authorize`). Respostas: 200, 207, 400, 401, 403, 406, 413, 415, 429, 500. A base não confirma de forma expressa a ingestão em produção: ver SKILL.md, seção 1.
 
@@ -49,7 +49,7 @@ Todas são `POST /report-api/v2/ciba/<rota>`, com corpo em **array** (até 5.000
 - `httpMethod` e `statusCode` só em `bc-authorize` e `cb`.
 - Sem notificação disparada: não reporte `notification`; em `approval`, `notificationTimeStamp` recebe o mesmo valor de `timestamp`.
 - O PING não traz o desfecho; ele só é conhecido na troca do `auth_req_id` em `/token`.
-- `os`, `osVersion` e `platform` no CLIENT: o guia diz "Sim", a tabela v1.0.2 diz "Não". Envie sempre.
+- `os`, `osVersion` e `platform`: não obrigatórios para CLIENT nem SERVER, no guia (desde 24/12/2026; antes dizia "Sim" para o CLIENT) e na tabela v1.0.2. A página de regras de descarte ainda lista "campo ausente" para os três. Por segurança, envie quando tiver o dado (recomendação, não regra) e respeite o enum.
 - No reporte de consentimento da mesma jornada, `authorisationFlowIntent` = `CIBA`.
 - `clientOrgId` só nas rotas `client/*`; `serverOrgId` só nas `server/*`.
 - `correlationId` é opcional (até 100 caracteres) e volta na resposta. A 3.9.3 não o declara em `server/cb`.

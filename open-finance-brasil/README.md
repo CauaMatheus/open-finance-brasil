@@ -1,6 +1,6 @@
 # Plugin open-finance-brasil
 
-Conhecimento técnico do Open Finance Brasil para o Claude Code. Base coletada em 23/12/2026 da wiki oficial (Área do Desenvolvedor) e dos repositórios OpenBanking-Brasil no GitHub.
+Conhecimento técnico do Open Finance Brasil para o Claude Code. Base coletada em 28/12/2026 da wiki oficial (Área do Desenvolvedor) e dos repositórios OpenBanking-Brasil no GitHub.
 
 ## Conteúdo
 - `skills/`: 14 skills. Comece por `ofb-fundamentos`, que tem a tabela assunto → skill e as versões atuais.

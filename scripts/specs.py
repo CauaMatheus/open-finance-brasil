@@ -84,6 +84,7 @@ def render(a):
 ALIAS={'creditcard':'credit-cards','opendata-creditcard':'opendata-creditcards','opendata-acquiring':'acquiring-services','opendata-capitalization':'capitalization-bonds','opendata-channels':'channels','opendata-exchange':'exchange','opendata-insurance':'insurances','opendata-investments':'investments','opendata-pension':'pension','payroll-credit-portabilities':'payroll-credit-portability'}
 AS={'accounts':'accounts','acquiring_services':'acquiring-services','automatic_payments':'automatic-payments','capitalization-bonds':'capitalization-bonds','consents':'consents','contas_de_dados_abertos_do_open_finance_brasil':'opendata-accounts','credit-cards-accounts':'credit-cards','credit_portability':'credit-portability','customers':'customers','enrollments_for_payment_initiation':'enrollments','exchange':'exchange','exchanges':'exchanges','investments':'investments','loans':'loans','opendata_channels_do_open_finance_brasil':'channels','opendata_credit_cards_do_open_finance_brasil':'opendata-creditcards','opendata_financings_do_open_finance_brasil':'opendata-financings','opendata_invoice_financings_do_open_finance_brasil':'opendata-invoicefinancings','opendata_loans_do_open_finance_brasil':'opendata-loans','opendata_unarranged_account_overdraft_do_open_finance_brasil':'opendata-unarranged','payment_initiation':'payments','payroll_credit_portability':'payroll-credit-portability','pension':'pension','seguros':'insurances','webhook':'webhook'}
 K=R+'/open-finance-brasil/conhecimento'
+FICHAS_EXTRA={'pcm':{'3.9.0'}}  # versões antigas que as skills comparam com a atual
 WIKI={'channels':'2.1.0'}  # wiki prevalece sobre o repo antigo
 if __name__=='__main__':
     J=[]
@@ -106,7 +107,7 @@ if __name__=='__main__':
         V[n]={'todas':o,'estavel':WIKI.get(n) or (st[-1] if st else None),'pre':o[-1] if key(o[-1])[3]==0 else None,'arquivos':{v:f'openapi/{n}/{v}.yaml' for v in o}}
         os.makedirs(f'{K}/openapi/{n}',exist_ok=True)
         for v in o: shutil.copyfile(vs[v][0],f'{K}/openapi/{n}/{v}.yaml')
-        for v in {V[n]['estavel'],V[n]['pre']}-{None}: todo.append(vs[v])
+        for v in ({V[n]['estavel'],V[n]['pre']}|FICHAS_EXTRA.get(n,set()))&set(vs): todo.append(vs[v])
     shutil.rmtree(K+'/specs',ignore_errors=True);os.makedirs(K+'/specs')
     with mp.get_context('fork').Pool(8) as p:
         for n,v,f,md,k in p.imap_unordered(render,todo):
