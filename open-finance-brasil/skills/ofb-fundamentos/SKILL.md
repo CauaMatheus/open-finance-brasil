@@ -109,7 +109,7 @@ Na convivência, detentoras e transmissoras mantêm as **duas** versões desde o
 Ao responder, diga qual destes casos é:
 - **Go live informado em título**: ex. Pagamentos v5.0.0 em 20/05/2026; fim da convivência noticiado em 19/08/2026.
 - **Publicada, sem go live na base**: ex. Consents v3.4.0 (estável em 26/11/2026; motor estável em 18/12/2026). Não afirme que é obrigatória.
-- **Suspensa**: ex. cronograma do Consignado Federal, suspenso no informe de 27/05/2026. Não há título posterior de retomada até 22/12/2026.
+- **Suspensa**: ex. cronograma do Consignado Federal, suspenso no informe de 27/05/2026. Não há título posterior de retomada até 25/12/2026.
 
 ## 6. Erros HTTP: quando usar
 

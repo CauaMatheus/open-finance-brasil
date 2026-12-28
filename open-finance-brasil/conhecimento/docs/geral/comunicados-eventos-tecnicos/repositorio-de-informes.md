@@ -2,8 +2,8 @@
 id: "17367115"
 titulo: "Repositório de Informes"
 url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17367115/Reposit+rio+de+Informes"
-atualizado: "2026-12-23"
-versao_pagina: 649
+atualizado: "2026-12-28"
+versao_pagina: 650
 caminho: "Comunicados & Eventos Técnicos"
 historico: false
 ---
@@ -16,6 +16,8 @@ Para receber os Informas assim que forem publicados diretamente no seu e-mail, i
 
 | **Link** | **Descrição** | **Data de Envio** |
 |---|---|---|
+| <http://eepurl.com/EQ3ZYY62yu> | - Revogação de certificados BRCAC no ambiente de Sandbox | 25 de dez. de 2026 |
+| <http://eepurl.com/wn-WV02mLw> | - Diretório de Sandbox \| Manutenção programada | 24 de dez. de 2026 |
 | <http://eepurl.com/SdzbqeM7ee> | - Release 2026D da PCM [Atualização] – Publicação da versão final em ambiente de Sandbox e Produção | 22 de dez. de 2026 |
 | <http://eepurl.com/PW9RBdygak> | - Normalização do Service Desk | 22 de dez. de 2026 |
 | <http://eepurl.com/d8WvG0WkVJ> | - Ciclo FVP Manual - Cronograma 2027 | 21 de dez. de 2026 |

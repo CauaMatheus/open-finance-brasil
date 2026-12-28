@@ -1,15 +1,16 @@
 # Linha do tempo dos informes técnicos de 2026
 
-Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte única: `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` (atualizado em 2026-12-23).
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte única: `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` (atualizado em 2026-12-28).
 
 Como ler:
 - A base tem **só título, data e link** de cada informe. O conteúdo (datas de marco, prazos, escopo) **não está na base**: abra o link ou peça o texto ao usuário.
 - A data é a do **envio do informe**, não a da vigência. "Publicação da especificação" ou "motor estável" não significa obrigatório em produção.
-- Seleção: 161 de 180 informes de 2026. Foram omitidos títulos só de manutenção programada, workshop, painel/dashboard, instabilidade e contato. Em informes com vários itens, só os técnicos aparecem. Para a lista completa, leia a fonte.
+- Seleção: 162 de 182 informes de 2026. Foram omitidos títulos só de manutenção programada, workshop, painel/dashboard, instabilidade e contato. Em informes com vários itens, só os técnicos aparecem. Para a lista completa, leia a fonte.
 - `[ERRATA]`, `[Atualização]`, "postergação" e "suspensão" alteram informes anteriores: ao responder, percorra do mais novo para o mais antigo.
 
 ## Dezembro
 
+- 25/12: Revogação de certificados BRCAC no ambiente de Sandbox ([informe](http://eepurl.com/EQ3ZYY62yu))
 - 22/12: Release 2026D da PCM [Atualização] – Publicação da versão final em ambiente de Sandbox e Produção ([informe](http://eepurl.com/SdzbqeM7ee))
 - 21/12: Ciclo FVP Manual - Cronograma 2027 ([informe](http://eepurl.com/d8WvG0WkVJ))
 - 18/12: Disponibilização da versão estável do motor de conformidade e orientações gerais para a certificação da API Consents v3.4.0 e CIBA v2.1.0; Atualização da Flag de Seleção de Público do Diretório; Mapeamentos importantes pré-piloto CIBA ([informe](http://eepurl.com/7NC0vIMBN-/))
