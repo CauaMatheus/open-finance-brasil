@@ -1,0 +1,5 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/contracts/{contractId}/";"get/responses/200/data/CET";"Alterado - ""pattern""";"Alteração";"^\d{1,2}\.\d{6}$";"^\d{1,6}\.\d{6}$"
+"/contracts/{contractId}/";"get/responses/200/data/CET";"Alterado - ""maxLength""";"Alteração";"9";"13"
+"/contracts/{contractId}/";"get/responses/200/data/contractedFinanceCharges/items/chargeRate";"Alterado - ""pattern""";"Alteração";"^[01]\.\d{6}$";"^\d{1}\.\d{6}$"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.2.0";"2.3.0"
