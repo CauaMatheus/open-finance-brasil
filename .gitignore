@@ -1,0 +1,5 @@
+# Material bruto: a rotina scripts/atualizar.sh baixa de novo
+raw/
+.venv/
+__pycache__/
+*.part

@@ -1,0 +1,7 @@
+{
+  "name": "ofb-local",
+  "owner": { "name": "Open Finance local" },
+  "plugins": [
+    { "name": "open-finance-brasil", "source": "./open-finance-brasil", "description": "Skills, agentes e base de conhecimento do Open Finance Brasil" }
+  ]
+}

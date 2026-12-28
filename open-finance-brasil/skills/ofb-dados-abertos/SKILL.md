@@ -1,0 +1,125 @@
+---
+name: ofb-dados-abertos
+description: "APIs [DA] do Open Finance Brasil, públicas e sem consentimento: opendata-accounts, creditcards, loans, financings, invoicefinancings, unarranged, acquiring-services, investments, exchange (online-rates, vet-values), pension, insurances, capitalization-bonds, channels 2.1.0 (branches, banking-agents, electronic-channels, phone-channels, shared-automated-teller-machines), a antiga products-services, e as APIs comum/Discovery (/discovery/v2/status, /outages) e Admin (/admin/v2/metrics). Use para tarifas, distribuição de frequência (1_FAIXA a 4_FAIXA, mediana, M-1), serviceBundles, VET, MDR, IPs da Admin, campos regulatórios e CNPJ alfanumérico nessas APIs. NÃO use para dados do cliente com consentimento, como accounts, credit-cards-accounts, funds ou exchanges no plural (ofb-dados-cliente), nem para cálculo de SLA e relatórios (ofb-monitoramento, ofb-pcm-mqd)."
+---
+
+# Dados Abertos [DA], Comum e Admin
+
+## 1. Versões
+
+| API | Versão | Prefixo | Ficha | Detalhe |
+|---|---|---|---|---|
+| Contas | 1.1.0 | `/opendata-accounts/v1` | `opendata-accounts-1.1.0.md` | `references/produtos-bancarios-e-tarifas.md` |
+| Cartão de Crédito | 1.1.0 | `/opendata-creditcards/v1` | `opendata-creditcards-1.1.0.md` | idem |
+| Empréstimos | 1.1.0 | `/opendata-loans/v1` | `opendata-loans-1.1.0.md` | idem |
+| Financiamentos | 1.1.0 | `/opendata-financings/v1` | `opendata-financings-1.1.0.md` | idem |
+| Direitos Creditórios | 1.1.0 | `/opendata-invoicefinancings/v1` | `opendata-invoicefinancings-1.1.0.md` | idem |
+| Adiantamento a Depositantes | 1.1.0 | `/opendata-unarranged/v1` | `opendata-unarranged-1.1.0.md` | idem |
+| Canais de Atendimento | 2.1.0 | `/channels/v2` | `channels-2.1.0.md` | `references/canais.md` |
+| Credenciamento | 1.1.0 | `/opendata-acquiring-services/v1` | `acquiring-services-1.1.0.md` | `references/investimentos-cambio-credenciamento-seguros.md` |
+| Câmbio | 1.1.0 | `/opendata-exchange/v1` | `exchange-1.1.0.md` | idem |
+| Investimentos | 1.1.0 | `/opendata-investments/v1` | `investments-1.1.0.md` | idem |
+| Previdência | 2.1.0 | `/opendata-pension/v2` | `pension-2.1.0.md` | idem |
+| Seguros | 2.1.0 | `/opendata-insurance/v2` | `insurances-2.1.0.md` | idem |
+| Títulos de Capitalização | 2.1.0 | `/opendata-capitalization/v2` | `capitalization-bonds-2.1.0.md` | idem |
+| Comum (Discovery) | 2.0.1 | `/discovery/v2` | `common-2.0.1.md` | `references/comum-e-admin.md` |
+| Admin | 2.0.1 | `/admin/v2` | `admin-2.0.1.md` | idem |
+
+Fichas em `${CLAUDE_PLUGIN_ROOT}/conhecimento/specs/`; páginas em `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/` e `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/relatorios-e-metricas/`.
+
+Marcos das versões 1.1.0/2.1.0 (títulos em `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/comunicados-eventos-tecnicos/repositorio-de-informes.md`): estáveis em 17/04/2026, motor em 04/05/2026, lembrete de "Marco 100%" em 28/05/2026. A data exata de obrigatoriedade está no calendário externo; a base não a traz.
+
+### Versões que enganam
+- **channels 3.0.0**: o arquivo existe em `${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/channels/3.0.0.yaml`, mas a wiki não o reconhece. A vigente é a **2.1.0**.
+- **products-services** (inclusive a 3.0.0): a wiki anunciou a descontinuação em 27/05/2024, substituída pelas APIs `opendata-*` de Contas, Cartão, Financiamentos, Empréstimos, Direitos Creditórios e Adiantamento. Fonte: `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/historico-de-alteracoes/da-api-produtos-e-servicos/_index.md`. Não iniciar nada nela, embora a tabela de SLA ainda a mencione.
+
+## 2. Regras essenciais
+
+1. **Sem autenticação e sem consentimento**: só GET, dados públicos, sem Resources e sem permissions. Exceção de público: a Admin é consumida apenas pela Governança e pode ser restrita por IP.
+2. **Limites operacionais mensais não se aplicam** a Dados Abertos. Valem TPM 500 e TPS 300 nos produtos.
+3. **SLA de 4000 ms**, exceto `/online-rates`: 1500 ms.
+4. **Paginação**: `page` (padrão 1) e `page-size` (1 a 1000, padrão 25).
+5. **Única mudança da 1.1.0/2.1.0**: CNPJ de `^\d{14}$` para `^[0-9A-Z]{12}[0-9]{2}$`. Quem valida só dígitos rejeita dado válido.
+6. **Distribuição de frequência**: 10 valores (mínimo, máximo, 4 medianas, 4 percentuais), com 4 faixas de igual amplitude, sobre M-1, atualização até o décimo dia útil. Não são quartis.
+7. **Tarifa isenta é `0.00`**, não ausência. Serviço que a instituição não oferece não é enviado.
+8. **Produto de parceiro também se divulga** em previdência, seguros e capitalização.
+9. **Discovery e Admin são obrigatórias para todos** e cobrem todas as APIs da instituição, não só as abertas.
+
+## 3. Fluxos
+
+### Publicação mensal de tarifas e taxas
+1. Fechar M-1 e separar PN de PJ.
+2. Tarifas avulsas e juros de operações concedidas: um valor por cliente, com média aritmética se houver mais de um evento. Investimentos e câmbio: um valor por operação.
+3. Calcular faixas, medianas e percentuais.
+4. Publicar no décimo dia útil.
+
+Fórmula e casos especiais em `references/produtos-bancarios-e-tarifas.md`.
+
+### Status do ambiente (Discovery)
+
+| De | Para | Gatilho |
+|---|---|---|
+| `OK` | `SCHEDULED_OUTAGE` | começa janela já publicada em `/outages` |
+| `OK` | `PARTIAL_FAILURE` | falha em um ou mais endpoints |
+| `OK` | `UNAVAILABLE` | falha em uma ou mais APIs |
+| qualquer | `OK` | serviço restabelecido |
+
+Falha não programada nunca é `SCHEDULED_OUTAGE`.
+
+## 4. Erros
+
+| HTTP | Quando |
+|---|---|
+| 400 | parâmetro inválido |
+| 404 | recurso não encontrado |
+| 405 | método não permitido (só GET) |
+| 429 | limite de tráfego |
+| 500, 504, 529 | erro interno, tempo esgotado, sobrecarga |
+
+As specs de credenciamento, câmbio, investimentos, previdência, seguros e capitalização não declaram 504 nem `default`. Não há 401, 403, 422 ou 423 nas specs dos produtos de Dados Abertos.
+
+## 5. Armadilhas
+
+- **Nomes quase iguais aos do dado do cliente**, com semântica e enums próprios:
+
+  | Dados Abertos | Dados do Cliente |
+  |---|---|
+  | `exchange` | `exchanges` |
+  | `/opendata-investments/v1/funds` | `funds/v1/investments` |
+  | `CARTAO_PRE_PAGO`, `TELETRANSMISSAO_SWIFT` | `CARTAO_PREPAGO`, `TELETRANSMISSAO` |
+
+- **Conflitos na base** (citar os dois lados):
+  - `serviceBundles` em poupança sem pacote: spec x tabela-verdade.
+  - Operação de renda fixa com CDI mais spread: spec manda ignorar, a página geral manda considerar.
+  - Campos regulatórios de canais: `postalCode` na página, `postCode` na spec.
+- Taxas: algumas descrições falam em 4 casas decimais, mas o pattern exige 6 (`0.150000` = 15%).
+- Horários de canais são UTC.
+- `averageResponse` é em milissegundos e os downtimes em segundos.
+- Datas da Discovery não aceitam milissegundos.
+- Literais irregulares (`DIÁRIO` com acento, `IGPM` x `IGP_M`, `paymentMethodAdittionalInfo`) são os oficiais: não normalizar.
+- Os exemplos numéricos de cálculo de frequência estão em imagens que não foram salvas na base: indicar ao usuário a página original (campo `url` do frontmatter).
+
+## 6. Mapa de documentos
+
+| Pergunta | Arquivo |
+|---|---|
+| Como calcular faixas de tarifa, juros, investimento e VET | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/_index.md` |
+| O que enviar se a tarifa é isenta ou o serviço não existe | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/tabela-verdade-para-envio-de-informacoes-relativo-a-servicos-e-tarifas.md` |
+| Canais: regras gerais | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/da-api-canais-de-atendimento/v2.1.0-da-canais-de-atendimento/informacoes-gerais-canais-de-atendimento-v2.1.0.md` |
+| Escopo de investimentos | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/da-api-investimentos/orientacoes-da-investimentos.md` |
+| Campos regulatórios de contas (há páginas irmãs) | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/da-api-contas/campos-regulatorios-da-contas.md` |
+| Status e indisponibilidade programada | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/relatorios-e-metricas/api-comum-discovery/v2.0.1-api-comum-discovery/informacoes-gerais-api-comum-discovery-v2.0.1.md` |
+| Métricas e IPs a liberar | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/relatorios-e-metricas/api-admin/v2.0.1-api-admin/informacoes-gerais-api-admin-v2.0.1.md` |
+| SLA e tráfego | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/referencia.md` |
+| Cálculo de disponibilidade | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/requisitos-nao-funcionais/disponibilidade.md` |
+| Código-fonte de apoio para consumir as APIs | `${CLAUDE_PLUGIN_ROOT}/conhecimento/docs/especificacoes-de-apis/dados-abertos-da/disponibilizacao-do-codigo-fonte-para-auxiliar-na-construcao-de-ferram.md` |
+
+## 7. Como buscar
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "serviceBundles poupança" --em dados-abertos
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/buscar.py" "vetAmount" --spec
+grep -n -A15 'rangeTransactionCategory' "${CLAUDE_PLUGIN_ROOT}/conhecimento/openapi/exchange/1.1.0.yaml"
+```
+
+Ordem de consulta: YAML da versão da tabela, informações gerais da API, `_index.md` de Dados Abertos.
