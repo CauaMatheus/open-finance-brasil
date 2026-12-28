@@ -74,6 +74,48 @@ No VS Code também dá para instalar como plugin: ative `chat.plugins.enabled`, 
 
 Depois de instalar, abra uma nova sessão.
 
+## Atualização
+
+Rode os comandos da sua ferramenta e abra uma nova sessão.
+
+**Claude Code** (os dois comandos, nesta ordem; só o segundo não encontra a versão nova):
+
+```bash
+claude plugin marketplace update ofb-local
+```
+
+```bash
+claude plugin update open-finance-brasil@ofb-local
+```
+
+**GitHub Copilot CLI:**
+
+```bash
+copilot plugin update open-finance-brasil@ofb-local
+```
+
+**Codex:**
+
+```bash
+codex plugin marketplace upgrade ofb-local
+```
+
+```bash
+codex plugin add open-finance-brasil@ofb-local
+```
+
+**VS Code, como plugin:** na Paleta de Comandos, escolha **Chat: Update Plugins**. Se você aponta para a pasta clonada, rode `git pull` nela.
+
+**Quem usou o `instalar.py` ou a pasta clonada:** rode `git pull` na pasta e repita o instalador ou os comandos de atualização acima.
+
+### Atualizar automaticamente
+
+Vem desligado para este repositório. Para ligar:
+
+- **Claude Code:** abra `/plugin`, vá em **Marketplaces**, selecione `ofb-local` e ligue a atualização automática. O repositório é privado, então o Git precisa ter a sua credencial salva: rode `gh auth login` e depois `gh auth setup-git`. Sem isso, a atualização falha sem avisar.
+- **Copilot CLI:** em `~/.copilot/settings.json`, acrescente `"autoUpdate": true` dentro de `extraKnownMarketplaces` → `ofb-local`, ao lado de `source`. Mesmo desligado, o painel `/plugin` indica quando há versão nova.
+- **Codex:** a documentação consultada não descreve atualização automática.
+
 ## Como usar
 
 Pergunte normalmente. A skill certa é acionada pelo assunto:
@@ -146,7 +188,7 @@ Depois, instale com o segundo comando da sua ferramenta e mantenha a pasta no lu
 
 ## Manutenção
 
-`scripts/atualizar.sh` baixa de novo a wiki e as especificações, a no máximo 1 requisição por segundo, como pede o site. Roda em Linux, macOS ou WSL. As skills são texto escrito à mão: revise as dos assuntos que mudaram. Se a alteração mudar o plugin, aumente a versão nos dois `plugin.json`.
+`scripts/atualizar.sh` baixa de novo a wiki e as especificações, a no máximo 1 requisição por segundo, como pede o site. Roda em Linux, macOS ou WSL. As skills são texto escrito à mão: revise as dos assuntos que mudaram. **A cada publicação, inclusive só da base, aumente a versão nos dois `plugin.json`:** é por ela que o Claude Code percebe a novidade.
 
 - `open-finance-brasil/`: o plugin ([detalhes](open-finance-brasil/README.md)).
 - `scripts/`: coleta, conversão, verificação e testes. `scripts/testar.py --clis` testa a instalação nas três ferramentas.
