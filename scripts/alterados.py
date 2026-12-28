@@ -5,7 +5,7 @@ O texto sai dos mesmos conversores da atualização completa (convert.py, assets
 Não cobre, e pede a atualização completa: versão nova de API (OpenAPI), anexo trocado sem editar a página e página que só incorpora trecho de outra."""
 import json,os,re,shutil,subprocess,sys,tempfile,urllib.error,urllib.parse as U
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));K=R+'/open-finance-brasil/conhecimento'
-sys.path.insert(0,R+'/scripts');from crawl import get,nxt,W
+sys.path.insert(0,R+'/scripts');from crawl import get,nxt,atts,W
 le=lambda f:json.load(open(f,encoding='utf-8'))
 def grava(f,x,**k): os.makedirs(os.path.dirname(f),exist_ok=True);json.dump(x,open(f,'w',encoding='utf-8'),ensure_ascii=False,**k)
 def lista():
@@ -67,18 +67,28 @@ def main():
         for n,i in enumerate(sorted(alvo),1):
             grava(f'{T}/raw/pages/{i}.json',get(f'{W}/rest/api/content/{i}?expand=body.storage,body.export_view,ancestors,version,metadata.labels'));print(f'baixada {n}/{len(alvo)}',flush=True)
         roda(T,'convert');ref=f'{T}/raw/meta/referenced.json'
-        if le(ref):   # anexos: o inventário diz onde cada um fica; baixa só os que estas páginas citam
-            roda(T,'crawl','--atts');os.symlink(K+'/assets',T+'/raw/assets');roda(T,'assets','--plan');os.unlink(T+'/raw/assets')
+        if le(ref):   # anexos: o inventário diz onde cada um já está; baixa só os que estas páginas citam
+            atts(T,sorted({x[1] for x in le(ref)}));os.symlink(K+'/assets',T+'/raw/assets');roda(T,'assets','--plan');os.unlink(T+'/raw/assets')
             grava(ref,[x for x in le(ref) if not x[1].lower().endswith(('.mp4','.mov','.webm'))])
             print(roda(T,'assets_faltantes').strip().split('\n')[-1])
+            falhou=[x for x in le(f'{T}/raw/meta/asset_ausentes.json') if x[2] not in(404,410,'página HTML (login ou erro)')]
+            if falhou: raise SystemExit(f'{len(falhou)} anexos não baixaram; nada foi gravado. Se a rede bloqueia api.media.atlassian.com, libere esse site: {falhou[:3]}')
         print(roda(T,'convert').strip());roda(T,'compactar')
         # só aqui a base muda
-        novo={x['id']:x for x in le(D+'/docs/index.json')};velhas=set()
+        novo={x['id']:x for x in le(D+'/docs/index.json')};velhas=set();antes={}
         for i in(alvo&set(base))|saiu:
-            f=f"{K}/docs/{base[i]['arquivo']}";velhas|={x for x in locais(base[i]['arquivo'],open(f,encoding='utf-8').read()) if x.startswith('assets/')};os.remove(f)
+            f=f"{K}/docs/{base[i]['arquivo']}";antes[i]={x for x in locais(base[i]['arquivo'],open(f,encoding='utf-8').read()) if x.startswith('assets/')};velhas|=antes[i];os.remove(f)
         for i in alvo:
             f=f"{K}/docs/{novo[i]['arquivo']}";os.makedirs(os.path.dirname(f),exist_ok=True);shutil.copyfile(f"{D}/docs/{novo[i]['arquivo']}",f)
         idx=sorted([novo[i] if i in alvo else base[i] for i in P if i in alvo or i in base],key=lambda x:x['arquivo']);grava(K+'/docs/index.json',idx,indent=0)
+        # anexo mais velho que a página da base já está nela: não regrava, porque recompactar muda o arquivo sem mudar a imagem
+        if le(ref):
+            mapa=le(f'{T}/raw/meta/asset_map.json');qd={(a['pageId'],a['title']):a['quando'] or '9' for a in le(f'{T}/raw/meta/attachments.json').values()};idade={}
+            for p,n in le(ref): d=mapa.get(f'{p}/{n}');idade[d]=max(idade.get(d,''),qd.get((p,n),'9'))
+            cita={i:set(locais(novo[i]['arquivo'],open(f"{K}/docs/{novo[i]['arquivo']}",encoding='utf-8').read())) for i in alvo}
+            for d,q in idade.items():
+                c=[i for i in alvo if d in cita[i]]
+                if d and c and os.path.exists(f'{K}/{d}') and os.path.exists(f'{D}/{d}') and all(d in antes.get(i,()) and q[:10]<base[i]['atualizado'] for i in c): os.remove(f'{D}/{d}')
         shutil.copytree(D+'/assets',K+'/assets',dirs_exist_ok=True)
         citados={a for x in idx for a in locais(x['arquivo'],open(f"{K}/docs/{x['arquivo']}",encoding='utf-8').read()) if a.startswith('assets/')} if velhas else set()
         for a in velhas-citados:
