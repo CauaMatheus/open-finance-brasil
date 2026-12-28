@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Roda em Linux, macOS ou WSL.
 # Atualiza a base a partir da wiki e dos repositórios oficiais. Uso: scripts/atualizar.sh   (respeita 1 req/s; só baixa anexos novos)
-# Só as páginas da wiki que mudaram: scripts/atualizar.sh --alterados [--ver] [id ou URL ...]   (detalhes em alterados.py)
+# Só o que mudou na wiki e nas APIs: scripts/atualizar.sh --alterados [--ver] [id ou URL ...]   (detalhes em alterados.py)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ -x .venv/bin/python ] || { python3 -m venv .venv; .venv/bin/pip -q install beautifulsoup4 lxml markdownify pyyaml; }
