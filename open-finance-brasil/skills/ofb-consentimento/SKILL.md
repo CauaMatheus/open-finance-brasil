@@ -7,6 +7,7 @@ description: "API Consents 3.4.0 e API Resources 3.1.0 do Open Finance Brasil (d
 
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
 
 As siglas entre colchetes apontam para os arquivos da seção 6. Detalhe em `references/`:
 - `references/permissoes-agrupamentos.md`: grupos exatos de permissions, escopos e como validar.

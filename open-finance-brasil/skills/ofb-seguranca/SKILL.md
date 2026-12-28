@@ -7,6 +7,7 @@ description: "Segurança do Open Finance Brasil: FAPI-BR 2.2.1 (private_key_jwt,
 
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
 
 As siglas entre colchetes (ex.: [FAPI §5.1]) apontam para os arquivos da seção 6. Detalhe em `references/`:
 - `references/fapi-tokens-jws.md`: Authorization Server, cliente, tokens, JWS/JWE/TLS, escopos.

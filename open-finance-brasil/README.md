@@ -3,9 +3,10 @@
 Conhecimento técnico do Open Finance Brasil para assistentes de código. Base coletada em 28/12/2026 da wiki oficial (Área do Desenvolvedor) e dos repositórios OpenBanking-Brasil no GitHub.
 
 ## Conteúdo
-- `skills/`: 14 skills. Comece por `ofb-fundamentos`, que tem a tabela assunto → skill e as versões atuais.
+- `skills/`: 15 skills. Comece por `ofb-fundamentos`, que tem a tabela assunto → skill e as versões atuais.
 - `agents/`: especialistas em dados, pagamentos, segurança, conformidade e UX, e o revisor de implementação.
 - `conhecimento/docs/`: a wiki em Markdown, com as versões antigas em `docs/hist/`. `conhecimento/specs/`: fichas das APIs. `conhecimento/openapi/`: YAMLs. `conhecimento/assets/`: imagens e anexos.
+- `scripts/informes.py`: procura informes por assunto e data, no índice da wiki ao vivo.
 - `scripts/buscar.py`: busca local, só com a biblioteca padrão do Python. Ex.: `python3 scripts/buscar.py "SALDO_INSUFICIENTE extradia"`.
 
 ## Compatibilidade
@@ -17,7 +18,7 @@ Conhecimento técnico do Open Finance Brasil para assistentes de código. Base c
 A instalação está no README da raiz do repositório.
 
 ## Limites conhecidos
-- Informes: só título, data e link. O texto fica no Mailchimp, que bloqueia acesso automatizado.
+- Informes: só título, data e link. O texto fica em sites externos que proíbem coleta por robôs; a skill `ofb-informes` orienta a abrir ou colar o informe necessário.
 - CIBA 2.1.0 estável: não encontrada na wiki pública; a base tem a 2.1.0-beta2.
 - Protótipos do Figma: só links.
 - A base não traz datas de obrigatoriedade para todas as versões. Normas do BCB prevalecem e não estão na base por inteiro.

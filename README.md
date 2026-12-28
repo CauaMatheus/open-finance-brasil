@@ -2,7 +2,7 @@
 
 Skills e agentes que respondem sobre regras e APIs do Open Finance Brasil com base na documentação oficial, citando a versão e a página de origem. Funciona no **Claude Code**, no **GitHub Copilot** e no **Codex**, em **Windows, macOS e Linux**.
 
-Inclui 14 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor e das especificações OpenAPI. Base coletada em **28/12/2026**.
+Inclui 15 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor e das especificações OpenAPI. Base coletada em **28/12/2026**.
 
 ## Instalação
 
@@ -42,7 +42,7 @@ Não omita os `--sparse`: sem eles o Codex baixa também o histórico, de mais d
 codex plugin add open-finance-brasil@ofb-local
 ```
 
-O Codex não recebe agentes por plugin. As 14 skills funcionam normalmente; para ter também os 6 agentes, use o instalador abaixo no lugar do plugin.
+O Codex não recebe agentes por plugin. As 15 skills funcionam normalmente; para ter também os 6 agentes, use o instalador abaixo no lugar do plugin.
 
 ### Copilot no VS Code e em outros editores
 
@@ -81,6 +81,7 @@ Pergunte normalmente. A skill certa é acionada pelo assunto:
 - "Um PATCH em `/consents/{consentId}/pix/payments` cancela pagamentos em PDNG?"
 - "Recebi CLIENT 408 e SERVER 200 na PCM. Isso conta no SLA de 99%?"
 - "O que vai no UID do BRSEAL?"
+- "O que saiu de novo nos informes sobre certificados?"
 
 Para revisar código: "use o agente ofb-revisor-implementacao para revisar o `ConsentService.java` contra a Consents 3.4.0".
 
@@ -93,12 +94,18 @@ Para revisar código: "use o agente ofb-revisor-implementacao para revisar o `Co
 | `ofb-especialista-ux` | Guia de Experiência do Usuário |
 | `ofb-revisor-implementacao` | Compara código com as regras e especificações |
 
-**Skills:** `ofb-fundamentos` (comece por ela), `ofb-seguranca`, `ofb-consentimento`, `ofb-dados-cliente`, `ofb-dados-abertos`, `ofb-pagamentos`, `ofb-pagamentos-automaticos`, `ofb-jsr`, `ofb-portabilidade-credito`, `ofb-experiencia-usuario`, `ofb-pcm-mqd`, `ofb-monitoramento`, `ofb-certificacao` e `ofb-operacao`.
+**Skills:** `ofb-fundamentos` (comece por ela), `ofb-seguranca`, `ofb-consentimento`, `ofb-dados-cliente`, `ofb-dados-abertos`, `ofb-pagamentos`, `ofb-pagamentos-automaticos`, `ofb-jsr`, `ofb-portabilidade-credito`, `ofb-experiencia-usuario`, `ofb-pcm-mqd`, `ofb-monitoramento`, `ofb-certificacao`, `ofb-operacao` e `ofb-informes`.
 
 **Busca direta na base**, a partir da pasta clonada (no Windows, `py -3` no lugar de `python3`):
 
 ```bash
 python3 open-finance-brasil/scripts/buscar.py "SALDO_INSUFICIENTE extradia"
+```
+
+**Informes oficiais**, consultados ao vivo na wiki:
+
+```bash
+python3 open-finance-brasil/scripts/informes.py "certificados" --desde 2026-10
 ```
 
 ## Problemas comuns
@@ -132,7 +139,7 @@ Depois, instale com o segundo comando da sua ferramenta e mantenha a pasta no lu
 
 ## Limites
 
-- A versão mais recente na base não é necessariamente a obrigatória em produção. Várias datas de obrigatoriedade só saem nos informes, dos quais a base tem apenas título, data e link.
+- A versão mais recente na base não é necessariamente a obrigatória em produção. Várias datas de obrigatoriedade só saem nos informes, dos quais a base tem apenas título, data e link. A skill `ofb-informes` acha o informe certo e tenta abri-lo; se o site negar, ela pede que você cole o texto.
 - A base tem a CIBA 2.1.0-beta2; a versão estável não foi encontrada na wiki pública.
 - As imagens foram compactadas, e só estão aqui as que as páginas citam. Os originais ficam na tag `v1.0.0`. Vídeos e protótipos do Figma estão só como links.
 - As normas do Banco Central não estão por inteiro. Em caso de divergência, valem as normas e a fonte oficial.

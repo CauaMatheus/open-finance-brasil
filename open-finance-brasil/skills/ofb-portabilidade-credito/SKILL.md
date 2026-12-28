@@ -7,6 +7,7 @@ description: "Portabilidade de crédito no Open Finance Brasil: crédito pessoal
 
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
 
 Dois produtos, duas APIs, mesma espinha dorsal. **CP** = crédito pessoal sem consignação; **CF** = consignado federal. As siglas entre colchetes (`[ME-CP]`) são as fontes da seção 6.
 

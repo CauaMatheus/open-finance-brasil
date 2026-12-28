@@ -1,12 +1,13 @@
 ---
 name: ofb-fundamentos
-description: "Porta de entrada do Open Finance Brasil (OFB): papéis (transmissora, receptora, detentora, iniciadora/ITP), siglas, padrões comuns a todas as APIs (URI /open-banking/<api>/v1, cabeçalhos x-v, x-fapi-interaction-id, x-idempotency-key, códigos HTTP 400/404/422/429, paginação page-size e PAGE_NOT_FOUND, tipos e fuso de datas, campos obrigatórios e x-regulatory-required, null/NA, estabilidade de ID, extensibilidade CAIX), versionamento (major/minor/patch, beta/rc/estável, convivência, 90 dias), versão atual de cada API e informes de 2026. Use quando a dúvida for transversal, 'qual a versão atual', 'o que mudou', 'isso já está em vigor', ou para descobrir qual skill ofb-* usar. NÃO cobre campos e regras de uma API específica, FAPI/DCR/certificados (ofb-seguranca), motor e submissão (ofb-certificacao) nem Diretório e Service Desk (ofb-operacao)."
+description: "Porta de entrada do Open Finance Brasil (OFB): papéis (transmissora, receptora, detentora, iniciadora/ITP), siglas, padrões comuns a todas as APIs (URI /open-banking/<api>/v1, cabeçalhos x-v, x-fapi-interaction-id, x-idempotency-key, códigos HTTP 400/404/422/429, paginação page-size e PAGE_NOT_FOUND, tipos e fuso de datas, campos obrigatórios e x-regulatory-required, null/NA, estabilidade de ID, extensibilidade CAIX), versionamento (major/minor/patch, beta/rc/estável, convivência, 90 dias), versão atual de cada API. Use quando a dúvida for transversal, 'qual a versão atual', 'o que mudou', 'isso já está em vigor', ou para descobrir qual skill ofb-* usar. NÃO cobre campos e regras de uma API específica, FAPI/DCR/certificados (ofb-seguranca), motor e submissão (ofb-certificacao) nem Diretório e Service Desk (ofb-operacao) nem busca de informes e prazos (ofb-informes)."
 ---
 
 # Open Finance Brasil: fundamentos
 
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
+> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
 
 Base: `conhecimento/`. Fontes entre parênteses são relativas a essa pasta. 
 
@@ -26,6 +27,7 @@ Base: `conhecimento/`. Fontes entre parênteses são relativas a essa pasta.
 | Reporte à PCM, Motor de Qualidade de Dados | `ofb-pcm-mqd` |
 | FVP, monitoramento, gestão de consequências, disponibilidade, limites, SLA de API | `ofb-monitoramento` |
 | Motor de conformidade, OIDF, submissão, validade, recertificação | `ofb-certificacao` |
+| Informes oficiais: datas de go live, prorrogação, suspensão, novidades | `ofb-informes` |
 | Diretório Central, Service Desk, incidentes, MISP, fraudes, onboarding ITP | `ofb-operacao` |
 
 Se a pergunta cruza áreas, comece pela skill da API e volte aqui só para o padrão comum.
@@ -100,7 +102,7 @@ Na convivência, detentoras e transmissoras mantêm as **duas** versões desde o
 ## 5. Como saber o que está vigente
 
 1. Versão publicada: `conhecimento/specs/versoes.json` e a página da API na wiki.
-2. Datas de go live, marcos, suspensões: [references/informes-2026.md](references/informes-2026.md) (só título, data e link).
+2. Datas de go live, marcos, suspensões: skill `ofb-informes`, que consulta o índice ao vivo. Resumo de 2026 até a coleta: [references/informes-2026.md](references/informes-2026.md) (só título, data e link).
 3. Changelog da wiki (`conhecimento/docs/geral/historico-de-alteracoes/changelog.md`) **parou em 28/11/2025**: ausência ali não prova que algo não mudou.
 4. Calendário oficial: a base só tem a legenda (`conhecimento/docs/geral/comunicados-eventos-tecnicos/calendario-de-eventos.md`), sem as datas.
 
