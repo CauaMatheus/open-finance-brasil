@@ -11,7 +11,7 @@ Conhecimento técnico do Open Finance Brasil para o Claude Code. Base coletada e
 ## Instalação
 Na pasta que contém `.claude-plugin/marketplace.json`:
 
-    claude plugin marketplace add .
+    claude plugin marketplace add ./
     claude plugin install open-finance-brasil@ofb-local
 
 ## Limites conhecidos

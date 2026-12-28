@@ -23,7 +23,7 @@ cd open-finance-brasil
 **3. Registre o plugin:**
 
 ```bash
-claude plugin marketplace add .
+claude plugin marketplace add ./
 ```
 
 **4. Instale:**
