@@ -1,0 +1,17 @@
+package net.openid.conformance.openbanking_brasil.testmodules.support.creditPortability.payroll.enums;
+
+public enum PostPayrollCreditPortabilityErrorEnumV1 {
+
+	EM_ANDAMENTO,
+	PRAZO_ACIMA_LIMITE,
+	CONTRATO_INVALIDO,
+	CONTRATO_NAO_ELEGIVEL,
+	ERRO_IDEMPOTENCIA,
+	SEM_EVIDENCIA_ASSINATURA,
+	PERIODICIDADE_INVALIDA,
+	CAMPO_INCONSISTENTE,
+	VALOR_DIVERGENTE,
+	PARAMETRO_NAO_INFORMADO,
+	PARAMETRO_INVALIDO,
+	NAO_INFORMADO
+}

@@ -1,0 +1,11 @@
+package net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason;
+
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.enums.RecurringPaymentsConsentsRejectionReasonEnum;
+
+public class EnsureRecurringPaymentsConsentsRejectionReasonWasAutenticacaoDivergente extends AbstractEnsureRecurringPaymentsConsentsRejectionReason {
+
+	@Override
+	protected RecurringPaymentsConsentsRejectionReasonEnum expectedRejectionReason() {
+		return RecurringPaymentsConsentsRejectionReasonEnum.AUTENTICACAO_DIVERGENTE;
+	}
+}

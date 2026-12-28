@@ -1,0 +1,45 @@
+package net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.abstractModule;
+
+import net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.AbstractUnhappyAutomaticPaymentsFunctionalTestModule;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.AddRiskSignalsManualObjectToPixPaymentBody;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.createRecurringConfigurationObject.AbstractCreateRecurringConfigurationObject;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.createRecurringConfigurationObject.CreateSweepingRecurringConfigurationObjectWithOnlyAmount;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.EditRecurringPaymentBodyToSetUserDefinedCreditorAccount;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.EditRecurringPaymentsBodyToRemoveProxy;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.GenerateNewE2EIDBasedOnPaymentDate;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.setDate.EditRecurringPaymentsBodyToSetDateToTwoDaysInTheFuture;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.setAutomaticPaymentAmount.SetAutomaticPaymentAmountTo1;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.setLocalInstrument.SetLocalInstrumentToAuto;
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.ensureErrorResponse.AbstractEnsureErrorResponseCodeFieldWas;
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.ensureErrorResponse.EnsureErrorResponseCodeFieldWasDetalhePagamentoInvalido;
+import org.springframework.http.HttpStatus;
+
+public abstract class AbstractAutomaticPaymentsApiNegativePaymentTestModule extends AbstractUnhappyAutomaticPaymentsFunctionalTestModule {
+
+	@Override
+	protected AbstractCreateRecurringConfigurationObject consentBodyCondition() {
+		return new CreateSweepingRecurringConfigurationObjectWithOnlyAmount();
+	}
+
+	@Override
+	protected HttpStatus expectedResponseCode() {
+		return HttpStatus.UNPROCESSABLE_ENTITY;
+	}
+
+	@Override
+	protected void requestProtectedResource(){
+		callAndStopOnFailure(AddRiskSignalsManualObjectToPixPaymentBody.class);
+		callAndStopOnFailure(SetAutomaticPaymentAmountTo1.class);
+		callAndStopOnFailure(EditRecurringPaymentsBodyToSetDateToTwoDaysInTheFuture.class);
+		callAndStopOnFailure(GenerateNewE2EIDBasedOnPaymentDate.class);
+		callAndStopOnFailure(EditRecurringPaymentBodyToSetUserDefinedCreditorAccount.class);
+		callAndStopOnFailure(EditRecurringPaymentsBodyToRemoveProxy.class);
+		callAndStopOnFailure(SetLocalInstrumentToAuto.class);
+		super.requestProtectedResource();
+	}
+
+	@Override
+	protected AbstractEnsureErrorResponseCodeFieldWas ensureErrorResponseCodeFieldCondition() {
+		return new EnsureErrorResponseCodeFieldWasDetalhePagamentoInvalido();
+	}
+}

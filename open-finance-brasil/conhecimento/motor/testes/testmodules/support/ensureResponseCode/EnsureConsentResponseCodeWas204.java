@@ -1,0 +1,14 @@
+package net.openid.conformance.openbanking_brasil.testmodules.support.ensureResponseCode;
+
+import org.springframework.http.HttpStatus;
+
+import java.util.List;
+
+@ExpectedHttpStatus("204")
+public class EnsureConsentResponseCodeWas204 extends AbstractEnsureConsentResponseCode {
+
+	@Override
+	protected List<HttpStatus> getExpectedStatus() {
+		return List.of(HttpStatus.NO_CONTENT);
+	}
+}

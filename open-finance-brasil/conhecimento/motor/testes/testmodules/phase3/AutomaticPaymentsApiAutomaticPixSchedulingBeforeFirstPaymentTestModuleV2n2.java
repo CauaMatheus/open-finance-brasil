@@ -1,0 +1,125 @@
+package net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.v2n2;
+
+import net.openid.conformance.condition.Condition;
+import net.openid.conformance.openbanking_brasil.OBBProfile;
+import net.openid.conformance.openbanking_brasil.testmodules.phase3.automaticPayments.AbstractAutomaticPaymentsAutomaticPixUnhappyCorePathV2n2TestModule;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.createRecurringConfigurationObject.AbstractCreateRecurringConfigurationObject;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.createRecurringConfigurationObject.automatic.CreateAutomaticRecurringConfigurationObjectSemanalFirstPayment30DaysInTheFuture;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.paymentReference.v2n2.SetPaymentReferenceForSemanalPaymentV2n2;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.editPaymentBody.setDate.EditRecurringPaymentsBodyToSetDateToEightDaysInTheFuture;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason.AbstractEnsureRecurringPaymentsRejectionReason;
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.rejectionReason.EnsureRecurringPaymentRejectionReasonCodeWasPagamentoDivergenteConsentimento;
+import net.openid.conformance.openbanking_brasil.testmodules.support.directory.GetAutomaticPaymentPixRecurringV2Endpoint;
+import net.openid.conformance.openbanking_brasil.testmodules.support.directory.GetAutomaticPaymentRecurringConsentV2Endpoint;
+import net.openid.conformance.openbanking_brasil.testmodules.support.oasValidators.automaticPayments.v2n2.GetRecurringConsentOASValidatorV2n2;
+import net.openid.conformance.openbanking_brasil.testmodules.support.oasValidators.automaticPayments.v2n2.GetRecurringPaymentPixOASValidatorV2n2;
+import net.openid.conformance.openbanking_brasil.testmodules.support.oasValidators.automaticPayments.v2n2.PostRecurringConsentOASValidatorV2n2;
+import net.openid.conformance.openbanking_brasil.testmodules.support.oasValidators.automaticPayments.v2n2.PostRecurringPaymentPixOASValidatorV2n2;
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.ensureErrorResponse.AbstractEnsureErrorResponseCodeFieldWas;
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.ensureErrorResponse.EnsureErrorResponseCodeFieldWasPagamentoDivergenteConsentimento;
+import net.openid.conformance.sequence.ConditionSequence;
+import net.openid.conformance.testmodule.PublishTestModule;
+
+@PublishTestModule(
+	testName = "automatic-payments_api_automatic-pix-scheduling-before-firstPayment_test-module_v2-2-1",
+	displayName = "automatic-payments_api_automatic-pix-scheduling-before-firstPayment_test-module_v2-2-1",
+	summary = """
+		Ensure Payments can only be scheduled after the firstPayment
+
+		- Call the POST recurring-consents endpoint with automatic pix fields, with referenceStartDate as D+1, interval as SEMANAL, a fixed Amount 0.5 BRL, and sending firstPayment information with amount as 1 BRL, date as D+30
+		- Expect 201 - Validate Response and ensure status as AWAITING_AUTHORISATION
+		- Redirect the user to authorize consent
+		- Call the GET recurring-consents endpoint
+		- Expect 200 - Validate Response and ensure status is AUTHORISED
+		- Call the POST recurring-payments endpoint with the an amount of 0.5 BRL, and date ad D+8
+		- Expect 422 PAGAMENTO_DIVERGENTE_CONSENTIMENTO or 201 - Validate Response
+		- **If a 201 is returned:**
+		- Poll the GET recurring-payments {recurringPaymentId} while the Status is RCVD or ACCP
+		- Call the GET recurring-payments {recurringPaymentId}
+		- Expect 200 - Validate Response and ensure status is RJCT, ensure that rejectionReason.code is PAGAMENTO_DIVERGENTE_CONSENTIMENTO
+		- Call the GET recurring-consents endpoint
+		- Expect 200 - Validate Response and ensure status is AUTHORISED
+		""",
+	profile = OBBProfile.OBB_PROFILE,
+	configurationFields = {
+		"server.discoveryUrl",
+		"client.client_id",
+		"client.jwks",
+		"mtls.key",
+		"mtls.cert",
+		"mtls.ca",
+		"resource.consentUrl",
+		"resource.loggedUserIdentification",
+		"resource.businessEntityIdentification",
+		"resource.debtorAccountIspb",
+		"resource.debtorAccountIssuer",
+		"resource.debtorAccountNumber",
+		"resource.debtorAccountType",
+		"resource.contractDebtorName",
+		"resource.contractDebtorIdentification",
+		"resource.creditorAccountIspb",
+		"resource.creditorAccountIssuer",
+		"resource.creditorAccountNumber",
+		"resource.creditorAccountAccountType",
+		"resource.creditorName",
+		"resource.creditorCpfCnpj"
+	}
+)
+public class AutomaticPaymentsApiAutomaticPixSchedulingBeforeFirstPaymentTestModuleV2n2 extends AbstractAutomaticPaymentsAutomaticPixUnhappyCorePathV2n2TestModule {
+
+	@Override
+	protected AbstractEnsureRecurringPaymentsRejectionReason rejectionReasonCondition() {
+		return new EnsureRecurringPaymentRejectionReasonCodeWasPagamentoDivergenteConsentimento();
+	}
+
+	@Override
+	protected AbstractEnsureErrorResponseCodeFieldWas errorCodeCondition() {
+		return new EnsureErrorResponseCodeFieldWasPagamentoDivergenteConsentimento();
+	}
+
+	@Override
+	protected AbstractCreateRecurringConfigurationObject consentBodyCondition() {
+		return new CreateAutomaticRecurringConfigurationObjectSemanalFirstPayment30DaysInTheFuture();
+	}
+
+	@Override
+	protected void configureSecondPaymentDate() {
+		callAndStopOnFailure(EditRecurringPaymentsBodyToSetDateToEightDaysInTheFuture.class);
+		callAndStopOnFailure(SetPaymentReferenceForSemanalPaymentV2n2.class);
+	}
+
+	@Override
+	protected void requestProtectedResource() {
+		stepsAfterFirstPayment();
+	}
+
+	@Override
+	protected Class<? extends Condition> postPaymentConsentValidator() {
+		return PostRecurringConsentOASValidatorV2n2.class;
+	}
+
+	@Override
+	protected Class<? extends Condition> postPaymentValidator() {
+		return PostRecurringPaymentPixOASValidatorV2n2.class;
+	}
+
+	@Override
+	protected Class<? extends Condition> getPaymentConsentValidator() {
+		return GetRecurringConsentOASValidatorV2n2.class;
+	}
+
+	@Override
+	protected Class<? extends Condition> getPaymentValidator() {
+		return GetRecurringPaymentPixOASValidatorV2n2.class;
+	}
+
+	@Override
+	protected boolean isNewerVersion() {
+		return true;
+	}
+
+	@Override
+	protected ConditionSequence getConsentAndResourceEndpointSequence() {
+		return sequenceOf(condition(GetAutomaticPaymentRecurringConsentV2Endpoint.class), condition(GetAutomaticPaymentPixRecurringV2Endpoint.class));
+	}
+}

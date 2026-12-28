@@ -1,0 +1,6 @@
+package net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv5;
+
+import net.openid.conformance.openbanking_brasil.testmodules.support.AbstractEnsureJointAccountCpfOrCnpjIsPresent;
+
+public class EnsurePaymentsConsentMultiAuthorizationCpfOrCnpjIsPresent extends AbstractEnsureJointAccountCpfOrCnpjIsPresent {
+}

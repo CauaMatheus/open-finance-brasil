@@ -1,0 +1,11 @@
+package net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.createRecurringConfigurationObject.automatic;
+
+import net.openid.conformance.openbanking_brasil.testmodules.support.automaticPayments.enums.RecurringPaymentsConsentsAutomaticPixIntervalEnum;
+
+public class CreateAutomaticRecurringConfigurationObjectMensal extends AbstractCreateAutomaticRecurringConfigurationObject {
+
+	@Override
+	protected RecurringPaymentsConsentsAutomaticPixIntervalEnum getInterval() {
+		return RecurringPaymentsConsentsAutomaticPixIntervalEnum.MENSAL;
+	}
+}

@@ -1,0 +1,15 @@
+package net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.setPaymentAmountTo;
+
+import net.openid.conformance.openbanking_brasil.testmodules.support.paymentsv2.AbstractSetAmount;
+
+public class SetPaymentAmountTo1BRLOnPayment extends AbstractSetAmount {
+	@Override
+	protected String getAmount() {
+		return "1.00";
+	}
+
+	@Override
+	protected String getEnvKey() {
+		return "brazilPixPayment";
+	}
+}

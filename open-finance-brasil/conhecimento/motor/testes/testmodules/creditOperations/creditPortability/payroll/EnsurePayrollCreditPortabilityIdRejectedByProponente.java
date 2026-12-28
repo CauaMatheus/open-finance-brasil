@@ -1,0 +1,12 @@
+package net.openid.conformance.openbanking_brasil.testmodules.creditOperations.creditPortability.payroll;
+
+import net.openid.conformance.openbanking_brasil.testmodules.support.creditPortability.AbstractEnsurePayrollCreditPortabilityIdRejectedBy;
+import net.openid.conformance.openbanking_brasil.testmodules.support.creditPortability.payroll.enums.PayrollCreditPortabilityIdRejectedByEnum;
+
+public class EnsurePayrollCreditPortabilityIdRejectedByProponente extends AbstractEnsurePayrollCreditPortabilityIdRejectedBy {
+
+	@Override
+	protected PayrollCreditPortabilityIdRejectedByEnum expectedRejectedBy() {
+		return PayrollCreditPortabilityIdRejectedByEnum.PROPONENTE;
+	}
+}

@@ -1,0 +1,61 @@
+package net.openid.conformance.openbanking_brasil.testmodules.phase4.investmentsApi.transactionDateTestModule;
+
+import net.openid.conformance.condition.Condition;
+import net.openid.conformance.openbanking_brasil.OBBProfile;
+import net.openid.conformance.openbanking_brasil.testmodules.support.oasValidators.bankFixedIncomes.v1n1.GetBankFixedIncomesListOASValidatorV1n1;
+import net.openid.conformance.openbanking_brasil.testmodules.support.oasValidators.bankFixedIncomes.v1n1.GetBankFixedIncomesTransactionsOASValidatorV1n1;
+import net.openid.conformance.testmodule.PublishTestModule;
+
+@PublishTestModule(
+    testName = "bank-fixed-incomes_api_transactiondate_test-module_v1-1",
+    displayName = "bank-fixed-incomes_api_transactiondate_test-module_v1-1",
+    summary = """
+    	This test will confirm that the institution has correctly implemented the queryParameters fromTransactionDate and toTransactionDate for the Bank Fixed Incomes API
+
+    	- Call the POST Consents endpoint with the Investments API Permission Group - [BANK_FIXED_INCOMES_READ, CREDIT_FIXED_INCOMES_READ, FUNDS_READ, VARIABLE_INCOMES_READ, TREASURE_TITLES_READ, RESOURCES_READ]
+    	- Expect a 201 - Make sure status is on AWAITING_AUTHORISATION - Validate Response Body
+    	- Set on the authorization request the scope of the API under test (bank-fixed-incomes)
+    	- Redirect the user to authorize the Consent - Expect a successful redirect
+    	- Call the GET Consents endpoint
+    	- Expects 200 - Validate response and confirm that the Consent is set to AUTHORISED
+    	- Call the POST Token Endpoint - obtain a Token with the Authorization_code grant
+    	- Call the GET Investments List Endpoint
+    	- Expect a 200 Response - Extract one investmentId - Validate the Response_BODY
+    	- Call the GET Investments Transactions Endpoint with the Extracted investmentId - Don't send any query parameters
+    	- Expect a 200 - Make sure if any transactions are returned, that they are from the current date.
+    	- Call the GET Investments Transactions Endpoint - Send query Params fromTransactionDate=D-360 and toTransactionDate=D+0
+    	- Expect a 200 - Make sure at least one transaction is returned, get the transactionDate of one transaction, make sure this transaction is within the range above
+    	- Call GET Investments Transactions API - Send query Params fromTransactionDate=D-180 and toTransactionDate=D+0
+    	- Expect a 200 - Make sure at least one transaction is returned, get the transactionDate of one transaction, make sure this transaction is within the range above
+    	- Call GET Investments Transactions API - Send query Params fromTransactionDate=D-360 and toTransactionDate=D-180
+    	- Expect a 200 - Make sure at least one transaction is returned, get the transactionDate of one transaction, make sure this transaction is within the range above - Extract the date from one of the transactions returned on that API Call
+    	- Call GET Investments Transactions API, send query parameters fromTransactionDate and toTransactionDate to be the transactionDate extracted on the step above
+    	- Expect 200, make sure that the returned transactions is from exactly the date returned above and that no transactions from other dates were returned
+    	- Call the DELETE Consents endpoint
+    	- Expect a 204 without a body
+    	""",
+    profile = OBBProfile.OBB_PROFIlE_PHASE4B,
+    configurationFields = {
+        "server.discoveryUrl",
+        "client.client_id",
+        "client.jwks",
+        "mtls.key",
+        "mtls.cert",
+        "mtls.ca",
+        "directory.discoveryUrl",
+        "resource.brazilCpf"
+    }
+)
+public class BankFixedIncomesApiTransactionDateTestModuleV1n1 extends AbstractBankFixedIncomesApiTransactionDateTest {
+
+    @Override
+    protected Class<? extends Condition> investmentsRootValidator() {
+        return GetBankFixedIncomesListOASValidatorV1n1.class;
+    }
+
+    @Override
+    protected Class<? extends Condition> investmentsTransactionsValidator() {
+        return GetBankFixedIncomesTransactionsOASValidatorV1n1.class;
+    }
+
+}
