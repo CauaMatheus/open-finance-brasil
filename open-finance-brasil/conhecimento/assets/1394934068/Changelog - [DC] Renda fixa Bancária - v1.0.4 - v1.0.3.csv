@@ -1,0 +1,20 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/investments/{investmentId}/balances/";"get/responses/200/data/postFixedIndexerPercentage";"Alterado - ""description""";"Alteração";"Percentual do indexador acordado com o cliente na contratação. 
+Em casos de produtos progressivos, considerar taxa vigente. p.ex. 0.014500. 
+O preenchimento deve respeitar as 6 casas decimais, mesmo que venham preenchidas com zeros(representação de porcentagem p.ex: 0.150000. 
+Este valor representa 15%. O valor 1 representa 100%). É esperado que o preenchimento deste campo pelas participantes seja enviado de acordo com o campo postFixedIndexerPercentage do endpoint /investment/{investmentId}.
+";"Percentual do indexador acordado com o cliente na contratação. Em casos de produtos progressivos, considerar a taxa máxima contratada. 
+O preenchimento deve respeitar as 6 casas decimais, mesmo que venham preenchidas com zeros(representação de porcentagem p.ex: 0.150000. 
+Este valor representa 15%. O valor 1 representa 100%). 
+É esperado que o preenchimento deste campo pelas participantes seja enviado conforme foi acordado no momento da contratação.
+"
+"/investments/{investmentId}/balances/";"get/responses/200/data/preFixedRate";"Alterado - ""description""";"Alteração";"Taxa de remuneração acordada com o cliente na contratação. 
+Em casos de produtos progressivos, considerar taxa vigente. p.ex. 0.014500. 
+O preenchimento deve respeitar as 6 casas decimais, mesmo que venham preenchidas com zeros(representação de porcentagem p.ex: 0.150000. 
+Este valor representa 15%. O valor 1 representa 100%). É esperado que o preenchimento deste campo pelas participantes seja enviado de acordo com o campo preFixedRate do endpoint /investment/{investmentId}.
+";"Taxa de remuneração acordada com o cliente na contratação. Em casos de produtos progressivos, considerar a taxa máxima contratada. 
+O preenchimento deve respeitar as 6 casas decimais, mesmo que venham preenchidas com zeros(representação de porcentagem p.ex: 0.150000. 
+Este valor representa 15%. O valor 1 representa 100%). 
+É esperado que o preenchimento deste campo pelas participantes seja enviado conforme foi acordado no momento da contratação.
+"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"1.0.3";"1.0.4"

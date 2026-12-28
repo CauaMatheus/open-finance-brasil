@@ -1,0 +1,10 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/investments/{investmentId}/";"get/responses/200/data/remuneration/preFixedRate";"Alterado - ""pattern""";"Alteração";"^\d{1}\.\d{6}$";"^-?\d{1}\.\d{6}$"
+"/investments/{investmentId}/";"get/responses/200/data/remuneration/preFixedRate";"Alterado - ""maxLength""";"Alteração";"8";"9"
+"/investments/{investmentId}/balances/";"get/responses/200/data/preFixedRate";"Alterado - ""pattern""";"Alteração";"^\d{1}\.\d{6}$";"^-?\d{1}\.\d{6}$"
+"/investments/{investmentId}/balances/";"get/responses/200/data/preFixedRate";"Alterado - ""maxLength""";"Alteração";"8";"9"
+"/investments/{investmentId}/transactions-current/";"get/responses/200/data/items/remunerationTransactionRate";"Alterado - ""maxLength""";"Alteração";"8";"9"
+"/investments/{investmentId}/transactions-current/";"get/responses/200/data/items/remunerationTransactionRate";"Alterado - ""pattern""";"Alteração";"^\d{1}\.\d{6}$";"^-?\d{1}\.\d{6}$"
+"/investments/{investmentId}/transactions/";"get/responses/200/data/items/remunerationTransactionRate";"Alterado - ""maxLength""";"Alteração";"8";"9"
+"/investments/{investmentId}/transactions/";"get/responses/200/data/items/remunerationTransactionRate";"Alterado - ""pattern""";"Alteração";"^\d{1}\.\d{6}$";"^-?\d{1}\.\d{6}$"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"1.0.4";"1.1.0"

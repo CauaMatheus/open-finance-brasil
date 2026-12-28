@@ -1,0 +1,224 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/accounts/{accountId}/balances/";"get/responses/200/data/hasReservedBalance";"Alterado - ""description""";"Alteração";"Informa se o cliente possui um saldo reservado. Caso o cliente possua reservas de saldo ativas, inclusive nos casos de saldo zerado, o valor enviado deve ser `TRUE`.
+Caso o cliente não possua o produto, deve ser `FALSE`. Se o campo retornar `TRUE`, os dados do saldo reservado se encontram no endpoint `GET /accounts/{accountId}/reserved_balances`
+
+[Restrição] Campo de envio obrigatório pela transmissora que oferta produtos de reservas de saldo atrelados à conta. 
+Este campo refere-se exclusivamente a saldos de reserva que não estão associados a investimentos. 
+Produtos de investimentos devem ser reportados nas APIs de Investimentos.
+";"Informa se o cliente possui um saldo reservado. Caso o cliente possua reservas de saldo ativas, inclusive nos casos de saldo zerado, o valor enviado deve ser `TRUE`.
+Caso o cliente não possua o produto, deve ser `FALSE`. Se o campo retornar `TRUE`, os dados do saldo reservado se encontram no endpoint `GET /accounts/{accountId}/reserved-balances`
+
+[Restrição] Campo de envio obrigatório pela transmissora que oferta produtos de reservas de saldo atrelados à conta. 
+Este campo refere-se exclusivamente a saldos de reserva que não estão associados a investimentos. 
+Produtos de investimentos devem ser reportados nas APIs de Investimentos.
+"
+"/accounts/{accountId}/transactions-current/";"get/responses/200/data/items/codeISPB";"Alterado - ""pattern""";"Alteração";"^\d{8}$";"^[0-9A-Z]{8}$"
+"/accounts/{accountId}/transactions-current/";"get/responses/200/data/items/codeISPB";"Alterado - ""description""";"Alteração";"Código único atribuído pelo Banco Central do Brasil a cada instituição participante do Sistema de Pagamentos.
+
+Este campo identifica o ISPB da instituição contraparte da transação e deve ser preenchido de acordo com o atributo que indica o sentido financeiro da transação, de acordo com o campo `creditDebitType`:
+ - Para transações de `CREDITO` (entrada de recursos na conta): informar o ISPB da instituição de origem dos recursos.
+ - Para transações de `DEBITO` (saída de recursos na conta): informar o ISPB da instituição de destino dos recursos.
+";"Código único atribuído pelo Banco Central do Brasil a cada instituição participante do Sistema de Pagamentos.
+
+Este campo identifica o ISPB da instituição contraparte da transação e deve ser preenchido de acordo com o atributo que indica o sentido financeiro da transação, de acordo com o campo `creditDebitType`:
+- Para transações de CREDITO (entrada de recursos na conta): informar o ISPB da instituição de origem dos recursos.
+- Para transações de DEBITO (saída de recursos na conta): informar o ISPB da instituição de destino dos recursos. [RESTRIÇÃO] É de preenchimento obrigatório quando existir informação de contraparte.
+"
+"/accounts/{accountId}/transactions-current/";"get/responses/200/data/items/partieCompeCode";"Alterado - ""description""";"Alteração";"Código identificador atribuído pelo Banco Central do Brasil às instituições participantes do STR (Sistema de Transferência de reservas) referente à pessoa envolvida na transação. O número-código substituiu o antigo código COMPE. Todos os participantes do STR, exceto as Infraestruturas do Mercado Financeiro (IMF) e a Secretaria do Tesouro Nacional, possuem um número-código independentemente de participarem da Centralizadora da Compensação de Cheques (Compe).";"Código identificador atribuído pelo Banco Central do Brasil às instituições participantes do STR (Sistema de Transferência de reservas) referente à pessoa envolvida na transação. O número-código substituiu o antigo código COMPE. Todos os participantes do STR, exceto as Infraestruturas do Mercado Financeiro (IMF) e a Secretaria do Tesouro Nacional, possuem um número-código independentemente de participarem da Centralizadora da Compensação de Cheques (Compe).
+
+[RESTRIÇÃO] É de preenchimento obrigatório quando a instituição possuir o número-código.
+"
+"/accounts/{accountId}/transactions/";"get/responses/200/data/items/codeISPB";"Alterado - ""pattern""";"Alteração";"^\d{8}$";"^[0-9A-Z]{8}$"
+"/accounts/{accountId}/transactions/";"get/responses/200/data/items/codeISPB";"Alterado - ""description""";"Alteração";"Código único atribuído pelo Banco Central do Brasil a cada instituição participante do Sistema de Pagamentos.
+
+Este campo identifica o ISPB da instituição contraparte da transação e deve ser preenchido de acordo com o atributo que indica o sentido financeiro da transação, de acordo com o campo `creditDebitType`:
+ - Para transações de `CREDITO` (entrada de recursos na conta): informar o ISPB da instituição de origem dos recursos.
+ - Para transações de `DEBITO` (saída de recursos na conta): informar o ISPB da instituição de destino dos recursos.
+";"Código único atribuído pelo Banco Central do Brasil a cada instituição participante do Sistema de Pagamentos.
+
+Este campo identifica o ISPB da instituição contraparte da transação e deve ser preenchido de acordo com o atributo que indica o sentido financeiro da transação, de acordo com o campo `creditDebitType`:
+- Para transações de CREDITO (entrada de recursos na conta): informar o ISPB da instituição de origem dos recursos.
+- Para transações de DEBITO (saída de recursos na conta): informar o ISPB da instituição de destino dos recursos. [RESTRIÇÃO] É de preenchimento obrigatório quando existir informação de contraparte.
+"
+"/accounts/{accountId}/transactions/";"get/responses/200/data/items/partieCompeCode";"Alterado - ""description""";"Alteração";"Código identificador atribuído pelo Banco Central do Brasil às instituições participantes do STR (Sistema de Transferência de reservas) referente à pessoa envolvida na transação. O número-código substituiu o antigo código COMPE. Todos os participantes do STR, exceto as Infraestruturas do Mercado Financeiro (IMF) e a Secretaria do Tesouro Nacional, possuem um número-código independentemente de participarem da Centralizadora da Compensação de Cheques (Compe).";"Código identificador atribuído pelo Banco Central do Brasil às instituições participantes do STR (Sistema de Transferência de reservas) referente à pessoa envolvida na transação. O número-código substituiu o antigo código COMPE. Todos os participantes do STR, exceto as Infraestruturas do Mercado Financeiro (IMF) e a Secretaria do Tesouro Nacional, possuem um número-código independentemente de participarem da Centralizadora da Compensação de Cheques (Compe).
+
+[RESTRIÇÃO] É de preenchimento obrigatório quando a instituição possuir o número-código.
+"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""description""";"Alteração";"API de contas de depósito à vista, contas de poupança e contas pré-pagas do Open Finance Brasil – Fase 2.
+API que retorna informações de contas de depósito à vista, contas de poupança e contas de pagamento pré-pagas mantidas nas instituições transmissoras por seus clientes,
+incluindo dados de identificação da conta, saldos, limites e transações.\
+Não possui segregação entre pessoa natural e pessoa jurídica.\
+Requer consentimento do cliente para todos os `endpoints`.
+
+# Orientações
+A `Role`  do diretório de participantes relacionada à presente API é a `DADOS`.\
+Para todos os `endpoints` desta API é previsto o envio de um `token` através do header `Authorization`.\
+Este token deverá estar relacionado ao consentimento (`consentId`) mantido na instituição transmissora dos dados, o qual permitirá a pesquisa e retorno, na API em questão, dos 
+dados relacionados ao `consentId` específico relacionado.\
+Os dados serão devolvidos na consulta desde que o `consentId` relacionado corresponda a um consentimento válido e com o status `AUTHORISED`.\
+É também necessário que o recurso em questão (conta, contrato, etc) esteja disponível na instituição transmissora (ou seja, sem boqueios de qualquer natureza e com todas as autorizações/consentimentos já autorizados).\
+Além disso as `permissions` necessárias deverão ter sido solicitadas quando da criação do consentimento relacionado (`consentId`).\
+Relacionamos a seguir as `permissions` necessárias para a consulta de dados em cada `endpoint` da presente API.
+
+## Permissions necessárias para a API Accounts
+
+Para cada um dos paths desta API, além dos escopos (`scopes`) indicados existem `permissions` que deverão ser observadas:
+
+### `/accounts`
+  - permissions:
+    - GET: **ACCOUNTS_READ**
+### `/accounts/{accountId}`
+  - permissions:
+    - GET: **ACCOUNTS_READ**
+### `/accounts/{accountId}/balances`
+  - permissions:
+    - GET: **ACCOUNTS_BALANCES_READ**
+### `/accounts/{accountId}/transactions`
+  - permissions:
+    - GET: **ACCOUNTS_TRANSACTIONS_READ**
+### `/accounts/{accountId}/transactions-current`
+  - permissions:
+    - GET: **ACCOUNTS_TRANSACTIONS_READ**
+### `/accounts/{accountId}/overdraft-limits`
+  - permissions:
+    - GET: **ACCOUNTS_OVERDRAFT_LIMITS_READ**
+### `/accounts/{accountId}/reserved_balances`
+  - permissions:
+    - GET: **ACCOUNTS_BALANCES_READ**
+
+## Data de imutabilidade por tipo de transação​
+O identificador de transações de contas é de envio obrigatório no Open Finance Brasil. De acordo com o tipo da transação deve haver o envio de um identificador único, estável e imutável em D0 ou D+1, conforme tabela abaixo
+```
+|---------------------------------------|-------------------------|-----------------------|
+| Tipo de Transação                     | Data da Obrigatoriedade | Data da Imutabilidade |
+|---------------------------------------|-------------------------|-----------------------|
+| TED                                   | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| PIX                                   | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| TRANSFERENCIA MESMA INSTITUIÇÃO (TEF) | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| TARIFA SERVIÇOS AVULSOS               | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| FOLHA DE PAGAMENTO                    | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| DOC                                   | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| BOLETO                                | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| CONVÊNIO ARRECADAÇÃO                  | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| PACOTE TARIFA SERVIÇOS                | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| DEPÓSITO                              | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| SAQUE                                 | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| CARTÃO                                | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| ENCARGOS JUROS CHEQUE ESPECIAL        | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| RENDIMENTO APLICAÇÃO FINANCEIRA       | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| PORTABILIDADE SALÁRIO                 | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| RESGATE APLICAÇÃO FINANCEIRA          | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| OPERAÇÃO DE CRÉDITO                   | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| OUTROS                                | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+```
+
+Para consultar as regras aplicáveis ao comportamento do transacionID de acordo com o status da transação, consultar a página [Orientações - Contas](https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/193658890)
+";"API de contas de depósito à vista, contas de poupança e contas pré-pagas do Open Finance Brasil – Fase 2.
+API que retorna informações de contas de depósito à vista, contas de poupança e contas de pagamento pré-pagas mantidas nas instituições transmissoras por seus clientes,
+incluindo dados de identificação da conta, saldos, limites e transações.\
+Não possui segregação entre pessoa natural e pessoa jurídica.\
+Requer consentimento do cliente para todos os `endpoints`.
+
+# Orientações
+A `Role`  do diretório de participantes relacionada à presente API é a `DADOS`.\
+Para todos os `endpoints` desta API é previsto o envio de um `token` através do header `Authorization`.\
+Este token deverá estar relacionado ao consentimento (`consentId`) mantido na instituição transmissora dos dados, o qual permitirá a pesquisa e retorno, na API em questão, dos 
+dados relacionados ao `consentId` específico relacionado.\
+Os dados serão devolvidos na consulta desde que o `consentId` relacionado corresponda a um consentimento válido e com o status `AUTHORISED`.\
+É também necessário que o recurso em questão (conta, contrato, etc) esteja disponível na instituição transmissora (ou seja, sem boqueios de qualquer natureza e com todas as autorizações/consentimentos já autorizados).\
+Além disso as `permissions` necessárias deverão ter sido solicitadas quando da criação do consentimento relacionado (`consentId`).\
+Relacionamos a seguir as `permissions` necessárias para a consulta de dados em cada `endpoint` da presente API.
+
+## Permissions necessárias para a API Accounts
+
+Para cada um dos paths desta API, além dos escopos (`scopes`) indicados existem `permissions` que deverão ser observadas:
+
+### `/accounts`
+  - permissions:
+    - GET: **ACCOUNTS_READ**
+### `/accounts/{accountId}`
+  - permissions:
+    - GET: **ACCOUNTS_READ**
+### `/accounts/{accountId}/balances`
+  - permissions:
+    - GET: **ACCOUNTS_BALANCES_READ**
+### `/accounts/{accountId}/transactions`
+  - permissions:
+    - GET: **ACCOUNTS_TRANSACTIONS_READ**
+### `/accounts/{accountId}/transactions-current`
+  - permissions:
+    - GET: **ACCOUNTS_TRANSACTIONS_READ**
+### `/accounts/{accountId}/overdraft-limits`
+  - permissions:
+    - GET: **ACCOUNTS_OVERDRAFT_LIMITS_READ**
+### `/accounts/{accountId}/reserved-balances`
+  - permissions:
+    - GET: **ACCOUNTS_BALANCES_READ**
+
+## Data de imutabilidade por tipo de transação​
+O identificador de transações de contas é de envio obrigatório no Open Finance Brasil. De acordo com o tipo da transação deve haver o envio de um identificador único, estável e imutável em D0 ou D+1, conforme tabela abaixo
+```
+|---------------------------------------|-------------------------|-----------------------|
+| Tipo de Transação                     | Data da Obrigatoriedade | Data da Imutabilidade |
+|---------------------------------------|-------------------------|-----------------------|
+| TED                                   | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| PIX                                   | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| TRANSFERENCIA MESMA INSTITUIÇÃO (TEF) | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| TARIFA SERVIÇOS AVULSOS               | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| FOLHA DE PAGAMENTO                    | DO                      | DO                    |
+|---------------------------------------|-------------------------|-----------------------|
+| DOC                                   | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| BOLETO                                | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| CONVÊNIO ARRECADAÇÃO                  | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| PACOTE TARIFA SERVIÇOS                | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| DEPÓSITO                              | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| SAQUE                                 | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| CARTÃO                                | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| ENCARGOS JUROS CHEQUE ESPECIAL        | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| RENDIMENTO APLICAÇÃO FINANCEIRA       | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| PORTABILIDADE SALÁRIO                 | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| RESGATE APLICAÇÃO FINANCEIRA          | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| OPERAÇÃO DE CRÉDITO                   | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+| OUTROS                                | DO                      | D+1                   |
+|---------------------------------------|-------------------------|-----------------------|
+```
+
+Para consultar as regras aplicáveis ao comportamento do transacionID de acordo com o status da transação, consultar a página [Orientações - Contas](https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/193658890)
+"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.5.0-beta.1";"2.5.0-beta.2"
+"Alterações realizadas fora do endpoint";"paths";"Removido - ""/accounts/{accountId}/reserved_balances""";"Remoção";"";""
+"Alterações realizadas fora do endpoint";"paths";"Adicionado - ""/accounts/{accountId}/reserved-balances""";"Adição";"";""

@@ -1,0 +1,3 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/contracts/{contractId}/";"get/responses/200/data/contractedFees/items/feeRate";"Alterado - ""pattern""";"Alteração";"^[01]\.\d{6}$";"^\d{1}\.\d{6}$"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.3.0";"2.4.0"

@@ -1,0 +1,715 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/accounts/";"get/responses/200/data/items/companyCnpj";"Alterado - ""description""";"Alteração";"Número completo do CNPJ da instituição responsável pelo Cadastro - o CNPJ corresponde ao número de inscrição no Cadastro de Pessoa Jurídica. Deve-se ter apenas os números do CNPJ, sem máscara";"Registro completo do CNPJ da instituição responsável pelo Cadastro – o CNPJ corresponde a representação alfanumérica da inscrição no Cadastro de Pessoa Jurídica. Deve-se ter apenas os caracteres do CNPJ, sem máscara."
+"/accounts/";"get/responses/200/data/items/companyCnpj";"Alterado - ""pattern""";"Alteração";"^\d{14}$";"^[0-9A-Z]{12}[0-9]{2}$"
+"/accounts/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/";"get/responses/200/links/first";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/";"get/responses/200/links/last";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/";"get/responses/200/links/last";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/";"get/responses/200/links/last";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/";"get/responses/200/links/next";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/";"get/responses/200/links/prev";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/";"get/responses/200/links/self";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/";"get/responses/200/headers";"Adicionado - ""x-v""";"Adição";"";""
+"/accounts/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/400/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/400/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/401/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/401/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/403/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/403/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/404/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/404/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/405/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/405/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/406/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/406/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/422/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/422/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/423/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/423/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/429/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/429/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/500/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/500/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/504/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/504/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/529/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/529/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/";"get/responses/default/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/";"get/responses/default/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/200/data/paymentMethod";"Alterado - ""description""";"Alteração";"Listagem dos cartões (ex.: virtual/adicional/titular) associados a conta cartão consentida, conforme disponíveis ao usuário nos canais proprietários.
+";"Listagem dos cartões (ex.: virtual/adicional/titular) associados a conta cartão consentida, conforme disponíveis ao usuário nos canais proprietários.
+
+O envio da listagem paymentMethod vazia só deve ocorrer nos seguintes cenários:
+- Conta com pagamento ativo, mas com todos os métodos de pagamentos cancelados;
+- Conta nova sem emissão de métodos de pagamentos;
+- Conta com cartão no-name: entrega de cartão emergencial ao cliente sem dados do cliente no plástico;
+- Conta bloqueada por furto, roubo ou perda: cartão está inativo e aguardando embossing de novo cartão;
+- Conta suspensa: conta suspensa por falta de pagamento, suspensão judicial, entre outros, no entanto cartão se mantém em posse do cliente;
+- Conta inativa: sem utilização de cartão por mais de X dias, no entanto cartão ainda está atrelado ao cliente;
+- Conta aguardando / revisão da análise do cliente: cliente já solicitou cartão, embossing em processo, mas ainda há análises adicionais (ex.: fraude), para serem concluídas.
+"
+"/accounts/{creditCardAccountId}/";"get/responses/200/data/paymentMethod";"Alterado - ""minItems""";"Alteração";"1";""
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/first";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/last";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/last";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/last";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/next";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/prev";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/self";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/";"get/responses/200/headers";"Adicionado - ""x-v""";"Adição";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/400/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/400/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/401/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/401/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/403/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/403/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/404/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/404/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/405/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/405/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/406/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/406/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/422/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/422/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/423/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/423/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/429/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/429/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/500/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/500/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/504/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/504/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/529/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/529/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/";"get/responses/default/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/";"get/responses/default/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/data/items/properties";"Adicionado obrigatóriedade no campo 'billClosingDate'";"Adição";"";"required"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/data/items/properties";"Adicionado - ""billClosingDate""";"Adição";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/data/items/billId";"Alterado - ""description""";"Alteração";"Informação que identifica a fatura";"Código único e imutável que identifica a fatura."
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/data/items/payments";"Alterado - ""description""";"Alteração";"Lista que traz os valores relativos aos pagamentos da Fatura da conta de pagamento pós-paga";"Lista que traz os valores relativos aos pagamentos da Fatura da conta de pagamento pós-paga.
+Pagamentos efetuados a partir do momento que uma nova fatura é fechada e exposta, devem estar listados na fatura fechada, até que haja um novo fechamento.
+"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/first";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/last";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/last";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/last";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/next";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/prev";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/self";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/200/headers";"Adicionado - ""x-v""";"Adição";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/400/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/400/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/401/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/401/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/403/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/403/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/404/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/404/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/405/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/405/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/406/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/406/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/422/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/422/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/423/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/423/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/429/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/429/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/500/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/500/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/504/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/504/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/529/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/529/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/default/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/";"get/responses/default/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/parameters/fromTransactionDate";"Alterado - ""description""";"Alteração";"Data inicial de filtragem.
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo toTransactionDate seja informado. Caso não seja informado, deve ser assumido o dia atual.
+";"Data inicial de filtragem.
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo `toTransactionDate` seja informado. 
+Caso não seja informado os campos de filtro deve se retornar todas as transações correspondentes a fatura. 
+A filtragem deve ser feita utilizando o campo `transactionDateTime`.
+"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/parameters/toTransactionDate";"Alterado - ""description""";"Alteração";"Data final de filtragem.
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo fromTransactionDate seja informado. Caso não seja informado, deve ser assumido o dia atual.
+";"Data final de filtragem.
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo `fromTransactionDate` seja informado. 
+Caso não seja informado os campos de filtro deve se retornar todas as transações correspondentes a fatura. 
+A filtragem deve ser feita utilizando o campo `transactionDateTime`.
+"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/parameters/transactionType";"Alterado - ""description""";"Alteração";"Traz os tipos de Transação";"Traz os tipos de transações. O tipo `PAGAMENTO_FATURA` deve ser utilizado para pagamentos parciais (liberação de limite ou pagamento mínimo, por exemplo) ou total de fatura."
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/parameters/transactionType/enum";"Adicionado - ""PAGAMENTO_FATURA""";"Adição";"";"enum"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/data/items/billId";"Alterado - ""description""";"Alteração";"Informação que identifica a fatura onde consta a transação informada.";"Código único e imutável que identifica a fatura onde consta a transação informada."
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/data/items/billPostDate";"Alterado - ""description""";"Alteração";"Data em que a transação foi inserida na fatura";"Data em que a transação foi inserida na fatura.
+"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/data/items/payeeMCC";"Alterado - ""description""";"Alteração";"O MCC ou o código da categoria do estabelecimento comercial. Os MCCs são agrupados segundo suas similaridades. O MCC é usado para classificar o negócio pelo tipo fornecido de bens ou serviços. Os MCCs são atribuídos por tipo de comerciante (por exemplo, um para hotéis, um para lojas de materiais de escritório, etc.) ou por nome de comerciante (por exemplo, 3000 para a United Airlines).
+";"O MCC ou o código da categoria do estabelecimento comercial. Os MCCs são agrupados segundo suas similaridades. O MCC é usado para classificar o negócio pelo tipo fornecido de bens ou serviços. Os MCCs são atribuídos por tipo de comerciante (por exemplo, um para hotéis, um para lojas de materiais de escritório, etc.) ou por nome de comerciante (por exemplo, 3000 para a United Airlines).
+
+[Restrição] Informação de envio obrigatório quando o valor do campo transactionType for igual a PAGAMENTO.
+"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/data/items/transactionDateTime";"Alterado - ""description""";"Alteração";"Data e hora da transação disponível para os clientes nos canais digitais da instituição. Neste momento, é obrigatório preencher com dados reais com precisão de data, hora e minuto, mesmo que a instituição não exiba para o cliente nesse nível de granularidade, em algumas situações. Dessa forma, os segundos e milissegundos podem ser preenchidos com zero (0), por exemplo: 2024-01-29T11:15:00.000Z.
+";"Data e hora da transação.   
+
+Nas compras parceladas, o `transactionDateTime` deve ser idêntico em todas as parcelas. O campo deve obrigatoriamente refletir a informação exibida ao cliente nos canais digitais da instituição, com precisão de data, hora e minuto — mesmo que a instituição não exiba esse nível de granularidade em seus canais. Nesses casos, os segundos e milissegundos podem ser preenchidos com zero (0). Exemplo: 2024-01-29T11:15:00.000Z.
+"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/data/items/transactionType";"Alterado - ""description""";"Alteração";"Traz os tipos de Transação";"Traz os tipos de transações. O tipo `PAGAMENTO_FATURA` deve ser utilizado para pagamentos parciais (liberação de limite ou pagamento mínimo, por exemplo) ou total de fatura."
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/data/items/transactionType/enum";"Adicionado - ""PAGAMENTO_FATURA""";"Adição";"";"enum"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/first";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/last";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/last";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/last";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/next";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/prev";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/self";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/200/headers";"Adicionado - ""x-v""";"Adição";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/400/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/400/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/401/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/401/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/403/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/403/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/404/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/404/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/405/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/405/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/406/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/406/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/422/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/422/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/423/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/423/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/429/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/429/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/500/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/500/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/504/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/504/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/529/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/529/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/default/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/bills/{billId}/transactions/";"get/responses/default/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/data";"Alterado - ""description""";"Alteração";"[Restrição] A lista vazia deve ser interpretada como a ausência da informação.
+
+Cenário de limite com valor zerado, deve ter um registro explícito informando o valor como zero.
+
+Cenário de ""cartão sem limite"", isto é, cartões em que o uso do limite é ilimitado, deve ser informado em um registro explícito com isLimitFlexible como true.
+";"[Restrição] O envio dos dados de limites deve seguir as seguintes orientações:
+- A lista vazia deve ser interpretada como a ausência da informação;
+- Cenário de limite com valor zerado, deve ter um registro explícito informando o valor como zero;
+- Cenário de ""cartão sem limite"", isto é, cartões em que o uso do limite é flexível, deve ser informado em um registro explícito com isLimitFlexible como true;
+- Os limites globais devem ser compartilhados na lista de limites, definidos pelo enum CONSOLIDADO, no campo consolidationType. Limites já incluídos no global não devem ser compartilhados, para não ocorrer redundância de informações;
+- Limites segregados, que não fazem parte do global, devem ser compartilhados pelo enum INDIVIDUAL, no campo consolidationType.
+- Cartões virtuais, só devem ter seu limite listado caso o limite do mesmo for segregado do global, assim, devem ser compartilhados pelo enum INDIVIDUAL, no campo consolidationType.
+- Só devem ser compartilhados limites de cartões ativos.   
+"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/data/items/usedAmount";"Alterado - ""description""";"Alteração";"Valor utilizado do limite informado";"Valor utilizado do limite informado. 
+Limites extras fornecidos ou contratados e usados pelo cliente devem ser somados neste campo. 
+Assim, se o valor deste campo for maior que o limite do cliente, significa o uso e contratação de limites extras no cartão.
+"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/first";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/last";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/last";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/last";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/next";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/prev";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/self";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/200/headers";"Adicionado - ""x-v""";"Adição";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/400/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/400/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/400/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/401/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/401/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/401/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/403/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/403/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/403/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/404/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/404/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/404/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/405/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/405/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/405/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/406/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/406/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/406/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/422/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/422/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/422/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/423/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/423/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/423/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/429/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/429/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/429/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/500/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/500/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/500/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/504/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/504/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/504/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/529/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/529/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/529/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalRecords'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/default/meta/properties";"Removido obrigatóriedade no campo 'totalPages'";"Remoção";"required";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/default/meta/properties";"Removido - ""totalRecords""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/limits/";"get/responses/default/meta/properties";"Removido - ""totalPages""";"Remoção";"";""
+"/accounts/{creditCardAccountId}/transactions-current/";"get";"Alterado - ""description""";"Alteração";"Método para obter a lista de transações recentes (últimos 7 dias) da conta de pagamento pós-paga identificada por creditCardAccountId mantida pelo cliente na instituição transmissora. 
+A lista a retornar se refere a transações após conciliado.
+";"Método para obter a lista de transações recentes (últimos 7 dias) da conta de pagamento pós-paga identificada por `creditCardAccountId` mantida pelo cliente na instituição transmissora. 
+A lista a retornar se refere a transações após conciliado. A lista deve ser ordenada a partir da transação mais recente para a mais antiga.
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/parameters/fromTransactionDate";"Alterado - ""description""";"Alteração";"Data inicial de filtragem. O período máximo utilizado no filtro é de 7 dias inclusive (D-6).
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo toTransactionDate seja informado. Caso não seja informado, deve ser assumido o dia atual.
+";"Data inicial de filtragem. O período máximo utilizado no filtro é de 7 dias inclusive (D-6).
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo `toTransactionDate` seja informado. 
+Caso não seja informado, deve ser assumido o dia atual. 
+A filtragem deve ser feita utilizando o campo `transactionDateTime`.
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/parameters/toTransactionDate";"Alterado - ""description""";"Alteração";"Data final de filtragem. O período máximo utilizado no filtro é de 7 dias inclusive (D-6).
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo fromTransactionDate seja informado. Caso não seja informado, deve ser assumido o dia atual.
+";"Data final de filtragem. O período máximo utilizado no filtro é de 7 dias inclusive (D-6).
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo `fromTransactionDate` seja informado. 
+Caso não seja informado, deve ser assumido o dia atual. 
+A filtragem deve ser feita utilizando o campo `transactionDateTime`.
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/parameters/transactionType";"Alterado - ""description""";"Alteração";"Traz os tipos de Transação";"Traz os tipos de transações. O tipo `PAGAMENTO_FATURA` deve ser utilizado para pagamentos parciais (liberação de limite ou pagamento mínimo, por exemplo) ou total de fatura."
+"/accounts/{creditCardAccountId}/transactions-current/";"get/parameters/transactionType/enum";"Adicionado - ""PAGAMENTO_FATURA""";"Adição";"";"enum"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/properties";"Adicionado obrigatóriedade no campo 'billForecastDate'";"Adição";"";"required"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/properties";"Adicionado - ""billForecastDate""";"Adição";"";""
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/amount";"Alterado - ""description""";"Alteração";"Valor original da transação. Expresso em valor monetário com no mínimo 2 casas decimais e no máximo 4 casas decimais. Deve ser sempre preenchido com o valor original da transação independente da nacionalidade, sem convertê-lo.
+";"Valor original da transação. Expresso em valor monetário com no mínimo 2 casas decimais e no máximo 4 casas decimais. 
+Deve ser sempre preenchido com o valor original da transação independente da nacionalidade, sem convertê-lo. 
+Para compras parceladas o valor do campo deve corresponder ao valor da parcela.   
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/billId";"Alterado - ""description""";"Alteração";"Informação que identifica a fatura onde consta a transação informada. Preencher apenas para casos de transação em fatura fechada, ou seja, este campo não é esperado em casos de transação em fatura aberta.";"Código único e imutável que identifica a fatura onde consta a transação informada. 
+Preencher apenas para casos de transação em fatura fechada, ou seja, este campo não é esperado em casos de transação em fatura aberta.
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/billPostDate";"Alterado - ""description""";"Alteração";"Data em que a transação foi inserida na fatura. Preencher o campo com a data dummy: 0001-01-01, apenas para os casos nos quais ainda não houver a data de inserção na fatura.
+";"Data em que a transação foi inserida na fatura. 
+Preencher o campo com a data dummy: 0001-01-01, apenas para os casos nos quais ainda não houver a data de inserção na fatura.
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/brazilianAmount";"Alterado - ""description""";"Alteração";"Valor da transação expresso em valor monetário com no mínimo 2 casas e no máximo 4 casas decimais, em moeda corrente do Brasil. Deve ser o valor de amount convertido para BRL (em caso de compra internacional) ou o mesmo valor de amount (em caso de compra nacional).
+";"Valor da transação expresso em valor monetário com no mínimo 2 casas e no máximo 4 casas decimais, em moeda corrente do Brasil. 
+Deve ser o valor de amount convertido para BRL (em caso de compra internacional) ou o mesmo valor de amount (em caso de compra nacional). 
+Para compras parceladas o valor do campo deve corresponder ao valor da parcela.
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/payeeMCC";"Alterado - ""description""";"Alteração";"O MCC ou o código da categoria do estabelecimento comercial. Os MCCs são agrupados segundo suas similaridades. O MCC é usado para classificar o negócio pelo tipo fornecido de bens ou serviços. Os MCCs são atribuídos por tipo de comerciante (por exemplo, um para hotéis, um para lojas de materiais de escritório, etc.) ou por nome de comerciante (por exemplo, 3000 para a United Airlines).
+";"O MCC ou o código da categoria do estabelecimento comercial. Os MCCs são agrupados segundo suas similaridades. O MCC é usado para classificar o negócio pelo tipo fornecido de bens ou serviços. Os MCCs são atribuídos por tipo de comerciante (por exemplo, um para hotéis, um para lojas de materiais de escritório, etc.) ou por nome de comerciante (por exemplo, 3000 para a United Airlines).
+
+[Restrição] Informação de envio obrigatório quando o valor do campo transactionType for igual a PAGAMENTO.
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/transactionDateTime";"Alterado - ""description""";"Alteração";"Data e hora da transação disponível para os clientes nos canais digitais da instituição. Neste momento, é obrigatório preencher com dados reais com precisão de data, hora e minuto, mesmo que a instituição não exiba para o cliente nesse nível de granularidade, em algumas situações. Dessa forma, os segundos e milissegundos podem ser preenchidos com zero (0), por exemplo: 2024-01-29T11:15:00.000Z.
+";"Data e hora da transação.   
+
+Nas compras parceladas, o `transactionDateTime` deve ser idêntico em todas as parcelas. O campo deve obrigatoriamente refletir a informação exibida ao cliente nos canais digitais da instituição, com precisão de data, hora e minuto — mesmo que a instituição não exiba esse nível de granularidade em seus canais. Nesses casos, os segundos e milissegundos podem ser preenchidos com zero (0). Exemplo: 2024-01-29T11:15:00.000Z.
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/transactionId";"Alterado - ""description""";"Alteração";"Código ou identificador único prestado pela instituição que mantém a conta para representar a transação individual. 
+O ideal é que o `transactionId` seja imutável. 
+No entanto, para casos em que a transação ainda está em processamento, é esperado que o `transactionId` intermediário seja estável, mudando apenas quando a transação sofrer uma mudança em seu estado. 
+Para transações processadas, é esperado que o `transactionld` e demais dados da transação sejam imutáveis. 
+O `transactionId` deve obedecer, no mínimo, as regras de imutabilidade propostas conforme a tabela “Data de imutabilidade por tipo de transação” presente nas orientações desta API
+";"Código ou identificador único e imutável prestado pela instituição que mantém a conta para representar a transação individual. 
+Só devem ser compartilhadas transações após conciliação, fazendo com que o `transactionId` seja imutável.
+"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/transactionType";"Alterado - ""description""";"Alteração";"Traz os tipos de Transação";"Traz os tipos de transações. O tipo `PAGAMENTO_FATURA` deve ser utilizado para pagamentos parciais (liberação de limite ou pagamento mínimo, por exemplo) ou total de fatura."
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/data/items/transactionType/enum";"Adicionado - ""PAGAMENTO_FATURA""";"Adição";"";"enum"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/first";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/next";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/prev";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/self";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/transactions-current/";"get/responses/200/headers";"Adicionado - ""x-v""";"Adição";"";""
+"/accounts/{creditCardAccountId}/transactions/";"get";"Alterado - ""description""";"Alteração";"Método para obter a lista de transações histórica (últimos 12 meses, ou recorte desse período) da conta de pagamento pós-paga identificada por creditCardAccountId mantida pelo cliente na instituição transmissora. 
+A lista a retornar se refere a transações após conciliado.
+";"Método para obter a lista de transações histórica (últimos 12 meses, ou recorte desse período) da conta de pagamento pós-paga identificada por `creditCardAccountId` mantida pelo cliente na instituição transmissora. 
+A lista a retornar se refere a transações após conciliado. A lista deve ser ordenada da transação mais recente para a mais antiga.  
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/parameters/fromTransactionDate";"Alterado - ""description""";"Alteração";"Data inicial de filtragem.
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo toTransactionDate seja informado. Caso não seja informado, deve ser assumido o dia atual.
+";"Data inicial de filtragem.
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo `toTransactionDate` seja informado. 
+Caso não seja informado, deve ser assumido o dia atual. 
+A filtragem deve ser feita utilizando o campo `transactionDateTime`.
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/parameters/toTransactionDate";"Alterado - ""description""";"Alteração";"Data final de filtragem.
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo fromTransactionDate seja informado. Caso não seja informado, deve ser assumido o dia atual.
+";"Data final de filtragem.
+
+[Restrição] Deve obrigatoriamente ser enviado caso o campo `fromTransactionDate` seja informado. 
+Caso não seja informado, deve ser assumido o dia atual. 
+A filtragem deve ser feita utilizando o campo `transactionDateTime`.
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/parameters/transactionType";"Alterado - ""description""";"Alteração";"Traz os tipos de Transação";"Traz os tipos de transações. O tipo `PAGAMENTO_FATURA` deve ser utilizado para pagamentos parciais (liberação de limite ou pagamento mínimo, por exemplo) ou total de fatura."
+"/accounts/{creditCardAccountId}/transactions/";"get/parameters/transactionType/enum";"Adicionado - ""PAGAMENTO_FATURA""";"Adição";"";"enum"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/properties";"Adicionado obrigatóriedade no campo 'billForecastDate'";"Adição";"";"required"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/properties";"Adicionado - ""billForecastDate""";"Adição";"";""
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/amount";"Alterado - ""description""";"Alteração";"Valor original da transação. Expresso em valor monetário com no mínimo 2 casas decimais e no máximo 4 casas decimais. Deve ser sempre preenchido com o valor original da transação independente da nacionalidade, sem convertê-lo.
+";"Valor original da transação. Expresso em valor monetário com no mínimo 2 casas decimais e no máximo 4 casas decimais. 
+Deve ser sempre preenchido com o valor original da transação independente da nacionalidade, sem convertê-lo. 
+Para compras parceladas o valor do campo deve corresponder ao valor da parcela.   
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/billId";"Alterado - ""description""";"Alteração";"Informação que identifica a fatura onde consta a transação informada. Preencher apenas para casos de transação em fatura fechada, ou seja, este campo não é esperado em casos de transação em fatura aberta.";"Código único e imutável que identifica a fatura onde consta a transação informada. 
+Preencher apenas para casos de transação em fatura fechada, ou seja, este campo não é esperado em casos de transação em fatura aberta.
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/billPostDate";"Alterado - ""description""";"Alteração";"Data em que a transação foi inserida na fatura. Preencher o campo com a data dummy: 0001-01-01, apenas para os casos nos quais ainda não houver a data de inserção na fatura.
+";"Data em que a transação foi inserida na fatura. 
+Preencher o campo com a data dummy: 0001-01-01, apenas para os casos nos quais ainda não houver a data de inserção na fatura.
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/brazilianAmount";"Alterado - ""description""";"Alteração";"Valor da transação expresso em valor monetário com no mínimo 2 casas e no máximo 4 casas decimais, em moeda corrente do Brasil. Deve ser o valor de amount convertido para BRL (em caso de compra internacional) ou o mesmo valor de amount (em caso de compra nacional).
+";"Valor da transação expresso em valor monetário com no mínimo 2 casas e no máximo 4 casas decimais, em moeda corrente do Brasil. 
+Deve ser o valor de amount convertido para BRL (em caso de compra internacional) ou o mesmo valor de amount (em caso de compra nacional). 
+Para compras parceladas o valor do campo deve corresponder ao valor da parcela.
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/payeeMCC";"Alterado - ""description""";"Alteração";"O MCC ou o código da categoria do estabelecimento comercial. Os MCCs são agrupados segundo suas similaridades. O MCC é usado para classificar o negócio pelo tipo fornecido de bens ou serviços. Os MCCs são atribuídos por tipo de comerciante (por exemplo, um para hotéis, um para lojas de materiais de escritório, etc.) ou por nome de comerciante (por exemplo, 3000 para a United Airlines).
+";"O MCC ou o código da categoria do estabelecimento comercial. Os MCCs são agrupados segundo suas similaridades. O MCC é usado para classificar o negócio pelo tipo fornecido de bens ou serviços. Os MCCs são atribuídos por tipo de comerciante (por exemplo, um para hotéis, um para lojas de materiais de escritório, etc.) ou por nome de comerciante (por exemplo, 3000 para a United Airlines).
+
+[Restrição] Informação de envio obrigatório quando o valor do campo transactionType for igual a PAGAMENTO.
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/transactionDateTime";"Alterado - ""description""";"Alteração";"Data e hora da transação disponível para os clientes nos canais digitais da instituição. Neste momento, é obrigatório preencher com dados reais com precisão de data, hora e minuto, mesmo que a instituição não exiba para o cliente nesse nível de granularidade, em algumas situações. Dessa forma, os segundos e milissegundos podem ser preenchidos com zero (0), por exemplo: 2024-01-29T11:15:00.000Z.
+";"Data e hora da transação.   
+
+Nas compras parceladas, o `transactionDateTime` deve ser idêntico em todas as parcelas. O campo deve obrigatoriamente refletir a informação exibida ao cliente nos canais digitais da instituição, com precisão de data, hora e minuto — mesmo que a instituição não exiba esse nível de granularidade em seus canais. Nesses casos, os segundos e milissegundos podem ser preenchidos com zero (0). Exemplo: 2024-01-29T11:15:00.000Z.
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/transactionId";"Alterado - ""description""";"Alteração";"Código ou identificador único prestado pela instituição que mantém a conta para representar a transação individual. 
+O ideal é que o `transactionId` seja imutável. 
+No entanto, para casos em que a transação ainda está em processamento, é esperado que o `transactionId` intermediário seja estável, mudando apenas quando a transação sofrer uma mudança em seu estado. 
+Para transações processadas, é esperado que o `transactionld` e demais dados da transação sejam imutáveis. 
+O `transactionId` deve obedecer, no mínimo, as regras de imutabilidade propostas conforme a tabela “Data de imutabilidade por tipo de transação” presente nas orientações desta API
+";"Código ou identificador único e imutável prestado pela instituição que mantém a conta para representar a transação individual. 
+Só devem ser compartilhadas transações após conciliação, fazendo com que o `transactionId` seja imutável.
+"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/transactionType";"Alterado - ""description""";"Alteração";"Traz os tipos de Transação";"Traz os tipos de transações. O tipo `PAGAMENTO_FATURA` deve ser utilizado para pagamentos parciais (liberação de limite ou pagamento mínimo, por exemplo) ou total de fatura."
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/data/items/transactionType/enum";"Adicionado - ""PAGAMENTO_FATURA""";"Adição";"";"enum"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/first";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/next";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/prev";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/self";"Alterado - ""maxLength""";"Alteração";"2000";"4048"
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/accounts/{creditCardAccountId}/transactions/";"get/responses/200/headers";"Adicionado - ""x-v""";"Adição";"";""
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""description""";"Alteração";"API de contas de pagamento pós-pagas do Open Finance Brasil – Fase 2.
+API que retorna informações de contas de pagamento pós-paga mantidas nas instituições transmissoras por seus clientes, incluindo dados como denominação, produto, bandeira, limites de crédito, informações sobre transações de pagamento efetuadas e faturas.
+
+Não possui segregação entre pessoa natural e pessoa jurídica.\
+Requer consentimento do cliente para todos os `endpoints`.
+
+# Orientações
+A `Role`  do diretório de participantes relacionada à presente API é a `DADOS`.\
+Para todos os `endpoints` desta API é previsto o envio de um `token` através do header `Authorization`.\
+Este token deverá estar relacionado ao consentimento (`consentId`) mantido na instituição transmissora dos dados, o qual permitirá a pesquisa e retorno, na API em questão, dos
+dados relacionados ao `consentId` específico relacionado.\
+Os dados serão devolvidos na consulta desde que o `consentId` relacionado corresponda a um consentimento válido e com o status `AUTHORISED`.\
+É também necessário que o recurso em questão (conta, contrato, etc) esteja disponível na instituição transmissora (ou seja, sem boqueios de qualquer natureza e com todas as autorizações/consentimentos já autorizados).\
+Além disso as `permissions` necessárias deverão ter sido solicitadas quando da criação do consentimento relacionado (`consentId`).\
+Relacionamos a seguir as `permissions` necessárias para a consulta de dados em cada `endpoint` da presente API.\
+### `/accounts/{creditCardAccountId}/bills`
+  - description:
+    - Só deve ser informada uma fatura já fechada.
+    - Qualquer pagamento deve ser contado para a última fatura fechada.
+### `/accounts/{creditCardAccountId}/bills/{billId}/transactions`
+  - description:
+    - A lista a retornar se refere a transações após conciliado
+### `/accounts/{creditCardAccountId}/transactions`
+  - description:
+    - A lista a retornar se refere a transações após conciliado
+
+## Permissions necessárias para a API Credit-cards-accounts
+
+Para cada um dos paths desta API, além dos escopos (`scopes`) indicados existem `permissions` que deverão ser observadas:
+
+### `/accounts`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_READ**
+### `/accounts/{creditCardAccountId}`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_READ**
+### `/accounts/{creditCardAccountId}/bills`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_BILLS_READ**
+### `/accounts/{creditCardAccountId}/bills/{billId}/transactions`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_BILLS_TRANSACTIONS_READ**
+### `/accounts/{creditCardAccountId}/limits`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_LIMITS_READ**
+### `/accounts/{creditCardAccountId}/transactions`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_TRANSACTIONS_READ**
+### `/accounts/{creditCardAccountId}/transactions-current`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_TRANSACTIONS_READ**
+
+## Data de imutabilidade por tipo de transação
+O identificador de transações de cartão de crédito é de envio obrigatório no Open Finance Brasil. De acordo com o tipo da transação deve haver o envio de um identificador único, estável e imutável, conforme tabela abaixo.
+```
+  |-------------------|-------------------------|-----------------------|
+  | Tipo de Transação | Data da Obrigatoriedade | Data da Imutabilidade |
+  |-------------------|-------------------------|-----------------------|
+  | PAGAMENTO         | DO                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | TARIFA            | DO                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | OPERACOES_CRED    | DO                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | ESTORNO           | DO                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | CASHBACK          | DO                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | OUTROS            | DO                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  ```
+";"API de contas de pagamento pós-pagas do Open Finance Brasil – Fase 2.
+API que retorna informações de contas de pagamento pós-paga mantidas nas instituições transmissoras por seus clientes, incluindo dados como denominação, produto, bandeira, limites de crédito, informações sobre transações de pagamento efetuadas e faturas.
+
+Não possui segregação entre pessoa natural e pessoa jurídica.\
+Requer consentimento do cliente para todos os `endpoints`.
+
+# Orientações
+A `Role`  do diretório de participantes relacionada à presente API é a `DADOS`.\
+Para todos os `endpoints` desta API é previsto o envio de um `token` através do header `Authorization`.\
+Este token deverá estar relacionado ao consentimento (`consentId`) mantido na instituição transmissora dos dados, o qual permitirá a pesquisa e retorno, na API em questão, dos
+dados relacionados ao `consentId` específico relacionado.\
+Os dados serão devolvidos na consulta desde que o `consentId` relacionado corresponda a um consentimento válido e com o status `AUTHORISED`.\
+É também necessário que o recurso em questão (conta, contrato, etc) esteja disponível na instituição transmissora (ou seja, sem boqueios de qualquer natureza e com todas as autorizações/consentimentos já autorizados).\
+Além disso as `permissions` necessárias deverão ter sido solicitadas quando da criação do consentimento relacionado (`consentId`).\
+Relacionamos a seguir as `permissions` necessárias para a consulta de dados em cada `endpoint` da presente API.\
+### `/accounts/{creditCardAccountId}/bills`
+  - description:
+    - Só deve ser informada uma fatura já fechada.
+    - Qualquer pagamento deve ser contado para a última fatura fechada.
+### `/accounts/{creditCardAccountId}/bills/{billId}/transactions`
+  - description:
+    - A lista a retornar se refere a transações após conciliado
+### `/accounts/{creditCardAccountId}/transactions`
+  - description:
+    - A lista a retornar se refere a transações após conciliado
+
+## Permissions necessárias para a API Credit-cards-accounts
+
+Para cada um dos paths desta API, além dos escopos (`scopes`) indicados existem `permissions` que deverão ser observadas:
+
+### `/accounts`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_READ**
+### `/accounts/{creditCardAccountId}`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_READ**
+### `/accounts/{creditCardAccountId}/bills`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_BILLS_READ**
+### `/accounts/{creditCardAccountId}/bills/{billId}/transactions`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_BILLS_TRANSACTIONS_READ**
+### `/accounts/{creditCardAccountId}/limits`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_LIMITS_READ**
+### `/accounts/{creditCardAccountId}/transactions`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_TRANSACTIONS_READ**
+### `/accounts/{creditCardAccountId}/transactions-current`
+  - permissions:
+    - GET: **CREDIT_CARDS_ACCOUNTS_TRANSACTIONS_READ**
+
+## Data de imutabilidade por tipo de transação
+O identificador de transações de cartão de crédito é de envio obrigatório no Open Finance Brasil. De acordo com o tipo da transação deve haver o envio de um identificador único, estável e imutável, conforme tabela abaixo.
+```
+  |-------------------|-------------------------|-----------------------|
+  | Tipo de Transação | Data da Obrigatoriedade | Data da Imutabilidade |
+  |-------------------|-------------------------|-----------------------|
+  | PAGAMENTO         | D0                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | PAGAMENTO_FATURA  | D0                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | TARIFA            | D0                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | OPERACOES_CRED    | D0                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | ESTORNO           | D0                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | CASHBACK          | D0                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  | OUTROS            | D0                      | Fatura fechada        |
+  |-------------------|-------------------------|-----------------------|
+  ```
+"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.3.1";"2.4.0-beta.2"
