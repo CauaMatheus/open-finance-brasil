@@ -1,0 +1,265 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0" pages="2">
+  <diagram name="Página-1" id="A0vDjiEk_Is0A2XbomfL">
+    <mxGraphModel dx="6257" dy="5800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-110" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="&lt;div&gt;&lt;b style=&quot;color: light-dark(rgb(130, 179, 102), rgb(68, 110, 44)); font-size: 25px; font-family: Verdana; background-color: transparent;&quot;&gt;Validação da&amp;nbsp;&lt;/b&gt;&lt;span style=&quot;background-color: transparent; font-size: 25px;&quot;&gt;&lt;font color=&quot;#82b366&quot; face=&quot;Verdana&quot;&gt;&lt;b&gt;Operação&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;/span&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(130, 179, 102), rgb(68, 110, 44)); font-size: 25px; font-family: Verdana;&quot;&gt;STR&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#82b366&quot; face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;ACCEPTED_SETTLEMENT_COMPLETED&lt;br&gt;&lt;br&gt;Credora valida STR0052&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-family: Verdana; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;font style=&quot;font-size: 25px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-family: Verdana; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;font style=&quot;font-size: 25px;&quot;&gt;Indica que a instituição credora deve validar a STR&lt;/font&gt;&lt;/span&gt;&lt;span style=&quot;font-family: Verdana; font-size: 25px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;br&gt;&lt;/span&gt;&lt;b style=&quot;font-family: Verdana;&quot;&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;09/01/2026&lt;/font&gt;&lt;/b&gt;&lt;span style=&quot;font-family: Verdana; font-size: 25px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="343" width="752" x="3419" y="-1630.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Mu4iiYRfHgMQU6mwSFPO-21" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;curved=1;strokeColor=#6C8EBF;strokeWidth=3;" target="2AxLYi4HrOgqyQEz-Aup-115">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2460" y="-2476" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Mu4iiYRfHgMQU6mwSFPO-22" connectable="0" parent="Mu4iiYRfHgMQU6mwSFPO-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=1;strokeColor=#82b366;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#d5e8d4;" value="&lt;b style=&quot;color: rgb(108, 142, 191);&quot;&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 30px;&quot;&gt;Cliente pode solicitar cancelamento&lt;br&gt;no momento em que a proponente ainda não liquidou o contrato&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.298" y="87" as="geometry">
+            <mxPoint x="78" y="63" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-112" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="&lt;div&gt;&lt;font color=&quot;#82b366&quot; face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Liquidação da&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;span style=&quot;background-color: transparent; font-size: 25px;&quot;&gt;&lt;font color=&quot;#82b366&quot; face=&quot;Verdana&quot;&gt;&lt;b&gt;Operação&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;/span&gt;&lt;b style=&quot;color: light-dark(rgb(130, 179, 102), rgb(68, 110, 44)); font-size: 25px; font-family: Verdana; background-color: transparent;&quot;&gt;STR&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#82b366&quot; face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;ACCEPTED_SETTLEMENT_IN_PROGRESS&lt;br&gt;&lt;br&gt;&lt;/b&gt;Proponente&amp;nbsp;&lt;/font&gt;&lt;span style=&quot;font-family: Verdana; font-size: 25px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;solicita a reserva de margem e&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237)); font-size: 25px; font-family: Verdana; background-color: transparent;&quot;&gt;&amp;nbsp;liquida o contrato no mesmo dia em que entrou neste estado&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font face=&quot;Verdana&quot;&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;&lt;b&gt;respeitando a grade horária da STR&lt;/b&gt;&lt;/span&gt;&lt;/font&gt;&lt;b style=&quot;color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237)); font-family: Verdana; font-size: 25px;&quot;&gt;&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237)); font-size: 25px; font-family: Verdana; background-color: transparent;&quot;&gt;Indica que a credora não reteve o cliente e proponente deverá liquidar o contrato&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237)); font-size: 25px; font-family: Verdana; background-color: transparent;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;b style=&quot;font-family: Verdana;&quot;&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;08/01/2026&lt;/font&gt;&lt;/b&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237)); font-size: 25px; font-family: Verdana; background-color: transparent;&quot;&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="400" width="650" x="2141" y="-1659" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-113" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="&lt;div&gt;&lt;font color=&quot;#82b366&quot; face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Contraproposta&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;br&gt;PENDING&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;font face=&quot;Verdana&quot; style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;D+1&amp;nbsp;&lt;/font&gt;&lt;span style=&quot;font-family: Verdana; font-size: 25px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;às&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237)); font-size: 25px; font-family: Verdana; background-color: transparent;&quot;&gt;00:00 até D+3&amp;nbsp;&lt;/span&gt;&lt;/b&gt;&lt;b&gt;&lt;span style=&quot;font-family: Verdana; font-size: 25px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;à&lt;/span&gt;&lt;/b&gt;&lt;b&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237)); font-size: 25px; font-family: Verdana; background-color: transparent;&quot;&gt;s 10h&lt;br&gt;&lt;br&gt;&lt;/span&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;Indica que o pedido de portabilidade de crédito está na fase de contraproposta onde o prazo se encerra&amp;nbsp;&lt;span style=&quot;font-family: Helvetica; font-size: 12px;&quot;&gt;&lt;span style=&quot;font-family: Verdana; font-size: 25px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;à&lt;/span&gt;&lt;/span&gt;s 10h do 3º d.u&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size: 12px;&quot;&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;06/01/2026&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="340" width="600" x="682" y="-1629" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-114" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="&lt;div&gt;&lt;font color=&quot;#82b366&quot; face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Iniciada&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;font style=&quot;&quot;&gt;RECEIVED&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;color: rgb(0, 0, 0);&quot;&gt;&lt;b style=&quot;font-size: 25px;&quot;&gt;D0 até 23:59&lt;br&gt;&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;Indica que a proponente informou a credora sobre o pedido de portabilidade&lt;br&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;ex: 05/01/2026&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="340" width="500" x="-259" y="-1629" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-292" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-115" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeColor=#6C8EBF;strokeWidth=3;" target="2AxLYi4HrOgqyQEz-Aup-289">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="-2700" />
+              <mxPoint x="1010" y="-2700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-115" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;" value="&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;font style=&quot;color: rgb(108, 142, 191);&quot;&gt;Cancelada&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;font style=&quot;&quot;&gt;CANCELED&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 25px; color: rgb(0, 0, 0);&quot;&gt;Indica que o cliente cancelou o pedido de portabilidade&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="300" width="500" x="723" y="-2626" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-117" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;" value="&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;&quot;&gt;&lt;font color=&quot;#9673a6&quot;&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;&lt;b&gt;Inconsistência no pagamento&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/span&gt;&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b&gt;PAYMENT_ISSUE&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;span style=&quot;font-family: Verdana; font-size: 25px;&quot;&gt;Proponente deve verificar o saldo atualizado e realizar liquidação da STR no mesmo dia que foi informado este estado&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;Indica que a instituição credora encontrou alguma inconsistência na liquidação, e deve realizar o estorno para a proponente via &lt;b&gt;STR0010&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="400" width="750" x="3421" y="-852" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-293" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-118" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;fillColor=#ffe6cc;strokeColor=#d79b00;" target="2AxLYi4HrOgqyQEz-Aup-288">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-118" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;" value="&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;font style=&quot;color: rgb(215, 155, 0);&quot;&gt;Rejeitada&lt;br&gt;&lt;/font&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;font style=&quot;&quot;&gt;REJECTED&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;Indica que o pedido de portabilidade foi rejeitado&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="300" width="600" x="2166" y="-261" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-128" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=5;container=0;fontFamily=Verdana;" value="&lt;font style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;INÍCIO&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="150" x="-529" y="-1534" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-130" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;font style=&quot;font-size: 60px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Legenda&lt;/span&gt;&lt;br&gt;&lt;/font&gt;&lt;ul&gt;&lt;li&gt;&lt;font style=&quot;&quot;&gt;&lt;font style=&quot;color: rgb(130, 179, 102); font-size: 60px;&quot;&gt;Sucesso&lt;/font&gt;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;font style=&quot;color: rgb(108, 142, 191); font-size: 60px;&quot;&gt;Cancelada&lt;/font&gt;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;font style=&quot;color: rgb(214, 182, 86); font-size: 60px;&quot;&gt;Rejeitada&lt;/font&gt;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;font style=&quot;color: rgb(150, 115, 166); font-size: 60px;&quot;&gt;Inconsistência&lt;/font&gt;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(35, 68, 93), rgb(160, 188, 210));&quot;&gt;&lt;font style=&quot;font-size: 60px;&quot;&gt;Registradora&lt;/font&gt;&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/h1&gt;" vertex="1">
+          <mxGeometry height="521" width="502" x="-596" y="-1181" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-143" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-128" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="2AxLYi4HrOgqyQEz-Aup-114">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-398" y="-1491" as="sourcePoint" />
+            <mxPoint x="-303" y="-1491" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-146" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;container=0;fontFamily=Verdana;" value="&lt;span style=&quot;font-size: 25px;&quot;&gt;1º d.u.&lt;br&gt;até às 10h&lt;/span&gt;" vertex="1">
+          <mxGeometry height="200" width="200" x="1417" y="-1764" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-147" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;container=0;fontFamily=Verdana;" value="&lt;span style=&quot;font-size: 25px;&quot;&gt;2º d.u.&lt;/span&gt;&lt;br style=&quot;font-size: 25px;&quot;&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;até&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;às&lt;/span&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;&amp;nbsp;10h&lt;/span&gt;" vertex="1">
+          <mxGeometry height="200" width="200" x="1562" y="-1559" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-148" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;container=0;fontFamily=Verdana;" value="&lt;span style=&quot;font-size: 25px;&quot;&gt;3º d.u.&lt;/span&gt;&lt;br style=&quot;font-size: 25px;&quot;&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;até&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;às&lt;/span&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;&amp;nbsp;10h&lt;/span&gt;" vertex="1">
+          <mxGeometry height="200" width="200" x="1721" y="-1377" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-150" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;curved=1;" target="2AxLYi4HrOgqyQEz-Aup-146">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1507" y="-1085" as="sourcePoint" />
+            <mxPoint x="1644" y="-1085" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-151" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="2AxLYi4HrOgqyQEz-Aup-147">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1387" y="-1107" as="sourcePoint" />
+            <mxPoint x="1501" y="-1297" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-152" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;curved=1;" target="2AxLYi4HrOgqyQEz-Aup-148">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1567" y="-1263" as="sourcePoint" />
+            <mxPoint x="1796" y="-1263" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-153" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-148" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;exitX=1;exitY=0.5;exitDx=0;exitDy=0;curved=1;" target="2AxLYi4HrOgqyQEz-Aup-112">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1733" y="-1139" as="sourcePoint" />
+            <mxPoint x="2167" y="-951" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-154" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-146" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;curved=1;" target="2AxLYi4HrOgqyQEz-Aup-112">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1558" y="-1131" as="sourcePoint" />
+            <mxPoint x="1702" y="-1316" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-155" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-147" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="2AxLYi4HrOgqyQEz-Aup-112">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1573" y="-1305" as="sourcePoint" />
+            <mxPoint x="1862" y="-1305" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-156" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-114" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#6C8EBF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;curved=1;" target="2AxLYi4HrOgqyQEz-Aup-115">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3" y="-1797" as="sourcePoint" />
+            <mxPoint x="405" y="-1797" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-273" connectable="0" parent="2AxLYi4HrOgqyQEz-Aup-156" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=1;strokeColor=#82b366;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#d5e8d4;" value="&lt;b style=&quot;color: rgb(108, 142, 191);&quot;&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 30px;&quot;&gt;Cliente pode solicitar cancelamento&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0992" y="-229" as="geometry">
+            <mxPoint x="142" y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-158" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="2AxLYi4HrOgqyQEz-Aup-110">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="2935.5" y="-1313" as="sourcePoint" />
+            <mxPoint x="2892" y="-1479" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-161" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-110" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="2AxLYi4HrOgqyQEz-Aup-263">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4172" y="-1479" as="sourcePoint" />
+            <mxPoint x="4328" y="-1457.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-254" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#D79B00;curved=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="2AxLYi4HrOgqyQEz-Aup-118">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="973" y="-919" as="sourcePoint" />
+            <mxPoint x="1509" y="-901" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-280" connectable="0" parent="2AxLYi4HrOgqyQEz-Aup-254" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=1;strokeColor=#82b366;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#d5e8d4;" value="&lt;b style=&quot;color: rgb(214, 182, 86);&quot;&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Cliente aceita contraproposta&lt;br&gt;até às 09h do 3º dia útil&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.8088" y="42" as="geometry">
+            <mxPoint x="-24" y="110" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-255" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#6C8EBF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;curved=1;" target="2AxLYi4HrOgqyQEz-Aup-115">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="973" y="-1993.9999999999995" as="sourcePoint" />
+            <mxPoint x="1789" y="-2085" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-275" connectable="0" parent="2AxLYi4HrOgqyQEz-Aup-255" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=1;strokeColor=#82b366;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#d5e8d4;" value="&lt;b style=&quot;color: rgb(108, 142, 191);&quot;&gt;&lt;font face=&quot;Verdana&quot; style=&quot;font-size: 30px;&quot;&gt;Cliente pode solicitar cancelamento&lt;br&gt;até às 09h do 3º dia&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2323" y="5" as="geometry">
+            <mxPoint x="5" y="47" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-256" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#D79B00;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="2AxLYi4HrOgqyQEz-Aup-118">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2391" y="-1021" as="sourcePoint" />
+            <mxPoint x="2793" y="-1021" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-281" connectable="0" parent="2AxLYi4HrOgqyQEz-Aup-256" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=1;strokeColor=#82b366;fontFamily=Helvetica;fontSize=30;fontColor=default;fillColor=#d5e8d4;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(214, 182, 86);&quot;&gt;Proponente rejeitou pois, o valor do contrato está&lt;br&gt;&amp;nbsp;acima de 15% do valor original&lt;br&gt;ou&lt;br&gt;&lt;/font&gt;&lt;/b&gt;&lt;b style=&quot;font-size: 12px; color: rgb(214, 182, 86);&quot;&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Proponente não liquidou o contrato&lt;br&gt;no prazo estabelecido&lt;/font&gt;&lt;/b&gt;&lt;b&gt;&lt;font style=&quot;color: rgb(214, 182, 86);&quot;&gt;&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.6877" y="-3" as="geometry">
+            <mxPoint x="-20" y="158" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-258" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-110" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#9673A6;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="2AxLYi4HrOgqyQEz-Aup-117">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3933" y="-955" as="sourcePoint" />
+            <mxPoint x="3871" y="-869" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-286" connectable="0" parent="2AxLYi4HrOgqyQEz-Aup-258" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=1;strokeColor=#82b366;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#d5e8d4;" value="&lt;font style=&quot;color: rgb(150, 115, 166); font-size: 30px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Credora identifica inconsistência&lt;br&gt;no pagamento&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3148" y="-2" as="geometry">
+            <mxPoint x="21" y="-230" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-259" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-117" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;entryX=0.813;entryY=0.985;entryDx=0;entryDy=0;exitX=0.816;exitY=0.003;exitDx=0;exitDy=0;curved=1;entryPerimeter=0;exitPerimeter=0;" target="2AxLYi4HrOgqyQEz-Aup-110">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4062" y="-991" as="sourcePoint" />
+            <mxPoint x="4104" y="-1334" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-287" connectable="0" parent="2AxLYi4HrOgqyQEz-Aup-259" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=1;strokeColor=#82b366;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#d5e8d4;" value="&lt;b&gt;&lt;font style=&quot;font-size: 30px; color: rgb(130, 179, 102);&quot;&gt;Credora valida se pagamento&lt;br&gt;foi ajustado na nova STR enviada&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.4442" y="-3" as="geometry">
+            <mxPoint x="71" y="29" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-261" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-117" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#D79B00;exitX=0.5;exitY=1;exitDx=0;exitDy=0;curved=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="2AxLYi4HrOgqyQEz-Aup-118">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4161" y="-593" as="sourcePoint" />
+            <mxPoint x="3079" y="375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-285" connectable="0" parent="2AxLYi4HrOgqyQEz-Aup-261" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=1;strokeColor=#82b366;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#d5e8d4;" value="&lt;b style=&quot;color: rgb(214, 182, 86);&quot;&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Proponente não liquidou o contrato&lt;br&gt;no prazo estabelecido&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.862" y="-9" as="geometry">
+            <mxPoint x="-91" y="99" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-262" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=5;container=0;fontFamily=Verdana;" value="&lt;font style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;FIM&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="150" x="5200" y="-1532.5" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-263" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="&lt;div&gt;&lt;font color=&quot;#82b366&quot; face=&quot;Verdana&quot; style=&quot;font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Conclusão&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot; style=&quot;&quot;&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;&lt;b&gt;PORTABILITY_COMPLETED&lt;br&gt;&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Verdana&quot;&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;Indica que o pedido de portabilidade foi concluído com sucesso.&lt;br&gt;&lt;br&gt;&lt;/span&gt;&lt;/font&gt;&lt;b style=&quot;font-family: Verdana;&quot;&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;10/01/2026&lt;/font&gt;&lt;/b&gt;&lt;font face=&quot;Verdana&quot;&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="300" width="700" x="4403" y="-1607.5" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-269" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;bottom=1;right=1;left=1;top=0;fillColor=none;routingCenterX=-0.5;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;rotation=-180;strokeWidth=4;dashed=1;strokeColor=#82B366;" value="" vertex="1">
+          <mxGeometry height="177" width="1989.96" x="3406.82" y="-1750" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-270" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Helvetica;fontSize=50;fontColor=default;labelBackgroundColor=default;" value="&lt;span style=&quot;color: rgb(41, 42, 46); text-align: left; white-space-collapse: preserve;&quot;&gt;&lt;b&gt;&lt;font&gt;O prazo total para &lt;i&gt;&lt;font&gt;&lt;u&gt;validar pagamento e concluir&lt;/u&gt;&lt;/font&gt;&lt;/i&gt; portabilidade é de até 2 d.u. &lt;/font&gt;&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="93" width="1975" x="3420" y="-1736" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-271" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-263" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="2AxLYi4HrOgqyQEz-Aup-262">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="5832" y="-893" as="sourcePoint" />
+            <mxPoint x="6234" y="-893" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-284" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;align=center;fontSize=50;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;font&gt;&lt;u&gt;Máquina de Estado&lt;/u&gt;&lt;/font&gt;&lt;/h1&gt;&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;font&gt;&lt;u&gt;Portabilidade de Crédito Pessoal Clean&lt;/u&gt;&lt;/font&gt;&lt;/h1&gt;" vertex="1">
+          <mxGeometry height="331" width="2277" x="1775" y="-3092" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-288" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=5;container=0;fontFamily=Verdana;" value="&lt;font style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;FIM&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="150" x="2391" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="2AxLYi4HrOgqyQEz-Aup-289" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=5;container=0;fontFamily=Verdana;" value="&lt;font style=&quot;color: rgb(0, 0, 0); font-size: 25px;&quot;&gt;&lt;b style=&quot;&quot;&gt;FIM&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="150" x="935" y="-2967" as="geometry" />
+        </mxCell>
+        <mxCell id="Mu4iiYRfHgMQU6mwSFPO-30" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Helvetica;fontSize=31;fontColor=#82B366;" value="&lt;font style=&quot;&quot;&gt;&lt;b style=&quot;font-size: 30px;&quot;&gt;Troca de estado alterado &lt;/b&gt;&lt;span style=&quot;font-size: 30px;&quot;&gt;&lt;b&gt;à&lt;/b&gt;&lt;/span&gt;&lt;b style=&quot;font-size: 30px;&quot;&gt;s 10h de cada d.u&amp;nbsp;&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="677" x="1323.5" y="-1804" as="geometry" />
+        </mxCell>
+        <mxCell id="q_9e6mYf5U_QV2IWMjb7-4" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-114" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#82B366;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="2AxLYi4HrOgqyQEz-Aup-113">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="578" y="-923" as="sourcePoint" />
+            <mxPoint x="698" y="-923" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WvByr8ialYFduzYDCx6V-2" connectable="0" parent="q_9e6mYf5U_QV2IWMjb7-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#82B366;fontStyle=1" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Próximo dia útil&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1092" y="-4" as="geometry">
+            <mxPoint x="6" y="21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t55NAHcoXoZaZ55yf9_1-1" edge="1" parent="1" source="2AxLYi4HrOgqyQEz-Aup-110" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;strokeWidth=3;strokeColor=#D79B00;exitX=0;exitY=0.75;exitDx=0;exitDy=0;curved=1;" target="2AxLYi4HrOgqyQEz-Aup-118">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3419" y="-824" />
+              <mxPoint x="2616" y="-824" />
+            </Array>
+            <mxPoint x="3014" y="-416" as="sourcePoint" />
+            <mxPoint x="3014" y="582" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t55NAHcoXoZaZ55yf9_1-2" connectable="0" parent="t55NAHcoXoZaZ55yf9_1-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=1;strokeColor=#82b366;fontFamily=Helvetica;fontSize=30;fontColor=default;fillColor=#d5e8d4;" value="&lt;b style=&quot;font-size: 12px; color: rgb(214, 182, 86);&quot;&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Proponente não liquidou o contrato&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;b style=&quot;font-size: 12px; color: rgb(214, 182, 86);&quot;&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;ou rejeitado por outros motivos&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.6877" y="-3" as="geometry">
+            <mxPoint x="-377" y="265" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="t8-wmKspT9FQ_GBsbUkH" name="Página-2">
+    <mxGraphModel dx="1418" dy="746" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
