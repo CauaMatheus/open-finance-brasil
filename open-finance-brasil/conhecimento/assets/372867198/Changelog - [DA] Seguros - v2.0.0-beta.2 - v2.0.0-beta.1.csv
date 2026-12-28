@@ -1,0 +1,7 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/personals/";"get/responses/200/data/items/society/products/items/coverages/items/attributes/differentiatedDeductible";"Removido - ""required""";"Remoção";"";""
+"/personals/";"get/responses/200/data/items/society/products/items/coverages/items/attributes/maxValue";"Removido - ""required""";"Remoção";"";""
+"/personals/";"get/responses/200/data/items/society/products/items/coverages/items/attributes/minValue";"Removido - ""required""";"Remoção";"";""
+"/personals/";"get/responses/200/data/items/society/products/items/portabilityGraceTime";"Removido - ""required""";"Remoção";"";""
+"/personals/";"get/responses/200/data/items/society/products/items/reclaim/gracePeriod";"Removido - ""required""";"Remoção";"";""
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.0.0-beta.1";"2.0.0-beta.2"

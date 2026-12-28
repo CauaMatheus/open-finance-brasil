@@ -1,0 +1,5 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/risk-coverages/";"get/responses/200/data/items/society/products/items/coverages/items/attributes/properties";"Adicionado obrigatóriedade no campo 'excludedRisks'";"Adição";"";"required"
+"/risk-coverages/";"get/responses/200/data/items/society/products/items/coverages/items/attributes/properties";"Removido obrigatóriedade no campo 'excludedRisksURL'";"Remoção";"required";""
+"/risk-coverages/";"get/responses/200/data/items/society/products/items/coverages/items/attributes/x-regulatory-required";"Removido - ""excludedRisksURL""";"Remoção";"x-regulatory-required";""
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.0.0-beta.2";"2.0.0-rc.1"

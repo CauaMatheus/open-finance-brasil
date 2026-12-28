@@ -1,0 +1,92 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/contracts/";"get/responses/200/data/items/brandName";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/";"get/responses/200/data/items/ipocCode";"Alterado - ""description""";"Alteração";"Número padronizado do contrato - IPOC (Identificação Padronizada da Operação de Crédito). Segundo DOC 3040, composta por:
+- **CNPJ da instituição:** 8 (oito) posições iniciais;
+- **Modalidade da operação:** 4 (quatro) posições;
+- **Tipo do cliente:** 1 (uma) posição( 1 = pessoa natural - CPF, 2= pessoa jurídica – CNPJ, 3 = pessoa física no exterior, 4 = pessoa jurídica no exterior, 5 = pessoa natural sem CPF e 6 = pessoa jurídica sem CNPJ);
+- **Código do cliente:** O número de posições varia conforme o tipo do cliente:
+  1. Para clientes pessoa física com CPF (tipo de cliente = 1), informar as 11 (onze) posições do CPF;
+  2. Para clientes pessoa jurídica com CNPJ (tipo de cliente = 2), informar as 8 (oito) posições iniciais do CNPJ;
+  3. Para os demais clientes (tipos de cliente 3, 4, 5 e 6), informar 14 (catorze) posições com complemento de zeros à esquerda se a identificação tiver tamanho inferior;
+- **Código do contrato:** 1 (uma) até 40 (quarenta) posições, sem complemento de caracteres.
+";"Número padronizado do contrato - IPOC (Identificação Padronizada da Operação de Crédito). Segundo DOC 3040, composta por:
+- **CNPJ da instituição:** 8 (oito) posições iniciais;
+- **Modalidade da operação:** 4 (quatro) posições;
+- **Tipo do cliente:** 1 (uma) posição( 1 = pessoa natural - CPF, 2= pessoa jurídica – CNPJ, 3 = pessoa física no exterior, 4 = pessoa jurídica no exterior, 5 = pessoa natural sem CPF e 6 = pessoa jurídica sem CNPJ);
+- **Código do cliente:** O número de posições varia conforme o tipo do cliente:
+  1. Para clientes pessoa física com CPF (tipo de cliente = 1), informar as 11 (onze) posições do CPF;
+  2. Para clientes pessoa jurídica com CNPJ (tipo de cliente = 2), informar as 8 (oito) posições iniciais do CNPJ;
+  3. Para os demais clientes (tipos de cliente 3, 4, 5 e 6), informar 14 (catorze) posições com complemento de zeros à esquerda se a identificação tiver tamanho inferior;
+- **Código do contrato:** 1 (uma) até 40 (quarenta) posições, sem complemento de caracteres.          
+"
+"/contracts/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/";"get/responses/200/links/last";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/";"get/responses/200/links/last";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/";"get/responses/200/data/amortizationScheduledAdditionalInfo";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/";"get/responses/200/data/contractedFees/items/feeCode";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/";"get/responses/200/data/contractedFees/items/feeName";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/";"get/responses/200/data/contractedFees/items/feeRate";"Alterado - ""pattern""";"Alteração";"^[01]\.\d{6}$";"^\d{1}\.\d{6}$"
+"/contracts/{contractId}/";"get/responses/200/data/contractedFinanceCharges/items/chargeAdditionalInfo";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/";"get/responses/200/data/contractedFinanceCharges/items/chargeRate";"Alterado - ""pattern""";"Alteração";"^[01]\.\d{6}$";"^\d{1}\.\d{6}$"
+"/contracts/{contractId}/";"get/responses/200/data/dueDate";"Alterado - ""description""";"Alteração";"Data de vencimento Final da operação. Especificação RFC-3339.
+Informação deve ser enviada caso ela exista.
+";"Data de vencimento Final da operação. Especificação RFC-3339. Informação deve ser enviada caso ela exista.
+"
+"/contracts/{contractId}/";"get/responses/200/data/instalmentPeriodicityAdditionalInfo";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/";"get/responses/200/data/interestRates";"Alterado - ""description""";"Alteração";"Objeto que traz o conjunto de informações necessárias para demonstrar a composição das taxas de juros remuneratórios da Modalidade de crédito.  
+Caso o contrato não possua taxas de juros, deve ser compartilhada uma lista vazia. Caso o contrato possua uma taxa de juros com valor 0, deve ser compartilhado um objeto com o valor 0 de forma explícita.
+";"Objeto que traz o conjunto de informações necessárias para demonstrar a composição das taxas de juros remuneratórios da Modalidade de crédito. Caso o contrato não possua taxas de juros, deve ser compartilhada uma lista vazia. Caso o contrato possua uma taxa de juros com valor 0, deve ser compartilhado um objeto com o valor 0 de forma explícita.
+"
+"/contracts/{contractId}/";"get/responses/200/data/interestRates/items/additionalInfo";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/";"get/responses/200/data/interestRates/items/postFixedRate";"Alterado - ""description""";"Alteração";"Taxa pós fixada aplicada sob o contrato da modalidade crédito. p.ex. 0.0045 .O preenchimento deve respeitar as 6 casas decimais, mesmo que venham preenchidas com zeros (representação de porcentagem p.ex: 0.1500. Este valor representa 15%. O valor 1 representa 100%). Preencher o campo não aplicável ao contrato com zeros, seguindo o pattern (0.000000)
+";"Taxa pós fixada aplicada sob o contrato da modalidade crédito. p.ex. 0.0045 .O preenchimento deve respeitar as 6 casas decimais, mesmo que venham preenchidas com zeros (representação de porcentagem p.ex: 0.1500. Este valor representa 15%. O valor 1 representa 100%). Preencher o campo não aplicável ao contrato com zeros, seguindo o pattern (0.000000).
+"
+"/contracts/{contractId}/";"get/responses/200/data/interestRates/items/referentialRateIndexerAdditionalInfo";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/";"get/responses/200/data/productName";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/payments/";"get/responses/200/data/releases/items/overParcel/charges/items/chargeAdditionalInfo";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/payments/";"get/responses/200/data/releases/items/overParcel/charges/items/chargeAmount";"Alterado - ""pattern""";"Alteração";"^\d{1,15}\.\d{2,4}$";"^-?\d{1,15}\.\d{2,4}$"
+"/contracts/{contractId}/payments/";"get/responses/200/data/releases/items/overParcel/charges/items/chargeAmount";"Alterado - ""maxLength""";"Alteração";"20";"21"
+"/contracts/{contractId}/payments/";"get/responses/200/data/releases/items/overParcel/fees/items/feeCode";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/payments/";"get/responses/200/data/releases/items/overParcel/fees/items/feeName";"Alterado - ""pattern""";"Alteração";"[\w\W\s]*";"^(?!\s)[\w\W\s]*[^\s]$"
+"/contracts/{contractId}/payments/";"get/responses/200/data/releases/items/paidAmount";"Alterado - ""pattern""";"Alteração";"^\d{1,15}\.\d{2,4}$";"^-?\d{1,15}\.\d{2,4}$"
+"/contracts/{contractId}/payments/";"get/responses/200/data/releases/items/paidAmount";"Alterado - ""maxLength""";"Alteração";"20";"21"
+"/contracts/{contractId}/payments/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/payments/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/payments/";"get/responses/200/links/last";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/payments/";"get/responses/200/links/last";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/payments/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/payments/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/payments/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/payments/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/payments/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/payments/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/last";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/last";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/scheduled-instalments/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/warranties/";"get/responses/200/links/first";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/warranties/";"get/responses/200/links/first";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/warranties/";"get/responses/200/links/last";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/warranties/";"get/responses/200/links/last";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/warranties/";"get/responses/200/links/next";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/warranties/";"get/responses/200/links/next";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/warranties/";"get/responses/200/links/prev";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/warranties/";"get/responses/200/links/prev";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"/contracts/{contractId}/warranties/";"get/responses/200/links/self";"Alterado - ""format""";"Alteração";"uri";"url"
+"/contracts/{contractId}/warranties/";"get/responses/200/links/self";"Removido - ""pattern""";"Remoção";"^(https:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/\/=]*)$";""
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.3.0";"2.4.0"

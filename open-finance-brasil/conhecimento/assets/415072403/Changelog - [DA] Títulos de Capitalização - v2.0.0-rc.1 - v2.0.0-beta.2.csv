@@ -1,0 +1,3 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/bonds/";"get/responses/200/data/items/society/products/items/minimumRequirementDetails";"Alterado - ""example""";"Alteração";"https://ACME.exemplo/capitalizacao/tradicional/pdf/condicoes_gerais";"https://ACME.com/capitalizacao/tradicional/pdf/condicoes_gerais"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.0.0-beta.2";"2.0.0-rc.1"

@@ -1,0 +1,4 @@
+endpoint;path;description;changeType;oldValue;currentValue
+"/contracts/{contractId}/";"get/responses/200/data/amortizationScheduledAdditionalInfo";"Alterado - ""pattern""";"Alteração";"^(?!\s)[\w\W\s]*[^\s]$";"[\w\W\s]*"
+"/contracts/{contractId}/";"get/responses/200/data/instalmentPeriodicityAdditionalInfo";"Alterado - ""pattern""";"Alteração";"^(?!\s)[\w\W\s]*[^\s]$";"[\w\W\s]*"
+"Alterações realizadas fora do endpoint";"/info";"Alterado - ""version""";"Alteração";"2.3.0";"2.4.0"
