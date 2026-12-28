@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Roda em Linux, macOS ou WSL.
 # Atualiza a base a partir da wiki e dos repositórios oficiais. Uso: scripts/atualizar.sh   (respeita 1 req/s; só baixa anexos novos)
-# Só o que mudou na wiki e nas APIs: scripts/atualizar.sh --alterados [--ver] [id ou URL ...]   (detalhes em alterados.py)
+# Só o que mudou na wiki, nas APIs e no motor de conformidade: scripts/atualizar.sh --alterados [--ver] [id ou URL ...]   (detalhes em alterados.py)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ -x .venv/bin/python ] || { python3 -m venv .venv; .venv/bin/pip -q install beautifulsoup4 lxml markdownify pyyaml; }
@@ -24,6 +24,7 @@ wait
 .venv/bin/python -I scripts/assets_faltantes.py
 .venv/bin/python -I scripts/convert.py
 .venv/bin/python -I scripts/compactar.py          # versão leve, só do que as páginas citam
+python3 -I scripts/motor.py                       # wiki, planos e testes do motor de conformidade
 python3 -I scripts/agentes.py
 .venv/bin/python -I scripts/verificar.py
 echo "Base atualizada. As skills são texto escrito à mão: revise as dos domínios que mudaram."

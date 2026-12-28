@@ -2,7 +2,7 @@
 
 Skills e agentes que respondem sobre regras e APIs do Open Finance Brasil com base na documentação oficial, citando a versão e a página de origem. Funciona no **Claude Code**, no **GitHub Copilot** e no **Codex**, em **Windows, macOS e Linux**.
 
-Inclui 15 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor e das especificações OpenAPI. Base coletada em **28/12/2026**.
+Inclui 15 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor, das especificações OpenAPI e dos planos de teste do motor de conformidade. Base coletada em **28/12/2026**.
 
 ## Instalação
 
@@ -144,6 +144,12 @@ Para revisar código: "use o agente ofb-revisor-implementacao para revisar o `Co
 python3 open-finance-brasil/scripts/buscar.py "SALDO_INSUFICIENTE extradia"
 ```
 
+**Planos e testes do motor de conformidade** (`--motor`; sem a opção, os 2 melhores resultados do motor vêm no fim da busca):
+
+```bash
+python3 open-finance-brasil/scripts/buscar.py --motor "APDN DETALHE_PAGAMENTO_INVALIDO"
+```
+
 **Informes oficiais**, consultados ao vivo na wiki:
 
 ```bash
@@ -190,15 +196,15 @@ Depois, instale com o segundo comando da sua ferramenta e mantenha a pasta no lu
 
 `scripts/atualizar.sh` baixa de novo a wiki e as especificações, a no máximo 1 requisição por segundo, como pede o site. Roda em Linux, macOS ou WSL. As skills são texto escrito à mão: revise as dos assuntos que mudaram. **A cada publicação, inclusive só da base, aumente a versão nos dois `plugin.json`:** é por ela que o Claude Code percebe a novidade.
 
-Para buscar só o que mudou desde a última coleta, nas páginas da wiki e nos arquivos OpenAPI:
+Para buscar só o que mudou desde a última coleta, nas páginas da wiki, nos arquivos OpenAPI e no motor de conformidade:
 
 ```bash
 scripts/atualizar.sh --alterados
 ```
 
-Com `--ver`, só lista o que mudou. Com o id ou a URL de uma ou mais páginas, atualiza só elas, sem olhar as APIs. O texto sai dos mesmos conversores da atualização completa, sem edição. Continue usando a completa quando um anexo for trocado sem edição da página ou quando mudar um trecho que outras páginas incorporam.
+Com `--ver`, só lista o que mudou. Com o id ou a URL de uma ou mais páginas, atualiza só elas, sem olhar o resto. O texto sai dos mesmos conversores da atualização completa, sem edição. Continue usando a completa quando um anexo for trocado sem edição da página ou quando mudar um trecho que outras páginas incorporam.
 
 - `open-finance-brasil/`: o plugin ([detalhes](open-finance-brasil/README.md)).
 - `scripts/`: coleta, conversão, verificação e testes. `scripts/testar.py --clis` testa a instalação nas três ferramentas.
 
-A documentação pertence ao Open Finance Brasil e às instituições autoras. Os certificados e chaves que aparecem nela são exemplos publicados na própria wiki.
+A documentação pertence ao Open Finance Brasil e às instituições autoras. O motor de conformidade (`conhecimento/motor/`) vem do [projeto no GitLab](https://gitlab.com/raidiam-conformance/open-finance/certification), sob a licença MIT copiada em `conhecimento/motor/LICENSE.txt`. Os certificados e chaves que aparecem nela são exemplos publicados na própria wiki.
