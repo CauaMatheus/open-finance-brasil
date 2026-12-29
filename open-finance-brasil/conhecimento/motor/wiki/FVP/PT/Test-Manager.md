@@ -97,7 +97,7 @@ consulta feita, quantos tickets foram encontrados e o que aconteceu:
 
 - Sucesso, como INFO: `Servicedesk: Opened new SR: <id>`, `Servicedesk: Updated SRs: <id>, <id>` ou `Servicedesk: Closed SRs: <id>, <id>`.
 - Falha, como WARNING, com a ação e o motivo: por exemplo `Servicedesk: Failed to open SR: HTTP 500 - <body>`. Uma falha de conexão aparece como `failed connection with ServiceDesk`.
-- Por último, uma linha `ServiceDesk summary` com a instituição, o teste, o segmento e a ação tomada.
+- Por último, uma linha `ServiceDesk summary` com o AS (brand), o teste, o segmento e a ação tomada.
 
 Assim dá para saber, pelo próprio log, qual ticket foi aberto, atualizado
 ou fechado, ou qual ação falhou e por quê.
@@ -112,4 +112,4 @@ https://gitlab.com/groups/raidiam-conformance/open-finance/-/issues.
 
 [↑ FVP](FVP/PT) · [◀ Gerenciamento de Cliente](FVP/PT/Manual/Scheduled/Gerenciamento-de-Cliente) · [Notas de versão ▶](FVP/PT/Release-Notes)
 
-<!-- assuretools:published a71e6e42e11bd -->
+<!-- assuretools:published 17a6833e53ecdb -->

@@ -87,7 +87,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | 06/10/2026 | Plano publicado na versão 2.2.1, substituindo a 2.2.0. | Não | - |  |
 | 21/10/2026 | O módulo de credor incorreto do sweeping obtém a identificação do credor da configuração, então pode rodar com detentora CNPJ e não apenas CPF. O resumo foi corrigido: a identificação viaja no proxy, não na conta do credor. | Não | [#2901](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2901) |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 | 23/12/2026 | Quando o retorno da autorização chega vazio, sete módulos agora dizem se o seu login na ferramenta ainda valia naquele momento: os seis da Jornada Otimizada que esperam uma recusa e o de escopo inválido de Automatic Payments v2.2.1. Antes mostravam uma mensagem genérica de login mesmo quando valia. | Não | [#2945](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2945) |  |
 
 </details>
@@ -178,7 +178,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | 23/10/2026 | O módulo de datas inválidas posteriores do pix automático envia referenceStartDate como D+8 em vez de D+1, e o pagamento passa a carregar paymentReference R/D+8/P1W. Uma execução preparada com as datas antigas deixa de corresponder ao que o módulo envia. | Não | [#2903](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2903) |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
 | 17/11/2026 | Removidas as instruções de agendamento e retry, que pertencem ao plano Restricted. | Não | - | O plano Open não tem módulos de acompanhamento, então os saldos por dia e a janela noturna não se aplicam. |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -188,4 +188,4 @@ _A data é o dia em que a mudança entrou na suíte._
 
 [↑ FVP Aberta](FVP/PT/Manual/Immediate) · [◀ Enrollments](FVP/PT/Manual/Immediate/Enrollments) · [Portabilidade de Crédito ▶](FVP/PT/Manual/Immediate/Portabilidade)
 
-<!-- assuretools:published 1a3ae013bb0776 -->
+<!-- assuretools:published 188696f177a133 -->

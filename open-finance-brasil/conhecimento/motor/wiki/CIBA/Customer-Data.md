@@ -7,7 +7,7 @@ title: Customer Data
 # Overview
 
 Decoupled authorisation of a Customer Data consent, from client registration to a
-call on a protected resource. The plan checks that the transmitting institution
+call on a protected resource. The plan checks that the transmitting organization
 publishes the backchannel capability, accepts a backchannel authorisation request
 bound to an existing consent, notifies the receiver through the ping delivery
 mode, and issues a token the Resources API accepts.
@@ -150,11 +150,11 @@ When each version of a plan reached the suite. The date is the day the change en
 # Notes
 
 - Which modules run is decided by the product types, not by a fallback switch. The personal modules run when consent.supportedProductTypes on the form and the authorisation server's Directory record both include personal products, and the business ones when both include business products. A module is skipped when both exclude its product type, and the run fails at the start when the form and the Directory disagree, because one of the two is wrong and guessing which would certify against the wrong configuration.
-- Consents - Offers Optimised Journey decides what the two Optimised Journey modules expect, not whether they run; the product types decide that. Set to true, the consent sent with isLinked must be created and read back with journey.isLinked true, the holder must reject it, polled for up to 2 minutes, with rejectedBy ASPSP and reason CONSENT_TECHNICAL_ISSUE, and the token endpoint must answer 400 access_denied with no token. Set to false, the consent must be refused at creation with 422 COMBINACAO_PERMISSOES_INCORRETA. The same field decides whether the Consents v3.4.0 module for an institution that does not offer the journey runs.
+- Consents - Offers Optimised Journey decides what the two Optimised Journey modules expect, not whether they run; the product types decide that. Set to true, the consent sent with isLinked must be created and read back with journey.isLinked true, the holder must reject it, polled for up to 2 minutes, with rejectedBy ASPSP and reason CONSENT_TECHNICAL_ISSUE, and the token endpoint must answer 400 access_denied with no token. Set to false, the consent must be refused at creation with 422 COMBINACAO_PERMISSOES_INCORRETA. The same field decides whether the Consents v3.4.0 module for an AS (brand) that does not offer the journey runs.
 - consent.loggedUserName is load-bearing for the business modules. Consents v3.4.0 makes loggedUser.name mandatory for a PJ client under CIBA, and one module exists to confirm that a consent without it is refused.
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*1 plan, 9 modules. Generated on 28/12/2026.*
+*1 plan, 9 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published 21af010e89462 -->
+<!-- assuretools:published 12668bdd9b049 -->

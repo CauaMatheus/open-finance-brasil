@@ -4,7 +4,7 @@ title: Phase 2 and 4B - Customer Data
 
 # Overview
 
-Customer Data is what a customer authorises a receiving institution to read:
+Customer Data is what a customer authorises a receiving organization to read:
 their registration data, their accounts and cards, their credit operations, and
 their investments. It spans two phases of the Open Finance Brasil programme, and
 the suite groups them here because a participant certifies them through the same
@@ -34,7 +34,7 @@ so each has its own page.
 |---|---|---|---|---|
 | 23/12/2026 | [Phase 2](Phase-2-and-4B-Customer-Data/Phase-2), [Phase 4B](Phase-2-and-4B-Customer-Data/Phase-4B) | Customer Data now has one alphanumeric CNPJ plan per API, ten in all: Accounts, Consents, Customer Business, Customer Personal, Loans, Bank and Credit Fixed Incomes, Exchange, Funds and Variable Incomes. They replace customer-data_alphanumeric-cnpj_test-plan. Run the plan of the API you certify. | No | [#2928](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2928) |
 | 23/12/2026 | [Phase 2](Phase-2-and-4B-Customer-Data/Phase-2) | The alphanumeric CNPJ consents module moved from v3.3.1 to v3.4.0. It now stops at the start when the CNPJ in the configuration is missing, has only digits or does not follow the alphanumeric pattern, so fill it in before the run. | No | - |
-| 25/11/2026 | [Phase 2](Phase-2-and-4B-Customer-Data/Phase-2) | Consents API v3.3.1 and v3.4.0, consents_api_permission-groups_test-module_v3-3-1 and _v3-4-0: outside Credit Operations, Investments and Exchanges, a 201 may now return only the complete groupings of the request the institution supports, with unsupported products removed whole. Before, every requested permission had to come back. | No | [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926) |
+| 25/11/2026 | [Phase 2](Phase-2-and-4B-Customer-Data/Phase-2) | Consents API v3.3.1 and v3.4.0, consents_api_permission-groups_test-module_v3-3-1 and _v3-4-0: outside Credit Operations, Investments and Exchanges, a 201 may now return only the complete groupings of the request the AS (brand) supports, with unsupported products removed whole. Before, every requested permission had to come back. | No | [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926) |
 | 19/11/2026 | [Phase 2](Phase-2-and-4B-Customer-Data/Phase-2) | Consents API v3.4.0: module added, consents_api_optimised-journey-not-offered_test-module_v3-4-0. It runs when the new required field Consents - Offers Optimised Journey is set to false, and expects every consent sent with isLinked to be refused with 422 COMBINACAO_PERMISSOES_INCORRETA, both with permissions outside the Optimised Journey set and with the accounts group the journey uses. It is skipped when the field is true. | No | - |
 | 11/11/2026 | [Phase 2](Phase-2-and-4B-Customer-Data/Phase-2) | The consents permission-groups modules now require three groups to be accepted: Credit Operations, Investments and Exchanges must answer 201. The other groups may still be refused with 422 SEM_PERMISSOES_FUNCIONAIS_RESTANTES, as before. The Exchanges group was also logged under the Credit Operations name and now carries its own. | No | - |
 | 10/11/2026 | [Phase 2](Phase-2-and-4B-Customer-Data/Phase-2), [Phase 4B](Phase-2-and-4B-Customer-Data/Phase-4B) | The module summaries were rewritten in markdown, so the step list in the spreadsheet reads as a list. No module was added or removed and no plan changed. | No | - |
@@ -133,6 +133,6 @@ so each has its own page.
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*Generated on 28/12/2026.*
+*Generated on 29/12/2026.*
 
-<!-- assuretools:published 72ac3b681a42a -->
+<!-- assuretools:published b58070e22e855 -->

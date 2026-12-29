@@ -53,15 +53,15 @@ A new module checks the server accepts, for the same Software Statement, both th
 
 **25 Nov · Behaviour** - Permission groups: unsupported products may leave the consent [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926)
 
-In the permission groups module, a 201 may return only the complete permission groupings of the request that the institution supports, removing whole the products it does not offer. Before, every requested permission had to come back. Credit Operations, Investments and Exchanges still require a 201 with every permission.
+In the permission groups module, a 201 may return only the complete permission groupings of the request that the AS (brand) supports, removing whole the products it does not offer. Before, every requested permission had to come back. Credit Operations, Investments and Exchanges still require a 201 with every permission.
 
 **12 Nov · Behaviour** - Retry and clean-up in the two modules on support for personal and business accounts
 
 The consents module now waits 10 seconds before retrying a call only when it receives 529, deletes the consent an interrupted scenario would leave behind, and reports an unexpected response as not read instead of ending in an internal error. Both summaries changed too: the consents module's was reordered to follow the order the test runs in, and the Directory flags module's no longer lists the well-known scopes. What each one checks did not change.
 
-**11 Nov · Behaviour** - One institution is left out of the automatic runs until 28/02/2027 [#2917](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2917)
+**11 Nov · Behaviour** - One organization is left out of the automatic runs until 28/02/2027 [#2917](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2917)
 
-One institution with a Central Bank waiver is left out of the automatic runs until 28/02/2027, at its request. It is tested again from 01/03/2027.
+One organization with a Central Bank waiver is left out of the automatic runs until 28/02/2027, at its request. It is tested again from 01/03/2027.
 
 **11 Nov · Behaviour** - Consents: permission groups, URL and clean-up
 
@@ -91,9 +91,9 @@ The request object is signed with a freshly generated key again, instead of reus
 
 The dcr_api_fvp-fapi1-advanced-final-brazil-dcr-no-authorization-flow_happy-flow_test-module left the exception list: a failure in it opens or keeps a Service Desk ticket again.
 
-**14 Oct · Behaviour** - One institution is left out of the automatic runs until 31/03/2027 [#2898](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2898)
+**14 Oct · Behaviour** - One organization is left out of the automatic runs until 31/03/2027 [#2898](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2898)
 
-One institution with a Central Bank waiver, in both its personal and business segments, is left out of the automatic runs until 31/03/2027, at its request. It is tested again after that date.
+One organization with a Central Bank waiver, in both its personal and business segments, is left out of the automatic runs until 31/03/2027, at its request. It is tested again after that date.
 
 **06 Oct · Plans** - Automatic payments modules renumbered to 2.2.1
 
@@ -117,7 +117,7 @@ The ten payments scenarios that ran twice, once on version 4 and once on version
 
 **20 Aug · Behaviour** - A ticket left only with tolerated failures is closed
 
-When every failure left for a server is in a module on the exception list, its existing Service Desk ticket is closed, instead of staying open over something the institution does not have to fix.
+When every failure left for a server is in a module on the exception list, its existing Service Desk ticket is closed, instead of staying open over something the organization does not have to fix.
 
 **14 Aug · Behaviour** - Modules that do not open a ticket
 
@@ -251,7 +251,7 @@ Added payments_api_consents_negative_no_redirect_test-module_v3, which runs 5 ne
 
 **11 Jan · Plans** - Revoked-certificate test re-added
 
-The dcr_api_fvp-revoked-certificate_test-module was added back to the execution and to institution notifications.
+The dcr_api_fvp-revoked-certificate_test-module was added back to the execution and to organization notifications.
 
 </details>
 
@@ -284,7 +284,7 @@ Added dcr_api_fvp-revoked-certificate_test-module, which runs the DCR flow prese
 
 **13 Jul · Plans** - Directory registration test and new ticket
 
-Added directory_api_server-registration_test-module, which checks that institutions registered their servers correctly per the Directory Operation Guide (security and functional certifications present and valid metadata). A dedicated ticket now opens for failures in this test, for two possible tickets per server: one for the DCR tests and one for the Directory registration.
+Added directory_api_server-registration_test-module, which checks that organizations registered their servers correctly per the Directory Operation Guide (security and functional certifications present and valid metadata). A dedicated ticket now opens for failures in this test, for two possible tickets per server: one for the DCR tests and one for the Directory registration.
 
 **06 Jul · Plans** - Server endpoint certificate test
 
@@ -300,7 +300,7 @@ Added the x-fapi-interaction-id header to the POST payments-consents request.
 
 **01 Jun · Platform** - Log zip download on the result page
 
-A button was added to the page sent to institutions when they fail the tests, allowing them to download logs as on the regular Conformance Suite.
+A button was added to the page sent to organizations when they fail the tests, allowing them to download logs as on the regular Conformance Suite.
 
 **10 Mar · Messages** - Error details on the Service Desk ticket
 
@@ -349,7 +349,7 @@ Implemented the ability to use multiple certificates in the same test plan, enab
 
 **16 Aug · Platform** - New optional test and results page
 
-Added dcr-test-multiple-clients (returns a warning if the server supports more than one client per server, during the adaptation period). Implemented the results page, with a unique link per institution to access results after the weekly execution.
+Added dcr-test-multiple-clients (returns a warning if the server supports more than one client per server, during the adaptation period). Implemented the results page, with a unique link per organization to access results after the weekly execution.
 
 **04 Aug · Plans** - Phase 3 tests support and removals
 
@@ -357,7 +357,7 @@ consents-bad-logged now calls both the payments-consents (phase 3) and consents 
 
 **01 Jul · Platform** - Platform release
 
-Platform created with 23 test plans, including the 18 original FAPI-DCR tests and 5 specific functional tests (consents-bad-logged, dcr-test-sandbox-credentials, dcr_no_subject_type, dcr-subjectdn and dcr-test-attempt-client-takeover). Communication with institutions moved to the Service Desk (SysAid), with results delivered in a .zip file.
+Platform created with 23 test plans, including the 18 original FAPI-DCR tests and 5 specific functional tests (consents-bad-logged, dcr-test-sandbox-credentials, dcr_no_subject_type, dcr-subjectdn and dcr-test-attempt-client-takeover). Communication with organizations moved to the Service Desk (SysAid), with results delivered in a .zip file.
 
 </details>
 
@@ -365,4 +365,4 @@ Platform created with 23 test plans, including the 18 original FAPI-DCR tests an
 
 [↑ FVP](FVP/EN) · [◀ How the tool works](FVP/EN/How-it-works) · [Automatic FVP - General Guidelines ▶](FVP/EN/Automatic/General-Guidelines)
 
-<!-- assuretools:published a5fc0db83a4b -->
+<!-- assuretools:published 143fa395323b69 -->

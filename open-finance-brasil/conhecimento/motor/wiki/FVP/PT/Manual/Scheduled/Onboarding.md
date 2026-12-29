@@ -11,13 +11,13 @@ Esta página reúne os planos manuais da FVP para Onboarding. Cada seção descr
 ## ⚙️ 1) New Testers Onboarding - Account Enablement
 Nome técnico: `fvp-onboarding_restricted_test-plan-v1`
 
-Confirma que a conta usada nos testes está habilitada, antes de o participante começar os planos de produção. Tenta primeiro pelo fluxo de dados do cliente e, quando a instituição não oferece essa API, pelo fluxo de iniciação de pagamento.
+Confirma que a conta usada nos testes está habilitada, antes de o participante começar os planos de produção. Tenta primeiro pelo fluxo de dados do cliente e, quando o AS (brand) não oferece essa API, pelo fluxo de iniciação de pagamento.
 
 ### Antes de começar
 - Janela de execução: O módulo é imediato e pode ser executado a qualquer horário.
 - Os campos de conta credora em Conditional resources só são usados quando a execução cai no fluxo de pagamento, que acontece quando a API de dados do cliente não está registrada no Diretório.
 - Este é o primeiro plano a executar. Serve para confirmar que a conta responde antes de você investir tempo nos planos de produção.
-- A FVP procura no Diretório os endpoints de consents e de payments-consents da instituição. Se nenhum dos dois estiver registrado, a execução falha nesse ponto, e o que precisa ser corrigido é o registro no Diretório.
+- A FVP procura no Diretório os endpoints de consents e de payments-consents do AS (brand). Se nenhum dos dois estiver registrado, a execução falha nesse ponto, e o que precisa ser corrigido é o registro no Diretório.
 - Pelo fluxo de dados, o consentimento criado é apagado ao final. Pelo fluxo de pagamento, nenhum pagamento é concluído: o consentimento autorizado é deixado para expirar.
 - Preencha brazilCpf para pessoa física ou brazilCnpj para pessoa jurídica. O plano escolhe o conjunto de permissões conforme o que você informar.
 
@@ -55,9 +55,9 @@ Confirma que a conta usada nos testes está habilitada, antes de o participante 
 
 ### Observações
 - O plano existe para dizer se a conta está utilizável antes dos planos de produção.
-- A falha mais comum não é da conta: é a instituição não ter o endpoint de consents nem o de payments-consents registrado no Diretório.
+- A falha mais comum não é da conta: é o AS (brand) não ter o endpoint de consents nem o de payments-consents registrado no Diretório.
 - Preencha apenas um dos campos de identificação: brazilCpf, com 11 dígitos, ou brazilCnpj, com 14.
-- Os campos de conta credora só são lidos no fluxo de pagamento. Se a instituição oferece a API de dados do cliente, pode deixá-los em branco.
+- Os campos de conta credora só são lidos no fluxo de pagamento. Se o AS (brand) oferece a API de dados do cliente, pode deixá-los em branco.
 
 ### Histórico de alterações
 <details>
@@ -79,4 +79,4 @@ Confirma que a conta usada nos testes está habilitada, antes de o participante 
 
 [↑ FVP Restrita](FVP/PT/Manual/Scheduled) · [◀ FVP Restrita](FVP/PT/Manual/Scheduled) · [Enrollments ▶](FVP/PT/Manual/Scheduled/Enrollments)
 
-<!-- assuretools:published f425e2f87de8b -->
+<!-- assuretools:published 1c019a73f7ab7c -->

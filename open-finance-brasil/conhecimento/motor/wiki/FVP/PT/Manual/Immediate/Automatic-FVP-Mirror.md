@@ -70,7 +70,7 @@ Este plano executa os mesmos 60 módulos da FVP Automática. Cada um está descr
 | 29/10/2026 | Os módulos de DCR que esperam a recusa de uma conexão sem certificado de cliente, ou com o certificado errado, passam a aceitar como recusa uma conexão encerrada sem resposta, e deixam de contar como recusa uma conexão rejeitada de imediato. | Não | [#2895](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2895) | Uma execução interrompida continua cancelando o registro do cliente. |
 | 30/10/2026 | Sonda de Portabilidade de Crédito passou para a versão 1.1.0. | Não | - | O plano deixou de rodar o fvp_credit-portability_api_invalid_token_test-module_v1 e passou a rodar o _v1-1. O que o módulo verifica não mudou e o plano segue com 55 módulos. |
 | 06/11/2026 | Dois módulos novos, sobre o suporte a contas PF e PJ. | Não | - | O plano passou de 55 para 57 módulos. Um confere se as flags Suporta Contas PF e PJ declaradas no Diretório batem com as famílias de dados que o servidor registra; o outro verifica o mesmo no consentimento. |
-| 25/11/2026 | No módulo de grupos de permissão, um 201 pode trazer só os agrupamentos completos do pedido que a instituição suporta. | Não | [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926) |  |
+| 25/11/2026 | No módulo de grupos de permissão, um 201 pode trazer só os agrupamentos completos do pedido que o AS (brand) suporta. | Não | [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926) |  |
 | 27/11/2026 | Novo módulo de DCR que verifica o BRCAC emitido pela Certisign no perfil AE da ICP-Brasil. | Não | - | O plano passou de 57 para 58 módulos. |
 | 03/12/2026 | A orientação do formulário passou a pedir Tipo, Ciclo e Ticket de SD em branco. Esses campos são das execuções de monitoramento, e uma execução deste plano não muda ticket da FVP Automática. | Não | - |  |
 | 07/12/2026 | Automatic FVP Mirror: o formulário de configuração volta a pedir o CPF e o CNPJ, que o módulo da Certisign incluído em 27/11 tinha escondido para o plano inteiro. O plano interno de homologação não muda. | Não | [#2936](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2936) |  |
@@ -87,4 +87,4 @@ Este plano executa os mesmos 60 módulos da FVP Automática. Cada um está descr
 
 [↑ FVP Aberta](FVP/PT/Manual/Immediate) · [◀ FVP Aberta](FVP/PT/Manual/Immediate) · [Jornada Otimizada ▶](FVP/PT/Manual/Immediate/Jornada-Otimizada)
 
-<!-- assuretools:published 1f28a45115a7af -->
+<!-- assuretools:published 120e664ba6eaed -->

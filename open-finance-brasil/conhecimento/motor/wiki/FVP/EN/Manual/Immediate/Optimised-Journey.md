@@ -84,7 +84,7 @@ _The date is the day the change reached the suite._
 | 13/07/2026 | Plan documentation restructured. | No | - | A dedicated page with summary, configuration form fields, modules, warnings and change history, in Portuguese and English. |
 | 06/10/2026 | The plan moved to Automatic Payments API v2.2.1, and its modules' technical names now end in v2-2-1. | No | - |  |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |  |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 | 23/12/2026 | When the authorization returns empty, seven modules now say whether your login to the tool was still valid at that moment: the six Optimised Journey ones that expect a refusal and the invalid scope one of Automatic Payments v2.2.1. They used to show a generic login message even when it was. | No | [#2945](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2945) |  |
 
 </details>
@@ -168,8 +168,8 @@ _The date is the day the change reached the suite._
 | 13/07/2026 | Plan documentation restructured. | No | - | A dedicated page with summary, configuration form fields, modules, warnings and change history, in Portuguese and English. |
 | 01/10/2026 | The plan moved to Enrollments API v2.3.0. | No | - |  |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |  |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
-| 22/12/2026 | Optimised Journey v1.0, Enrollments, Open FVP, the balances and revoked-consent modules: the client_credentials token is renewed after the long waits, so a token lifetime of 300s at the institution no longer fails the enrollment revocation or the calls after the Resources poll with 401. | No | [#2944](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2944) |  |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Optimised Journey v1.0, Enrollments, Open FVP, the balances and revoked-consent modules: the client_credentials token is renewed after the long waits, so a token lifetime of 300s at the AS (brand) no longer fails the enrollment revocation or the calls after the Resources poll with 401. | No | [#2944](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2944) |  |
 | 23/12/2026 | When the authorization returns empty, seven modules now say whether your login to the tool was still valid at that moment: the six Optimised Journey ones that expect a refusal and the invalid scope one of Automatic Payments v2.2.1. They used to show a generic login message even when it was. | No | [#2945](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2945) |  |
 
 </details>
@@ -247,4 +247,4 @@ Validates that the Optimised Journey (journey.isLinked=true) cannot run with the
 
 [↑ Open FVP](FVP/EN/Manual/Immediate) · [◀ Automatic FVP Mirror](FVP/EN/Manual/Immediate/Automatic-FVP-Mirror) · [Enrollments ▶](FVP/EN/Manual/Immediate/Enrollments)
 
-<!-- assuretools:published e2c3b534558e9 -->
+<!-- assuretools:published 1e25fb7414229d -->

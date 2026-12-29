@@ -11,13 +11,13 @@ This page gathers the manual FVP plans for Onboarding. Each section describes a 
 ## ⚙️ 1) New Testers Onboarding - Account Enablement
 Technical name: `fvp-onboarding_restricted_test-plan-v1`
 
-Confirms the account used for testing is enabled, before the participant starts the production plans. It tries the customer data flow first and, when the institution does not offer that API, falls back to the payment initiation flow.
+Confirms the account used for testing is enabled, before the participant starts the production plans. It tries the customer data flow first and, when the AS (brand) does not offer that API, falls back to the payment initiation flow.
 
 ### Before you start
 - Execution window: The module is immediate and can run at any time.
 - The creditor account fields under Conditional resources are only used when the run falls back to the payment flow, which happens when the customer data API is not registered in the Directory.
 - This is the first plan to run. It confirms the account answers before you spend time on the production plans.
-- The FVP looks up the institution's consents and payments-consents endpoints in the Directory. If neither is registered the run fails there, and what needs fixing is the Directory registration.
+- The FVP looks up the consents and payments-consents endpoints of the AS (brand) in the Directory. If neither is registered the run fails there, and what needs fixing is the Directory registration.
 - On the data flow the consent it creates is deleted at the end. On the payment flow no payment is completed: the authorised consent is left to expire.
 - Fill brazilCpf for a personal customer or brazilCnpj for a business one. The plan picks the permission set from what you provide.
 
@@ -55,9 +55,9 @@ Confirms the account used for testing is enabled, before the participant starts 
 
 ### Notes
 - The plan exists to say whether the account is usable before the production plans.
-- The commonest failure is not the account: it is the institution having registered neither the consents nor the payments-consents endpoint in the Directory.
+- The commonest failure is not the account: it is the AS (brand) having registered neither the consents nor the payments-consents endpoint in the Directory.
 - Fill only one identification field: brazilCpf, 11 digits, or brazilCnpj, 14.
-- The creditor account fields are only read on the payment flow. If the institution offers the customer data API, they can be left blank.
+- The creditor account fields are only read on the payment flow. If the AS (brand) offers the customer data API, they can be left blank.
 
 ### Change history
 <details>
@@ -79,4 +79,4 @@ Confirms the account used for testing is enabled, before the participant starts 
 
 [↑ Restricted FVP](FVP/EN/Manual/Scheduled) · [◀ Restricted FVP](FVP/EN/Manual/Scheduled) · [Enrollments ▶](FVP/EN/Manual/Scheduled/Enrollments)
 
-<!-- assuretools:published 1e347ba954c0ab -->
+<!-- assuretools:published 96db5a0b86b0d -->

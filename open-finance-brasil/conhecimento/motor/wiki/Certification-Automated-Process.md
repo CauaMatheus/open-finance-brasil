@@ -11,7 +11,7 @@ The Open Finance Brasil test plans the automated certification accepts, and the 
 > 2. Where a product says to send options in the same ticket, send them all. An incomplete request is rejected.
 > 3. Every module must pass. Only the ones under **May be skipped** can be left unrun or end SKIPPED, and a FAILED module blocks the certification even when it is on that list.
 
-Which APIs your institution has to certify depends on its role and on what it offers. See also:
+Which APIs your organization has to certify depends on its role and on what it offers. See also:
 
 * [Guia de Certificação de Conformidade](https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/155910145/Guia+de+Certifica+o+de+Conformidade)
 * [Diretrizes Gerais de Certificação de Conformidade](https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/280297514/Diretrizes+Gerais+de+Certifica+o+de+Conformidade)
@@ -139,7 +139,7 @@ Which APIs your institution has to certify depends on its role and on what it of
 <summary><b>Consents v3.4.0</b> <kbd>3 options</kbd> <kbd>Com JO or Sem JO</kbd> <kbd>send together</kbd></summary>
 
 > [!note] Pick one option
-> Use only the one that matches your institution: **Com JO** or **Sem JO**.
+> Use only the one that matches your AS (brand): **Com JO** or **Sem JO**.
 
 > [!important] Send these in the same ticket
 > - Customer Data - Consents - v3.4.0 - Alphanumeric CNPJ
@@ -171,7 +171,7 @@ Which APIs your institution has to certify depends on its role and on what it of
 <summary><b>Accounts v2.5.1</b> <kbd>3 options</kbd> <kbd>Com reserved-balances or Não reserved-balances</kbd> <kbd>send together</kbd></summary>
 
 > [!note] Pick one option
-> Use only the one that matches your institution: **Com reserved-balances** or **Não reserved-balances**.
+> Use only the one that matches your AS (brand): **Com reserved-balances** or **Não reserved-balances**.
 
 > [!important] Send these in the same ticket
 > - Customer Data - Accounts - v2.5.1 - Alphanumeric CNPJ
@@ -244,7 +244,7 @@ Which APIs your institution has to certify depends on its role and on what it of
 <summary><b>Personal v2.3.0</b> <kbd>3 options</kbd> <kbd>Com Port. de Salário or Não Port. de Salário</kbd> <kbd>send together</kbd></summary>
 
 > [!note] Pick one option
-> Use only the one that matches your institution: **Com Port. de Salário** or **Não Port. de Salário**.
+> Use only the one that matches your AS (brand): **Com Port. de Salário** or **Não Port. de Salário**.
 
 > [!important] Send these in the same ticket
 > - Customer Data - Personal - v2.3.0 - Alphanumeric CNPJ
@@ -394,7 +394,7 @@ Which APIs your institution has to certify depends on its role and on what it of
 <summary><b>Payments v5.0.0</b> <kbd>16 options</kbd> <kbd>Com JSR or Não JSR</kbd> <kbd>send together</kbd></summary>
 
 > [!note] Pick one group
-> Use only the one that matches your institution: **Com JSR** or **Não JSR**.
+> Use only the one that matches your AS (brand): **Com JSR** or **Não JSR**.
 
 <details>
 <summary><b>Com JSR</b> <kbd>9 options</kbd></summary>
@@ -451,6 +451,6 @@ Which APIs your institution has to certify depends on its role and on what it of
 
 </details>
 
-_Generated on 28/12/2026 from the automated certification list. 57 plans, 69 Service Desk options._
+_Generated on 29/12/2026 from the automated certification list. 57 plans, 69 Service Desk options._
 
-<!-- assuretools:published 17d3e5e22192b1 -->
+<!-- assuretools:published 13ac59f15d9afc -->

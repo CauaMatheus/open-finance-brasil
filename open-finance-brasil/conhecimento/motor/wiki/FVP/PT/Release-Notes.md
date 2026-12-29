@@ -23,9 +23,9 @@ A FVP Manual procurava o ticket pelo nome completo do módulo, e cada troca de v
 
 O módulo dcr_api_fvp-brcac-ae-support-soluti_test-module entrou no plano. Faz o mesmo que os da Certisign e do Serpro, com o certificado AE emitido pela Soluti: registra um cliente com o BRCAC atual, consulta, atualiza e remove esse cliente com o AE, e registra e remove um segundo cliente com o AE.
 
-**22/12 · Optimised Journey - v1.0 - Automatic Payments API - v2.2.1 - Open FVP e mais 10** - Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939)
+**22/12 · Optimised Journey - v1.0 - Automatic Payments API - v2.2.1 - Open FVP e mais 10** - Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939)
 
-**22/12 · Optimised Journey - v1.0 - Enrollments API - v2.3.0 - Open FVP** - Optimised Journey v1.0, Enrollments, FVP Aberta, módulos de saldos e de consentimento revogado: o token client_credentials é renovado depois das esperas longas, então um token de 300s na instituição deixa de derrubar com 401 a revogação do vínculo e as chamadas após o poll de Resources. [#2944](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2944)
+**22/12 · Optimised Journey - v1.0 - Enrollments API - v2.3.0 - Open FVP** - Optimised Journey v1.0, Enrollments, FVP Aberta, módulos de saldos e de consentimento revogado: o token client_credentials é renovado depois das esperas longas, então um token de 300s no AS (brand) deixa de derrubar com 401 a revogação do vínculo e as chamadas após o poll de Resources. [#2944](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2944)
 
 **18/12 · FVP Automática** - O módulo de DCR com credenciais do Sandbox voltou ao plano
 
@@ -61,7 +61,7 @@ Um módulo novo verifica que o servidor aceita, para o mesmo Software Statement,
 
 **25/11 · FVP Automática** - Grupos de permissão: produtos não suportados podem sair do consentimento [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926)
 
-No módulo de grupos de permissão, um 201 pode trazer só os agrupamentos completos de permissões do pedido que a instituição suporta, retirando inteiros os produtos que ela não oferece. Antes, toda permissão pedida tinha de voltar. Operações de Crédito, Investimentos e Câmbio continuam exigindo 201 com todas as permissões.
+No módulo de grupos de permissão, um 201 pode trazer só os agrupamentos completos de permissões do pedido que o AS (brand) suporta, retirando inteiros os produtos que ele não oferece. Antes, toda permissão pedida tinha de voltar. Operações de Crédito, Investimentos e Câmbio continuam exigindo 201 com todas as permissões.
 
 **20/11 · New Testers Onboarding - Account Enablement** - No fluxo de dados, o módulo de habilitação de conta deixa de chamar a API de Recursos e a de Contas: a conta passa a ser considerada habilitada quando o consentimento chega a AUTHORISED. [#2915](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2915)
 
@@ -85,9 +85,9 @@ Os módulos que procuram um contrato com status DISPONIVEL e isEligible TRUE ter
 
 O módulo de consentimentos passou a esperar 10 segundos antes de repetir uma chamada só quando recebe 529, apaga o consentimento que um cenário interrompido deixaria para trás, e reporta uma resposta inesperada como não lida em vez de terminar em erro interno. Os sumários dos dois também mudaram: o do módulo de consentimentos foi reordenado para seguir a ordem em que o teste roda, e o do módulo que confere as flags do Diretório deixou de listar os escopos do well-known. O que cada um verifica não mudou.
 
-**11/11 · FVP Automática** - Uma instituição fica fora das execuções automáticas até 28/02/2027 [#2917](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2917)
+**11/11 · FVP Automática** - Uma organização fica fora das execuções automáticas até 28/02/2027 [#2917](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2917)
 
-Uma instituição com waiver do Banco Central fica fora das execuções automáticas até 28/02/2027, a pedido dela. Volta a ser testada a partir de 01/03/2027.
+Uma organização com waiver do Banco Central fica fora das execuções automáticas até 28/02/2027, a pedido dela. Volta a ser testada a partir de 01/03/2027.
 
 **11/11 · FVP Automática** - Consentimentos: grupos de permissão, URL e limpeza
 
@@ -163,9 +163,9 @@ O módulo dcr_api_fvp-fapi1-advanced-final-brazil-dcr-no-authorization-flow_happ
 
 O plano Automatic FVP Mirror, que roda na FVP Aberta o mesmo conjunto de módulos da FVP Automática, passou a ter página própria na documentação, com resumo, o que preparar antes e os campos do formulário de configuração. O plano não mudou; o que mudou é que antes ele não era descrito em lugar nenhum.
 
-**14/10 · FVP Automática** - Uma instituição fica fora das execuções automáticas até 31/03/2027 [#2898](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2898)
+**14/10 · FVP Automática** - Uma organização fica fora das execuções automáticas até 31/03/2027 [#2898](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2898)
 
-Uma instituição com waiver do Banco Central, nos segmentos PF e PJ, fica fora das execuções automáticas até 31/03/2027, a pedido dela. Volta a ser testada depois dessa data.
+Uma organização com waiver do Banco Central, nos segmentos PF e PJ, fica fora das execuções automáticas até 31/03/2027, a pedido dela. Volta a ser testada depois dessa data.
 
 **13/10 · Comportamento** - Retorno pelo state num redirect_uri único, entregue desligado [#2899](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2899)
 
@@ -227,7 +227,7 @@ Os dez cenários de pagamentos que rodavam em duplicidade, uma vez na versão 4 
 
 **20/08 · FVP Automática** - Chamado com falhas só em módulos de exceção é fechado
 
-Quando todas as falhas que restam num servidor estão em módulos da lista de exceção, o chamado existente no Service Desk é fechado, em vez de seguir aberto por algo que a instituição não precisa corrigir.
+Quando todas as falhas que restam num servidor estão em módulos da lista de exceção, o chamado existente no Service Desk é fechado, em vez de seguir aberto por algo que a organização não precisa corrigir.
 
 **14/08 · FVP Automática** - Lista de módulos que não abrem chamado
 
@@ -467,7 +467,7 @@ Adicionado o payments_api_consents_negative_no_redirect_test-module_v3, que exec
 
 **11/01 · FVP Automática** - Teste de certificado revogado reincluído
 
-O dcr_api_fvp-revoked-certificate_test-module voltou a ser executado e a notificar as instituições.
+O dcr_api_fvp-revoked-certificate_test-module voltou a ser executado e a notificar as organizações.
 
 </details>
 
@@ -500,7 +500,7 @@ Adicionado o dcr_api_fvp-revoked-certificate_test-module, que faz o fluxo de DCR
 
 **13/07 · FVP Automática** - Teste de cadastro no Diretório e novo chamado
 
-Adicionado o directory_api_server-registration_test-module, que verifica se as instituições cadastraram corretamente seus servidores conforme o Guia de Operação do Diretório (certificação de segurança e funcional presentes e metadados válidos). Passou a existir um chamado próprio para falhas nesse teste, totalizando dois chamados possíveis por servidor: um para os testes de DCR e outro para o cadastro no Diretório.
+Adicionado o directory_api_server-registration_test-module, que verifica se as organizações cadastraram corretamente seus servidores conforme o Guia de Operação do Diretório (certificação de segurança e funcional presentes e metadados válidos). Passou a existir um chamado próprio para falhas nesse teste, totalizando dois chamados possíveis por servidor: um para os testes de DCR e outro para o cadastro no Diretório.
 
 **06/07 · FVP Automática** - Certificado do endpoint do servidor
 
@@ -516,7 +516,7 @@ Adicionado o cabeçalho x-fapi-interaction-id à requisição de POST payments-c
 
 **01/06 · FVP Automática** - Download do log em zip na página de resultado
 
-Foi adicionado um botão na página enviada às instituições quando falham nos testes, permitindo baixar os logs como na Conformance Suite.
+Foi adicionado um botão na página enviada às organizações quando falham nos testes, permitindo baixar os logs como na Conformance Suite.
 
 **10/03 · FVP Automática** - Detalhes de erro no chamado do Service Desk
 
@@ -565,7 +565,7 @@ Implementada a capacidade de usar múltiplos certificados no mesmo plano de test
 
 **16/08 · FVP Automática** - Novo teste opcional e página de resultados
 
-Adicionado o dcr-test-multiple-clients (retorna aviso se o servidor suporta mais de um cliente por servidor, durante o período de adaptação). Implementada a página de resultados, com link único por instituição para acessar os resultados após a execução semanal.
+Adicionado o dcr-test-multiple-clients (retorna aviso se o servidor suporta mais de um cliente por servidor, durante o período de adaptação). Implementada a página de resultados, com link único por organização para acessar os resultados após a execução semanal.
 
 **04/08 · FVP Automática** - Suporte a testes da fase 3 e remoções
 
@@ -573,7 +573,7 @@ O consents-bad-logged passou a chamar tanto o endpoint de payments-consents (fas
 
 **01/07 · FVP Automática** - Lançamento da plataforma
 
-Plataforma criada com 23 planos de teste, incluindo os 18 testes originais de FAPI-DCR e 5 testes funcionais específicos (consents-bad-logged, dcr-test-sandbox-credentials, dcr_no_subject_type, dcr-subjectdn e dcr-test-attempt-client-takeover). A comunicação com as instituições passou a ser feita pelo Service Desk (SysAid), com os resultados entregues em arquivo .zip.
+Plataforma criada com 23 planos de teste, incluindo os 18 testes originais de FAPI-DCR e 5 testes funcionais específicos (consents-bad-logged, dcr-test-sandbox-credentials, dcr_no_subject_type, dcr-subjectdn e dcr-test-attempt-client-takeover). A comunicação com as organizações passou a ser feita pelo Service Desk (SysAid), com os resultados entregues em arquivo .zip.
 
 </details>
 
@@ -611,4 +611,4 @@ Cada vez que a versão de um plano mudou na suíte, lida do nome do próprio pla
 
 [↑ FVP](FVP/PT) · [◀ Test Manager e tickets do Service Desk](FVP/PT/Test-Manager) · [Perguntas frequentes ▶](FVP/PT/FAQ)
 
-<!-- assuretools:published 1a85a99861db82 -->
+<!-- assuretools:published 1ab5fafb121e96 -->

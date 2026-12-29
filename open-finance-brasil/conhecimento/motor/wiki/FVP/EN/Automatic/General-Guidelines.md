@@ -6,7 +6,7 @@ title: Automatic FVP - General Guidelines
 
 # Automatic FVP - General Guidelines
 
-What the Automatic FVP expects from your institution and what it does to your authorisation server: when it runs, which clients to purge, how the tickets behave and which exceptions are in force. The official rules of the Open Finance structure are in the references at the end of the page.
+What the Automatic FVP expects from your organization and what it does to your authorisation server: when it runs, which clients to purge, how the tickets behave and which exceptions are in force. The official rules of the Open Finance structure are in the references at the end of the page.
 
 ## When the Automatic FVP runs
 
@@ -66,7 +66,7 @@ a precaution.
 </details>
 
 The list includes the two Manual FVP Software Statements because your
-institution runs one clean-up routine.
+organization runs one clean-up routine.
 
 Never delete the clients of these two Software Statements:
 `44ffd907-2318-496b-ad91-07bbb0a836da` (payments) and
@@ -143,7 +143,7 @@ How the tool works in general is in
 There are three kinds of exception, with different effects:
 
 - Servers left out of the runs: the server is not tested.
-- Modules under maintenance: a failure of the module neither opens nor keeps a ticket for any institution.
+- Modules under maintenance: a failure of the module neither opens nor keeps a ticket for any AS (brand).
 - Modules waived for one server: the same, for that server only.
 
 A module under maintenance or waived still runs, and its failure shows in the
@@ -151,7 +151,7 @@ note in a separate block. It only stops opening or keeping the ticket.
 
 <details><summary>Servers left out of the runs</summary>
 
-| Institution | Reason | Until | Reference |
+| AS (brand) | Reason | Until | Reference |
 |---|---|---|---|
 | Porto Bank and Porto Bank PJ | Central Bank waiver | 31/03/2027 | [#2898](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2898) |
 | Ifood Pago | Central Bank waiver | 28/02/2027 | [#2917](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2917) |
@@ -170,7 +170,7 @@ note in a separate block. It only stops opening or keeping the ticket.
 
 <details><summary>Modules waived for one server</summary>
 
-| Institution | Module | Issue |
+| AS (brand) | Module | Issue |
 |---|---|---|
 | Itaú Emps | `fvp_consents_api_bad-logged_test-module_v3-3-1` | [#2925](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2925) |
 | Itaú Emps | `fvp-consents_api_extension-invalid-status_test-module_v3-3-1` | [#2925](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2925) |
@@ -229,4 +229,4 @@ Where an older Informe or page differs from this page on the run schedule or the
 
 [↑ Automatic FVP](FVP/EN/Automatic) · [◀ Automatic FVP](FVP/EN/Automatic) · [DCR tests ▶](FVP/EN/Automatic/DCR)
 
-<!-- assuretools:published 71d6580dacf52 -->
+<!-- assuretools:published 1b29385873bbaf -->

@@ -275,7 +275,7 @@ When each version of a plan reached the suite. The date is the day the change en
 | Date | What changed | Breaking | Issue |
 |---|---|---|---|
 | 23/12/2026 | enrollments_api_embedded-revoked-top-origin-rejection_test-module_v2-3 no longer fails a client registered beforehand with several redirect_uris. The response has to carry the same redirect_uris the test sent, instead of only the one of the run. | No | [#2946](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2946) |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
 | 02/12/2026 | The alphanumeric CNPJ plan for this API, enrollments_alphanumeric-cnpj_test-plan, moved here from the Alphanumeric CNPJ page. The suite now lists it under this product's profile. Its name and modules did not change. | No | [#2928](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2928) |
 | 01/12/2026 | Enrollments API v2.3.0, enrollments_api_excessive-dailyLimit-schd_test-module_v2-3: each scheduled payment is now polled while RCVD, PDNG, ACCP or ACPD before SCHD is required, and PDNG is accepted on the scheduled flow. A payment held for analysis no longer fails the module. | No | - |
 | 10/11/2026 | The module summaries were rewritten in markdown, so the step list in the spreadsheet reads as a list. No module was added or removed and no plan changed. | No | - |
@@ -353,6 +353,6 @@ These versions no longer run in the suite. Their test plans were removed.
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*5 plans, 47 modules. Generated on 28/12/2026.*
+*5 plans, 47 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published 136d986dad6bd5 -->
+<!-- assuretools:published a5e52bd91dbf8 -->

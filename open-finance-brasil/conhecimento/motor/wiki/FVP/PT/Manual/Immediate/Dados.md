@@ -61,7 +61,7 @@ Valida a conformidade estrutural das APIs de dados do cliente (consentimentos, r
 ### Observações
 - Este plano é imediato (não agendado): todos os módulos executam na mesma sessão, sem dependência de datas ou janelas BRT. Não há pagamentos, portanto nenhum saldo mínimo é necessário.
 - Se brazilCnpj for informado, selecione "Business Personal Permission" no formulário da FVP; caso contrário, use "Customer Personal Permission". Envie apenas uma das opções (CPF, ou CPF+CNPJ): enviar ambos sem selecionar o perfil correto pode causar falha no consentimento.
-- O Operational Limits verifica permissões pela Consents API: se o servidor retornar as permissões com 201, os recursos são testados; se não retornar, o teste é pulado com WARNING (a instituição não controla esses recursos).
+- O Operational Limits verifica permissões pela Consents API: se o servidor retornar as permissões com 201, os recursos são testados; se não retornar, o teste é pulado com WARNING (a organização não controla esses recursos).
 
 ### Histórico de alterações
 <details>
@@ -92,4 +92,4 @@ Valida a conformidade estrutural das APIs de dados do cliente (consentimentos, r
 
 [↑ FVP Aberta](FVP/PT/Manual/Immediate) · [◀ Portabilidade de Crédito](FVP/PT/Manual/Immediate/Portabilidade) · [Pagamentos ▶](FVP/PT/Manual/Immediate/Pagamentos)
 
-<!-- assuretools:published 6dba6182adb34 -->
+<!-- assuretools:published 16fb719d2c3d38 -->

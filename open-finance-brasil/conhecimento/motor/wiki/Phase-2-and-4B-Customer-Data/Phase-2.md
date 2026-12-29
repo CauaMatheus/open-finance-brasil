@@ -6,7 +6,7 @@ title: Phase 2
 
 # Overview
 
-The consent and the data a customer authorises a receiving institution to read.
+The consent and the data a customer authorises a receiving organization to read.
 Eleven plans in two layers.
 
 Consents and Resources are the machinery: the consent that grants access, and the
@@ -22,8 +22,8 @@ registration data.
 - Set up at least one personal or business account holding the product under test, and provide the user's CPF, or the CPF and CNPJ pair, in the test configuration.
 - Accounts and Credit Cards test pagination. The user needs enough transactions for a second page to exist, which in practice means more than 25.
 - Resources needs unavailable resources set by hand for the test user. They cannot be produced by the test.
-- The operational limits modules may need two accounts under the same CPF or CPF/CNPJ pair, where the institution supports that, with 20 transactions on the current-transactions endpoint so pagination can be exercised.
-- Operational limits decide what to test from what the Consents API returns. If the server answers 201 with the permissions, the resources are tested. If it does not, the modules are skipped with a warning, which reads as the institution not controlling those resources.
+- The operational limits modules may need two accounts under the same CPF or CPF/CNPJ pair, where the AS (brand) supports that, with 20 transactions on the current-transactions endpoint so pagination can be exercised.
+- Operational limits decide what to test from what the Consents API returns. If the server answers 201 with the permissions, the resources are tested. If it does not, the modules are skipped with a warning, which reads as the organization not controlling those resources.
 - Two fields on the configuration form are self-declarations and both are REQUIRED. Left blank, or set to anything other than true or false, the run stops with an error naming the field. They are Accounts - Offers Reserved Balances and Customer Personal - Receives Salary Portability.
 - Accounts - Offers Reserved Balances decides which five modules run, and it decides in both directions. Set to true, the four that read a reserved balance run and the one that expects a 404 is skipped. Set to false, only the 404 module runs and the other four are skipped. Declaring true also commits you to having the reserved-balances endpoint registered in the Directory, because the first module checks for it and fails when the registration contradicts the declaration.
 - Customer Personal - Receives Salary Portability runs one module when true and skips it when false. There is no second module for the false case.
@@ -445,17 +445,17 @@ When each version of a plan reached the suite. The date is the day the change en
 | accounts_api_current-transactions_test-module_v2-5-1 | Exercises the current accounts transactions resource: today's entries, the seven day booking date window, newest first ordering, and a 422 outside the valid period. |
 | accounts_api_wrong-permissions_test-module_v2-5-1 | Confirms the accounts resources answer 200 under the accounts permission group and 403 under a consent carrying only customer data permissions. |
 | accounts_api_permissions-restriction_test-module_v2-5-1 | Checks that an incomplete accounts permission set reaches only what it covers, 200 on accounts and transactions, 403 on balances and overdraft limits. |
-| accounts_api_ux_test-module_v2-5-1 | Covers the login, MFA and consent screens the institution presents while an accounts consent is being authorised. |
+| accounts_api_ux_test-module_v2-5-1 | Covers the login, MFA and consent screens the AS (brand) presents while an accounts consent is being authorised. |
 | accounts_api_page-size_test-module_v2-5-1 | Checks the paging rules on the accounts list when it is requested with page-size set to 1000. |
 | accounts_api_big-page-size_test-module_v2-5-1 | Confirms a request for accounts with a page-size above 1000, here 1001, is rejected with a 422. |
-| accounts_api_max-page-size_test-module_v2-5-1 | Checks the accounts list honours the institution's own maximum page-size and that the next link in the metadata returns at least one further record. |
+| accounts_api_max-page-size_test-module_v2-5-1 | Checks the accounts list honours the maximum page-size of the AS (brand) and that the next link in the metadata returns at least one further record. |
 | accounts_api_bookingdate_test-module_v2-5-1 | Checks the accounts transactions endpoint honours fromBookingDate and toBookingDate, over the last six months, over an older window, and for one exact date. |
 | accounts_api_operational-limits_test-module_v2-5-1 | Confirms the accounts, balances, limits and transactions endpoints stay open under the accounts operational limits, including the transactions next link. |
 | accounts_api_reserved_balances_test-module_v2-5-1 | Checks the reserved balances endpoint answers a non-empty list with meta.totalRecords above zero for an account flagged hasReservedBalance TRUE. |
 | accounts_api_reserved_balances_false_test-module_v2-5-1 | Checks an account with hasReservedBalance FALSE returns an empty reserved balances list, and that the endpoint exists when the configuration says it does. |
 | accounts_api_reserved_balances_permissions_v2-5-1 | Confirms balances and reserved balances both answer 403 when the consent does not carry ACCOUNTS_BALANCES_READ. |
 | accounts_api_reserved_balances_operations_limits_v2-5-1 | Checks the reserved balances endpoint answers 200 across 420 consecutive calls, so the operational limits do not block it. |
-| accounts_api_reserved_balances_not_found_v2-5-1 | Confirms an institution that does not offer reserved balances has not registered the endpoint and answers 404 on every account. |
+| accounts_api_reserved_balances_not_found_v2-5-1 | Confirms an AS (brand) that does not offer reserved balances has not registered the endpoint and answers 404 on every account. |
 
 </details>
 
@@ -477,7 +477,7 @@ When each version of a plan reached the suite. The date is the day the change en
 | consents_api_core_test-module_v3-3-1 | Checks a consent created with every existing permission is spec compliant and reads back as AUTHORISED once the customer has authorised it. |
 | consents_api_client-limits_test-module_v3-3-1 | Confirms a second client can neither read nor delete another client's consent, both answering 403, while the owning client's delete moves it to a rejected state. |
 | consents_api_delete_test-module_v3-3-1 | Checks that once a consent is deleted the access token already issued answers 401 and the refresh token no longer yields a new one. |
-| consents_api_revoked-aspsp_test-module_v3-3-1 | Checks a consent revoked by the customer inside the institution reaches REJECTED, with rejectedBy USER and reason CUSTOMER_MANUALLY_REVOKED. |
+| consents_api_revoked-aspsp_test-module_v3-3-1 | Checks a consent revoked by the customer at the AS (brand) reaches REJECTED, with rejectedBy USER and reason CUSTOMER_MANUALLY_REVOKED. |
 | consents_api_extension-invalid-status-rejected_test-module_v3-3-1 | Confirms an extension is refused once the consent has already reached REJECTED, with 401, 403 or 422 ESTADO_CONSENTIMENTO_INVALIDO. |
 | consents_api_invalid-logged-user-extension_test-module_v3-3-1 | Confirms an extension carrying a logged user or businessEntity that is not registered at the account holder is refused with 401 or 403. |
 | consents_api_extension-invalid-status_test-module_v3-3-1 | Confirms an extension is refused with 401 or 403 while the consent is still AWAITING_AUTHORISATION. |
@@ -488,7 +488,7 @@ When each version of a plan reached the suite. The date is the day the change en
 | consents_api_multiples-extensions_test-module_v3-3-1 | Checks a consent can be extended several times and that all three extensions come back on the list with the dates requested. |
 | consents_api_negative-extensions_test-module_v3-3-1 | Checks the extension business rules, a date not later than the current one failing with 422 DATA_EXPIRACAO_INVALIDA, and the list ordered by request date, newest first. |
 | consents_api_negative_test-module_v3-3-1 | Confirms incomplete or invalid permission combinations are refused with 422 COMBINACAO_PERMISSOES_INCORRETA, and a malformed or past expiry date with a 400 or 422. |
-| consents_api_permission-groups_test-module_v3-3-1 | Checks each valid permission group is accepted with a 201, or refused with 422 SEM_PERMISSOES_FUNCIONAIS_RESTANTES where the institution does not offer it. |
+| consents_api_permission-groups_test-module_v3-3-1 | Checks each valid permission group is accepted with a 201, or refused with 422 SEM_PERMISSOES_FUNCIONAIS_RESTANTES where the AS (brand) does not offer it. |
 | consents_api_operational-limits_test-module_v3-3-1 | Checks the consents endpoint answers 200 across 600 consecutive reads of the same authorised consent, so no operational limit applies to it. |
 | consents_api_expired-consent_test-module_v3-3-1 | Checks a consent reaches REJECTED with rejectedBy ASPSP and reason CONSENT_MAX_DATE_REACHED once its expiry passes, and that deleting it then returns 422. |
 | consents_api_bad-consents_test-module_v3-3-1 | Confirms personal and business permissions sent together are refused with 422 PERMISSAO_PF_PJ_EM_CONJUNTO, and a missing or invalid x-fapi-interaction-id with a 400. |
@@ -519,7 +519,7 @@ When each version of a plan reached the suite. The date is the day the change en
 | consents_api_operational-limits_test-module_v3-4-0 | Checks the Consents API is not rate limited, however many calls are made against it under the operational limits CPF and CNPJ. |
 | consents_api_expired-consent_test-module_v3-4-0 | Checks a consent given a three minute expiry is marked REJECTED with reason CONSENT_MAX_DATE_REACHED once it passes. |
 | consents_api_bad-consents_test-module_v3-4-0 | Checks incompatible consent requests answer 400 or 422, including personal and business permissions together and a missing or invalid x-fapi-interaction-id. |
-| consents_api_optimised-journey-not-offered_test-module_v3-4-0 | Checks an institution that does not offer the Optimised Journey refuses a consent sent with isLinked with 422 COMBINACAO_PERMISSOES_INCORRETA, whatever the permissions. |
+| consents_api_optimised-journey-not-offered_test-module_v3-4-0 | Checks an AS (brand) that does not offer the Optimised Journey refuses a consent sent with isLinked with 422 COMBINACAO_PERMISSOES_INCORRETA, whatever the permissions. |
 
 </details>
 
@@ -543,7 +543,7 @@ When each version of a plan reached the suite. The date is the day the change en
 | credit-cards_api_wrong-permissions_test-module_v2-4 | Confirms the credit card resources answer 200 under the credit cards permission group and 403 under a consent carrying only customer data permissions. |
 | credit-cards_api_page-size_test-module_v2-4 | Checks credit card accounts can be requested with page-size set to 1000 and that the response follows the paging rules. |
 | credit-cards_api_big-page-size_test-module_v2-4 | Confirms a request for credit card accounts with a page-size above 1000 is rejected with a 422. |
-| credit-cards_api_max-page-size_test-module_v2-4 | Checks the credit card transactions list honours the institution's own maximum page-size and that the next link returns at least one further record. |
+| credit-cards_api_max-page-size_test-module_v2-4 | Checks the credit card transactions list honours the maximum page-size of the AS (brand) and that the next link returns at least one further record. |
 | credit-cards_api_resources_test-module_v2-4 | Compares the ids returned by the credit cards API with those the resources API reports as AVAILABLE, and expects them to match. |
 | credit-cards_api_operational-limits_test-module_v2-4 | Confirms the credit card accounts, bills, limits and transactions endpoints stay open under the operational limits, and that the pagination key still works. |
 | credit-cards_api_instalment_test-module_v2-4 | Checks billForecastDate is present on correlated A_PRAZO instalment transactions and falls on the next consecutive months. |
@@ -583,8 +583,8 @@ When each version of a plan reached the suite. The date is the day the change en
 | customer-personal_api_core_test-module_v2-3 | Checks the personal customer data resources return a spec compliant payload under the customer personal permissions, with x-v set to 2.3.0. |
 | customer-personal_api_wrong-permissions_test-module_v2-3 | Confirms the personal qualifications and financial relations resources answer 403 under a consent holding every permission except the customer ones. |
 | customer-personal_api_operational-limits_test-module_v2-3 | Checks the personal identifications, qualifications and financial relations endpoints stay open across repeated calls under the operational limits. |
-| customer-personal_api_portability_test-module_v2-3 | Checks the personal financial relations resource carries portabilitiesReceived, for an institution that offers salary portability. |
-| customer-personal_api_conditional-employer-data_test-module_v2-3 | Checks the personal financial relations resource carries paychecksBankLink, for an institution that receives employer data through a salary account. |
+| customer-personal_api_portability_test-module_v2-3 | Checks the personal financial relations resource carries portabilitiesReceived, for an AS (brand) that offers salary portability. |
+| customer-personal_api_conditional-employer-data_test-module_v2-3 | Checks the personal financial relations resource carries paychecksBankLink, for an AS (brand) that receives employer data through a salary account. |
 | customer-personal_api_x-fapi_test-module_v2-3 | Checks the personal identifications endpoint refuses a missing or invalid x-fapi-interaction-id with a 400, and honours the 202 polling path when it is valid. |
 
 </details>
@@ -691,7 +691,7 @@ When each version of a plan reached the suite. The date is the day the change en
 |---|---|---|---|
 | 23/12/2026 | Customer Data now has one alphanumeric CNPJ plan per API, ten in all: Accounts, Consents, Customer Business, Customer Personal, Loans, Bank and Credit Fixed Incomes, Exchange, Funds and Variable Incomes. They replace customer-data_alphanumeric-cnpj_test-plan. Run the plan of the API you certify. | No | [#2928](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2928) |
 | 23/12/2026 | The alphanumeric CNPJ consents module moved from v3.3.1 to v3.4.0. It now stops at the start when the CNPJ in the configuration is missing, has only digits or does not follow the alphanumeric pattern, so fill it in before the run. | No | - |
-| 25/11/2026 | Consents API v3.3.1 and v3.4.0, consents_api_permission-groups_test-module_v3-3-1 and _v3-4-0: outside Credit Operations, Investments and Exchanges, a 201 may now return only the complete groupings of the request the institution supports, with unsupported products removed whole. Before, every requested permission had to come back. | No | [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926) |
+| 25/11/2026 | Consents API v3.3.1 and v3.4.0, consents_api_permission-groups_test-module_v3-3-1 and _v3-4-0: outside Credit Operations, Investments and Exchanges, a 201 may now return only the complete groupings of the request the AS (brand) supports, with unsupported products removed whole. Before, every requested permission had to come back. | No | [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926) |
 | 19/11/2026 | Consents API v3.4.0: module added, consents_api_optimised-journey-not-offered_test-module_v3-4-0. It runs when the new required field Consents - Offers Optimised Journey is set to false, and expects every consent sent with isLinked to be refused with 422 COMBINACAO_PERMISSOES_INCORRETA, both with permissions outside the Optimised Journey set and with the accounts group the journey uses. It is skipped when the field is true. | No | - |
 | 11/11/2026 | The consents permission-groups modules now require three groups to be accepted: Credit Operations, Investments and Exchanges must answer 201. The other groups may still be refused with 422 SEM_PERMISSOES_FUNCIONAIS_RESTANTES, as before. The Exchanges group was also logged under the Credit Operations name and now carries its own. | No | - |
 | 10/11/2026 | The module summaries were rewritten in markdown, so the step list in the spreadsheet reads as a list. No module was added or removed and no plan changed. | No | - |
@@ -774,6 +774,6 @@ When each version of a plan reached the suite. The date is the day the change en
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*16 plans, 115 modules. Generated on 28/12/2026.*
+*16 plans, 115 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published bebb0b7665b14 -->
+<!-- assuretools:published 13ffdf040fa0f -->

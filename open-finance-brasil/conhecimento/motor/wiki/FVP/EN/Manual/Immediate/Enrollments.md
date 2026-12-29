@@ -84,7 +84,7 @@ _The date is the day the change reached the suite._
 | 07/10/2026 | Plan documented on its own page, with summary, configuration form fields, modules and warnings. | No | - |  |
 | 20/10/2026 | The plan no longer asks for the contract debtor fields. The modules fill contractDebtorName and contractDebtorIdentification themselves. | No | [#2900](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2900) |  |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |  |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -102,7 +102,7 @@ Validates the No Redirect payment journey (JSR) via the Enrollments API v2.3.0, 
 - loggedUserIdentification is always a CPF (11 digits), regardless of whether the debtor is PF or PJ.
 - For a PJ debtor, businessEntityIdentification and brazilCnpj must be a CNPJ (14 digits).
 - The contractDebtorName and contractDebtorIdentification fields are not required in this plan; they are exclusive to the Automatic Payments plans.
-- The institution must have a Software Statement registered in the Directory with the software_origin_uris used in the plan.
+- The organization must have a Software Statement registered in the Directory with the software_origin_uris used in the plan.
 - The Software Statement must carry AT LEAST TWO entries in software_origin_uris. The second is sent as clientDataJSON.topOrigin in the cross-origin module, and without it that module fails naming the FVP Software Statement as the place to fix.
 - Two modules need the enrollment transaction limit set a specific way during authorisation, and that limit is set by the tester in the bank application: above BRL 500.00 for custom-high-transaction-limit, and no limit at all for optional-limit-absence. The other modules do not depend on the value.
 
@@ -182,7 +182,7 @@ _The date is the day the change reached the suite._
 | 07/10/2026 | Plan documented on its own page, with summary, configuration form fields, modules and warnings. | No | - |  |
 | 20/10/2026 | The plan no longer asks for the contract debtor fields. The modules fill contractDebtorName and contractDebtorIdentification themselves. | No | [#2900](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2900) |  |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |  |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -192,4 +192,4 @@ _The date is the day the change reached the suite._
 
 [↑ Open FVP](FVP/EN/Manual/Immediate) · [◀ Optimised Journey](FVP/EN/Manual/Immediate/Optimised-Journey) · [Automatic Payments ▶](FVP/EN/Manual/Immediate/Automatic-Payments)
 
-<!-- assuretools:published c4c4254e8cb1 -->
+<!-- assuretools:published 6c3f89b6cc3b0 -->

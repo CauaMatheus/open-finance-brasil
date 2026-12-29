@@ -20,12 +20,12 @@ fail for no reason they could act on.
 The modules here check the two halves of that rule and the two boundaries
 around it: that the reference lasts at least as long as the profile demands,
 that merely reaching the authorisation endpoint does not spend it, that
-submitting credentials does, and that it stops working when the institution
+submitting credentials does, and that it stops working when the AS (brand)
 said it would and not before.
 
 # Before you start
 
-- The plan runs against whichever consent family the institution has registered. Each module resolves the consent endpoint from the Directory, preferring the data consents family and falling back to payment consents, so the same plan serves a transmitter of data and one of payments with no configuration change.
+- The plan runs against whichever consent family the AS (brand) has registered. Each module resolves the consent endpoint from the Directory, preferring the data consents family and falling back to payment consents, so the same plan serves a transmitter of data and one of payments with no configuration change.
 - Three of the four modules need a person at the screen. Only the expiry boundary runs unattended.
 - The consumption module gives the tester 90 seconds to authenticate and then deliberately waits. That window is there so the consent can be confirmed as still AWAITING_AUTHORISATION before the second request is made, because a rejection only proves the rule if the journey had not been concluded.
 - The expiry module fails outright when the declared expires_in is longer than 600 seconds, and reports the value it read. It then waits the full lifetime out, so expect it to take several minutes.
@@ -90,7 +90,7 @@ The fields each plan asks for, in the order the form presents them.
 | fapi-br_minimum-validity_test-module_v2-2-1 | Checks the PAR endpoint returns an expires_in of at least 120 seconds, and that a request_uri issued under that minimum completes the journey. |
 | fapi-br_screen-load-no-consume_test-module_v2-2-1 | Checks that reaching the authorization endpoint without submitting credentials leaves the request_uri unconsumed, including when two requests arrive at once. |
 | fapi-br_consumption-at-authentication_test-module_v2-2-1 | Checks the request_uri is consumed from the moment the user submits credentials, so reusing it is refused even when the consent was never authorised. |
-| fapi-br_expired-request-uri_test-module_v2-2-1 | Checks a request_uri still works shortly before the declared expires_in and is refused after it, so the validity the institution advertises is honoured at both ends. |
+| fapi-br_expired-request-uri_test-module_v2-2-1 | Checks a request_uri still works shortly before the declared expires_in and is refused after it, so the validity the AS (brand) advertises is honoured at both ends. |
 
 </details>
 
@@ -117,6 +117,6 @@ The fields each plan asks for, in the order the form presents them.
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*2 plans, 8 modules. Generated on 28/12/2026.*
+*2 plans, 8 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published 1ab8d899b8a935 -->
+<!-- assuretools:published a313dd37a94e2 -->

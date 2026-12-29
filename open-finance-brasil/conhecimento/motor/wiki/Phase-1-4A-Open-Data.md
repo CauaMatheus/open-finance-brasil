@@ -5,7 +5,7 @@ title: Phase 1 and 4A - Open Data
 # Overview
 
 Open Data is the part of Open Finance Brasil that needs no consent and no customer:
-the product and channel information every institution publishes openly.
+the product and channel information every organization publishes openly.
 
 It is the largest set of plans in the suite, and most carry a single module,
 because each one validates the structure of one published endpoint. They fall into
@@ -739,7 +739,7 @@ When each version of a plan reached the suite. The date is the day the change en
 
 | Test module / Plan | What it does |
 |---|---|
-| admin_api_core_test-module<br>*admin_test-plan* | Validates the admin API resources, the metrics an institution publishes about the availability and use of its Open Finance endpoints. |
+| admin_api_core_test-module<br>*admin_test-plan* | Validates the admin API resources, the metrics an organization publishes about the availability and use of its Open Finance endpoints. |
 | business-accounts_api_structural_test-module_v1n1<br>*business-accounts_test-plan_v1n1* | Checks the business accounts endpoint, listing the current, savings and prepaid accounts offered to companies with their fees and packages. |
 | business-credit_card_api_structural_test-module_v1n1<br>*business-credit_card_test-plan_v1n1* | Validates the business credit cards endpoint, covering each card's network, annual fee, interest rates and other charges for companies. |
 | business-financings_api_structural_test-module_v1n1<br>*business-financings_test-plan_v1n1* | Reads the business financings endpoint and checks each financing product for companies carries its rates, fees and contract terms. |
@@ -750,18 +750,18 @@ When each version of a plan reached the suite. The date is the day the change en
 | channels-electronic-channels_api_structural_test-module_v2n1<br>*channels-electronic-channels_test-plan_v2n1* | Checks the electronic channels endpoint describes the internet, mobile and other digital channels and the services available on each. |
 | channels-phone-channels_api_structural_test-module_v2n1<br>*channels-phone-channels_test-plan_v2n1* | Reads the phone channels endpoint and confirms every telephone service channel and its available services follow the specification. |
 | channels-shared-automated-teller-machines_api_structural_test-module_v2n1<br>*channels-shared-automated-teller-machines_test-plan_v2n1* | Checks the shared automated teller machines endpoint returns each shared ATM's location, availability and services in the expected shape. |
-| common-outages_api_structural_test-module<br>*common-outages_test-plan* | Validates the common outages endpoint, where an institution publishes the scheduled unavailability windows of its Open Finance APIs. |
-| common-status_api_structural_test-module<br>*common-status_test-plan* | Checks the common status endpoint, the availability an institution publishes for each of its Open Finance APIs in real time. |
+| common-outages_api_structural_test-module<br>*common-outages_test-plan* | Validates the common outages endpoint, where an organization publishes the scheduled unavailability windows of its Open Finance APIs. |
+| common-status_api_structural_test-module<br>*common-status_test-plan* | Checks the common status endpoint, the availability an organization publishes for each of its Open Finance APIs in real time. |
 | opendata-acquiring-services-business_api_structural_test-module_v1n1<br>*opendata-acquiring-services-business_test-plan_v1n1* | Validates the business acquiring services endpoint, the card acquiring offers for companies with their settlement terms and charges. |
 | opendata-acquiring-services-personal_api_structural_test-module_v1n1<br>*opendata-acquiring-services-personal_test-plan_v1n1* | Checks the personal acquiring services endpoint, the card acquiring offers for individual sellers with their settlement terms and charges. |
 | opendata-capitalization-bonds_api_structural_test-module_v2n1<br>*opendata-capitalization-bonds_test-plan_v2n1* | Checks the capitalization bonds endpoint, covering each bond's modality, contributions, redemption rules and prize draws. |
-| opendata-exchange-online-rate_api_structural_test-module_v1n1<br>*opendata-exchange-online-rate_test-plan_v1n1* | Validates the exchange online rate endpoint, the purchase and sale rates an institution publishes per currency and operation type. |
+| opendata-exchange-online-rate_api_structural_test-module_v1n1<br>*opendata-exchange-online-rate_test-plan_v1n1* | Validates the exchange online rate endpoint, the purchase and sale rates an organization publishes per currency and operation type. |
 | opendata-exchange-vet-value_api_structural_test-module_v1n1<br>*opendata-exchange-vet-value_test-plan_v1n1* | Checks the exchange VET value endpoint, the total effective value published for foreign exchange operations by currency and value band. |
 | opendata-insurance-personal_api_structural_test-module_v2n1<br>*opendata-insurance-personal_test-plan_v2n1* | Checks the personal insurance endpoint, covering the insurance products sold to individuals with their coverages, terms and charges. |
 | opendata-investments-bank-fixed-income_api_structural_test-module_v1n1<br>*opendata-investments-bank-fixed-income_test-plan_v1n1* | Validates the bank fixed income endpoint, covering CDB, RDB, LCI and LCA offers with their indexes, yields and minimum investment. |
 | opendata-investments-credit-fixed-income_api_structural_test-module_v1n1<br>*opendata-investments-credit-fixed-income_test-plan_v1n1* | Checks the credit fixed income endpoint, covering debentures, CRI and CRA offers with their indexes, yields and investment conditions. |
 | opendata-investments-funds_api_structural_test-module_v1n1<br>*opendata-investments-funds_test-plan_v1n1* | Checks the investment funds endpoint, covering each fund's class, manager, charges and minimum application as published in open data. |
-| opendata-investments-treasure-titles_api_structural_test-module_v1n1<br>*opendata-investments-treasure-titles_test-plan_v1n1* | Validates the treasury titles endpoint, the Tesouro Direto securities an institution distributes with their yields and custody fees. |
+| opendata-investments-treasure-titles_api_structural_test-module_v1n1<br>*opendata-investments-treasure-titles_test-plan_v1n1* | Validates the treasury titles endpoint, the Tesouro Direto securities an organization distributes with their yields and custody fees. |
 | opendata-investments-variable-incomes_api_structural_test-module_v1n1<br>*opendata-investments-variable-incomes_test-plan_v1n1* | Checks the variable income endpoint, covering the shares, BDRs and other variable income products offered with their trading charges. |
 | opendata-pension-risk-coverages_api_structural_test-module_v2n1<br>*opendata-pension-risk-coverages_test-plan_v2n1* | Checks the pension risk coverages endpoint, covering the death and disability cover sold with a pension plan and its conditions. |
 | opendata-pension-survival-coverages_api_structural_test-module_v2n1<br>*opendata-pension-survival-coverages_test-plan_v2n1* | Validates the pension survival coverages endpoint, covering PGBL and VGBL accumulation plans with their charges and income options. |
@@ -841,6 +841,6 @@ These versions no longer run in the suite. Their test plans were removed.
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*33 plans, 33 modules. Generated on 28/12/2026.*
+*33 plans, 33 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published b54e4123c85e -->
+<!-- assuretools:published f5ce40b2ae2 -->

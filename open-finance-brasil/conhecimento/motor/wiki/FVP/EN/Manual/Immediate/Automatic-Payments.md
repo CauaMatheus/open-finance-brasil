@@ -87,7 +87,7 @@ _The date is the day the change reached the suite._
 | 06/10/2026 | Plan published as version 2.2.1, replacing 2.2.0. | No | - |  |
 | 21/10/2026 | The sweeping wrong creditor module takes the creditor identification from the configuration, so it can run with a CNPJ holder and not only a CPF. Its summary was corrected: the identification travels in the proxy, not in the creditor account. | No | [#2901](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2901) |  |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |  |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 | 23/12/2026 | When the authorization returns empty, seven modules now say whether your login to the tool was still valid at that moment: the six Optimised Journey ones that expect a refusal and the invalid scope one of Automatic Payments v2.2.1. They used to show a generic login message even when it was. | No | [#2945](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2945) |  |
 
 </details>
@@ -178,7 +178,7 @@ _The date is the day the change reached the suite._
 | 23/10/2026 | The automatic pix invalid dates later module sends referenceStartDate as D+8 instead of D+1, and the payment now carries paymentReference R/D+8/P1W. A run prepared with the old dates no longer matches what the module sends. | No | [#2903](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2903) |  |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |  |
 | 17/11/2026 | Removed the scheduling and retry instructions, which belong to the Restricted plan. | No | - | The Open plan has no follow-up modules, so the per-day balances and the night window do not apply. |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -188,4 +188,4 @@ _The date is the day the change reached the suite._
 
 [↑ Open FVP](FVP/EN/Manual/Immediate) · [◀ Enrollments](FVP/EN/Manual/Immediate/Enrollments) · [Credit Portability ▶](FVP/EN/Manual/Immediate/Credit-Portability)
 
-<!-- assuretools:published 150d7899d27a2a -->
+<!-- assuretools:published 1523304d07521e -->

@@ -22,11 +22,11 @@ The "Failed to fetch" message relates to an FVP session timeout, expected on lon
 
 **I received a Restricted Manual FVP notification ticket but I cannot comment on or close it. What should I do?**
 
-Restricted Manual FVP notification tickets cannot be commented on or closed by the institution. Closing depends on a successful re-execution of the module, performed only by the vendor responsible for the tests. To request a re-execution, open a ticket under Request > Re-execution > Manual FVP - Restricted tests. For questions about FVP, open one under Requests > Information Request > Conformance > Production Validation Tool.
+Restricted Manual FVP notification tickets cannot be commented on or closed by the organization. Closing depends on a successful re-execution of the module, performed only by the vendor responsible for the tests. To request a re-execution, open a ticket under Request > Re-execution > Manual FVP - Restricted tests. For questions about FVP, open one under Requests > Information Request > Conformance > Production Validation Tool.
 
 **I requested a re-execution. Since I have nothing to do until the result comes back, will my ticket SLA be affected?**
 
-No. When a re-execution request is opened, the ticket moves to the "Awaiting Requester - Essential" status. Since the institution has nothing to do while it waits, the ticket gains an extra 24h of SLA every 24h. Once the request is closed, the status returns to "Forwarded to N2 Support" and the SLA is counted normally again.
+No. When a re-execution request is opened, the ticket moves to the "Awaiting Requester - Essential" status. Since the organization has nothing to do while it waits, the ticket gains an extra 24h of SLA every 24h. Once the request is closed, the status returns to "Forwarded to N2 Support" and the SLA is counted normally again.
 
 **Instead of logs, I received a JSON with the message "DCR Error – Failure on generating a client". What does it mean?**
 
@@ -56,7 +56,7 @@ Problem: the server rejects a new DCR because a client_id already exists for tha
 
 **Test was unable to call the Consents API on test**
 
-Problem: in the consents-bad-logged module, the POST Consents API could not be called because the Consent API URI was not provided in the test plan. Solution: confirm in the Directory that the Authorisation Server is registered with a valid Consents API for the phase the institution participates in. See the Directory Operational Guide.
+Problem: in the consents-bad-logged module, the POST Consents API could not be called because the Consent API URI was not provided in the test plan. Solution: confirm in the Directory that the Authorisation Server is registered with a valid Consents API for the phase the organization participates in. See the Directory Operational Guide.
 
 **DCR is not being accepted because of missing optional fields on the request**
 
@@ -110,4 +110,4 @@ Problem: this is the generic form of the message, emitted when there is no infor
 
 [↑ FVP](FVP/EN) · [◀ Release Notes](FVP/EN/Release-Notes)
 
-<!-- assuretools:published 75f3be638c38 -->
+<!-- assuretools:published 7c1f10f897c67 -->

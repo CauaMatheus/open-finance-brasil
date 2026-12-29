@@ -84,7 +84,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | 07/10/2026 | Plano documentado em página própria, com resumo, campos do formulário, módulos e avisos. | Não | - |  |
 | 20/10/2026 | O plano deixa de pedir os campos do devedor do contrato. Os módulos preenchem contractDebtorName e contractDebtorIdentification por conta própria. | Não | [#2900](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2900) |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -102,7 +102,7 @@ Valida a jornada de pagamentos sem redirecionamento (JSR) via Enrollments API v2
 - loggedUserIdentification é sempre um CPF (11 dígitos), independentemente de o devedor ser PF ou PJ.
 - Para devedor PJ, businessEntityIdentification e brazilCnpj devem ser CNPJ (14 dígitos).
 - Os campos contractDebtorName e contractDebtorIdentification não são exigidos neste plano; são exclusivos dos planos de Pagamentos Automáticos.
-- A instituição precisa ter um Software Statement registrado no Diretório com os software_origin_uris usados no plano.
+- A organização precisa ter um Software Statement registrado no Diretório com os software_origin_uris usados no plano.
 - O Software Statement precisa ter PELO MENOS DUAS entradas em software_origin_uris. A segunda é enviada como clientDataJSON.topOrigin no módulo de cross-origin, e sem ela esse módulo falha apontando o Software Statement da FVP.
 - Três módulos exigem que o limite do vínculo seja definido de um jeito específico na autorização, e o limite é definido por quem testa, no aplicativo: acima de R$ 500,00 em custom-high-transaction-limit, e nenhum limite em optional-limit-absence. Os demais módulos não dependem do valor.
 
@@ -182,7 +182,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | 07/10/2026 | Plano documentado em página própria, com resumo, campos do formulário, módulos e avisos. | Não | - |  |
 | 20/10/2026 | O plano deixa de pedir os campos do devedor do contrato. Os módulos preenchem contractDebtorName e contractDebtorIdentification por conta própria. | Não | [#2900](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2900) |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -192,4 +192,4 @@ _A data é o dia em que a mudança entrou na suíte._
 
 [↑ FVP Aberta](FVP/PT/Manual/Immediate) · [◀ Jornada Otimizada](FVP/PT/Manual/Immediate/Jornada-Otimizada) · [Pagamentos Automáticos ▶](FVP/PT/Manual/Immediate/Pagamentos-Automaticos)
 
-<!-- assuretools:published 19ebc9c9612e59 -->
+<!-- assuretools:published 88f197204399f -->

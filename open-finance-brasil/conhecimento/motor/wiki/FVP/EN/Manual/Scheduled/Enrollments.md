@@ -63,7 +63,7 @@ Validates automatic Pix payment scheduling via the No Redirect journey (JSR), co
 
 ### Notes
 - Module 2 is scheduled automatically by the suite for D+3 at 21:00 BRT, using the consentId, paymentId, clientId and refresh_token saved by Module 1; do not run it manually.
-- Running Module 2 manually opens an incorrect ticket against the institution, with a wrong Test Manager link.
+- Running Module 2 manually opens an incorrect ticket against the AS (brand), with a wrong Test Manager link.
 - The participant server must be online and responsive from 21:00 BRT on D+3; if it is offline during the window, Module 2 fails and the run must restart from Module 1.
 - For Automatic Pix, the creditor account CPF/CNPJ (Creditor Account CPF/CNPJ) must be a CNPJ.
 
@@ -90,7 +90,7 @@ _The date is the day the change reached the suite._
 | 07/10/2026 | Plan documented on its own page, with summary, configuration form fields, modules and warnings. | No | - |  |
 | 20/10/2026 | The plan no longer asks for the contract debtor fields. The modules fill contractDebtorName and contractDebtorIdentification themselves. | No | [#2900](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2900) |  |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |  |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -146,7 +146,7 @@ Validates Pix payment scheduling and settlement via the No Redirect journey (Enr
 </details>
 
 ### Notes
-- Module 2 is scheduled automatically by the Conformance Suite after Module 1 completes successfully; do not run it directly (that opens an incorrect ticket against the institution, with a wrong Test Manager link).
+- Module 2 is scheduled automatically by the Conformance Suite after Module 1 completes successfully; do not run it directly (that opens an incorrect ticket against the AS (brand), with a wrong Test Manager link).
 - Make sure the participant server is online and responsive at the scheduled time (05:00 BRT on D+3); if it is offline, Module 2 fails.
 - D+N refers to N calendar days after Module 1 runs (not business days).
 
@@ -173,7 +173,7 @@ _The date is the day the change reached the suite._
 | 07/10/2026 | Plan documented on its own page, with summary, configuration form fields, modules and warnings. | No | - |  |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |  |
 | 01/12/2026 | Enrollments API v2.3.0 Payments Scheduling Restricted FVP, enrollments_api_payments_scheduled-pix-verification_1-2_test-module_v5: every scheduled payment is now polled while RCVD, PDNG or ACCP before SCHD is required. A payment still pending shortly after the POST no longer fails the module. | No | - |  |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -183,4 +183,4 @@ _The date is the day the change reached the suite._
 
 [↑ Restricted FVP](FVP/EN/Manual/Scheduled) · [◀ Onboarding](FVP/EN/Manual/Scheduled/Onboarding) · [Automatic Payments ▶](FVP/EN/Manual/Scheduled/Automatic-Payments)
 
-<!-- assuretools:published 1c7005fbc4de2f -->
+<!-- assuretools:published 2bcde0bc1b0bd -->
