@@ -1,0 +1,261 @@
+# Mapa de documentos: ofb-dados-abertos
+
+Arquivo gerado por `scripts/mapas.py` na atualização da base. Não edite. Caminhos a partir da raiz do plugin. O número entre parênteses é a linha da seção no arquivo.
+
+## Especificações
+
+- **opendata-accounts 1.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/opendata-accounts/1.1.0.yaml`
+  - Ficha: `conhecimento/specs/opendata-accounts-1.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /personal-accounts (18); Parâmetros (22); Resposta 200 (29); GET /business-accounts (239); Parâmetros (243); Resposta 200 (250)
+- **opendata-creditcards 1.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/opendata-creditcards/1.1.0.yaml`
+  - Ficha: `conhecimento/specs/opendata-creditcards-1.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /personal-credit-cards (18); Parâmetros (22); Resposta 200 (29); GET /business-credit-cards (234); Parâmetros (238); Resposta 200 (245)
+- **opendata-loans 1.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/opendata-loans/1.1.0.yaml`
+  - Ficha: `conhecimento/specs/opendata-loans-1.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /personal-loans (18); Parâmetros (22); Resposta 200 (29); GET /business-loans (205); Parâmetros (209); Resposta 200 (216)
+- **opendata-financings 1.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/opendata-financings/1.1.0.yaml`
+  - Ficha: `conhecimento/specs/opendata-financings-1.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /personal-financings (18); Parâmetros (22); Resposta 200 (29); GET /business-financings (205); Parâmetros (209); Resposta 200 (216)
+- **opendata-invoicefinancings 1.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/opendata-invoicefinancings/1.1.0.yaml`
+  - Ficha: `conhecimento/specs/opendata-invoicefinancings-1.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /personal-invoice-financings (18); Parâmetros (22); Resposta 200 (29); GET /business-invoice-financings (205); Parâmetros (209); Resposta 200 (216)
+- **opendata-unarranged 1.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/opendata-unarranged/1.1.0.yaml`
+  - Ficha: `conhecimento/specs/opendata-unarranged-1.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /personal-unarranged-account-overdraft (18); Parâmetros (22); Resposta 200 (29); GET /business-unarranged-account-overdraft (203); Parâmetros (207); Resposta 200 (214)
+- **acquiring-services 1.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/acquiring-services/1.1.0.yaml`
+  - Ficha: `conhecimento/specs/acquiring-services-1.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (12); GET /personals (19); Parâmetros (23); Resposta 200 (30); GET /businesses (159); Parâmetros (163)
+- **investments 1.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/investments/1.1.0.yaml`
+  - Ficha: `conhecimento/specs/investments-1.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (12); GET /funds (22); Parâmetros (26); Resposta 200 (33); GET /bank-fixed-incomes (187); Parâmetros (191); Resposta 200 (198); GET /credit-fixed-incomes (254); Parâmetros (258); Resposta 200 (265); GET /variable-incomes (318); Parâmetros (322); Resposta 200 (329); GET /treasure-titles (382); Parâmetros (386); Resposta 200 (393)
+- **exchange 1.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/exchange/1.1.0.yaml`
+  - Ficha: `conhecimento/specs/exchange-1.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (12); GET /online-rates (19); Parâmetros (25); Resposta 200 (32); GET /vet-values (160); Parâmetros (164); Resposta 200 (171)
+- **pension 2.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/pension/2.1.0.yaml`
+  - Ficha: `conhecimento/specs/pension-2.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (12); GET /risk-coverages (19); Parâmetros (23); Resposta 200 (30); GET /survival-coverages (212); Parâmetros (216); Resposta 200 (223)
+- **insurances 2.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/insurances/2.1.0.yaml`
+  - Ficha: `conhecimento/specs/insurances-2.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /personals (17); Parâmetros (21); Resposta 200 (28)
+- **capitalization-bonds 2.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/capitalization-bonds/2.1.0.yaml`
+  - Ficha: `conhecimento/specs/capitalization-bonds-2.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /bonds (17); Parâmetros (21); Resposta 200 (28)
+- **channels 2.1.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/channels/2.1.0.yaml`
+  - Ficha: `conhecimento/specs/channels-2.1.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /banking-agents (21); Parâmetros (25); Resposta 200 (32); GET /branches (215); Parâmetros (219); Resposta 200 (226); GET /electronic-channels (303); Parâmetros (307); Resposta 200 (314); GET /phone-channels (363); Parâmetros (367); Resposta 200 (374); GET /shared-automated-teller-machines (427); Parâmetros (431); Resposta 200 (438)
+- **products-services 3.0.0** (versão estável mais recente publicada): YAML `conhecimento/openapi/products-services/3.0.0.yaml`
+  - Ficha: `conhecimento/specs/products-services-3.0.0.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /personal-accounts (28); Resposta 200 (32); GET /business-accounts (124); Resposta 200 (128); GET /personal-loans (204); Resposta 200 (208); GET /business-loans (266); Resposta 200 (270); GET /personal-credit-cards (328); Resposta 200 (332); GET /business-credit-cards (418); Resposta 200 (422); GET /personal-financings (508); Resposta 200 (512); GET /business-financings (570); Resposta 200 (574); GET /personal-invoice-financings (632); Resposta 200 (636); GET /business-invoice-financings (694); Resposta 200 (698); GET /personal-unarranged-account-overdraft (756); Resposta 200 (760); GET /business-unarranged-account-overdraft (816); e mais 1
+- **common 2.0.1** (versão estável mais recente publicada): YAML `conhecimento/openapi/common/2.0.1.yaml`
+  - Ficha: `conhecimento/specs/common-2.0.1.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /status (18); Parâmetros (22); Resposta 200 (29); GET /outages (190); Parâmetros (194); Resposta 200 (201)
+- **admin 2.0.1** (versão estável mais recente publicada): YAML `conhecimento/openapi/admin/2.0.1.yaml`
+  - Ficha: `conhecimento/specs/admin-2.0.1.md`
+  - Seções: Descrição geral (5); Endpoints (11); GET /metrics (17); Parâmetros (21); Resposta 200 (29)
+
+## Dados abertos
+
+- **[DA] API - Adiantamento a Depositantes** (2023-09-25): `conhecimento/docs/da/da-api-adiantamento-a-depositant/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/180257304/DA+API+-+Adiantamento+a+Depositantes
+  - Seções: Páginas desta seção (40)
+- **Campos Regulatórios - [DA] Adiantamento a depositantes** (2023-12-06): `conhecimento/docs/da/da-api-adiantamento-a-depositant/campos-regulatorios-da-adiantamento-a-deposi.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/223772901/Campos+Regulat+rios+-+DA+Adiantamento+a+depositantes
+  - Seções: Campos obrigatórios segundo a regulação (13)
+- **[DA] API - Câmbio** (2023-12-06): `conhecimento/docs/da/da-api-cambio/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17368866/DA+API+-+C+mbio
+  - Seções: Páginas desta seção (34)
+- **[DA] API - Canais de Atendimento** (2023-12-06): `conhecimento/docs/da/da-api-canais-de-atendimento/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17368301/DA+API+-+Canais+de+Atendimento
+  - Seções: Páginas desta seção (49)
+- **Campos regulatórios - [DA] Canais de Atendimento** (2023-12-06): `conhecimento/docs/da/da-api-canais-de-atendimento/campos-regulatorios-da-canais-de-atendimento.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/223773060/Campos+regulat+rios+-+DA+Canais+de+Atendimento
+  - Seções: Campos obrigatórios segundo a regulação (13)
+- **[DA] API - Cartão de Crédito** (2023-09-25): `conhecimento/docs/da/da-api-cartao-de-credito/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/180257194/DA+API+-+Cart+o+de+Cr+dito
+  - Seções: Páginas desta seção (40)
+- **Campos Regulatórios - [DA] Cartão de crédito** (2023-12-06): `conhecimento/docs/da/da-api-cartao-de-credito/campos-regulatorios-da-cartao-de-credito.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/223772690/Campos+Regulat+rios+-+DA+Cart+o+de+cr+dito
+  - Seções: Campos obrigatórios segundo a regulação (13)
+- **[DA] API - Contas** (2023-09-25): `conhecimento/docs/da/da-api-contas/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/180257084/DA+API+-+Contas
+  - Seções: Páginas desta seção (40)
+- **Campos Regulatórios - [DA] Contas** (2024-01-22): `conhecimento/docs/da/da-api-contas/campos-regulatorios-da-contas.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/223805546/Campos+Regulat+rios+-+DA+Contas
+  - Seções: Campos obrigatórios segundo a regulação (13)
+- **[DA] API - Credenciamento** (2023-12-06): `conhecimento/docs/da/da-api-credenciamento/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17368974/DA+API+-+Credenciamento
+  - Seções: Páginas desta seção (34)
+- **[DA] API - Direitos Creditórios Descontados​** (2023-11-24): `conhecimento/docs/da/da-api-direitos-creditorios-desc/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/180061315/DA+API+-+Direitos+Credit+rios+Descontados
+  - Seções: Páginas desta seção (40)
+- **Campos Regulatórios - [DA] Direitos Creditórios Descontados​** (2023-12-06): `conhecimento/docs/da/da-api-direitos-creditorios-desc/campos-regulatorios-da-direitos-creditorios.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/223805817/Campos+Regulat+rios+-+DA+Direitos+Credit+rios+Descontados
+  - Seções: Campos obrigatórios segundo a regulação (13)
+- **[DA] API - Empréstimos** (2023-09-25): `conhecimento/docs/da/da-api-emprestimos/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/180256974/DA+API+-+Empr+stimos
+  - Seções: Páginas desta seção (40)
+- **Campos Regulatórios - [DA] Empréstimos** (2023-12-06): `conhecimento/docs/da/da-api-emprestimos/campos-regulatorios-da-emprestimos.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/223805611/Campos+Regulat+rios+-+DA+Empr+stimos
+  - Seções: Campos obrigatórios segundo a regulação (13)
+- **[DA] API - Financiamentos** (2023-09-25): `conhecimento/docs/da/da-api-financiamentos/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/180257414/DA+API+-+Financiamentos
+  - Seções: Páginas desta seção (40)
+- **Campos Regulatórios - [DA] Financiamentos** (2023-12-06): `conhecimento/docs/da/da-api-financiamentos/campos-regulatorios-da-financiamentos.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/223805579/Campos+Regulat+rios+-+DA+Financiamentos
+  - Seções: Campos obrigatórios segundo a regulação (13)
+- **[DA] API - Investimentos** (2023-12-06): `conhecimento/docs/da/da-api-investimentos/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17368743/DA+API+-+Investimentos
+  - Seções: Páginas desta seção (35)
+- **Orientações - [DA] Investimentos** (2023-12-06): `conhecimento/docs/da/da-api-investimentos/orientacoes-da-investimentos.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/70681190/Orienta+es+-+DA+Investimentos
+  - Seções: Produtos de Investimentos (13); Renda variável (17)
+- **[DA] API - Previdência** (2023-12-06): `conhecimento/docs/da/da-api-previdencia/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17369082/DA+API+-+Previd+ncia
+  - Seções: Páginas desta seção (57)
+- **[DA] API - Seguros** (2023-12-06): `conhecimento/docs/da/da-api-seguros/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17369190/DA+API+-+Seguros
+  - Seções: Páginas desta seção (57)
+- **[DA] API - Títulos de Capitalização** (2023-12-06): `conhecimento/docs/da/da-api-titulos-de-capitalizacao/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17368637/DA+API+-+T+tulos+de+Capitaliza+o
+  - Seções: Páginas desta seção (57)
+- **Dados Abertos - DA** (2023-12-07): `conhecimento/docs/da/dados-abertos-da/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17367790/Dados+Abertos+-+DA
+  - Seções: Guia de implementação (15); Divulgação dos valores de tarifas e taxas de juros remuneratórios (21); Tarifas – Apuração frequência e valores correspondentes (45); Processo de apuração para cada tipo de tarifa que satisfizer critérios de apuração: (55); Exemplo de uso: (64); Apuração Frequência Taxas Juros remuneratórios (74); Apuração Frequência Taxas de Operações de Investimento (119); Processo de apuração das taxas de operação (Investimento): (135); Apuração Frequência Taxas de Operações de Câmbio (151); Processo de apuração das taxas de operação (Câmbio): (167); Páginas desta seção (183)
+- **Disponibilização do código-fonte para auxiliar na construção de ferramentas de Dados abertos** (2024-09-30): `conhecimento/docs/da/dados-abertos-da/disponibilizacao-do-codigo-fonte-para-auxili.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/607649793/Disponibiliza+o+do+c+digo-fonte+para+auxiliar+na+constru+o+de+ferramentas+de+Dados+abertos
+  - Seções: Contexto (13); Tecnologias utilizadas (26); Github do projeto (33)
+- **Tabela verdade para envio de informações relativo a Serviços e Tarifas** (2023-11-28): `conhecimento/docs/da/dados-abertos-da/tabela-verdade-para-envio-de-informacoes-rel.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/225247233/Tabela+verdade+para+envio+de+informa+es+relativo+a+Servi+os+e+Tarifas
+- **v1.1.0 - [DA] Adiantamento a Depositantes** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-adiantamento-a-deposit/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173594/v1.1.0+-+DA+Adiantamento+a+Depositantes
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Adiantamento a Depositantes - v1.1.0 -v1.0.1** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-adiantamento-a-deposit/changelog-da-adiantamento-a-depositantes-v1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173653/Changelog+-+DA+Adiantamento+a+Depositantes+-+v1.1.0+-v1.0.1
+  - Seções: GET /personals-unarranged-account-overdraft (13); response (15); GET /business-unarranged-account-overdraft (21); response (23)
+- **Informações Gerais - [DA] Adiantamento a Depositantes - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-adiantamento-a-deposit/informacoes-gerais-da-adiantamento-a-deposit.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173610/Informa+es+Gerais+-+DA+Adiantamento+a+Depositantes+-+v1.1.0
+  - Seções: Contexto sobre a API (13); Adiantamento a Depositante (Unarranged Account Overdraft) (17); Prefixo (21); Lista de Endpoints (25); Visão de alto nível (31)
+- **Informações Técnicas - [DA] Adiantamento a Depositantes - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-adiantamento-a-deposit/informacoes-tecnicas-da-adiantamento-a-depos.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173633/Informa+es+T+cnicas+-+DA+Adiantamento+a+Depositantes+-+v1.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v1.1.0 - [DA] Câmbio** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-cambio/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173121/v1.1.0+-+DA+C+mbio
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Câmbio - v1.1.0 - v1.0.1** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-cambio/changelog-da-cambio-v1.1.0-v1.0.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173173/Changelog+-+DA+C+mbio+-+v1.1.0+-+v1.0.1
+  - Seções: GET /online-rates (13); Response (15); GET /vet-values (21); Response (23)
+- **Informações Gerais - [DA] Câmbio - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-cambio/informacoes-gerais-da-cambio-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173137/Informa+es+Gerais+-+DA+C+mbio+-+v1.1.0
+  - Seções: Visão Geral (13); Conjunto de informações de Câmbio para taxa online: (GET /opendata-exchange/v1/online-rate (17); Conjunto de informações de Câmbio para valor VET: (GET /opendata-exchange/v1/vet-values) (21)
+- **Informações Técnicas - [DA] Câmbio - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-cambio/informacoes-tecnicas-da-cambio-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173153/Informa+es+T+cnicas+-+DA+C+mbio+-+v1.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v1.1.0 - [DA] Cartão de Crédito** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-cartao-de-credito/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173309/v1.1.0+-+DA+Cart+o+de+Cr+dito
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Cartão de Crédito - v1.1.0 - v1.0.1** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-cartao-de-credito/changelog-da-cartao-de-credito-v1.1.0-v1.0.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173373/Changelog+-+DA+Cart+o+de+Cr+dito+-+v1.1.0+-+v1.0.1
+  - Seções: GET /business-credit-cards (13); Response (15); GET /personal-credit-cards (21); Response (23)
+- **Informações Gerais - [DA]  Cartão de Crédito - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-cartao-de-credito/informacoes-gerais-da-cartao-de-credito-v1.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173325/Informa+es+Gerais+-+DA+Cart+o+de+Cr+dito+-+v1.1.0
+  - Seções: Contexto sobre a API (13); Conta de Pagamento Pós-paga (Credit Card) (17); Prefixo (21); Lista de Endpoints (25); Visão de alto nível (31)
+- **Informações Técnicas - [DA] Cartão de Crédito - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-cartao-de-credito/informacoes-tecnicas-da-cartao-de-credito-v1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173353/Informa+es+T+cnicas+-+DA+Cart+o+de+Cr+dito+-+v1.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v1.1.0 - [DA] Contas** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-contas/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042525/v1.1.0+-+DA+Contas
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Contas - v1.1.0 - v1.0.1** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-contas/changelog-da-contas-v1.1.0-v1.0.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042594/Changelog+-+DA+Contas+-+v1.1.0+-+v1.0.1
+  - Seções: GET /business-accounts (13); Response (15); GET /personal-accounts (21); Response (23)
+- **Informações Gerais - [DA] Contas - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-contas/informacoes-gerais-da-contas-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042541/Informa+es+Gerais+-+DA+Contas+-+v1.1.0
+  - Seções: Contexto sobre a API (13); Conta de Depósito à Vista (Current Account) (17); Conta de Poupança (Savings Account) (21); Conta de Pagamento Pré-paga (Prepaid Payment Account) (25); Prefixo (29); Lista de Endpoints (33); Visão de alto nível (39)
+- **Informações Técnicas - [DA] Contas - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-contas/informacoes-tecnicas-da-contas-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042574/Informa+es+T+cnicas+-+DA+Contas+-+v1.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v1.1.0 - [DA] Credenciamento** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-credenciamento/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042347/v1.1.0+-+DA+Credenciamento
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Credenciamento - v1.1.0 - v1.0.1** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-credenciamento/changelog-da-credenciamento-v1.1.0-v1.0.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042399/Changelog+-+DA+Credenciamento+-+v1.1.0+-+v1.0.1
+  - Seções: GET /businesses (13); Response (15); GET /personals (21); Response (23)
+- **Informações Gerais - [DA] Credenciamento - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-credenciamento/informacoes-gerais-da-credenciamento-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042363/Informa+es+Gerais+-+DA+Credenciamento+-+v1.1.0
+  - Seções: Visão Geral (13); Conjunto de informações de Credenciamento para Pessoa Física: (GET /opendata-acquiring-ser (17); Conjunto de informações de Credenciamento para Pessoa Jurídica: (GET /opendata-acquiring-s (21)
+- **Informações Técnicas - [DA] Credenciamento - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-credenciamento/informacoes-tecnicas-da-credenciamento-v1.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042379/Informa+es+T+cnicas+-+DA+Credenciamento+-+v1.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v1.1.0 - [DA] Direitos Creditórios Descontados​** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-direitos-creditorios-d/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042625/v1.1.0+-+DA+Direitos+Credit+rios+Descontados
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Direitos Creditórios Descontados​ - v1.1.0 - v1.0.1** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-direitos-creditorios-d/changelog-da-direitos-creditorios-descontado.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042684/Changelog+-+DA+Direitos+Credit+rios+Descontados+-+v1.1.0+-+v1.0.1
+  - Seções: GET /personals-invoice-financings (13); response (15); GET /business-invoice-financings (21); response (23)
+- **Informações Gerais - [DA] Direitos Creditórios Descontados​ - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-direitos-creditorios-d/informacoes-gerais-da-direitos-creditorios-d.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042641/Informa+es+Gerais+-+DA+Direitos+Credit+rios+Descontados+-+v1.1.0
+  - Seções: Contexto sobre a API (13); Direito Creditório Descontado (Invoice Financing) (17); Prefixo (21); Lista de Endpoints (25); Visão de alto nível (31)
+- **Informações Técnicas - [DA] Direitos Creditórios Descontados​- v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-direitos-creditorios-d/informacoes-tecnicas-da-direitos-creditorios.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042664/Informa+es+T+cnicas+-+DA+Direitos+Credit+rios+Descontados+-+v1.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v1.1.0 - [DA] Empréstimos** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-emprestimos/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173404/v1.1.0+-+DA+Empr+stimos
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Empréstimos - v1.1.0 -  v1.0.1** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-emprestimos/changelog-da-emprestimos-v1.1.0-v1.0.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173463/Changelog+-+DA+Empr+stimos+-+v1.1.0+-+v1.0.1
+  - Seções: GET /business-loans (13); response (15); GET /personal-loans (21); response (23)
+- **Informações Gerais - [DA] Empréstimos - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-emprestimos/informacoes-gerais-da-emprestimos-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173420/Informa+es+Gerais+-+DA+Empr+stimos+-+v1.1.0
+  - Seções: Contexto sobre a API (13); Empréstimo (Loan) (17); Prefixo (21); Lista de Endpoints (25); Visão de alto nível (31)
+- **Informações Técnicas - [DA] Empréstimos - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-emprestimos/informacoes-tecnicas-da-emprestimos-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173443/Informa+es+T+cnicas+-+DA+Empr+stimos+-+v1.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v1.1.0 - [DA] Financiamentos** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-financiamentos/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173499/v1.1.0+-+DA+Financiamentos
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Financiamentos - v1.1.0 - v1.0.1** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-financiamentos/changelog-da-financiamentos-v1.1.0-v1.0.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173558/Changelog+-+DA+Financiamentos+-+v1.1.0+-+v1.0.1
+  - Seções: GET /business-financings (13); response (15); GET /personal-financings (21); response (23)
+- **Informações Gerais - [DA] Financiamentos - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-financiamentos/informacoes-gerais-da-financiamentos-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173515/Informa+es+Gerais+-+DA+Financiamentos+-+v1.1.0
+  - Seções: Contexto sobre a API (13); Financiamento (Financing) (17); Prefixo (21); Lista de Endpoints (25); Visão de alto nível (31)
+- **Informações Técnicas - [DA] Financiamentos - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-financiamentos/informacoes-tecnicas-da-financiamentos-v1.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173538/Informa+es+T+cnicas+-+DA+Financiamentos+-+v1.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v1.1.0 - [DA] Investimentos** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-investimentos/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042274/v1.1.0+-+DA+Investimentos
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Investimentos - v1.1.0 - v1.0.1** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-investimentos/changelog-da-investimentos-v1.1.0-v1.0.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042326/Changelog+-+DA+Investimentos+-+v1.1.0+-+v1.0.1
+  - Seções: GET /bank-fixed-incomes (13); Response (15); GET /credit-fixed-incomes (22); Response (24); GET /funds (30); Response (32); GET /treasure-titles (41); Response (43); GET /variable-incomes (49); Response (51)
+- **Informações Gerais - [DA] Investimentos - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-investimentos/informacoes-gerais-da-investimentos-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042290/Informa+es+Gerais+-+DA+Investimentos+-+v1.1.0
+  - Seções: Visão Geral (13); Lista de fundos de investimento: (GET /opendata-investments/v1/funds) (17); Lista de produtos de renda fixa bancária (CDB, RDB, LCI e LCA): (GET /opendata-investments (21); Lista de produtos de renda fixa crédito (Debêntures, CRI e CRA): (GET /opendata-investment (25); Lista de produtos de renda variável (Ações e Fundos de Índices): (GET /opendata-investment (29); Lista de informações sobre títulos do tesouro direto: (GET /opendata-investments/v1/treasu (33)
+- **Informações Técnicas - [DA] Investimentos - v1.1.0** (2026-04-17): `conhecimento/docs/da/v1.1.0-da-investimentos/informacoes-tecnicas-da-investimentos-v1.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042306/Informa+es+T+cnicas+-+DA+Investimentos+-+v1.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v2.1.0 - [DA] Canais de Atendimento** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-canais-de-atendimento/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042049/v2.1.0+-+DA+Canais+de+Atendimento
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Canais de Atendimento - v2.1.0 - v2.0.1** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-canais-de-atendimento/changelog-da-canais-de-atendimento-v2.1.0-v2.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042128/Changelog+-+DA+Canais+de+Atendimento+-+v2.1.0+-+v2.0.1
+  - Seções: GET /banking-agents (13); Response (15); GET /branches (23); Response (25); GET /electronic-channels (31); Response (33); GET /phone-channels (39); Response (41); GET /shared-automated-teller-machines (47); Response (49)
+- **Informações Gerais - Canais de Atendimento - v2.1.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-canais-de-atendimento/informacoes-gerais-canais-de-atendimento-v2.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042065/Informa+es+Gerais+-+Canais+de+Atendimento+-+v2.1.0
+  - Seções: Prefixo: (13); Dependências próprias : (GET /channels/v2/branches) (17); Visão de alto nível das estruturas de dados (23); Orientações de preenchimento​ (27); Canais de atendimento eletrônico : (GET /channels/v2/electronic-channels) (33); Visão de alto nível das estruturas de dados (39); Canais de atendimento telefônico : (GET /channels/v2/phone-channels) (43); Visão de alto nível das estruturas de dados (49); Correspondentes Bancários : (GET /channels/v2/banking-agents) (53); Visão de alto nível das estruturas de dados (57); Terminais de autoatendimento compartilhados : (GET /channels/v2/shared-automated-teller-ma (61); Visão de alto nível das estruturas de dados (65)
+- **Informações Técnicas - [DA] Canais de Atendimento - v2.1.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-canais-de-atendimento/informacoes-tecnicas-da-canais-de-atendiment.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042108/Informa+es+T+cnicas+-+DA+Canais+de+Atendimento+-+v2.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v2.1.0 - [DA] Previdência** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-previdencia/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042420/v2.1.0+-+DA+Previd+ncia
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Previdência- v2.1.0 - v2.0.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-previdencia/changelog-da-previdencia-v2.1.0-v2.0.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042479/Changelog+-+DA+Previd+ncia-+v2.1.0+-+v2.0.0
+  - Seções: GET /risk-coverages (13); Response (15); GET /survival-coverages (22); Response (24)
+- **Informações Gerais - [DA] Previdência - v2.1.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-previdencia/informacoes-gerais-da-previdencia-v2.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042436/Informa+es+Gerais+-+DA+Previd+ncia+-+v2.1.0
+  - Seções: Contexto sobre a API (13); Prefixo (17); Lista de Endpoints (21); Visão de alto nível (26); Tabela de correspondência das APIs de previdência do Open Finance e Open Insurance (32); DE-PARA de campos (40); DE-PARA dos Parâmetros (191)
+- **Informações Técnicas - [DA] Previdência - v2.1.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-previdencia/informacoes-tecnicas-da-previdencia-v2.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042459/Informa+es+T+cnicas+-+DA+Previd+ncia+-+v2.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v2.1.0 - [DA] Seguros** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-seguros/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173194/v2.1.0+-+DA+Seguros
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Seguros - v2.1.0 - v2.0.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-seguros/changelog-da-seguros-v2.1.0-v2.0.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173210/Changelog+-+DA+Seguros+-+v2.1.0+-+v2.0.0
+  - Seções: GET /personals (13); Response (15)
+- **Informações Gerais - [DA] Seguros - v2.1.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-seguros/informacoes-gerais-da-seguros-v2.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173256/Informa+es+Gerais+-+DA+Seguros+-+v2.1.0
+  - Seções: Contexto sobre a API (13); Prefixo (21); Lista de Endpoints (25); Visão de alto nível (29); DE-PARA de campos (35); DE-PARA dos parâmetros (120); DE-PARA dos status code (132)
+- **Informações Técnicas - [DA] Seguros - v2.1.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-seguros/informacoes-tecnicas-da-seguros-v2.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719173289/Informa+es+T+cnicas+-+DA+Seguros+-+v2.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+- **v2.1.0 - [DA] Títulos de Capitalização** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-titulos-de-capitalizac/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042154/v2.1.0+-+DA+T+tulos+de+Capitaliza+o
+  - Seções: Páginas desta seção (17)
+- **Changelog - [DA] Títulos de Capitalização - v2.1.0 - v2.0.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-titulos-de-capitalizac/changelog-da-titulos-de-capitalizacao-v2.1.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042223/Changelog+-+DA+T+tulos+de+Capitaliza+o+-+v2.1.0+-+v2.0.0
+  - Seções: GET /bonds (13); Response (15)
+- **Informações Gerais - [DA] Títulos de Capitalização - v2.1.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-titulos-de-capitalizac/informacoes-gerais-da-titulos-de-capitalizac.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042170/Informa+es+Gerais+-+DA+T+tulos+de+Capitaliza+o+-+v2.1.0
+  - Seções: Contexto sobre a API​ (13); Prefixo​ (21); Lista de Endpoints (25); Visão de alto nível​ (29); DE-PARA de campos (35); DE-PARA dos parâmetros (93); DE-PARA dos status code (105)
+- **Informações Técnicas - [DA] Títulos de Capitalização - v2.1.0** (2026-04-17): `conhecimento/docs/da/v2.1.0-da-titulos-de-capitalizac/informacoes-tecnicas-da-titulos-de-capitaliz.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1719042203/Informa+es+T+cnicas+-+DA+T+tulos+de+Capitaliza+o+-+v2.1.0
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+
+## API comum (Discovery)
+
+- **API Comum (Discovery)** (2023-12-19): `conhecimento/docs/apis/api-comum-discovery/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17377059/API+Comum+Discovery
+  - Seções: Páginas desta seção (43)
+- **v2.0.1 - API Comum (Discovery)** (2024-06-03): `conhecimento/docs/apis/v2.0.1-api-comum-discovery/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/429654017/v2.0.1+-+API+Comum+Discovery
+  - Seções: Páginas desta seção (17)
+- **Changelog - Comum (Discovery) - v2.0.1 - v2.0.0** (2024-06-03): `conhecimento/docs/apis/v2.0.1-api-comum-discovery/changelog-comum-discovery-v2.0.1-v2.0.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/429654107/Changelog+-+Comum+Discovery+-+v2.0.1+-+v2.0.0
+  - Seções: Get /Outages (15); Get /Status (32)
+- **Informações Gerais - API Comum (Discovery) -  v2.0.1** (2024-06-03): `conhecimento/docs/apis/v2.0.1-api-comum-discovery/informacoes-gerais-api-comum-discovery-v2.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/429654037/Informa+es+Gerais+-+API+Comum+Discovery+-+v2.0.1
+  - Seções: Contexto: (13); GET /discovery/v2/status. (27); Visão geral (29); Visão de alto nível das estruturas de dados (33); Dicionário de dados (37); Exemplo de código (41); GET /discovery/v2/outages. (75); Visão geral (77); Visão de alto nível das estruturas de dados (81); Dicionário de dados (85); Exemplo de código (89)
+- **Informações Técnicas - API Comum (Discovery) -  v2.0.1** (2024-06-03): `conhecimento/docs/apis/v2.0.1-api-comum-discovery/informacoes-tecnicas-api-comum-discovery-v2.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/429654083/Informa+es+T+cnicas+-+API+Comum+Discovery+-+v2.0.1
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+
+## API Admin
+
+- **API Admin** (2023-10-16): `conhecimento/docs/apis/api-admin/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17376840/API+Admin
+  - Seções: Páginas desta seção (42)
+- **v2.0.1 - API Admin** (2024-06-03): `conhecimento/docs/apis/v2.0.1-api-admin/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/429588481/v2.0.1+-+API+Admin
+  - Seções: Páginas desta seção (17)
+- **Changelog - Admin - v2.0.1 - v2.0.0** (2024-06-03): `conhecimento/docs/apis/v2.0.1-api-admin/changelog-admin-v2.0.1-v2.0.0.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/429588578/Changelog+-+Admin+-+v2.0.1+-+v2.0.0
+  - Seções: Get /Outages (15); Get /Status (32)
+- **Informações Gerais - API Admin - v2.0.1** (2025-11-11): `conhecimento/docs/apis/v2.0.1-api-admin/informacoes-gerais-api-admin-v2.0.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/429588501/Informa+es+Gerais+-+API+Admin+-+v2.0.1
+  - Seções: Contexto (13); Visão geral (29); Listas de IPs liberados para acesso a API Admin​ (36); Visão de alto nível das estruturas de dados (53); Dicionário de Dados (57)
+- **Informações Técnicas - Admin - v2.0.1** (2024-06-03): `conhecimento/docs/apis/v2.0.1-api-admin/informacoes-tecnicas-admin-v2.0.1.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/429588554/Informa+es+T+cnicas+-+Admin+-+v2.0.1
+  - Seções: Informação Técnica (13); Especificação em OAS 3.0 (17)
+
+## Histórico de alterações
+
+- **[DA] API - Produtos e Serviços** (2024-03-14): `conhecimento/docs/geral/da-api-produtos-e-servicos/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17367858/DA+API+-+Produtos+e+Servi+os
+  - Seções: Páginas desta seção (24)
+
+## Requisitos não funcionais
+
+- **Requisitos não Funcionais** (2023-07-20): `conhecimento/docs/geral/requisitos-nao-funcionais/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17956981/Requisitos+n+o+Funcionais
+  - Seções: Classificação dos endpoints (13); Páginas desta seção (22)
+- **Desempenho** (2024-03-27): `conhecimento/docs/geral/requisitos-nao-funcionais/desempenho.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17891396/Desempenho
+- **Disponibilidade** (2024-06-03): `conhecimento/docs/geral/requisitos-nao-funcionais/disponibilidade.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17891406/Disponibilidade
+- **Indisponibilidade Programada** (2026-05-21): `conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1808269313/Indisponibilidade+Programada
+- **Limites de tráfego** (2025-06-13): `conhecimento/docs/geral/requisitos-nao-funcionais/limites-de-trafego.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17989722/Limites+de+tr+fego
+  - Seções: Limites por origem - TPM (Transações por minuto) (13); Limites globais - TPS (Transações por segundo) (63)
+- **Limites operacionais** (2025-06-13): `conhecimento/docs/geral/requisitos-nao-funcionais/limites-operacionais.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17924220/Limites+operacionais
+  - Seções: Paginação no contexto dos limites operacionais (53); Exemplo do uso do pagination-key (67)
+- **Referência** (2026-10-28): `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17957025/Refer+ncia
+  - Seções: Relatórios e Métricas (13); Dados Abertos (26); Dados do Cliente (92); Serviços (229); Portabilidade de Crédito (265); Webhook (277)
+- **Timeout** (2022-10-28): `conhecimento/docs/geral/requisitos-nao-funcionais/timeout.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17891413/Timeout
+
+## Motor de conformidade
+
+Base para testes e desenvolvimento. A especificação está acima dele.
+
+- `conhecimento/motor/planos/4a_tests-10d292.md`
+- `conhecimento/motor/planos/cs-phase-1-and-4a-open-data-e25083.md`

@@ -1,165 +1,95 @@
 ---
 name: ofb-fundamentos
-description: "Porta de entrada do Open Finance Brasil (OFB): papéis (transmissora, receptora, detentora, iniciadora/ITP), siglas, padrões comuns a todas as APIs (URI /open-banking/<api>/v1, cabeçalhos x-v, x-fapi-interaction-id, x-idempotency-key, códigos HTTP 400/404/422/429, paginação page-size e PAGE_NOT_FOUND, tipos e fuso de datas, campos obrigatórios e x-regulatory-required, null/NA, estabilidade de ID, extensibilidade CAIX), versionamento (major/minor/patch, beta/rc/estável, convivência, 90 dias), versão atual de cada API. Use quando a dúvida for transversal, 'qual a versão atual', 'o que mudou', 'isso já está em vigor', ou para descobrir qual skill ofb-* usar. NÃO cobre campos e regras de uma API específica, FAPI/DCR/certificados (ofb-seguranca), motor e submissão (ofb-certificacao) nem Diretório e Service Desk (ofb-operacao) nem busca de informes e prazos (ofb-informes)."
+description: "Porta de entrada do Open Finance Brasil (OFB): indica qual skill ofb-* usar e onde achar, na documentação oficial, o que vale para todas as APIs. Use para papéis (transmissora, receptora, detentora, iniciadora/ITP), siglas e glossário, URI, cabeçalhos (x-v, x-fapi-interaction-id, x-idempotency-key), códigos HTTP, paginação (page-size, PAGE_NOT_FOUND), tipos e fuso de datas, obrigatoriedade de campos, null e NA, estabilidade de ID, extensibilidade, versionamento (major, minor, patch, beta, release candidate, convivência), 'qual a versão atual da API X' e 'o que mudou'. NÃO cobre campos e regras de uma API específica (skill da API), FAPI, DCR e certificados (ofb-seguranca), certificação (ofb-certificacao), Diretório e Service Desk (ofb-operacao) nem prazos e informes (ofb-informes)."
 ---
 
-# Open Finance Brasil: fundamentos
+# Open Finance Brasil, fundamentos: como encontrar na documentação
 
+> **Esta skill é um guia, não uma fonte.** Ela não traz regras, prazos, valores nem códigos. A resposta sai sempre do documento aberto agora em `conhecimento/`. Não responda de memória nem pelo resumo da busca.
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
-> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
-> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
 
-Base: `conhecimento/`. Fontes entre parênteses são relativas a essa pasta. 
-
-## Assunto -> qual skill
+## Qual skill usar
 
 | Assunto | Skill |
 |---|---|
-| FAPI-BR, DCR/DCM, CIBA (perfil), certificados BRCAC/BRSEAL, assinatura JWS, mTLS, tokens | `ofb-seguranca` |
-| API Consents e Resources, permissões, estados do consentimento, renovação | `ofb-consentimento` |
-| Dados cadastrais, contas, cartão, operações de crédito, investimentos, câmbio (dados do cliente) | `ofb-dados-cliente` |
-| Dados Abertos: canais, tarifas, produtos, seguros, previdência, câmbio online | `ofb-dados-abertos` |
-| Payments v5, Pix, agendado, QR Code, webhook de pagamentos | `ofb-pagamentos` |
-| Automatic Payments, Pix Automático, transferências inteligentes (sweeping) | `ofb-pagamentos-automaticos` |
-| Jornada sem redirecionamento, Enrollments, FIDO, vínculo de dispositivo | `ofb-jsr` |
-| Portabilidade de crédito (CPC, consignado federal) | `ofb-portabilidade-credito` |
-| Guia de Experiência do Usuário, telas, textos, app-to-app | `ofb-experiencia-usuario` |
-| Reporte à PCM, Motor de Qualidade de Dados | `ofb-pcm-mqd` |
-| FVP, monitoramento, gestão de consequências, disponibilidade, limites, SLA de API | `ofb-monitoramento` |
-| Motor de conformidade, OIDF, submissão, validade, recertificação | `ofb-certificacao` |
-| Informes oficiais: datas de go live, prorrogação, suspensão, novidades | `ofb-informes` |
-| Diretório Central, Service Desk, incidentes, MISP, fraudes, onboarding ITP | `ofb-operacao` |
+| FAPI-BR, DCR/DCM, protocolo CIBA, certificados, mTLS, assinatura, tokens | `ofb-seguranca` |
+| API Consents e Resources, permissions, renovação e revogação | `ofb-consentimento` |
+| Dados cadastrais, contas, cartão, crédito, investimentos, câmbio do cliente | `ofb-dados-cliente` |
+| Dados Abertos, canais, tarifas, Discovery e Admin | `ofb-dados-abertos` |
+| Pix imediato e agendado, QR Code, webhook | `ofb-pagamentos` |
+| Pix Automático e Transferências Inteligentes | `ofb-pagamentos-automaticos` |
+| Jornada sem redirecionamento, enrollments, FIDO, Jornada Otimizada | `ofb-jsr` |
+| Portabilidade de crédito | `ofb-portabilidade-credito` |
+| Telas, textos e Guia de Experiência do Usuário | `ofb-experiencia-usuario` |
+| Reporte à PCM, MQD, Dashboard do Cidadão | `ofb-pcm-mqd` |
+| Requisitos não funcionais, FVP, monitoramento, gestão de consequências | `ofb-monitoramento` |
+| Certificação e motor de conformidade | `ofb-certificacao` |
+| Datas, prazos, prorrogações e novidades | `ofb-informes` |
+| Diretório Central, Service Desk, incidentes, MISP, fraudes | `ofb-operacao` |
 
-Se a pergunta cruza áreas, comece pela skill da API e volte aqui só para o padrão comum.
+## 1. Passo a passo
 
-## 1. Versões
+1. **Situe a pergunta**: se é regra comum a todas as APIs ou de uma API só. Se for de uma API, vá para a skill dela na tabela abaixo; volte aqui apenas para o padrão comum. Se a pessoa usa outra versão, veja a seção 4.
+2. **Escolha na seção 2** a linha do assunto: os documentos e os termos.
+3. **Pesquise tudo em um comando só**, com todos os documentos e termos da linha, mais os que a pergunta trouxer:
+   `python3 "<raiz>/scripts/ocorrencias.py" ofb-fundamentos "termo" "outro termo" --doc "Documento A; Documento B"`
+   Ele traz cada ocorrência exata, com o título e a versão, a data, o link, a seção e a linha. Não precisa abrir o mapa antes.
+4. **Leia cada ocorrência.** Abra o arquivo só se o trecho estiver cortado ou depender do que vem em volta, e leia apenas aquela seção, pela linha indicada. Se o comando listar linhas não mostradas que importam, repita só com aquele documento.
+5. **Pare quando a regra estiver clara em todos os documentos da linha.** Não repita a mesma pesquisa com outra ferramenta. Se faltar algo, pesquise de novo sem `--doc`, que cobre todos os documentos da skill.
+6. **Compare a especificação com a página da wiki**, e cada documento com ele mesmo, antes de concluir. Uma regra pode estar em mais de um lugar, com condições diferentes.
+7. **Responda** como na seção 5.
 
-"Atual" abaixo é a **publicada mais recente estável na base**, não a obrigatória em produção. Tabela completa, com página da wiki de cada API: [references/versoes-e-ciclo-de-vida.md](references/versoes-e-ciclo-de-vida.md).
+## 2. Onde procurar
 
-| Grupo | API (chave em `conhecimento/specs/`) e versão |
-|---|---|
-| Consentimento | consents 3.4.0, resources 3.1.0 |
-| Cadastro, contas, cartão | customers 2.3.0, accounts 2.5.1, credit-cards 2.4.0 |
-| Crédito | loans 2.7.0, financings 2.4.0, invoice-financings 2.4.0, unarranged-accounts-overdraft 2.5.0 |
-| Investimentos | bank-fixed-incomes 1.1.0, credit-fixed-incomes 1.1.0, funds 1.1.0, treasure-titles 1.1.0, variable-incomes 1.3.0 |
-| Câmbio do cliente | exchanges 1.1.0 (não confundir com exchange, de Dados Abertos) |
-| Pagamentos | payments 5.0.0, automatic-payments 2.2.1 (pré: 3.0.0-beta.1), enrollments 2.3.0, webhook 1.3.0 |
-| Portabilidade | credit-portability 1.1.0, payroll-credit-portability (só pré: 1.0.0-RC.1) |
-| Dados Abertos | channels 2.1.0, capitalization-bonds 2.1.0, insurances 2.1.0, pension 2.1.0, acquiring-services 1.1.0, exchange 1.1.0, investments 1.1.0, opendata-accounts, opendata-creditcards, opendata-financings, opendata-invoicefinancings, opendata-loans, opendata-unarranged (todas 1.1.0) |
-| Comuns e apoio | common 2.0.1 (status/outages), admin 2.0.1 (métricas), participants 1.0.0, pcm 3.9.3 |
+Os nomes são títulos de documentos do mapa, inteiros ou em parte, sem a versão.
 
-Fonte: `conhecimento/specs/versoes.json`. Fichas: `conhecimento/specs/<api>-<versao>.md`.
-
-## 2. Papéis e siglas essenciais
-
-| Papel no fluxo | O que faz | Papel no Diretório | Segurança |
-|---|---|---|---|
-| Transmissora de dados | compartilha os dados do cliente | `DADOS` | OP |
-| Receptora de dados | pede e recebe os dados | `DADOS` | RP |
-| Detentora de conta | mantém a conta do cliente | `CONTA` | OP |
-| Iniciadora (ITP) | inicia a transação de pagamento | `PAGTO` | RP |
-
-Fontes: `conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/papeis-regulatorios.md`; `conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conform.md`. Nas regras de versionamento, "fornecedores" = detentoras e transmissoras; "consumidores" = iniciadoras e receptoras (`conhecimento/docs/apis/politica-de-versionamento/tipos-de-versionamento.md`). Siglas e termos de negócio: [references/glossario.md](references/glossario.md).
-
-## 3. Regras essenciais
-
-Detalhe e tabelas completas em [references/padroes-api.md](references/padroes-api.md).
-
-1. **URI**: `<host>/open-banking/<api>/<versão>/<recurso>`. A versão na URI é só `v` + major. A versão completa vai no header de resposta `x-v` (ex.: `1.0.2`) (`conhecimento/docs/apis/padroes/estrutura-da-uri.md`, `conhecimento/docs/apis/padroes/cabecalhos-http.md`).
-2. **x-fapi-interaction-id**: a página geral diz "Não" obrigatório, mas as especificações vigentes consultadas (accounts 2.5.1, payments 5.0.0, consents 3.4.0) têm `required: true`. Em accounts 2.5.1, se ausente ou inválido, a transmissora gera um valor e o devolve **com HTTP 400**. Vale a especificação da API.
-3. **429** exige `Retry-After` em segundos (`conhecimento/docs/apis/padroes/cabecalhos-http.md`).
-4. **Endpoint não ofertado não se cadastra** no Diretório; consulta a ele responde **404** (`conhecimento/docs/apis/padroes/codigos-de-resposta-http.md`).
-5. **Paginação**: padrão `page=1`, `page-size=25`, máximo 1000 salvo a API dizer outro. Em dados cadastrais e transacionais o mínimo é 25. Página além do total: **422 `PAGE_NOT_FOUND`** (exceto a primeira) (`conhecimento/docs/apis/padroes/paginacao.md`).
-6. **`links.self`** reflete o `page-size` **efetivamente aplicado**, não o pedido. `prev` não vai na primeira página; `next` não vai na última.
-7. **Nulos, string vazia, "NA" e valores fictícios são vetados**. Exceção: transição das Fases 1 e 4A (`conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md`).
-8. **Campo regulatoriamente obrigatório que faz sentido no contexto deve ser enviado, mesmo se opcional no Swagger** (índice 4 da tabela). `required` é a obrigação técnica; `x-regulatory-required` é a regulatória, e geradores de código não a validam. O atributo só existe nos YAML de Dados Abertos, consents e resources; nas demais APIs (accounts, payments etc.) ele não aparece, então consulte a página da API.
-9. **Fusos diferentes**: `DateString` é horário de Brasília (UTC-3); `DateTimeString` é UTC (`conhecimento/docs/apis/padroes/tipos-de-dados-comuns.md`). Uma transação às 22h de Brasília tem data-hora UTC do dia seguinte.
-10. **RateString**: 100% = 1. Taxa de 1,5% é `"0.015"`.
-11. **IDs de recurso** são estáveis entre consultas e consentimentos, não contêm dado pessoal e não usam o nome genérico `id` (`conhecimento/docs/apis/padroes/formacao-e-estabilidade-do-id.md`).
-12. **Extensões da Caixa** usam o prefixo `CAIX`; não se altera campo nem enum existente (`conhecimento/docs/apis/padroes/extensibilidade.md`).
-
-## 4. Fluxos e estados: ciclo de vida de uma versão
-
-`Design` -> `Implementing` (publicada, unstable) -> `Certifying` (motor liberado) -> `Current` (entrou em produção) -> `Deprecated` (a próxima entrou em produção) -> `Retired` (`conhecimento/docs/apis/politica-de-versionamento/ciclo-de-vida.md`)
-
-| Estágio de publicação | Sai do anterior quando | O que fazer |
+| Assunto | Documento | Termos para a busca |
 |---|---|---|
-| `(x+1).0.0-beta.N` | publicação da nova versão | iniciar o desenvolvimento; ainda pode mudar muito |
-| `(x+1).0.0-rc.N` | marco de 50% de sucesso nos testes | só correções de bug e segurança |
-| estável | marco de 100%; o motor é liberado para certificação | certificar e preparar o go live |
+| Versão atual de uma API | (seção "Especificações" do mapa) | nome da API |
+| Cabeçalhos | Cabeçalhos HTTP | nome do cabeçalho |
+| Quando usar cada código HTTP | Códigos de Resposta HTTP | número do código |
+| Paginação | Paginação | `page-size`, `links`, `meta` |
+| Campo obrigatório, condicional, nulo ou sem informação | Obrigatoriedade de Campos | `x-regulatory-required`, `null`, `NA` |
+| Datas, valores, moeda, documentos | Tipos de Dados Comuns | nome do tipo, `RFC-3339` |
+| Estabilidade e formato de IDs | Formação e Estabilidade do ID | `imutável`, `identificador` |
+| Endereço, nomes e corpo das mensagens | Estrutura da URI; Convenções de Nomenclatura; Convenções de Payload | `URI`, `payload` |
+| Campos e endpoints próprios da instituição | Extensibilidade | `extensibilidade` |
+| Princípios de desenho das APIs | Princípios | nome do princípio |
+| O que é major, minor e patch | Tipos de Versionamento | `major`, `minor`, `patch` |
+| Beta, release candidate, estável, convivência e desligamento | Ciclo de Vida | `convivência`, `release candidate` |
+| O que quebra compatibilidade | Retrocompatibilidade | `compatib`, `breaking` |
+| Instituição que está entrando agora | Novos Entrantes | `novos entrantes` |
+| Pedido de mudança em uma especificação | Registro de Tickets no Service Desk | `ticket` |
+| Erros já conhecidos nas especificações | Problemas conhecidos | nome do campo ou da API; confira a data da página |
+| O que mudou | Changelog; changelog da API, no mapa da skill dela | nome da API |
+| Siglas e termos | Glossário; FAQ Geral | a sigla |
 
-**A base não define estágio "alfa"**: só beta e release candidate (`conhecimento/docs/apis/politica-de-versionamento/tipos-de-versionamento.md`).
+## 3. Como buscar
 
-| Tipo | Convivência | Certificação | Prazo |
-|---|---|---|---|
-| Major | 90 dias do início em produção; com piloto, dura o piloto | completa | fornecedores no início, consumidores até o fim |
-| Minor planejada | não há | simplificada | fornecedores sim; consumidores sem data limite |
-| Minor crítica (sincronizada ou não) | não há | simplificada | ambos, na data do informe |
-| Patch | não há | não | fornecedores: 7 dias úteis após o Informa |
+O comando do passo 3 procura termos exatos nos documentos da skill. Quando não souber o termo, use a busca por assunto, que mostra só os melhores trechos e não serve para concluir que algo não existe:
 
-Na convivência, detentoras e transmissoras mantêm as **duas** versões desde o primeiro dia. A antiga é desligada entre 00:00 e 23:59 de d+1, e nesse dia ninguém deve chamá-la. Aposentar exige descadastrar do Diretório **e** remover do gateway.
-
-## 5. Como saber o que está vigente
-
-1. Versão publicada: `conhecimento/specs/versoes.json` e a página da API na wiki.
-2. Datas de go live, marcos, suspensões: skill `ofb-informes`, que consulta o índice ao vivo. Resumo de 2026 até a coleta: [references/informes-2026.md](references/informes-2026.md) (só título, data e link).
-3. Changelog da wiki (`conhecimento/docs/geral/historico-de-alteracoes/changelog.md`) **parou em 28/11/2025**: ausência ali não prova que algo não mudou.
-4. Calendário oficial: a base só tem a legenda (`conhecimento/docs/geral/comunicados-eventos-tecnicos/calendario-de-eventos.md`), sem as datas.
-
-Ao responder, diga qual destes casos é:
-- **Go live informado em título**: ex. Pagamentos v5.0.0 em 20/05/2026; fim da convivência noticiado em 19/08/2026.
-- **Publicada, sem go live na base**: ex. Consents v3.4.0 (estável em 26/11/2026; motor estável em 18/12/2026). Não afirme que é obrigatória.
-- **Suspensa**: ex. cronograma do Consignado Federal, suspenso no informe de 27/05/2026. Não há título posterior de retomada até 25/12/2026.
-
-## 6. Erros HTTP: quando usar
-
-| Código | Quando |
-|---|---|
-| 400 | requisição malformada ou atributo obrigatório ausente |
-| 401 | autenticação ausente/inválida ou token inválido |
-| 403 | escopo incorreto ou política de segurança violada |
-| 404 | recurso inexistente, não implementado ou endpoint não cadastrado |
-| 406 / 415 | `Accept` ou charset não aceito / formato do payload não aceito (só POST) |
-| 422 | bem formada, mas recusada por regra de negócio; com payload de erro |
-| 429 | limite excedido, com `Retry-After` |
-| 504 | tempo esgotado e reenvio viável; se não for viável, 500 |
-
-Corpo de erro: `errors[]` com `code`, `title` e `detail` obrigatórios (`conhecimento/docs/apis/padroes/convencoes-de-payload.md`). Os `code` de negócio estão na ficha de cada API.
-
-## 7. Armadilhas
-
-- **FAQ geral desatualizada**: `conhecimento/docs/geral/suporte/faq-geral.md` diz que atributo omitido equivale a `null`. `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md` restringe isso às Fases 1 e 4A. Prevalece a segunda, que é a página normativa do assunto.
-- **channels e products-services 3.0.0**: há YAML `3.0.0` em `conhecimento/openapi/channels`, mas a versão publicada na wiki é 2.1.0. O arquivo é um OpenAPI antigo da "fase OpenData", com servidor `/channels/v1`. products-services 3.0.0 é o mesmo caso: a wiki parou na v1.0.2, em histórico. Para implementação nova, use as APIs `opendata-*` e channels 2.1.0.
-- **`PAGE_NOT_FOUND`** só está na página geral de paginação; nenhum YAML nem ficha da base o lista. Não procure o código na especificação da API.
-- **Minor pode quebrar contrato** (bug crítico, adequação regulatória, enum). Não assuma semver puro.
-- **Renda Variável 1.3.1** aparece em informe de 16/03/2026 (prorrogação), mas não existe na base; a publicada é 1.3.0.
-- **"API Webhook 3.1.0"** no informe de 04/02/2026 não existe na base; os de 14/01 e 16/01/2026 falam em v1.3.0.
-- **Consumidor com enum fechado**: minor pode adicionar valores; trate valor desconhecido sem falhar (recomendação derivada da regra, não texto da base).
-
-## 8. Mapa de documentos
-
-| Pergunta | Arquivo (em `conhecimento/`) |
-|---|---|
-| Cabeçalhos | `conhecimento/docs/apis/padroes/cabecalhos-http.md` |
-| Códigos HTTP | `conhecimento/docs/apis/padroes/codigos-de-resposta-http.md` |
-| Paginação | `conhecimento/docs/apis/padroes/paginacao.md` |
-| Obrigatoriedade, null, NA | `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md` |
-| Tipos e datas | `conhecimento/docs/apis/padroes/tipos-de-dados-comuns.md` |
-| IDs | `conhecimento/docs/apis/padroes/formacao-e-estabilidade-do-id.md` |
-| Extensões próprias | `conhecimento/docs/apis/padroes/extensibilidade.md` |
-| Convivência e desligamento | `conhecimento/docs/apis/politica-de-versionamento/ciclo-de-vida.md` |
-| Major, minor, patch | `conhecimento/docs/apis/politica-de-versionamento/tipos-de-versionamento.md` |
-| Entrei agora, qual versão? | `conhecimento/docs/apis/politica-de-versionamento/novos-entrantes.md` |
-| Problemas conhecidos (2022 a 2024) | `conhecimento/docs/apis/problemas-conhecidos-das-especif/` |
-| Informes | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
-| Glossário completo | `conhecimento/docs/geral/suporte/glossario.md` |
-
-## 9. Como buscar
-
-```
-python3 "<raiz>/scripts/buscar.py" "convivência major 90 dias" --em politica-de-versionamento
+```bash
+python3 "<raiz>/scripts/buscar.py" "convivência versões" --em politica-de-versionamento
 python3 "<raiz>/scripts/buscar.py" "x-fapi-interaction-id" --spec
 ```
 
-`--tudo` inclui histórico; use só para comparar versões. Todo documento tem `atualizado` no frontmatter: cite a data quando houver conflito.
+- Rode um comando por vez, sem `cd` e sem encadear com `;` ou `&&`: comandos encadeados podem ser barrados e custam uma nova tentativa.
+- O mapa, `conhecimento/mapas/ofb-fundamentos.md`, lista todos os documentos da skill com versões e seções. Consulte-o só para descobrir um documento, e pesquise nele em vez de ler tudo.
+
+- No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` e `conhecimento/specs/`.
+- Poucos termos por vez. Se não achar, tente um sinônimo, o nome em português ou o nome do campo.
+- Para "qual a versão atual", leia a seção "Especificações" do mapa e diferencie estável de pré-versão.
+- O padrão comum pode ter exceção na especificação da API. Antes de concluir sobre uma API, confira a ficha dela e mostre os dois se divergirem.
+
+## 4. Outra versão
+
+O mapa e a busca mostram só o vigente. Para versão anterior, use `--tudo` e diga na resposta que o conteúdo é histórico. Datas de entrada em vigor: skill `ofb-informes`.
+
+## 5. Como responder
+
+- Comece direto pela conclusão, sem comentar o que leu ou vai fazer. Só a escreva depois de ler todas as ocorrências, e confira se o resto da resposta não a contradiz. Depois, a regra com o **trecho literal**, a versão da API, o arquivo, a data da página e o link.
+- **Seja breve:** responda o que foi perguntado. Cite cada regra uma vez, com o menor trecho que a comprove. Assunto vizinho, histórico e lista de buscas só se mudarem a resposta.
+- **Documentos divergentes** (ou um documento que se contradiz): a **primeira frase** diz que há divergência e quais são os lados. Não comece por "sim", "não" ou por um dos lados. Mostre os dois, com data e trecho, sem escolher nem sugerir qual seguir. Só diga qual prevalece se um documento da base der essa ordem, e cite-o.
+- **"Não há divergência"** só pode ser dito dos trechos que você leu. Cite quais foram; se não leu todas as ocorrências, diga isso.
+- **Não achou:** antes de dizer isso, pesquise cada termo da pergunta, e o nome do endpoint ou campo, em todos os documentos da skill (sem `--doc`). Só então diga que não encontrou na base e quais termos e documentos consultou. Não complete por dedução. O que for conclusão sua, identifique como tal.
+- **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para testes unitários, para desenvolver e para o que a especificação não diz; nesse caso, diga que veio do motor. Busque com `--motor`. Se os dois divergirem, siga a especificação e aponte a divergência, para abrir um ticket ao motor (skill `ofb-certificacao`, "Divergência entre especificação e motor"). Essa ordem vale só entre especificação e motor: entre a especificação e uma página da wiki, mostre os dois, como acima.

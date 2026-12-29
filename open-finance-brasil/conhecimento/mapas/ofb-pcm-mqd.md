@@ -1,0 +1,255 @@
+# Mapa de documentos: ofb-pcm-mqd
+
+Arquivo gerado por `scripts/mapas.py` na atualização da base. Não edite. Caminhos a partir da raiz do plugin. O número entre parênteses é a linha da seção no arquivo.
+
+## Especificações
+
+- **pcm 3.9.3** (versão estável mais recente publicada): YAML `conhecimento/openapi/pcm/3.9.3.yaml`
+  - Ficha: `conhecimento/specs/pcm-3.9.3.md`
+  - Seções: Descrição geral (5); Introdução (7); Motivação (11); O que a Plataforma não é (17); Premissas Técnicas (23); Terminologia (27); Endpoints (40); POST /report-api/v1/private/report/ (69); Corpo da requisição (application/json) (79); Resposta 200 (172); Resposta 207 (187); GET /report-api/v1/private/report/8b74b673-272c-48ce-8967-fd34ca85a45a (283); Resposta 200 (291); POST /report-api/v2/hybrid-flow/client/redirect-to-server (367); Corpo da requisição (application/json) (373); Resposta 200 (385); Resposta 207 (400); POST /report-api/v2/hybrid-flow/server/redirect-target (469); Corpo da requisição (application/json) (475); Resposta 200 (487); Resposta 207 (499); POST /report-api/v2/hybrid-flow/server/authenticated (528); Corpo da requisição (application/json) (534); Resposta 200 (545); Resposta 207 (559); POST /report-api/v2/hybrid-flow/server/redirect-to-client (588); Corpo da requisição (application/json) (594); Resposta 200 (607); POST /report-api/v2/hybrid-flow/client/redirect-target-with-errors (638); Corpo da requisição (application/json) (644); POST /report-api/v2/hybrid-flow/client/redirect-target-without-errors (675); Corpo da requisição (application/json) (681); POST /report-api/v1/opendata/report (711); Corpo da requisição (application/json) (721); Resposta 200 (733); Resposta 207 (748); POST /report-api/v1/consents/stock (780); Corpo da requisição (application/json) (786); Resposta 200 (801); POST /report-api/v1/credit-portabilities/client (840); Corpo da requisição (application/json) (846); Resposta 200 (870); Resposta 207 (885); POST /report-api/v1/credit-portabilities/server (981); Corpo da requisição (application/json) (987); Resposta 200 (1008); Resposta 207 (1023); GET /report-api/v1/credit-portabilities/d78fc4e5-37ca-4da3-adf2-9b082bf92285 (1055); Resposta 200 (1061); POST /token-fresh/ (1137); Corpo da requisição (application/x-www-form-urlencoded) (1143); Resposta 200 (1151); POST /token/ (1181); Corpo da requisição (application/x-www-form-urlencoded) (1187); POST /report-api/v1/payments/status (1202); Corpo da requisição (application/json) (1208); Resposta 200 (1220); GET /report-api/v1/payments/status/{paymentId} (1236); Parâmetros (1242); Resposta 200 (1248); POST /report-api/v2/report (1280); Resposta 200 (1286); POST /report-api/v2/ciba/server/approval (1295); Corpo da requisição (application/json) (1301); Resposta 200 (1316); Resposta 207 (1329); POST /report-api/v2/ciba/client/bc-authorize (1391); Corpo da requisição (application/json) (1397); Resposta 200 (1414); Resposta 207 (1427); e mais 12
+
+## Plataforma de Coleta de Métricas (PCM)
+
+- **Controle de Versões** (2026-11-18): `conhecimento/docs/pcm/controle-de-versoes/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216479277/Controle+de+Vers+es
+  - Seções: image-20251031-133047.png Release Notes (15); image-20251031-133120.pngRelease Candidate (19); image-20251031-133143.pngCalendário de Releases (23); image-20251031-133219.pngChangelog Completo (27); Páginas desta seção (31)
+- **Calendário de releases** (2026-11-30): `conhecimento/docs/pcm/controle-de-versoes/calendario-de-releases.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1157595137/Calend+rio+de+releases
+  - Seções: Objetivo desta página (13); 2026 (17); 2025 (35)
+- **Changelog Completo** (2026-12-08): `conhecimento/docs/pcm/controle-de-versoes/changelog-completo.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216872449/Changelog+Completo
+  - Seções: Objetivo desta página (13); Primeiros passos (17); Especificações por Domínio (35); Integração Técnica (181); Gestão Operacional (196); Controle de Versões (223)
+- **Release Candidate** (2026-11-16): `conhecimento/docs/pcm/controle-de-versoes/release-candidate.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1118470185/Release+Candidate
+- **Release Notes** (2026-11-19): `conhecimento/docs/pcm/controle-de-versoes/release-notes.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1118306305/Release+Notes
+  - Seções: Objetivo desta página (13)
+- **Diagramas de Hybridflow** (2025-08-26): `conhecimento/docs/pcm/diagramas-de-hybridflow/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1091567637/Diagramas+de+Hybridflow
+  - Seções: Páginas desta seção (20)
+- **Diagrama de envio de reportes** (2025-09-03): `conhecimento/docs/pcm/diagramas-de-hybridflow/diagrama-de-envio-de-reportes.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1091534849/Diagrama+de+envio+de+reportes
+- **Diagrama de sequência** (2025-08-26): `conhecimento/docs/pcm/diagramas-de-hybridflow/diagrama-de-sequencia.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1091567617/Diagrama+de+sequ+ncia
+- **Documentação da API - PCM** (2026-11-18): `conhecimento/docs/pcm/documentacao-da-api-pcm/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1062109185/Documenta+o+da+API+-+PCM
+  - Seções: Especificação em OAS 3.0 (15); Páginas desta seção (21)
+- **Informações Técnicas - [PCM] Telemetria - v3.9.3** (2026-11-18): `conhecimento/docs/pcm/documentacao-da-api-pcm/informacoes-tecnicas-pcm-telemetria-v3.9.3.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1062141953/Informa+es+T+cnicas+-+PCM+Telemetria+-+v3.9.3
+  - Seções: Especificação em OAS 3.0 (13)
+- **Documentações auxiliares** (2026-08-25): `conhecimento/docs/pcm/documentacoes-auxiliares/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2084112347/Documenta+es+auxiliares
+  - Seções: Páginas desta seção (16)
+- **Campo dropReason — Documentação Funcional para Organizações** (2026-11-17): `conhecimento/docs/pcm/documentacoes-auxiliares/campo-dropreason-documentacao-funcional-para.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2129100880/Campo+dropReason+Documenta+o+Funcional+para+Organiza+es
+  - Seções: Objetivo (15); Escopo (21); Diretrizes de preenchimento (27); Matriz semântica dos enums (37); Regras complementares (49); Casos de fronteira e classificação recomendada (59)
+- **Reportes CIBA na PCM — Guia de Implementação** (2026-12-24): `conhecimento/docs/pcm/documentacoes-auxiliares/reportes-ciba-na-pcm-guia-de-implementacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2216984595/Reportes+CIBA+na+PCM+Guia+de+Implementa+o
+  - Seções: Reportes CIBA na PCM — Guia de Implementação (15); 1. Contexto (19); 2. A jornada CIBA e seus eventos de reporte (29); 2.1. Eventos e rotas (33); 2.2. A jornada ponta a ponta (48); 3. O que reportar (52); 3.1. Campos do reporte (56); 3.2. Reporte no consentimento (API Private) (77); 4. Como a PCM processa (contexto) (96); 4.1. Ingestão e validação (100); e mais 1
+- **Especificações de Reporte** (2025-11-18): `conhecimento/docs/pcm/especificacoes-de-reporte/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1282342913/Especifica+es+de+Reporte
+  - Seções: image-20251031-123838.pngEspecificações de Reporte (13); Páginas desta seção (19)
+- **Processamento** (2025-12-03): `conhecimento/docs/pcm/especificacoes-de-reporte/processamento.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/37912631/Processamento
+  - Seções: Conciliação (19); Fases do processamento (31); Recepção (35); Fechamento (39); Resolução de Divergências (43); Ciclo de vida do reporte (47); DISCARDED (55); ACCEPTED (60); SINGLE (68); UNPAIRED (74); e mais 2
+- **Reporte, Processamento e Divergências** (2025-11-18): `conhecimento/docs/pcm/especificacoes-de-reporte/reporte-processamento-e-divergencias.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/37945368/Reporte+Processamento+e+Diverg+ncias
+  - Seções: Reporte (13); Processamento (17); Fechamento (21); Divergência (25)
+- **Reporte** (2026-08-26): `conhecimento/docs/pcm/especificacoes-de-reporte/reporte.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/37879861/Reporte
+  - Seções: Fluxo (19); Modelos dos reportes (39); Modelos para reportes Private (47); Modelo do Client (82); Reportes OpenData (111); Campos especiais (126); fapiInteractionId (128); endpoint (134); additionalInfo (144); Formas de Envio (156); e mais 1
+- **Especificações por domínio - CIBA** (2026-11-10): `conhecimento/docs/pcm/especificacoes-por-dominio-ciba/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2235170829/Especifica+es+por+dom+nio+-+CIBA
+  - Seções: CIBA (13); Páginas desta seção (19)
+- **Campos Obrigatórios e Opcionais - CIBA** (2026-12-22): `conhecimento/docs/pcm/especificacoes-por-dominio-ciba/campos-obrigatorios-e-opcionais-ciba.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2234810379/Campos+Obrigat+rios+e+Opcionais+-+CIBA
+  - Seções: CIBA API (19); Campos que devem ser informados à PCM via POST (21); Campos retornados em response (40)
+- **Regras de Descarte - CIBA** (2026-12-22): `conhecimento/docs/pcm/especificacoes-por-dominio-ciba/regras-de-descarte-ciba.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2234941485/Regras+de+Descarte+-+CIBA
+  - Seções: CIBA API (23)
+- **Regras de Validação - CIBA** (2026-12-22): `conhecimento/docs/pcm/especificacoes-por-dominio-ciba/regras-de-validacao-ciba.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2235236362/Regras+de+Valida+o+-+CIBA
+  - Seções: CIBA (26)
+- **Especificações por domínio - Consentimentos** (2025-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-conse/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1279623181/Especifica+es+por+dom+nio+-+Consentimentos
+  - Seções: image-20251031-114445.png Consentimentos (13); Páginas desta seção (19)
+- **Campos Obrigatórios e Opcionais - CO** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-conse/campos-obrigatorios-e-opcionais-co.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1211858957/Campos+Obrigat+rios+e+Opcionais+-+CO
+  - Seções: Consents API (19); Campos que devem ser informados à PCM via POST (21); Campos retornados em response (36)
+- **Estoque de Consentimentos Ativos** (2026-11-16): `conhecimento/docs/pcm/especificacoes-por-dominio-conse/estoque-de-consentimentos-ativos.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1084325889/Estoque+de+Consentimentos+Ativos
+  - Seções: Objetivo (13); Terminologia (17); Descrição funcional da API (29); Detalhes operacionais (46); Regras de validação (55); Documentação da API (65)
+- **Regras de Validação - CO** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-conse/regras-de-validacao-co.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212153869/Regras+de+Valida+o+-+CO
+  - Seções: Estoque de Consentimentos (26)
+- **Especificações por domínio - Dados Cadastrais e Transacionais** (2026-03-16): `conhecimento/docs/pcm/especificacoes-por-dominio-dados-1279426561/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1279426561/Especifica+es+por+dom+nio+-+Dados+Cadastrais+e+Transacionais
+  - Seções: image-20251031-113724.png Dados Cadastrais e Transacionais (13); Páginas desta seção (21)
+- **Campos Obrigatórios e Opcionais - DC** (2026-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-dados-1279426561/campos-obrigatorios-e-opcionais-dc.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1211760641/Campos+Obrigat+rios+e+Opcionais+-+DC
+  - Seções: Private API (19); Campos que devem ser informados à PCM via POST (21); Campos retornados em response (39); Campos adicionais retornados no GET (47)
+- **Jornada Otimizada - DC** (2026-10-27): `conhecimento/docs/pcm/especificacoes-por-dominio-dados-1279426561/jornada-otimizada-dc.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1275232257/Jornada+Otimizada+-+DC
+  - Seções: Objetivo (15); journeyIsLinked (21)
+- **Regras de Descarte - DC** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-dados-1279426561/regras-de-descarte-dc.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212383245/Regras+de+Descarte+-+DC
+  - Seções: Private API - Dados Cadastrais e Transacionais (21)
+- **Especificações por domínio - Dados Abertos** (2025-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-dados/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1279361025/Especifica+es+por+dom+nio+-+Dados+Abertos
+  - Seções: image-20251031-113606.png Dados Abertos (13); Páginas desta seção (20)
+- **Campos Obrigatórios e Opcionais - DA** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-dados/campos-obrigatorios-e-opcionais-da.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1211334657/Campos+Obrigat+rios+e+Opcionais+-+DA
+  - Seções: Opendata API (19); Campos que devem ser informados à PCM via POST (21); Campos retornados em response (32)
+- **Regras de Descarte - DA** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-dados/regras-de-descarte-da.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212514305/Regras+de+Descarte+-+DA
+  - Seções: Opendata API (21)
+- **Regras de Obrigatoriedade (additionalInfo) - DA** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-dados/regras-de-obrigatoriedade-additionalinfo-da.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212088335/Regras+de+Obrigatoriedade+additionalInfo+-+DA
+  - Seções: Dados Abertos (24)
+- **Regras de Validação - DA** (2026-10-27): `conhecimento/docs/pcm/especificacoes-por-dominio-dados/regras-de-validacao-da.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212088361/Regras+de+Valida+o+-+DA
+  - Seções: Dados Abertos (26)
+- **Especificações por domínio - Estados de Pagamento** (2026-08-25): `conhecimento/docs/pcm/especificacoes-por-dominio-estad/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2003697669/Especifica+es+por+dom+nio+-+Estados+de+Pagamento
+  - Seções: Páginas desta seção (18)
+- **Campos Obrigatórios e Opcionais - EP** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-estad/campos-obrigatorios-e-opcionais-ep.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1211858945/Campos+Obrigat+rios+e+Opcionais+-+EP
+  - Seções: Payment Status API (19); Campos que devem ser informados à PCM via POST (21); Campos retornados em response (33); Campos adicionais retornados no GET (41)
+- **Dados Relativos aos Estados de Pagamento - EP** (2026-12-18): `conhecimento/docs/pcm/especificacoes-por-dominio-estad/dados-relativos-aos-estados-de-pagamento-ep.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1215954945/Dados+Relativos+aos+Estados+de+Pagamento+-+EP
+  - Seções: Objetivo (15); Terminologia (23); Novos campos de additionalInfo (31); Descrição funcional da nova API (82); Detalhes operacionais (96); Regras de validação (106); Diagrama de relacionamento (117); Documentação da API (134)
+- **Regras de Descarte - EP** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-estad/regras-de-descarte-ep.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2253488217/Regras+de+Descarte+-+EP
+  - Seções: API Estados de Pagamento (21)
+- **Especificações por domínio - Hybridflow** (2025-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-hybri/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1279426573/Especifica+es+por+dom+nio+-+Hybridflow
+  - Seções: image-20251031-114254.png Hybridflow (13); Páginas desta seção (20)
+- **Campos Obrigatórios e Opcionais - HF** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-hybri/campos-obrigatorios-e-opcionais-hf.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1211891714/Campos+Obrigat+rios+e+Opcionais+-+HF
+  - Seções: Hybridflow API (19); Campos que devem ser informados à PCM via POST (21); Campos retornados em response (38)
+- **Regras de Descarte - HF** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-hybri/regras-de-descarte-hf.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212350477/Regras+de+Descarte+-+HF
+  - Seções: Hybridflow API (21)
+- **Regras de Validação - HF** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-hybri/regras-de-validacao-hf.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212252198/Regras+de+Valida+o+-+HF
+  - Seções: Hybridflow (26)
+- **Especificações por domínio - Pagamentos** (2025-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-pagam/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1279524865/Especifica+es+por+dom+nio+-+Pagamentos
+  - Seções: image-20251031-113810.png Pagamentos (13); Páginas desta seção (21)
+- **Campos Obrigatórios e Opcionais - SV** (2026-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-pagam/campos-obrigatorios-e-opcionais-sv.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1211334670/Campos+Obrigat+rios+e+Opcionais+-+SV
+  - Seções: Private API (19); Campos que devem ser informados à PCM via POST (21); Campos retornados em response (39); Campos adicionais retornados no GET (47)
+- **Jornada Otimizada - SV** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-pagam/jornada-otimizada-sv.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1275625473/Jornada+Otimizada+-+SV
+  - Seções: Objetivo (15); journeyIsLinked (21); journeyLinkId (48)
+- **Regras de Descarte - SV** (2026-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-pagam/regras-de-descarte-sv.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212514317/Regras+de+Descarte+-+SV
+  - Seções: Private API - Pagamentos (21)
+- **Especificações por domínio - Portabilidade de Crédito** (2025-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-porta/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1279557633/Especifica+es+por+dom+nio+-+Portabilidade+de+Cr+dito
+  - Seções: image-20251118-130508.png Portabilidade de Crédito (13); Páginas desta seção (20)
+- **Campos Obrigatórios e Opcionais - PC** (2026-12-09): `conhecimento/docs/pcm/especificacoes-por-dominio-porta/campos-obrigatorios-e-opcionais-pc.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212055553/Campos+Obrigat+rios+e+Opcionais+-+PC
+  - Seções: Credit Portability API (19); Campos que devem ser informados à PCM via POST (21); Campos retornados em response (43); Campos adicionais retornados no GET (51)
+- **Funcionalidade e Campos - PC** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-porta/funcionalidade-e-campos-pc.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212088321/Funcionalidade+e+Campos+-+PC
+  - Seções: Objetivo (15); Terminologia (23); Descrição funcional das APIs (35); Documentação da API (87)
+- **Regras de Descarte - PC** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-porta/regras-de-descarte-pc.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1213136897/Regras+de+Descarte+-+PC
+  - Seções: Credit Portability API (19)
+- **Regras de Validação - PC** (2026-10-27): `conhecimento/docs/pcm/especificacoes-por-dominio-porta/regras-de-validacao-pc.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1339850753/Regras+de+Valida+o+-+PC
+  - Seções: Portabilidade de Crédito (26)
+- **Especificações por domínio - Segurança** (2025-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-segur/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1279623169/Especifica+es+por+dom+nio+-+Seguran+a
+  - Seções: image-20251031-114222.png Segurança (13); Páginas desta seção (20)
+- **Campos Obrigatórios e Opcionais - SG** (2026-11-18): `conhecimento/docs/pcm/especificacoes-por-dominio-segur/campos-obrigatorios-e-opcionais-sg.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1798537221/Campos+Obrigat+rios+e+Opcionais+-+SG
+  - Seções: Private API (19); Campos que devem ser informados à PCM via POST (21); Campos retornados em response (39); Campos adicionais retornados no GET (46)
+- **Regras de Descarte - SG** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-segur/regras-de-descarte-sg.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212383257/Regras+de+Descarte+-+SG
+  - Seções: Private API - Segurança (21)
+- **Regras de Obrigatoriedade (additionalInfo) - SG** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio-segur/regras-de-obrigatoriedade-additionalinfo-sg.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212153857/Regras+de+Obrigatoriedade+additionalInfo+-+SG
+  - Seções: Segurança (24)
+- **Regras de Validação - SG** (2026-10-27): `conhecimento/docs/pcm/especificacoes-por-dominio-segur/regras-de-validacao-sg.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212285004/Regras+de+Valida+o+-+SG
+  - Seções: Segurança (26)
+- **Especificações por domínio** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1215135767/Especifica+es+por+dom+nio
+  - Seções: image-20260610-184844.png Visão Geral (15); image-20251031-113606.png Dados Abertos (19); image-20251031-113724.png Dados Cadastrais e Transacionais (26); image-20251031-113810.png Pagamentos (34); image-20260826-151319.png Estados de Pagamentos (42); image-20251031-113925.png Portabilidade de Crédito (49); image-20251031-114254.png Hybridflow (56); image-20251031-114222.png Segurança (63); image-20251031-114445.png Consentimentos (70); ciba-icon.png CIBA (76); e mais 2
+- **Visão Geral dos Campos da PCM** (2026-11-17): `conhecimento/docs/pcm/especificacoes-por-dominio/visao-geral-dos-campos-da-pcm.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1845428237/Vis+o+Geral+dos+Campos+da+PCM
+- **Gestão Operacional** (2026-11-18): `conhecimento/docs/pcm/gestao-operacional/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216479255/Gest+o+Operacional
+  - Seções: image-20251031-131637.png Notificação via ticket (15); image-20251031-131703.png FAQ (24); image-20251031-131756.pngTroubleshooting (28); Páginas desta seção (32)
+- **FAQ - PCM** (2026-12-09): `conhecimento/docs/pcm/gestao-operacional/faq-pcm.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/45711395/FAQ+-+PCM
+  - Seções: O que significa a sigla P.C.M.? (13); Onde podemos acessar a documentação da PCM? (17); Qual é o SLA para envio de reportes à PCM? (21); Preciso enviar dados da versão 1 da Fase 2? (27); Precisarei enviar dados referentes a futuras APIs em estado deprecated? (31); Como faço para referenciar as marcas acionadas? (35); Havia um problema em minha integração e eu enviei um dado errado. Consigo corrigir? (39); Qual é o escopo de endpoints que a PCM vai receber? (43); Temos a necessidade de teste funcional ou certificação específica dos participantes para a (61); Podemos enviar dados de sandbox para a PCM? (65); e mais 8
+- **Troubleshooting - PCM** (2025-11-18): `conhecimento/docs/pcm/gestao-operacional/troubleshooting-pcm.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/46170119/Troubleshooting+-+PCM
+  - Seções: Solução de erros na PCM (13); Missing property (25); Invalid field value (31); Unlisted endpoint (37); Invalid payload format (43); Requester id mismatch with (49); Field type mismatch (55); Additional property not allowed (61); Report is too old (67); OrganisationId doesn't exist on Directory. (73)
+- **Integração Técnica** (2025-11-18): `conhecimento/docs/pcm/integracao-tecnica/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216479233/Integra+o+T+cnica
+  - Seções: image-20251031-123838.png Especificações de Reporte (15); image-20251031-125651.png Documentação da API (21); Páginas desta seção (25)
+- **Notificações via ticket** (2025-11-18): `conhecimento/docs/pcm/notificacoes-via-ticket/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1282342925/Notifica+es+via+ticket
+  - Seções: image-20251118-140334.png Notificação via ticket (13); Páginas desta seção (22)
+- **Qualidade de Dados** (2026-12-08): `conhecimento/docs/pcm/notificacoes-via-ticket/qualidade-de-dados.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212219393/Qualidade+de+Dados
+  - Seções: Objetivo (15); Escopo (21); Terminologia (25); Motivos da crítica de qualidade (33); Arquivo de evidências (37)
+- **Reportes Descartados** (2026-12-09): `conhecimento/docs/pcm/notificacoes-via-ticket/reportes-descartados.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212088347/Reportes+Descartados
+  - Seções: Objetivo (15); Escopo (21); Terminologia (25); Motivos de descartes (33); Descarte do reporte (37); Arquivo de evidências (41)
+- **Reportes Não Pareados** (2026-12-09): `conhecimento/docs/pcm/notificacoes-via-ticket/reportes-nao-pareados.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212252161/Reportes+N+o+Pareados
+  - Seções: Objetivo (15); Escopo (21); Terminologia (25); Percentual de pareamento (37); Identificação do não-paraemento (45); Arquivo de evidências (55); Referências (72)
+- **SLA de Envio de Reportes - 95% até 08:00h de D+1** (2026-12-18): `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-95-ate-08-00h-de-d.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212186625/SLA+de+Envio+de+Reportes+-+95+at+08+00h+de+D+1
+  - Seções: Objetivo (15); Escopo (21); Terminologia (25); Forma de avaliação do percentual de SLA (37); Pontos importantes (55); Arquivo de evidências (61)
+- **SLA de Envio de Reportes - 99% até 7 dias da transação** (2026-12-08): `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-99-ate-7-dias-da-tr.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1506934785/SLA+de+Envio+de+Reportes+-+99+at+7+dias+da+transa+o
+  - Seções: Objetivo (15); Escopo (19); Terminologia (23); Forma de avaliação do percentual de SLA 99% (35); Pontos importantes (66); Arquivo de evidências (71)
+- **SLA de Envio - Estados de Pagamento - SV** (2026-12-18): `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-estados-de-pagamento-sv.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1558675457/SLA+de+Envio+-+Estados+de+Pagamento+-+SV
+  - Seções: Objetivo (15); Escopo (19); Terminologia (23); Forma de avaliação do percentual de SLA (31); Pontos importantes (43); Arquivo de evidências (50)
+- **Plataforma de Coleta de Métricas** (2026-06-11): `conhecimento/docs/pcm/plataforma-de-coleta-de-metricas/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17378055/Plataforma+de+Coleta+de+M+tricas
+  - Seções: Páginas desta seção (21)
+- **Índice de Páginas** (2026-11-18): `conhecimento/docs/pcm/plataforma-de-coleta-de-metricas/indice-de-paginas.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1872003101/ndice+de+P+ginas
+  - Seções: 📊 Plataforma de Coleta de Métricas — Índice de Páginas (13); 🚀 Primeiros Passos (17); 📐 Especificações por Domínio (28); 🌐 Dados Abertos (DA) (30); 🏦 Dados Cadastrais e Transacionais (DC) (39); 💳 Pagamentos (SV) (49); 🔄 Estados de Pagamento (EP) (59); 🔀 Portabilidade de Crédito (PC) (68); 🔃 Hybridflow (HF) (77); 🔐 Segurança (SG) (86); e mais 7
+- **Primeiros passos** (2026-06-11): `conhecimento/docs/pcm/primeiros-passos/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1215135745/Primeiros+passos
+  - Seções: image-20251031-131936.png Visão Geral (15); image-20251031-132413.png Manual de integração (19); image-20251031-132048.png Endpoints aceitos (23); Páginas desta seção (27)
+- **Endpoints aceitos pela PCM** (2026-10-27): `conhecimento/docs/pcm/primeiros-passos/endpoints-aceitos-pela-pcm.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1069350926/Endpoints+aceitos+pela+PCM
+  - Seções: API Private Reports (17); API Open Data (143); API Credit Portability (190)
+- **Especificação Técnica** (2025-11-18): `conhecimento/docs/pcm/primeiros-passos/especificacao-tecnica.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/37945356/Especifica+o+T+cnica
+  - Seções: Introdução (13); Motivação (17); O que a plataforma não é (23); Premissas Técnicas (29); Terminologia (33); Client e Server (37); PCM (41); Reporte (45); Software Statement (49)
+- **Manual de Integração** (2026-12-09): `conhecimento/docs/pcm/primeiros-passos/manual-de-integracao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/37945515/Manual+de+Integra+o
+  - Seções: Referências (15); Documentação da API (17); Documentação funcional (21); Procedimento de integração (25); Visão geral (27); Endereços base (35); Autenticação (48); Exemplo (82); Interação com a API (137); Exemplo (151); e mais 7
+- **Regras de Obrigatoriedade (additionalInfo) - SV** (2026-03-16): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212121089/Regras+de+Obrigatoriedade+additionalInfo+-+SV
+  - Seções: Páginas desta seção (17)
+- **Iniciação de Pagamentos - Regras de Obrigatoriedade (additionalInfo)** (2026-12-09): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-regras-de-obrigatori.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621622796/Inicia+o+de+Pagamentos+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Pagamentos (24); Iniciação de Pagamentos (26)
+- **Iniciação de Pagamentos Sem Redirecionamento - Regras de Obrigatoriedade (additionalInfo)** (2026-12-08): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-sem-redirecionamento.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623162886/Inicia+o+de+Pagamentos+Sem+Redirecionamento+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Pagamentos (24); Iniciação de Pagamentos Sem Redirecionamento (26)
+- **Pagamentos Automáticos - Regras de Obrigatoriedade (additionalInfo)** (2026-12-09): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/pagamentos-automaticos-regras-de-obrigatorie.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622081540/Pagamentos+Autom+ticos+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Pagamentos (24); Pagamentos Automáticos (26)
+- **Regras de Obrigatoriedade (additionalInfo) - DC** (2026-03-16): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1211891728/Regras+de+Obrigatoriedade+additionalInfo+-+DC
+  - Seções: Páginas desta seção (22)
+- **Câmbio - Regras de Obrigatoriedade (additionalInfo)** (2026-12-09): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/cambio-regras-de-obrigatoriedade-additionali.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621786627/C+mbio+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Dados Cadastrais e Transacionais (24); Câmbio (26)
+- **Cartão de Crédito - Regras de Obrigatoriedade (additionalInfo)** (2026-12-09): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/cartao-de-credito-regras-de-obrigatoriedade.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622736899/Cart+o+de+Cr+dito+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Dados Cadastrais e Transacionais (24); Cartão de Crédito (26)
+- **Consentimento - Regras de Obrigatoriedade (additionalInfo)** (2026-12-08): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/consentimento-regras-de-obrigatoriedade-addi.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622474756/Consentimento+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Dados Cadastrais e Transacionais (24); Consentimento (26)
+- **Contas - Regras de Obrigatoriedade (additionalInfo)** (2026-12-09): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/contas-regras-de-obrigatoriedade-additionali.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623195649/Contas+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Dados Cadastrais e Transacionais (24); Contas (26)
+- **Dados Cadastrais - Regras de Obrigatoriedade (additionalInfo)** (2026-12-09): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/dados-cadastrais-regras-de-obrigatoriedade-a.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622212611/Dados+Cadastrais+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Dados Cadastrais e Transacionais (24); Dados Cadastrais (26)
+- **Investimentos - Regras de Obrigatoriedade (additionalInfo)** (2026-11-17): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/investimentos-regras-de-obrigatoriedade-addi.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623130114/Investimentos+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Dados Cadastrais e Transacionais (24); Investimentos (26)
+- **Operações de Crédito - Regras de Obrigatoriedade (additionalInfo)** (2026-11-17): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/operacoes-de-credito-regras-de-obrigatorieda.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1620181433/Opera+es+de+Cr+dito+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Dados Cadastrais e Transacionais (24); Operações de Crédito (26)
+- **Recursos - Regras de Obrigatoriedade (additionalInfo)** (2026-11-17): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/recursos-regras-de-obrigatoriedade-additiona.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623293953/Recursos+-+Regras+de+Obrigatoriedade+additionalInfo
+  - Seções: Dados Cadastrais e Transacionais (24); Recursos (26)
+- **Regras de Validação - DC** (2026-03-16): `conhecimento/docs/pcm/regras-de-validacao-dc/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212350465/Regras+de+Valida+o+-+DC
+  - Seções: Páginas desta seção (22)
+- **Câmbio - Regras de Validação** (2026-10-27): `conhecimento/docs/pcm/regras-de-validacao-dc/cambio-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621884941/C+mbio+-+Regras+de+Valida+o
+  - Seções: Dados Cadastrais e Transacionais (26); Câmbio (28)
+- **Cartão de Crédito - Regras de Validação** (2026-12-09): `conhecimento/docs/pcm/regras-de-validacao-dc/cartao-de-credito-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623392268/Cart+o+de+Cr+dito+-+Regras+de+Valida+o
+  - Seções: Dados Cadastrais e Transacionais (25); Cartão de Crédito (27)
+- **Consentimento - Regras de Validação** (2026-12-08): `conhecimento/docs/pcm/regras-de-validacao-dc/consentimento-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622016015/Consentimento+-+Regras+de+Valida+o
+  - Seções: Dados Cadastrais e Transacionais (28); Consentimento (30)
+- **Contas - Regras de Validação** (2026-10-27): `conhecimento/docs/pcm/regras-de-validacao-dc/contas-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622573065/Contas+-+Regras+de+Valida+o
+  - Seções: Dados Cadastrais e Transacionais (26); Contas (28)
+- **Dados Cadastrais - Regras de Validação** (2026-10-27): `conhecimento/docs/pcm/regras-de-validacao-dc/dados-cadastrais-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623064584/Dados+Cadastrais+-+Regras+de+Valida+o
+  - Seções: Dados Cadastrais e Transacionais (26); Dados Cadastrais (28)
+- **Investimentos - Regras de Validação** (2026-10-27): `conhecimento/docs/pcm/regras-de-validacao-dc/investimentos-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623261189/Investimentos+-+Regras+de+Valida+o
+  - Seções: Dados Cadastrais e Transacionais (26); Investimentos (28)
+- **Operações de Crédito - Regras de Validação** (2026-10-27): `conhecimento/docs/pcm/regras-de-validacao-dc/operacoes-de-credito-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621786638/Opera+es+de+Cr+dito+-+Regras+de+Valida+o
+  - Seções: Dados Cadastrais e Transacionais (26); Operações de Crédito (28)
+- **Recursos - Regras de Validação** (2026-10-27): `conhecimento/docs/pcm/regras-de-validacao-dc/recursos-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622016022/Recursos+-+Regras+de+Valida+o
+  - Seções: Dados Cadastrais e Transacionais (26); Recursos (28)
+- **Regras de Validação - EP** (2026-08-25): `conhecimento/docs/pcm/regras-de-validacao-ep/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2084667412/Regras+de+Valida+o+-+EP
+  - Seções: Páginas desta seção (16)
+- **Comportamento e Qualidade Pagamentos x Estados de Pagamento - EP** (2026-11-17): `conhecimento/docs/pcm/regras-de-validacao-ep/comportamento-e-qualidade-pagamentos-x-estad.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2084667493/Comportamento+e+Qualidade+Pagamentos+x+Estados+de+Pagamento+-+EP
+  - Seções: Conexão entre reportes de Pagamentos e Estados de Pagamento (26); Campos utilizados (30); Validações (39)
+- **Regras de Validação de Qualidade de Dados - EP** (2026-11-17): `conhecimento/docs/pcm/regras-de-validacao-ep/regras-de-validacao-de-qualidade-de-dados-ep.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2084667477/Regras+de+Valida+o+de+Qualidade+de+Dados+-+EP
+  - Seções: Pagamentos (26); Estados de Pagamento (28)
+- **Regras de Validação - SV** (2026-03-16): `conhecimento/docs/pcm/regras-de-validacao-sv/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212383233/Regras+de+Valida+o+-+SV
+  - Seções: Páginas desta seção (17)
+- **Iniciação de Pagamentos - Regras de Validação** (2026-12-08): `conhecimento/docs/pcm/regras-de-validacao-sv/iniciacao-de-pagamentos-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621557265/Inicia+o+de+Pagamentos+-+Regras+de+Valida+o
+  - Seções: Pagamentos (26); Iniciação de Pagamentos (28)
+- **Iniciação de Pagamentos Sem Redirecionamento - Regras de Validação** (2026-12-08): `conhecimento/docs/pcm/regras-de-validacao-sv/iniciacao-de-pagamentos-sem-redirecionamento.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623326725/Inicia+o+de+Pagamentos+Sem+Redirecionamento+-+Regras+de+Valida+o
+  - Seções: Pagamentos (28); Iniciação de Pagamentos Sem Redirecionamento (30)
+- **Pagamentos Automáticos - Regras de Validação** (2026-12-08): `conhecimento/docs/pcm/regras-de-validacao-sv/pagamentos-automaticos-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622933517/Pagamentos+Autom+ticos+-+Regras+de+Valida+o
+  - Seções: Pagamentos (28); Pagamentos Automáticos (30)
+
+## Motor de Qualidade de Dados (MQD)
+
+- **Motor de Qualidade de Dados** (2024-04-08): `conhecimento/docs/integ/motor-de-qualidade-de-dados/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578565/Motor+de+Qualidade+de+Dados
+  - Seções: Páginas desta seção (20)
+- **FAQ - MQD** (2026-08-06): `conhecimento/docs/integ/motor-de-qualidade-de-dados/faq-mqd.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362579143/FAQ+-+MQD
+- **MQD - Documentação da API** (2026-08-06): `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-documentacao-da-api.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578918/MQD+-+Documenta+o+da+API
+- **MQD Manual de Instalação** (2026-08-06): `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-manual-de-instalacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578967/MQD+Manual+de+Instala+o
+  - Seções: Instalação (15); Variáveis de ambiente (100); Volumes (113); Configuração (145); Atualização (178); 1. Consultar o Changelog (182); 2. Atualizar a imagem (192); 3. Reiniciar o container (202); 4. Validar o funcionamento (211); Atualização automática de schemas (226); e mais 2
+- **MQD Troubleshooting - MQD** (2026-08-06): `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-troubleshooting-mqd.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362579195/MQD+Troubleshooting+-+MQD
+  - Seções: Problemas na Requisição (17); Erro: "serverOrgId: Not found or bad format." (19); Erro: "endpointName: Not found or bad format." (33); Erro: "endpointName: Unsupported endpoint." (48); Problemas de Performance (62); Container com alto consumo de memória (64); Container com alto consumo de CPU (86); Problemas de Conectividade (100); Relatórios não estão sendo enviados ao servidor central (102); Problemas de Validação (141); e mais 8
+- **Tabela de endpoints validados pelo Motor de Qualidade de Dados (MQD)** (2026-06-18): `conhecimento/docs/integ/motor-de-qualidade-de-dados/tabela-de-endpoints-validados-pelo-motor-de.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/619413971/Tabela+de+endpoints+validados+pelo+Motor+de+Qualidade+de+Dados+MQD
+  - Seções: Dados do Cliente (15); Consentimento - 3.3.1 (17); Recursos - 3.1.0 (23); Dados cadastrais - 2.3.0 (28); Cartão de Crédito - 2.4.0 (38); Contas - 2.5.0 (49); Operações de Crédito - Empréstimos - 2.5.0 (60); Operações de Crédito - Financiamento - 2.4.0 (69); Operações de Crédito - Adiantamento a Depositantes - 2.5.0 (78); Operações de Crédito - Direitos Creditórios Descontados - 2.4.0 (87); e mais 8
+- **MQD - Diagramas de sequência** (2026-08-06): `conhecimento/docs/integ/mqd-diagramas-de-sequencia/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578730/MQD+-+Diagramas+de+sequ+ncia
+  - Seções: Páginas desta seção (19)
+- **MQD - Fluxo da Receptora** (2026-08-06): `conhecimento/docs/integ/mqd-diagramas-de-sequencia/mqd-fluxo-da-receptora.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578884/MQD+-+Fluxo+da+Receptora
+  - Seções: Passos (17); Headers da Requisição (21); Exemplo de Requisição (25)
+- **MQD - Fluxo da Transmissora** (2026-08-06): `conhecimento/docs/integ/mqd-diagramas-de-sequencia/mqd-fluxo-da-transmissora.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578850/MQD+-+Fluxo+da+Transmissora
+- **MQD - Fluxo de Atualização de Configuração** (2026-08-06): `conhecimento/docs/integ/mqd-diagramas-de-sequencia/mqd-fluxo-de-atualizacao-de-configuracao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578786/MQD+-+Fluxo+de+Atualiza+o+de+Configura+o
+  - Seções: Passos (17); O que é sincronizado (21); Estrutura de APIGroupSettings (27); Grupos de APIs suportados atualmente (44); Taxas de Amostragem por Throughput (48); Esquema de Definições de Configuração (56); Frequência de Sincronização (62); Fluxo de Decisão (71)
+- **MQD - Fluxo de Envio de Resultados** (2026-08-06): `conhecimento/docs/integ/mqd-diagramas-de-sequencia/mqd-fluxo-de-envio-de-resultados.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578754/MQD+-+Fluxo+de+Envio+de+Resultados
+  - Seções: Passos (17); Gatilhos de Envio (21); Esquema de Report Enviado (27); Retentativas (38)
+- **MQD - Fluxo de Validação** (2026-08-06): `conhecimento/docs/integ/mqd-diagramas-de-sequencia/mqd-fluxo-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578818/MQD+-+Fluxo+de+Valida+o
+  - Seções: Passos (17); Seleção de Versão (21); O que é validado (28)
+- **MQD - Especificação Técnica** (2026-08-06): `conhecimento/docs/integ/mqd-especificacao-tecnica/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578617/MQD+-+Especifica+o+T+cnica
+  - Seções: Introdução (13); Especificações de Referência (17); Repositórios de Código (21); Motivação (30); O que o Motor de Qualidade de Dados não é (36); Arquivo Histórico (42); Páginas desta seção (46)
+- **MQQ - Arquitetura** (2026-08-06): `conhecimento/docs/integ/mqq-arquitetura/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578657/MQQ+-+Arquitetura
+  - Seções: Arquitetura (23); Componentes (29); Grupos de APIs Suportados (33); Convivência de Versões (39); Arquitetura Server-Side (Visão Resumida) (43); Páginas desta seção (49)
+- **MQD - Proxy reverso** (2026-08-06): `conhecimento/docs/integ/mqq-arquitetura/mqd-proxy-reverso.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/362578698/MQD+-+Proxy+reverso
+  - Seções: Endpoints (21); Requisitos do Proxy (29); Configuração de Exemplo (NGINX) (36)
+
+## Dashboard do Cidadão
+
+- **Processo de coleta de dados de indicadores para o Dashboard do Cidadão da estrutura do Open Finance** (2024-10-31): `conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/processo-de-coleta-de-dados-de-indicadores-p.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/460521473/Processo+de+coleta+de+dados+de+indicadores+para+o+Dashboard+do+Cidad+o+da+estrutura+do+Open+Finance
+
+## Visão geral de relatórios e métricas
+
+- **Relatórios e Métricas** (2022-10-27): `conhecimento/docs/apis/relatorios-e-metricas/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17376817/Relat+rios+e+M+tricas
+  - Seções: Páginas desta seção (18)

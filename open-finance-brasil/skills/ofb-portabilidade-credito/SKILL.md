@@ -1,178 +1,82 @@
 ---
 name: ofb-portabilidade-credito
-description: "Portabilidade de crédito no Open Finance Brasil: crédito pessoal sem consignação (API credit-portability 1.1.0) e consignado federal/SIAPE (payroll-credit-portability 1.0.0-RC.1). Use para implementar, revisar ou depurar proponente ou credora: /portabilities, /portability-eligibility, /account-data, /payment, /cancel, /request-discharge, /registering-entity; estados RECEIVED, PENDING, ACCEPTED_SETTLEMENT_IN_PROGRESS, PAYMENT_ISSUE, AWAITING_CONTRACT_DISCHARGE; prazos em dias úteis, contraproposta e retenção, liquidação STR0052 e estorno STR0010, motivos de rejeição, erros 422 (PRAZO_ACIMA_LIMITE, SEM_EVIDENCIA_ASSINATURA, CONTRATO_NAO_ELEGIVEL), idempotência, JWS, cenários de teste, piloto e vigência. NÃO use para: API loans (ofb-dados-cliente), consentimento (ofb-consentimento), Pix, nem telas (ofb-experiencia-usuario)."
+description: "Guia para achar, na documentação oficial, tudo sobre portabilidade de crédito no Open Finance Brasil: crédito pessoal sem consignação (API credit-portability) e consignado federal/SIAPE (payroll-credit-portability). Use para implementar, revisar ou depurar proponente ou credora: /portabilities, /portability-eligibility, /account-data, /payment, /cancel, /request-discharge, /registering-entity; estados RECEIVED, PENDING, ACCEPTED_SETTLEMENT_IN_PROGRESS, PAYMENT_ISSUE, AWAITING_CONTRACT_DISCHARGE; prazos, contraproposta e retenção, liquidação e estorno por STR, motivos de rejeição, erros PRAZO_ACIMA_LIMITE, SEM_EVIDENCIA_ASSINATURA, CONTRATO_NAO_ELEGIVEL, idempotência, JWS, cenários de teste, piloto e vigência. NÃO use para: API loans (ofb-dados-cliente), consentimento (ofb-consentimento), Pix, nem telas (ofb-experiencia-usuario)."
 ---
 
-# Portabilidade de Crédito no Open Finance Brasil
+# Portabilidade de Crédito: como encontrar na documentação
 
+> **Esta skill é um guia, não uma fonte.** Ela não traz regras, prazos, valores nem códigos. A resposta sai sempre do documento aberto agora em `conhecimento/`. Não responda de memória nem pelo resumo da busca.
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
-> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
-> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
 
-Dois produtos, duas APIs, mesma espinha dorsal. **CP** = crédito pessoal sem consignação; **CF** = consignado federal. As siglas entre colchetes (`[ME-CP]`) são as fontes da seção 6.
+## 1. Passo a passo
 
-Papéis: **proponente** (oferece o novo contrato, chama a API, liquida) e **credora** (detém o contrato original, expõe a API, atualiza a máquina de estados). Quem expõe todos os endpoints é a credora; a proponente descobre mudanças por consulta (GET), a base não define webhook para portabilidade.
+1. **Situe a pergunta**: qual produto (crédito pessoal sem consignação ou consignado federal), quem age (proponente ou credora), a versão e em que estado está o pedido. Se a pessoa usa outra versão, veja a seção 4.
+2. **Escolha na seção 2** a linha do assunto: os documentos e os termos.
+3. **Pesquise tudo em um comando só**, com todos os documentos e termos da linha, mais os que a pergunta trouxer:
+   `python3 "<raiz>/scripts/ocorrencias.py" ofb-portabilidade-credito "termo" "outro termo" --doc "Documento A; Documento B"`
+   Ele traz cada ocorrência exata, com o título e a versão, a data, o link, a seção e a linha. Não precisa abrir o mapa antes.
+4. **Leia cada ocorrência.** Abra o arquivo só se o trecho estiver cortado ou depender do que vem em volta, e leia apenas aquela seção, pela linha indicada. Se o comando listar linhas não mostradas que importam, repita só com aquele documento.
+5. **Pare quando a regra estiver clara em todos os documentos da linha.** Não repita a mesma pesquisa com outra ferramenta. Se faltar algo, pesquise de novo sem `--doc`, que cobre todos os documentos da skill.
+6. **Compare a especificação com a página da wiki**, e cada documento com ele mesmo, antes de concluir. Uma regra pode estar em mais de um lugar, com condições diferentes.
+7. **Responda** como na seção 5.
 
-## 1. Versões
+## 2. Onde procurar
 
-| API | Versão | Situação segundo a base | Ficha | Página |
-|---|---|---|---|---|
-| credit-portability (CP) | 1.1.0 | Go live regulatório em **03/11/2026** [VIG-CP] | `conhecimento/specs/credit-portability-1.1.0.md` | [SW-CP] |
-| payroll-credit-portability (CF) | 1.0.0-RC.1 | Publicada como *release candidate*; **cronograma suspenso**, sem data de obrigatoriedade [IDX-CF] | `conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md` | [SW-CF] |
+"Ficha" é a especificação da API em Markdown; o caminho está no início do mapa. Os outros nomes são títulos de documentos do mapa, inteiros ou em parte, sem a versão.
 
-- CP: v1.0.0 rodou o piloto (03/11/2025 a 01/02/2026) e foi sucedida pela 1.1.0. Diferenças: `totalNumberOfInstallments` virou `totalNumberOfInstalments`, `installmentAmount` virou `instalmentAmount` (POST e GET) e a descrição de `isEligible` mudou para incluir contratos com garantia [CL-CP].
-- CF: a suspensão visa a integração com a averbadora e será "retomado oportunamente" [IDX-CF]. Nunca diga que CF está em produção. Reconfira a página antes de afirmar datas.
-
-## 2. Regras essenciais
-
-**Participação** [PRD-CP]
-1. Credora: obrigatória para S1, S2 e instituições com mais de 5 milhões de clientes, e para quem participa do compartilhamento de dados nas condições do PRD. Proponente: voluntária; quem quer ser proponente precisa atuar como credora [ONB-P].
-2. Só pessoa física. Sem troca de modalidade no fluxo.
-
-**Elegibilidade**
-3. Consultar `GET /credit-operations/{contractId}/portability-eligibility` antes do pedido (authorization_code, escopo `loans`). `isEligible` fala das características do contrato; `status` (`DISPONIVEL`/`EM_ANDAMENTO`) fala da disponibilidade. São verificações independentes [FICHA-CP].
-4. CP 1.1.0: contrato CADOC 3040 domínio 02, subdomínio 03, sem outro bloqueio, deve retornar `TRUE`, **com ou sem garantia**. A garantia não é transferida e o cliente deve ser informado disso [PRD-CP] [VIG-CP].
-
-**Proposta**
-5. Prazo igual ou inferior ao remanescente; valor não excede o saldo devedor; mesma periodicidade; pode haver carência; sem troco. Não há mais regra de teto para valor de parcela [PRD-CP §3.1.6].
-6. Tela comparativa entre contrato original e nova proposta é obrigatória (lista de campos em `references/regras-e-prazos.md`).
-7. O consentimento de dados deve ter validade de pelo menos 15 dias corridos após a solicitação; revogá-lo depois não cancela a portabilidade [PRD-CP].
-
-**Contraproposta e retenção**
-8. A credora tem até 3 dias úteis em PENDING. Pode ofertar por qualquer canal, mas o aceite **só vale no canal digital da credora** e até as 09:00 do 3º dia útil [ME-CP].
-
-**Liquidação**
-9. A proponente liquida por **STR0052 no mesmo dia** em que o pedido entra em ACCEPTED_SETTLEMENT_IN_PROGRESS, com os dados de `GET /portabilities/{portabilityId}/account-data` [ME-CP].
-10. A ausência do `POST .../payment` não autoriza a credora a rejeitar: a STR identifica o pedido [FICHA-CP]. A credora confirma pelo STR, não pela notificação.
-11. O contrato novo só é efetivado após PORTABILITY_COMPLETED [ME-CP].
-
-**Transporte**
-12. Corpo e respostas assinados (`application/jwt`, JWS PS256); erros 400/401 etc. em `application/json; charset=utf-8`. `x-fapi-interaction-id` obrigatório; `x-idempotency-key` obrigatório em `POST /portabilities` [FICHA-CP].
-13. Dias úteis: CP exclui feriados **nacionais**; CF exclui feriados **bancários** [PRD-CP] [PRD-CF].
-14. SLA de todos os endpoints CP: frequência Alta, 1500 ms, timeout 15 s, 300 TPS, sem limite mensal [RNF]. A tabela não tem linhas para CF: a base não define RNF do consignado ali.
-
-## 3. Fluxo e máquina de estados
-
-Fluxo: consentimento de dados + leitura do contrato na API Empréstimos -> elegibilidade -> proposta e assinatura -> `POST /portabilities` (202) -> polling de `GET /portabilities/{portabilityId}` -> account-data -> STR0052 -> `POST .../payment` (202) -> PORTABILITY_COMPLETED.
-
-Só a **credora** muda o estado. Prazos: [ME-CP] e [ME-CF].
-
-| De | Para | Gatilho | Prazo |
-|---|---|---|---|
-| (novo) | RECEIVED | POST aceito | imediato |
-| RECEIVED | PENDING | automático | 00:00 do próximo dia útil |
-| RECEIVED | CANCELLED | cliente cancela em qualquer dos canais | até virar PENDING |
-| PENDING | REJECTED (`RETENCAO_DO_CLIENTE`) | aceite da contraproposta no canal digital da credora | até 09:00 do 3º dia útil |
-| PENDING | CANCELLED | cliente cancela (credora ou proponente) | enquanto PENDING |
-| PENDING | ACCEPTED_SETTLEMENT_IN_PROGRESS | sem retenção, ou antecipação pela credora | até 10:00 do 3º dia útil; mudança após 10:00 só vale no próximo dia útil |
-| ACCEPTED_SETTLEMENT_IN_PROGRESS | ACCEPTED_SETTLEMENT_COMPLETED | STR0052 recebida | liquidação no mesmo dia; CF: estado muda "no próximo dia útil" |
-| ACCEPTED_SETTLEMENT_IN_PROGRESS | CANCELLED | cliente cancela **só pela proponente** | antes da liquidação |
-| ACCEPTED_SETTLEMENT_IN_PROGRESS | REJECTED | proponente desiste (`POLITICA_DE_CREDITO`, `SALDO_DEVEDOR_ATUALIZADO_SUBSTANCIALMENTE_DIVERGENTE`) ou não liquida (`PORTABILIDADE_CANCELADA_POR_FALTA_DE_LIQUIDACAO`) | CF: no próximo dia útil |
-| ACCEPTED_SETTLEMENT_COMPLETED | PORTABILITY_COMPLETED (só CP) | pagamento correto | 2 dias úteis no total |
-| ACCEPTED_SETTLEMENT_COMPLETED | AWAITING_CONTRACT_DISCHARGE (só CF) | pagamento correto | validação inicial até 10:00 do mesmo dia útil |
-| ACCEPTED_SETTLEMENT_COMPLETED | PAYMENT_ISSUE | valor divergente; credora estorna por STR0010 | imediato; **não** pausa nem reinicia os 2 dias úteis |
-| PAYMENT_ISSUE | ACCEPTED_SETTLEMENT_COMPLETED | proponente corrige | dentro do prazo; CF: mesmo dia útil |
-| PAYMENT_ISSUE | REJECTED (`DECURSO_DO_PRAZO_PARA_PAGAMENTO`) | não corrigiu | fim do prazo |
-| AWAITING_CONTRACT_DISCHARGE (CF) | PORTABILITY_COMPLETED | desaverbação feita | 2 dias úteis |
-| AWAITING_CONTRACT_DISCHARGE (CF) | REJECTED | sem desaverbação; estorno STR0010 motivo 85 | 10 dias corridos do envio da STR0052 |
-
-Terminais: PORTABILITY_COMPLETED, REJECTED, CANCELLED. Regra prática: `rejectedBy=USUARIO` no PATCH leva a CANCELLED; `PROPONENTE` leva a REJECTED.
-
-Consulta sugerida ao GET: a cada 2 horas, das 8h às 18h, em dias úteis, mais consultas por ação do usuário.
-
-## 4. Erros e quando retornar
-
-`POST /portabilities`, HTTP 422:
-
-| Código | Quando |
-|---|---|
-| `EM_ANDAMENTO` | já há portabilidade ativa para o contrato |
-| `CONTRATO_INVALIDO` | contrato não identificado/ inválido |
-| `CONTRATO_NAO_ELEGIVEL` | contrato inelegível |
-| `PRAZO_ACIMA_LIMITE` | prazo proposto maior que o original |
-| `PERIODICIDADE_INVALIDA` | periodicidade diferente da original |
-| `CAMPO_INCONSISTENTE` | dado divergente do contrato |
-| `SEM_EVIDENCIA_ASSINATURA` | falta a evidência em `digitalSignatureProof` |
-| `ERRO_IDEMPOTENCIA` | mesma chave com `data` diferente |
-| `VALOR_DIVERGENTE` | **só CF**: valor proposto divergente |
-
-Outros:
-
-| Situação | Resposta |
-|---|---|
-| validação genérica, qualquer endpoint | 422 `PARAMETRO_NAO_INFORMADO`, `PARAMETRO_INVALIDO`, `NAO_INFORMADO` |
-| `/payment` fora de ACCEPTED_SETTLEMENT_IN_PROGRESS ou PAYMENT_ISSUE | 422 `PAGAMENTO_EFETUADO_FORA_PRAZO` |
-| `/cancel` em estado que não permite | 422 `CANCELAMENTO_NÃO_EFETUADO` (CP) / `CANCELAMENTO_NAO_EFETUADO` (CF) |
-| `/request-discharge` recusado (CF) | 422 `SOLICITAÇÃO_NÃO_EFETUADA`, `CAMPO_INCONSISTENTE` |
-| `x-fapi-interaction-id` ausente ou inválido | 400, devolvendo um id gerado |
-| assinatura inválida | 400 `BAD_SIGNATURE` |
-| consentimento expirado no POST | 401 (cenário 11) |
-| `iss` de outra organização ou `jti` reutilizado | 403 `INVALID_CLIENT` |
-
-Detalhes, ordem de validação e enums: `references/campos-e-erros.md`. Nunca mostre erros 4xx/5xx crus ao cliente [PRD-CP].
-
-## 5. Armadilhas
-
-1. **Garantia.** O FAQ do índice [IDX-CP] (24/08/2026) ainda exclui contratos com garantia; o PRD 1.1.0 (02/10/2026) inclui. Vale o PRD.
-2. **Retenção não é cancelamento.** Aceite de contraproposta = REJECTED com `RETENCAO_DO_CLIENTE` e `statusReason.digitalSignatureProof`, nunca CANCELLED.
-3. **Til no código de erro.** CP escreve `CANCELAMENTO_NÃO_EFETUADO` (só na descrição, sem enum), CF escreve `CANCELAMENTO_NAO_EFETUADO`. Como cliente, aceite ambos.
-4. **Valor maior que o saldo.** Os cenários CP esperam `NAO_INFORMADO`; os CF esperam `VALOR_DIVERGENTE`.
-5. **Nomes antigos com dois "l"** (`installmentAmount`) quebram na 1.1.0.
-6. **`/payment` difere**: CP exige `data.portabilityId` no corpo; CF não tem esse campo.
-7. **Caminho de account-data** é `/portabilities/{portabilityId}/account-data`, embora páginas e RNF escrevam `/account-data`.
-8. **`DESAVERBACAO_NAO_REALIZADA`** está na máquina de estados CF, mas não no enum da RC.1. Enviar esse valor viola o schema.
-9. **Margem tem três grafias**: `RESERVA_DA_MARGEM` (enum RC.1), `RESERVA_MARGEM` (máquina de estados), `RESERVA_DE_MARGEM` (cenário CF 13). Use a do enum.
-10. **`/payment-reversal`** citado no índice técnico CF só existia na beta.1; na RC.1 o endpoint é `/request-discharge`.
-11. **Produto na API Empréstimos**: a 2.7.0 removeu `productSubTypeCategory`; o filtro passa a ser `productSubType = CREDITO_PESSOAL_SEM_CONSIGNACAO`. Os cenários antigos ainda citam `CREDITO_PESSOAL_CLEAN` [CL-LOANS].
-12. **Motivo `DIVERGENCIA_DE_PAGAMENTO_EFETUADO`** pertence a PAYMENT_ISSUE; a rejeição final usa `DECURSO_DO_PRAZO_PARA_PAGAMENTO` (mas o cenário CF 12 espera o primeiro em REJECTED).
-13. **Idempotência não é consulta**: repetir a mesma chave devolve o recurso com o status atual, mas a página pede para não usar isso no lugar do GET.
-
-14. **Validade do consentimento**: o PRD pede 15 dias **corridos**; o Guia de UX v26 (`REQ.PC-00200`) manda renovar se expira em até 15 dias **úteis**. O critério em dias úteis é mais longo e atende aos dois.
-15. **Desistência na credora**: o Guia de UX v26 (`REQ.PC-07600`) fala em permitir a desistência até a liquidação; a máquina de estados só aceita cancelamento pela credora até PENDING. A API segue a máquina.
-
-## 6. Mapa de documentos
-
-Prefixo de todos: `conhecimento/`.
-
-| Sigla | Pergunta | Arquivo |
+| Assunto | Documento | Termos para a busca |
 |---|---|---|
-| IDX-CP | FAQ do CP | `conhecimento/docs/pc/pc-api-credito-pessoal-sem-consi/_index.md` |
-| PRD-CP | Regras de negócio CP 1.1.0 | `conhecimento/docs/pc/documentacao-negocial-api-portab/documento-de-requisitos-do-produto-prd-api-p.md` |
-| ME-CP | Estados e prazos CP | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/maquina-de-estados-api-portabilidade-de-cred.md` |
-| ID-CP | Idempotência | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/idempotencia-api-portabilidade-de-credito.md` |
-| JWS-CP | Assinatura e claims | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/como-assinar-o-payload-api-portabilidade-de.md` |
-| CL-CP | O que mudou na 1.1.0 | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/changelog-api-portabilidade-de-credito-v1.1.md` |
-| SW-CP | Swagger CP | `conhecimento/docs/pc/documentacao-tecnica-api-portabi/swagger-api-portabilidade-de-credito-v1.1.0.md` |
-| FICHA-CP | Campos e endpoints CP | `conhecimento/specs/credit-portability-1.1.0.md` (YAML em `conhecimento/openapi/credit-portability/1.1.0.yaml`) |
-| CT-CP | Cenários de teste CP | `conhecimento/docs/pc/cenario-de-testes-api-portabilid/` |
-| VIG-CP | Vigência e testes em produção | `conhecimento/docs/ops/criterios-para-novas-versoes/portabilidade-de-credito-sem-consignacao-v1.md` |
-| PIL-CP | Piloto e abertura gradual | `conhecimento/docs/ops/criterios-de-piloto/piloto-de-portabilidade-de-credito-sem-consi.md` |
-| ONB-C / ONB-P | Onboarding de credora / proponente | `conhecimento/docs/ops/criterios-de-onboarding/onboarding-de-credora-de-credito.md` / `conhecimento/docs/ops/criterios-de-onboarding/onboarding-de-proponente-de-credito.md` |
-| IDX-CF | Situação e FAQ do consignado | `conhecimento/docs/pc/pc-api-credito-consignado-federa/_index.md` |
-| PRD-CF | Regras de negócio CF | `conhecimento/docs/pc/documentacao-negocial-cf/documento-de-requisitos-do-produto-prd-cf.md` |
-| ME-CF | Estados CF | `conhecimento/docs/pc/documentacao-tecnica-cf/maquina-de-estados-v1.0.0-rc.1-pc-portabilid.md` |
-| TEC-CF | Visão técnica CF (com trechos da beta) | `conhecimento/docs/pc/documentacao-tecnica-cf/_index.md` |
-| SW-CF | Swagger CF | `conhecimento/docs/pc/documentacao-tecnica-cf/swagger-v1.0.0-rc.1-pc-portabilidade-de-cred.md` |
-| FICHA-CF | Campos CF | `conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md` |
-| CT-CF | Cenários CF | `conhecimento/docs/pc/cenarios-de-teste-cf/` |
-| RNF | SLA, TPS | `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` |
-| CL-LOANS | Remoção de `productSubTypeCategory` na Empréstimos 2.7.0 | `conhecimento/docs/dc/v2.7.0-dc-emprestimos/changelog-dc-emprestimos-v2.7.0-2.6.0.md` |
-| LOANS | Campos usados na portabilidade | `conhecimento/docs/dc/dc-apis-operacoes-de-credito/orientacoes-dc-operacoes-de-credito.md` |
-| PCM | Métricas a reportar | `conhecimento/docs/pcm/especificacoes-por-dominio-porta/` |
+| Endpoint, campo, enum | Ficha credit-portability; Ficha payroll-credit-portability | nome do campo; `--spec` |
+| Regras de negócio, participação, proposta | PRD - API Portabilidade de Crédito; PRD - CF | `credora`, `proponente`, `proposta` |
+| Elegibilidade do contrato | PRD - API Portabilidade de Crédito; Ficha credit-portability; [PC] API - Crédito Pessoal sem Consignação | `elegível`, `isEligible`, `garantia` |
+| Estados, transições e prazos | Máquina de Estados - API Portabilidade de Crédito; [PC] Portabilidade de Crédito - CF; Ficha <api> | nome do estado, `dia útil` |
+| Contraproposta e retenção | PRD - API Portabilidade de Crédito; Máquina de Estados - API Portabilidade de Crédito; Aceite da contraproposta | `contraproposta`, `RETENCAO_DO_CLIENTE` |
+| Liquidação, divergência de valor e estorno | PRD - API Portabilidade de Crédito; Máquina de Estados - API Portabilidade de Crédito; Efetivação da portabilidade | `STR0052`, `STR0010`, `PAYMENT_ISSUE` |
+| Cancelamento | Cancelamento pelo cliente; Máquina de Estados - API Portabilidade de Crédito; Ficha <api> | `cancel`, `CANCELLED` |
+| Desaverbação e averbadora (consignado) | PRD - CF; [PC] Portabilidade de Crédito - CF | `desaverbação`, `SouGov`, `AWAITING_CONTRACT_DISCHARGE` |
+| Erros | Ficha credit-portability; Ficha payroll-credit-portability; Cenário | código do erro; veja a resposta do endpoint exato |
+| Assinatura do payload | Como assinar o payload | `BAD_SIGNATURE`, `iss`, `jti` |
+| Idempotência | Idempotência | `x-idempotency-key`, `ERRO_IDEMPOTENCIA` |
+| Cenário de teste | Cenário de testes - API Portabilidade de Crédito; Cenários de teste - CF | nome do cenário ou do módulo |
+| Dúvidas frequentes e situação do produto | [PC] API - Crédito Pessoal sem Consignação; [PC] API - Crédito Consignado Federal | `FAQ`, `suspensão` |
+| Vigência, piloto e testes em produção | Portabilidade de Crédito sem Consignação; Piloto de Portabilidade de Crédito sem Consignação | `piloto`, `vigência` |
+| Onboarding | Onboarding de Credora de Crédito; Onboarding de Proponente de Crédito | `onboarding` |
+| Dados do contrato na API de empréstimos | Orientações - [DC] Operações de crédito; Changelog - [DC] Empréstimos | `portabilidade`, nome do campo |
+| O que mudou | Changelog - API Portabilidade de Crédito; Changelog - PRD - CF | nome do campo |
+| SLA e limite de tráfego | Referência; Limites de tráfego | `portabilit`, `credit-operations` |
 
-Referências desta skill:
-- `references/regras-e-prazos.md`: participação, proposta, contraproposta, liquidação, cancelamento, disputas, piloto e onboarding.
-- `references/consignado-federal.md`: o que muda no CF (averbadora, SouGov, desaverbação).
-- `references/campos-e-erros.md`: endpoints, campos, enums, JWS, idempotência.
-- `references/cenarios-de-teste.md`: cenários CP 1 a 16, CF 1 a 22, FVP.
+Assuntos vizinhos: telas em `ofb-experiencia-usuario`; reporte de métricas em `ofb-pcm-mqd`; execução dos testes em `ofb-certificacao` e `ofb-monitoramento`; datas em `ofb-informes`.
 
-## 7. Como buscar
+## 3. Como buscar
+
+O comando do passo 3 procura termos exatos nos documentos da skill. Quando não souber o termo, use a busca por assunto, que mostra só os melhores trechos e não serve para concluir que algo não existe:
 
 ```bash
-python3 "<raiz>/scripts/buscar.py" "contraproposta terceiro dia útil" --em portabilidade-de-credito-pc
-python3 "<raiz>/scripts/buscar.py" "statusReason reasonType" --spec -n 5
-grep -n "AWAITING_CONTRACT_DISCHARGE" -r "conhecimento/openapi/payroll-credit-portability/"
+python3 "<raiz>/scripts/buscar.py" "contraproposta dia útil" --em portabilidade
+python3 "<raiz>/scripts/buscar.py" "statusReason" --spec
 ```
 
-Use `--tudo` apenas para comparar com versões históricas (beta, rc, 1.0.0).
+- Rode um comando por vez, sem `cd` e sem encadear com `;` ou `&&`: comandos encadeados podem ser barrados e custam uma nova tentativa.
+- O mapa, `conhecimento/mapas/ofb-portabilidade-credito.md`, lista todos os documentos da skill com versões e seções. Consulte-o só para descobrir um documento, e pesquise nele em vez de ler tudo.
+
+- No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` e `conhecimento/specs/`.
+- Poucos termos por vez. Se não achar, tente um sinônimo, o nome em português ou o nome do campo.
+- Os dois produtos têm documentos próprios. Não aplique a regra de um no outro: confira no documento do produto da pergunta. No mapa, os do consignado terminam em "CF".
+- "Ficha <api>" é a ficha do produto da pergunta.
+- Prazo e hora costumam aparecer no PRD, na máquina de estados e na ficha. Compare os três.
+- O FAQ da página inicial e o PRD têm datas diferentes. Se não concordarem, mostre os dois.
+
+## 4. Outra versão da API
+
+O mapa e a busca mostram só o vigente. Para versão anterior, use `--tudo`, abra o arquivo da versão em `conhecimento/openapi/` e consulte o changelog. Diga na resposta que o conteúdo é histórico.
+
+"Publicada" não quer dizer "obrigatória em produção". Datas de entrada em vigor e fim de convivência: skill `ofb-informes`.
+
+## 5. Como responder
+
+- Comece direto pela conclusão, sem comentar o que leu ou vai fazer. Só a escreva depois de ler todas as ocorrências, e confira se o resto da resposta não a contradiz. Depois, a regra com o **trecho literal**, a versão da API, o arquivo, a data da página e o link.
+- **Seja breve:** responda o que foi perguntado. Cite cada regra uma vez, com o menor trecho que a comprove. Assunto vizinho, histórico e lista de buscas só se mudarem a resposta.
+- **Documentos divergentes** (ou um documento que se contradiz): a **primeira frase** diz que há divergência e quais são os lados. Não comece por "sim", "não" ou por um dos lados. Mostre os dois, com data e trecho, sem escolher nem sugerir qual seguir. Só diga qual prevalece se um documento da base der essa ordem, e cite-o.
+- **"Não há divergência"** só pode ser dito dos trechos que você leu. Cite quais foram; se não leu todas as ocorrências, diga isso.
+- **Não achou:** antes de dizer isso, pesquise cada termo da pergunta, e o nome do endpoint ou campo, em todos os documentos da skill (sem `--doc`). Só então diga que não encontrou na base e quais termos e documentos consultou. Não complete por dedução. O que for conclusão sua, identifique como tal.
+- **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para testes unitários, para desenvolver e para o que a especificação não diz; nesse caso, diga que veio do motor. Busque com `--motor`. Se os dois divergirem, siga a especificação e aponte a divergência, para abrir um ticket ao motor (skill `ofb-certificacao`, "Divergência entre especificação e motor"). Essa ordem vale só entre especificação e motor: entre a especificação e uma página da wiki, mostre os dois, como acima.

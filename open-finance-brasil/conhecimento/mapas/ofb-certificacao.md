@@ -1,0 +1,191 @@
+# Mapa de documentos: ofb-certificacao
+
+Arquivo gerado por `scripts/mapas.py` na atualização da base. Não edite. Caminhos a partir da raiz do plugin. O número entre parênteses é a linha da seção no arquivo.
+
+
+## Certificação de conformidade
+
+- **Certificação de Conformidade** (2023-01-06): `conhecimento/docs/cert/certificacao-de-conformidade/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17378880/Certifica+o+de+Conformidade
+  - Seções: Páginas desta seção (18)
+- **Diretrizes Gerais de Certificação de Conformidade** (2026-08-07): `conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-gerais-de-certificacao-de-conform.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/280297514/Diretrizes+Gerais+de+Certifica+o+de+Conformidade
+  - Seções: Introdução (13); Informações Gerais (17); Calendário de Certificação (26); Certificação de segurança (30); Certificação Funcional (48); Outros Links Úteis (128)
+- **Diretrizes Técnicas de Certificação de Conformidade** (2023-08-10): `conhecimento/docs/cert/certificacao-de-conformidade/diretrizes-tecnicas-de-certificacao-de-confo.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17378905/Diretrizes+T+cnicas+de+Certifica+o+de+Conformidade
+  - Seções: Materiais complementares (22); Workshops (43)
+- **FAQ - Testes e Homologação** (2023-09-12): `conhecimento/docs/cert/certificacao-de-conformidade/faq-testes-e-homologacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17378989/FAQ+-+Testes+e+Homologa+o
+  - Seções: 1. Quais certificações uma instituição precisa para entrar em produção? (13); 2. Quando eu preciso obter as certificações funcionais e de segurança? (17); 3. O que é a OIDF? (29); 4. O que é OP e RP, que aparecem nos nomes das certificações de segurança? (33); 5. O que é CIBA e qual a exigência? (39); 6. O que é a FVP e como ela funciona? (45); 7. As variações DCR e FAPI OP estão incluídas na taxa que cada instituição vai pagar para  (53); 8. Posso certificar diversos authorisation servers com uma única certificação? (59); 9. Para diferentes marcas, posso realizar uma única certificação funcional para a mesma AP (65); 10. Utilizo um provedor terceiro que já possui certificação funcional e/ou de segurança, p (71); 11. É necessário se certificar na plataforma da OIDF para utilizar o motor de conformidade (75); 12. Como é feito o pagamento das certificações OIDF pelas instituições? (79); 13. Instituições poderão aderir à OIDF como membro e pagar a taxa reduzida na certificação (83); 14. Existirá algum custo para realização da certificação funcional? (89); 15. Qual o ambiente deve ser utilizado para certificação? (93); 16. Como acesso o Sandbox do diretório de participantes? (99); 17. Como  acesso o motor de conformidade segurança da OIDF? (107); 18. Como  acesso o motor de conformidade funcional do Open Finance Brasil? (113); 19. Qual o critério para uma instituição fazer a certificação novamente? Depois de uma  ma (119); 20. Será possível integrar os testes funcionais e de segurança com o pipeline de DevOps da (123); 21. Uma instituição pode fazer testes usando endpoints públicos de outra instituição? (127); 22. Onde posso encontrar o documento “Orientações para certificação”? (131); 23. Como posso acessar o Guia de Conformidade? (135); 24. Em qual versão preciso executar os testes para obter a certificação? (139); 25. Como poderei enviar dúvidas adicionais? (143)
+- **Guia de Certificação de Conformidade** (2024-08-14): `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/155910145/Guia+de+Certifica+o+de+Conformidade
+  - Seções: 1. Introdução (13); 1.1. Objetivos e Conceitos Gerais (21); 1.2. Escopo (33); Ferramentas (54); Políticas Gerais (68); 2.1. Participantes (70); 2.2. Objeto de certificação (90); 2.2.1. Ambiente Prod vs. Pré-Prod (92); 2.2.2. Certificações para entrada no Open Finance (100); 2.3.Prazos (117); 2.3.3. Validade/Recertificação (121); 2.3.3.1. Política de expiração de certificações de segurança emitidas pela OpenID Foundati (123); Validade (127); Submissão (140); Pagamento via Chicago Advisory (163); 2.3.3.2. Política de expiração de certificações funcionais (192); 2.4. Custos (205); 2.4.1. Certificações (207); 2.4.2. Associação como membro da OpenID Foundation (opcional) (219); Tabela: Custos de associação à OIDF (223); Processo de testes e certificação (237); 3.1. Pré-requisitos (239); 3.1.1. Criação de conta no Sandbox do diretório de participantes (241); 3.1.2. TPP de testes e Registro do Cliente (DCR) (253); 3.1.3. Exposição das APIs (261); 3.1.4. Geração das massas de dados (269); 3.1.5. Cadastro do A.S (275); 3.2 Funcionais (281); 3.2.1 Acesso ao Motor de Conformidade Funcional (283); 3.2.2. Execução dos testes (290); 3.2.3. Pedido de certificação funcional (321); 3.2.4. Status da certificação funcional (333); 3.3. Segurança (343); 3.3.1. Passo-a-Passo dos Testes (345); 3.3.2. Pedido de certificação de segurança (415); 3.3.2 Documentação adicional OIDF (419); Suporte (425); 4.1. Glossário (427); 4.2. Service Desk (455); 4.3. Suporte – Motor de conformidade de Segurança (492); 4.4. Especificações (498); Links de Apoio (502)
+- **Guia de uso do motor de conformidade CIBA** (2026-08-13): `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2061009203/Guia+de+uso+do+motor+de+conformidade+CIBA
+  - Seções: 1. Objetivo (13); 2. Ambientes e materiais de apoio (24); 3. Antes de iniciar (35); Para testes de OP (39); Para testes de RP (50); 4. Acesso e criação de um teste (61); 5. Configuração do teste de OP (83); 5.1 Seleção do plano (85); 5.2 Preenchimento da configuração (95); Campos obrigatórios vs. opcionais (103); 5.3 Exemplo com MockBank (253); 6. Configuração do teste de RP (259); 6.1 Seleção do plano (261); 6.2 Preenchimento da configuração (267); Campos obrigatórios vs. opcionais (275); Instruções detalhadas por campo: (289); 7. Execução e acompanhamento dos testes (355); 8. Registro de dúvidas e comportamentos identificados (364); 9. Próximas etapas (376)
+
+## Certificação e versões de API
+
+- **Política de Versionamento** (2023-04-14): `conhecimento/docs/apis/politica-de-versionamento/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/86835214/Pol+tica+de+Versionamento
+  - Seções: Páginas desta seção (22)
+- **Certificação** (2023-04-14): `conhecimento/docs/apis/politica-de-versionamento/certificacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/86835297/Certifica+o
+- **Ciclo de Vida** (2024-10-22): `conhecimento/docs/apis/politica-de-versionamento/ciclo-de-vida.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/86835231/Ciclo+de+Vida
+  - Seções: Etapas do ciclo de vida da API (13); Período de convivência (42)
+- **Novos Entrantes** (2023-12-07): `conhecimento/docs/apis/politica-de-versionamento/novos-entrantes.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/86835345/Novos+Entrantes
+- **Registro de Tickets no Service Desk** (2023-04-14): `conhecimento/docs/apis/politica-de-versionamento/registro-de-tickets-no-service-desk.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/86835362/Registro+de+Tickets+no+Service+Desk
+- **Retrocompatibilidade** (2023-04-14): `conhecimento/docs/apis/politica-de-versionamento/retrocompatibilidade.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/86835328/Retrocompatibilidade
+- **Tipos de Versionamento** (2024-10-22): `conhecimento/docs/apis/politica-de-versionamento/tipos-de-versionamento.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/86835268/Tipos+de+Versionamento
+  - Seções: Definição sobre período de convivência de acordo com o tipo de versionamento (65)
+
+## Motor de conformidade
+
+Base para testes e desenvolvimento. A especificação está acima dele.
+
+- `conhecimento/motor/planos/230629_new_test_id_list-0a4a66.md`
+- `conhecimento/motor/planos/230801_phase3v3-fdf3bd.md`
+- `conhecimento/motor/planos/4a_tests-10d292.md`
+- `conhecimento/motor/planos/cs-alphanumeric-cnpj-fbfc90.md`
+- `conhecimento/motor/planos/cs-automatic-payments-api-v2.2.1-7599f8.md`
+- `conhecimento/motor/planos/cs-ciba-1c3246.md`
+- `conhecimento/motor/planos/cs-credit-portability-8a4372.md`
+- `conhecimento/motor/planos/cs-customer-data-4f5543.md`
+- `conhecimento/motor/planos/cs-dcr-1cf9c3.md`
+- `conhecimento/motor/planos/cs-enrollments-api-v2.2.0-b52519.md`
+- `conhecimento/motor/planos/cs-enrollments-api-v2.3.0-4fa218.md`
+- `conhecimento/motor/planos/cs-fapi-br-1f591a.md`
+- `conhecimento/motor/planos/cs-optimised-journey-v1.0-59e743.md`
+- `conhecimento/motor/planos/cs-payments-api-v5.0.0-69bf59.md`
+- `conhecimento/motor/planos/cs-payroll-credit-portability-v1.0.0-rc.1-4c639b.md`
+- `conhecimento/motor/planos/cs-personal-credit-portability-v1.1.0-657ef9.md`
+- `conhecimento/motor/planos/cs-phase-1-and-4a-open-data-e25083.md`
+- `conhecimento/motor/planos/cs-phase-2-4d9a67.md`
+- `conhecimento/motor/planos/cs-phase-2-and-4b-customer-data-099d82.md`
+- `conhecimento/motor/planos/cs-phase-3-services-2620cb.md`
+- `conhecimento/motor/planos/cs-phase-4b-639f75.md`
+- `conhecimento/motor/planos/fvp-all-plans-7fb9e1.md`
+- `conhecimento/motor/planos/fvp-automatic-fvp-mirror-open-fvp-9df2c3.md`
+- `conhecimento/motor/planos/fvp-automatic-payments-api-v2.2.1-automatic-pix-open-fvp-ee73c5.md`
+- `conhecimento/motor/planos/fvp-automatic-payments-api-v2.2.1-automatic-pix-scheduling-restricted-ce5b35.md`
+- `conhecimento/motor/planos/fvp-automatic-payments-api-v2.2.1-sweeping-open-fvp-d35cf1.md`
+- `conhecimento/motor/planos/fvp-automatic-tests-5b9d5e.md`
+- `conhecimento/motor/planos/fvp-credit-portability-api-v1.1.0-personal-open-fvp-91bf17.md`
+- `conhecimento/motor/planos/fvp-credit-portability-api-v1.1.0-personal-scheduling-restricted-fvp-4c2c4b.md`
+- `conhecimento/motor/planos/fvp-customer-data-apis-v2-v3-happy-path-open-fvp-4066c5.md`
+- `conhecimento/motor/planos/fvp-dcr-tests-f71099.md`
+- `conhecimento/motor/planos/fvp-directory-tests-6333de.md`
+- `conhecimento/motor/planos/fvp-enrollments-api-v2.3.0-automatic-payments-open-fvp-6f8918.md`
+- `conhecimento/motor/planos/fvp-enrollments-api-v2.3.0-automatic-payments-scheduling-restricted-fv-e19615.md`
+- `conhecimento/motor/planos/fvp-enrollments-api-v2.3.0-payments-open-fvp-d2710e.md`
+- `conhecimento/motor/planos/fvp-enrollments-api-v2.3.0-payments-scheduling-restricted-fvp-1db660.md`
+- `conhecimento/motor/planos/fvp-manual-client-deletion-restricted-fvp-fe91f8.md`
+- `conhecimento/motor/planos/fvp-manual-plans-31f0c9.md`
+- `conhecimento/motor/planos/fvp-new-testers-onboarding-account-enablement-41be75.md`
+- `conhecimento/motor/planos/fvp-optimised-journey-v1.0-automatic-payments-api-v2.2.1-open-fvp-111dee.md`
+- `conhecimento/motor/planos/fvp-optimised-journey-v1.0-core-open-fvp-cba269.md`
+- `conhecimento/motor/planos/fvp-optimised-journey-v1.0-enrollments-api-v2.3.0-open-fvp-fd74c1.md`
+- `conhecimento/motor/planos/fvp-payments-api-v5.0.0-open-fvp-d08d02.md`
+- `conhecimento/motor/planos/fvp-payments-api-v5.0.0-scheduling-restricted-fvp-890e25.md`
+- `conhecimento/motor/planos/fvp-product-tests-6d0caa.md`
+
+## Wiki do motor de conformidade
+
+- `conhecimento/motor/wiki/Alphanumeric-CNPJ.md`
+- `conhecimento/motor/wiki/Breaking-Changes.md`
+- `conhecimento/motor/wiki/CIBA-Flow-with-the-Mock-Bank-(PT).md`
+- `conhecimento/motor/wiki/CIBA-Flow-with-the-Mock-Bank.md`
+- `conhecimento/motor/wiki/CIBA.md`
+- `conhecimento/motor/wiki/Certification-Automated-Process.md`
+- `conhecimento/motor/wiki/Certification-Guide.md`
+- `conhecimento/motor/wiki/Credit-Portability-MB.md`
+- `conhecimento/motor/wiki/Credit-Portability.md`
+- `conhecimento/motor/wiki/Customer-Data.md`
+- `conhecimento/motor/wiki/DCR.md`
+- `conhecimento/motor/wiki/Discovery-of-the-Mock-Bank-(PT).md`
+- `conhecimento/motor/wiki/Discovery-of-the-Mock-Bank.md`
+- `conhecimento/motor/wiki/Enable-FAPI-Unique.md`
+- `conhecimento/motor/wiki/Executing-tests-against-an-AS.md`
+- `conhecimento/motor/wiki/FAPI-BR.md`
+- `conhecimento/motor/wiki/GitLab-Issues-Guide.md`
+- `conhecimento/motor/wiki/How-to-write-a-test-module-summary.md`
+- `conhecimento/motor/wiki/Instructions-for-running-Conformance-tests.md`
+- `conhecimento/motor/wiki/Mockbank-Portability---Status-Transitions.md`
+- `conhecimento/motor/wiki/Optimized-Journey.md`
+- `conhecimento/motor/wiki/Payments-APIs.md`
+- `conhecimento/motor/wiki/Phase-1-4A-Open-Data.md`
+- `conhecimento/motor/wiki/Phase-2-and-4B-Customer-Data.md`
+- `conhecimento/motor/wiki/Phase-3-Services.md`
+- `conhecimento/motor/wiki/Registering-against-the-Mock-Bank-(DCR)-(PT).md`
+- `conhecimento/motor/wiki/Registering-against-the-Mock-Bank-(DCR).md`
+- `conhecimento/motor/wiki/Release-Notes.md`
+- `conhecimento/motor/wiki/Running-specific-tests-locally-against-your-own-API-responses.md`
+- `conhecimento/motor/wiki/Running-the-conformance-suite-locally.md`
+- `conhecimento/motor/wiki/Source-IP-Addresses.md`
+- `conhecimento/motor/wiki/Special-handling-test-cases.md`
+- `conhecimento/motor/wiki/Test-naming-convention.md`
+- `conhecimento/motor/wiki/UpStream-Design.md`
+- `conhecimento/motor/wiki/Writing-New-Tests.md`
+- `conhecimento/motor/wiki/Writing-Test-Plans-for-Protected-Resources.md`
+- `conhecimento/motor/wiki/home.md`
+- `conhecimento/motor/wiki/CIBA/Customer-Data.md`
+- `conhecimento/motor/wiki/Credit-Portability/Payroll-v1.0.0-rc.1.md`
+- `conhecimento/motor/wiki/Credit-Portability/Personal-v1.1.0.md`
+- `conhecimento/motor/wiki/FVP/EN.md`
+- `conhecimento/motor/wiki/FVP/PT.md`
+- `conhecimento/motor/wiki/FVP/EN/Automatic.md`
+- `conhecimento/motor/wiki/FVP/EN/FAQ.md`
+- `conhecimento/motor/wiki/FVP/EN/How-it-works.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual.md`
+- `conhecimento/motor/wiki/FVP/EN/Release-Notes.md`
+- `conhecimento/motor/wiki/FVP/EN/Test-Manager.md`
+- `conhecimento/motor/wiki/FVP/EN/Automatic/DCR.md`
+- `conhecimento/motor/wiki/FVP/EN/Automatic/Directory.md`
+- `conhecimento/motor/wiki/FVP/EN/Automatic/General-Guidelines.md`
+- `conhecimento/motor/wiki/FVP/EN/Automatic/Product.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Immediate.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Scheduled.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Immediate/Automatic-FVP-Mirror.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Immediate/Automatic-Payments.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Immediate/Credit-Portability.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Immediate/Customer-Data.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Immediate/Enrollments.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Immediate/Optimised-Journey.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Immediate/Payments.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Scheduled/Automatic-Payments.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Scheduled/Client-Management.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Scheduled/Credit-Portability.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Scheduled/Enrollments.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Scheduled/Onboarding.md`
+- `conhecimento/motor/wiki/FVP/EN/Manual/Scheduled/Payments.md`
+- `conhecimento/motor/wiki/FVP/PT/Automatica.md`
+- `conhecimento/motor/wiki/FVP/PT/FAQ.md`
+- `conhecimento/motor/wiki/FVP/PT/How-it-works.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual.md`
+- `conhecimento/motor/wiki/FVP/PT/Release-Notes.md`
+- `conhecimento/motor/wiki/FVP/PT/Test-Manager.md`
+- `conhecimento/motor/wiki/FVP/PT/Automatica/DCR.md`
+- `conhecimento/motor/wiki/FVP/PT/Automatica/Diretorio.md`
+- `conhecimento/motor/wiki/FVP/PT/Automatica/Orientacoes-Gerais.md`
+- `conhecimento/motor/wiki/FVP/PT/Automatica/Produto.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Immediate.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Scheduled.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Immediate/Automatic-FVP-Mirror.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Immediate/Dados.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Immediate/Enrollments.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Immediate/Jornada-Otimizada.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Immediate/Pagamentos-Automaticos.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Immediate/Pagamentos.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Immediate/Portabilidade.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Scheduled/Enrollments.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Scheduled/Gerenciamento-de-Cliente.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Scheduled/Onboarding.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Scheduled/Pagamentos-Automaticos.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Scheduled/Pagamentos.md`
+- `conhecimento/motor/wiki/FVP/PT/Manual/Scheduled/Portabilidade.md`
+- `conhecimento/motor/wiki/Phase-2-and-4B-Customer-Data/Phase-2.md`
+- `conhecimento/motor/wiki/Phase-2-and-4B-Customer-Data/Phase-4B.md`
+- `conhecimento/motor/wiki/Phase-3-Services/Automatic-Payments-v2.2.1.md`
+- `conhecimento/motor/wiki/Phase-3-Services/Enrollments-v2.3.0.md`
+- `conhecimento/motor/wiki/Phase-3-Services/Payments-v5.0.0.md`
+- `conhecimento/motor/wiki/UpStream-Design/BrowserControl.md`
+- `conhecimento/motor/wiki/UpStream-Design/Condition.md`
+- `conhecimento/motor/wiki/UpStream-Design/Configuration.md`
+- `conhecimento/motor/wiki/UpStream-Design/Environment.md`
+- `conhecimento/motor/wiki/UpStream-Design/EventLog.md`
+- `conhecimento/motor/wiki/UpStream-Design/Structure.md`
+- `conhecimento/motor/wiki/UpStream-Design/TestDispatcher.md`
+- `conhecimento/motor/wiki/UpStream-Design/TestModule.md`
+- `conhecimento/motor/wiki/UpStream-Design/TestRunner.md`

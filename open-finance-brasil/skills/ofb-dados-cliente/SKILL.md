@@ -1,153 +1,82 @@
 ---
 name: ofb-dados-cliente
-description: "APIs [DC] de produto do Open Finance Brasil, com consentimento do cliente: customers 2.3.0 (cadastro, paychecksBankLink), accounts 2.5.1 (balances, reserved-balances, transactions, overdraft-limits, transactionId, contraparte), credit-cards-accounts 2.4.0 (bills, limits, billForecastDate), loans 2.7.0, financings, invoice-financings, unarranged-accounts-overdraft (contracts, payments, CET, IPOC), investimentos (bank-fixed-incomes, credit-fixed-incomes, funds, treasure-titles, variable-incomes, brokerNoteId) e exchanges 1.1.0. Use para preencher, validar ou consumir campos, enums, filtros, 403 STATUS_RESOURCE_*, 422, 423, limites operacionais e mudanças de versão. NÃO use para criar consentimento, permissions e Resources (ofb-consentimento), tokens e FAPI (ofb-seguranca) nem APIs sem consentimento como opendata-*, channels e exchange no singular (ofb-dados-abertos)."
+description: "Guia para achar, na documentação oficial, tudo sobre as APIs [DC] de produto do Open Finance Brasil, com consentimento do cliente: customers (cadastro, paychecksBankLink), accounts (balances, reserved-balances, transactions, overdraft-limits, transactionId, contraparte), credit-cards-accounts (bills, limits, billForecastDate), loans, financings, invoice-financings, unarranged-accounts-overdraft (contracts, payments, CET, IPOC), investimentos (bank-fixed-incomes, credit-fixed-incomes, funds, treasure-titles, variable-incomes, brokerNoteId) e exchanges. Use para preencher, validar ou consumir campos, enums, filtros, erros STATUS_RESOURCE_*, limites operacionais e mudanças de versão. NÃO use para criar consentimento, permissions e Resources (ofb-consentimento), tokens e FAPI (ofb-seguranca) nem APIs sem consentimento como opendata-*, channels e exchange no singular (ofb-dados-abertos)."
 ---
 
-# APIs de dados do cliente [DC]
+# APIs de dados do cliente: como encontrar na documentação
 
+> **Esta skill é um guia, não uma fonte.** Ela não traz regras, prazos, valores nem códigos. A resposta sai sempre do documento aberto agora em `conhecimento/`. Não responda de memória nem pelo resumo da busca.
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
-> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
-> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
 
-## 1. Versões
+## 1. Passo a passo
 
-"Atual" = versão estável mais recente publicada na wiki. As datas de obrigatoriedade ficam no calendário oficial externo; onde a base não traz data, **a base não define** se já é obrigatória. Datas vêm de títulos em `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`.
+1. **Situe a pergunta**: qual API de produto, qual endpoint, quem pergunta (transmissora que preenche ou receptora que consome) e se o cliente é pessoa física ou jurídica. Se a pessoa usa outra versão, veja a seção 4.
+2. **Escolha na seção 2** a linha do assunto: os documentos e os termos.
+3. **Pesquise tudo em um comando só**, com todos os documentos e termos da linha, mais os que a pergunta trouxer:
+   `python3 "<raiz>/scripts/ocorrencias.py" ofb-dados-cliente "termo" "outro termo" --doc "Documento A; Documento B"`
+   Ele traz cada ocorrência exata, com o título e a versão, a data, o link, a seção e a linha. Não precisa abrir o mapa antes.
+4. **Leia cada ocorrência.** Abra o arquivo só se o trecho estiver cortado ou depender do que vem em volta, e leia apenas aquela seção, pela linha indicada. Se o comando listar linhas não mostradas que importam, repita só com aquele documento.
+5. **Pare quando a regra estiver clara em todos os documentos da linha.** Não repita a mesma pesquisa com outra ferramenta. Se faltar algo, pesquise de novo sem `--doc`, que cobre todos os documentos da skill.
+6. **Compare a especificação com a página da wiki**, e cada documento com ele mesmo, antes de concluir. Uma regra pode estar em mais de um lugar, com condições diferentes.
+7. **Responda** como na seção 5.
 
-| API | Versão | Base do path | Marcos na base | Ficha | Detalhe |
-|---|---|---|---|---|---|
-| Dados Cadastrais | 2.3.0 | `customers/v2` | publicada 09/02/2026; marco 100% 23/04/2026 | `conhecimento/specs/customers-2.3.0.md` | `references/cadastro.md` |
-| Contas | 2.5.1 | `accounts/v2` | 2.5.0: marco 100% 26/05/2026; 2.5.1 publicada 10/07/2026 | `conhecimento/specs/accounts-2.5.1.md` | `references/contas.md` |
-| Cartão de Crédito | 2.4.0 | `credit-cards-accounts/v2` | publicada 24/04/2026; marco 100% 26/05/2026 | `conhecimento/specs/credit-cards-2.4.0.md` | `references/cartoes.md` |
-| Empréstimos | 2.7.0 | `loans/v2` | estável 01/10/2026; lembrete de go live 30/10/2026 | `conhecimento/specs/loans-2.7.0.md` | `references/credito.md` |
-| Financiamentos | 2.4.0 | `financings/v2` | marco 100% 19/01/2026 | `conhecimento/specs/financings-2.4.0.md` | `references/credito.md` |
-| Direitos Creditórios | 2.4.0 | `invoice-financings/v2` | marco 100% 19/01/2026 | `conhecimento/specs/invoice-financings-2.4.0.md` | `references/credito.md` |
-| Adiantamento a Depositantes | 2.5.0 | `unarranged-accounts-overdraft/v2` | marco 100% 19/01/2026 | `conhecimento/specs/unarranged-accounts-overdraft-2.5.0.md` | `references/credito.md` |
-| Renda Fixa Bancária | 1.1.0 | `bank-fixed-incomes/v1` | publicada 19/12/2025; marco 100% 02/03/2026 | `conhecimento/specs/bank-fixed-incomes-1.1.0.md` | `references/investimentos.md` |
-| Renda Fixa Crédito | 1.1.0 | `credit-fixed-incomes/v1` | idem | `conhecimento/specs/credit-fixed-incomes-1.1.0.md` | `references/investimentos.md` |
-| Fundos | 1.1.0 | `funds/v1` | idem | `conhecimento/specs/funds-1.1.0.md` | `references/investimentos.md` |
-| Tesouro Direto | 1.1.0 | `treasure-titles/v1` | idem | `conhecimento/specs/treasure-titles-1.1.0.md` | `references/investimentos.md` |
-| Renda Variável | 1.3.0 | `variable-incomes/v1` | idem | `conhecimento/specs/variable-incomes-1.3.0.md` | `references/investimentos.md` |
-| Câmbio | 1.1.0 | `exchanges/v1` | publicada 09/02/2026; marco 100% 23/04/2026 | `conhecimento/specs/exchanges-1.1.0.md` | `references/cambio.md` |
+## 2. Onde procurar
 
-Fichas em `conhecimento/specs/`; YAML em `conhecimento/openapi/<api>/<versao>.yaml` (pastas têm versões antigas e beta: abrir a versão exata da tabela). Paths completos: `/open-banking/` + base.
+"Ficha" é a especificação da API em Markdown; o caminho está no início do mapa. Os outros nomes são títulos de documentos do mapa, inteiros ou em parte, sem a versão.
 
-Leia a reference da família antes de responder sobre campo. Ao citar regra, cite o arquivo de origem.
-
-## 2. Regras essenciais
-
-1. **Schema válido não basta.** Muitas obrigatoriedades estão só na descrição, como `[Restrição]`: `branchCode` e `checkDigit` em contas, campos de portabilidade em loans, `issuerInstitutionCnpjNumber` em RV. Ler a descrição do campo, não só `required`.
-2. **Campo sem informação**: opcional ausente é omitido. Vetados nulo, string vazia, "NA" e valor fora do domínio. Fonte: `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md`.
-3. **CNPJ é alfanumérico** nas versões atuais: `^[0-9A-Z]{12}[0-9]{2}$`. Tratar como texto. ISPB em customers e em `codeISPB` de contas: `^[0-9A-Z]{8}$`.
-4. **Filtros de data vão em par.** Em contas (transactions) e cartão (transactions), sem filtro a resposta é o dia atual, não os 12 meses.
-5. **`transactions-current` cobre 7 dias (D-6)**; em contas, mais 12 meses futuros. Usar `-current` no dia a dia: o limite é muito maior.
-6. **Regra dos 12 meses**: produto encerrado há menos de 12 meses continua `AVAILABLE`; ao passar disso vira `UNAVAILABLE` se já foi compartilhado e não aparece se nunca foi.
-7. **Listagem só traz recurso `AVAILABLE`**, com 200 e lista vazia quando não há nada. O 403 aparece ao consultar o id.
-8. **Percentual é fração**: 0.150000 = 15%, 1.000000 = 100%.
-9. **Vazio e zero são diferentes**: limites de cartão e taxas de crédito usam lista vazia para "não há" e registro explícito com zero para "é zero".
-10. **`x-fapi-interaction-id` obrigatório**: ausente ou inválido, a transmissora gera um e devolve com HTTP 400 (specs atuais; o BCLOG-F02-228, que tolerava a falta, está superado).
-11. **Cadastro não gera recurso** em Resources; os 403 de múltipla alçada vêm da própria API.
-
-### Tempestividade
-Até cinco minutos em relação aos canais para saldo e transações de contas; até uma hora nas demais (`conhecimento/docs/dc/dados-cadastrais-e-transacionais/_index.md`). Renda Variável: D-1, podendo ser D-2. Saldo devedor de loans: ajustado até as 10:00 do dia.
-
-### Limites operacionais
-Contados por mês, por endpoint, no objeto mais granular, por cliente e por receptora. Só respostas 2XX contam. São opcionais para a transmissora, mas quem os aplica tem de garantir o mínimo; excedente recebe **423**. Não valem para Consents e Resources.
-
-| Limite/mês | Onde |
-|---|---|
-| 420 | contas: balances, reserved-balances, overdraft-limits |
-| 240 | contas: transactions-current; cartão: limits, transactions-current |
-| 120 | cartão: `/accounts/{id}`; loans: payments; investimentos (exceto RV): balances, transactions-current |
-| 30 | cartão: bills e bills/transactions; crédito: contracts, scheduled-instalments, payments (exceto loans); loans: `/contracts/{contractId}`; investimentos: lista; RV: balances, transactions-current, broker-notes; câmbio: operations, events |
-| 8 | todo o cadastro; contas e cartão: lista e transactions; contas: `/accounts/{accountId}`; warranties; detalhe dos demais |
-
-`pagination-key`: evita que páginas seguintes da mesma consulta contem de novo; validade máxima de 60 minutos; inválida ou expirada, a transmissora gera outra, responde com sucesso e contabiliza. Fontes: `conhecimento/docs/geral/requisitos-nao-funcionais/limites-operacionais.md` e `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`.
-`page-size`: 1 a 1000, padrão 25.
-
-## 3. Fluxos e máquinas de estado
-
-### Consumo típico (receptora)
-1. Consentimento `AUTHORISED` (skill `ofb-consentimento`).
-2. `GET /resources`: 202 = lista em preparo, fazer polling com espera crescente; 200 = usar os `AVAILABLE`.
-3. Listagem do produto, para marca, CNPJ e tipo; depois detalhe pelo id. `resourceId` = `investmentId` = `operationId` conforme o produto.
-4. Carga histórica uma vez com `/transactions`; atualização com `/transactions-current`.
-5. Em 403, ler `errors[].code` e reconsultar Resources.
-
-### Status do recurso
-
-| De | Para | Gatilho |
+| Assunto | Documento | Termos para a busca |
 |---|---|---|
-| `PENDING_AUTHORISATION` | `AVAILABLE` | todos os aprovadores autorizam |
-| `PENDING_AUTHORISATION` | `UNAVAILABLE` | alçada recusada |
-| `AVAILABLE` | `TEMPORARILY_UNAVAILABLE` | bloqueio temporário nos canais |
-| `TEMPORARILY_UNAVAILABLE` | `AVAILABLE` | fim do bloqueio |
-| `AVAILABLE` | `UNAVAILABLE` | 12 meses do encerramento; bloqueio definitivo; crédito cancelado, em perda ou portado |
-| `UNAVAILABLE` | `AVAILABLE` | Fundos e RV: nova movimentação, com o mesmo `investmentId` |
+| Campo, enum, tamanho, obrigatoriedade condicional | Ficha <api> | nome do campo, `[Restrição]`; `--spec` |
+| Filtros, período padrão e paginação | Ficha <api>; Paginação | `fromTransactionDate`, `fromBookingDate`, `transactions-current`, `pagination-key` |
+| Cadastro PF e PJ, portabilidade de salário | Orientações - [DC] Dados Cadastrais; Ficha customers | `paychecksBankLink`, `portabilitiesReceived` |
+| Contas: transações, contraparte, imutabilidade, reservas | Orientações - [DC] Contas; Ficha accounts | `transactionId`, `reserved-balances`, `partie` |
+| Contas: escopo e regra de negócio | (PRD) - API de Contas | `encerrada`, `escopo` |
+| Cartão: faturas, limites, transações | Orientações - [DC] Cartão de Crédito; (PRD) - API de Cartão de Crédito; Ficha credit-cards | `billId`, `billForecastDate`, `limits` |
+| Crédito: contratos, parcelas, taxas, garantias | Orientações - [DC] Operações de crédito; Ficha loans; Ficha financings; Ficha invoice-financings; Ficha unarranged-accounts-overdraft | `CET`, `ipocCode`, nome do campo |
+| Investimentos: status e movimentações | Orientações - [DC] Investimentos; Ficha funds; Ficha bank-fixed-incomes; Ficha credit-fixed-incomes; Ficha treasure-titles; Ficha variable-incomes | `transactionType`, `investmentId`, `brokerNoteId` |
+| Câmbio do cliente | Orientações - [DC] Câmbio; Ficha exchanges | `operationId`, `evento` |
+| Recurso indisponível ou bloqueado | Ficha <api>; orientações da família | `STATUS_RESOURCE_UNAVAILABLE`, `bloqueio` |
+| Produto encerrado | Orientações da família; Ficha <api> | `encerrado`, `encerramento` |
+| Atualização dos dados em relação aos canais | Dados Cadastrais e Transacionais - DC | `tempestividade`, `canais eletrônicos` |
+| Limite de chamadas por mês | Limites operacionais; Referência | nome do endpoint |
+| Limite de tráfego e SLA | Limites de tráfego; Referência; Desempenho | nome do endpoint |
+| Campo sem informação, nulo, NA | Obrigatoriedade de Campos; Ficha <api> | `null`, `NA` |
+| Datas, percentuais e valores | Tipos de Dados Comuns; Ficha <api> | nome do tipo |
+| Erros já conhecidos | Problemas conhecidos | `BCLOG`, nome do campo; confira se a ficha atual já incorporou |
+| Diferença entre versões | Changelog - [DC] | nome da API |
 
-### Transação de conta
-`LANCAMENTO_FUTURO` ou `TRANSACAO_PROCESSANDO` (id pode mudar) → `TRANSACAO_EFETIVADA` (id imutável). Prazo por tipo, D0 ou D+1, em `references/contas.md`. A receptora deve substituir o provisório pelo definitivo, não somar.
+Assuntos vizinhos: status em `GET /resources` e permissions em `ofb-consentimento`; versão pública do mesmo produto em `ofb-dados-abertos`; apuração de limites em `ofb-monitoramento`.
 
-### Transação de cartão
-Aberta ou futura (sem `billId`, `billPostDate` `0001-01-01`) → faturada (com `billId` e data real). Detalhe em `references/cartoes.md`.
+## 3. Como buscar
 
-## 4. Erros
-
-| HTTP | Quando | Observação |
-|---|---|---|
-| 400 | parâmetro ou header inválido; `x-fapi-interaction-id` ausente ou inválido | devolver um id gerado |
-| 401 | sem consentimento, consentimento não autorizado, revogado ou expirado | |
-| 403 `RESOURCE_FORBIDDEN` | id inexistente ou fora do consentimento | não é 404 (BCLOG-F02-210 e 212) |
-| 403 `STATUS_RESOURCE_PENDING_AUTHORISATION` | múltipla alçada pendente | |
-| 403 `STATUS_RESOURCE_TEMPORARILY_UNAVAILABLE` | bloqueio temporário | contas e crédito grafam `TEMPORARY` |
-| 403 `STATUS_RESOURCE_UNAVAILABLE` | recurso indisponível | |
-| 404 | `reserved-balances` em instituição sem o produto | cliente sem reserva é 200 vazio |
-| 422 | requisição não processável | não declarado em qualifications e financial-relations; em contas, só nas duas de transactions; em cartão, bills e as três de transações |
-| 423 | limite operacional excedido | |
-| 429 | limite de tráfego | |
-| 529 | sobrecarga | skill de disponibilidade/monitoramento |
-
-Corpo de erro: `errors[]` com `code`, `title`, `detail`. Os códigos usam maiúsculas; `status_RESOURCE_...` em tabelas antigas é erro (BCLOG-215). Receptora: aceitar `TEMPORARY` e `TEMPORARILY`, e, em cadastro, também `STATUS_PENDING_AUTHORISATION`, `STATUS_TEMPORARY_UNAVAILABLE` e `STATUS_UNAVAILABLE`.
-
-## 5. Armadilhas
-
-- **Conflitos sem solução na base** (não inventar resposta; citar os dois lados):
-  - `type` de juros e amortização em investimentos: `ENTRADA` nas orientações, `SAIDA` nas specs, mesma data.
-  - `code` dos 403 de cadastro: ver `references/cadastro.md`.
-  - Conta encerrada há menos de 12 meses: tabela x casos de uso, ver `references/contas.md`.
-- `loans`: `productSubTypeCategory` **não existe mais** na 2.7.0, embora as orientações de crédito (2025-09-25) ainda o citem.
-- `variable-incomes` 1.3.0: `data` de `/balances` agora é objeto, não array.
-- `billId` em fatura aberta: orientações admitem, spec não espera.
-- A permission é `ADITTIONALINFO`, com essa grafia.
-- `credit-cards` é o nome da ficha; o path é `credit-cards-accounts`.
-- Id `0000000000` em contas repete-se entre transações não efetivadas: não usar como chave.
-- Problemas conhecidos da fase 2 têm muitos itens já incorporados às specs. Conferir na spec atual antes de aplicar um BCLOG, principalmente 216, 217, 218, 219, 222 e 228.
-- Informes de 2026 sobre contraparte (23/06) e filtros de faturas (22/07) só têm o título na base: indicar ao usuário o informe original.
-
-## 6. Mapa de documentos
-
-Raiz `conhecimento/docs/apis/especificacoes-de-apis/`.
-
-| Pergunta | Arquivo |
-|---|---|
-| Cadastro: alçada, portabilidade de salário | `conhecimento/docs/dc/dc-api-dados-cadastrais/orientacoes-dc-dados-cadastrais.md` |
-| Contas: contraparte, imutabilidade, reservas | `conhecimento/docs/dc/documentacao-tecnica-api-contas/orientacoes-dc-contas.md` |
-| Contas: escopo negocial | `conhecimento/docs/dc/documentacao-negocial-api-de-con/documento-de-requisito-do-produto-prd-api-de.md` |
-| Cartão: faturas, avulsos, limites | `conhecimento/docs/dc/documentacao-tecnica-api-cartao/orientacoes-dc-cartao-de-credito.md` |
-| Crédito: modalidades, rotativos, portabilidade | `conhecimento/docs/dc/dc-apis-operacoes-de-credito/orientacoes-dc-operacoes-de-credito.md` |
-| O que mudou na loans 2.7.0 | `conhecimento/docs/dc/v2.7.0-dc-emprestimos/changelog-dc-emprestimos-v2.7.0-2.6.0.md` |
-| Investimentos: status, movimentações | `conhecimento/docs/dc/dc-apis-investimentos/orientacoes-dc-investimentos.md` |
-| Câmbio: eventos, escopo | `conhecimento/docs/dc/dc-api-cambio/orientacoes-dc-cambio.md` |
-| Problemas conhecidos, fase 2 | `conhecimento/docs/apis/problemas-conhecidos-fase-2/v2.0.1-problemas-conhecidos.md` |
-| Problemas conhecidos, investimentos e câmbio (antigos) | `conhecimento/docs/apis/problemas-conhecidos-fase-4b/1.x.x-problemas-conhecidos.md` |
-| Tipos comuns (datas, valores, ids) | `conhecimento/docs/apis/padroes/tipos-de-dados-comuns.md` |
-
-## 7. Como buscar
+O comando do passo 3 procura termos exatos nos documentos da skill. Quando não souber o termo, use a busca por assunto, que mostra só os melhores trechos e não serve para concluir que algo não existe:
 
 ```bash
 python3 "<raiz>/scripts/buscar.py" "portabilitiesReceived" --em dados-cadastrais
 python3 "<raiz>/scripts/buscar.py" "billForecastDate" --spec
-grep -n -A12 'hasReservedBalance:' "conhecimento/openapi/accounts/2.5.1.yaml"
 ```
 
-Para regra de campo, a ordem é: YAML da versão atual, orientações da família, problemas conhecidos. `--tudo` inclui páginas históricas: usar só para comparar versões.
+- Rode um comando por vez, sem `cd` e sem encadear com `;` ou `&&`: comandos encadeados podem ser barrados e custam uma nova tentativa.
+- O mapa, `conhecimento/mapas/ofb-dados-cliente.md`, lista todos os documentos da skill com versões e seções. Consulte-o só para descobrir um documento, e pesquise nele em vez de ler tudo.
+
+- No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` e `conhecimento/specs/`.
+- Poucos termos por vez. Se não achar, tente um sinônimo, o nome em português ou o nome do campo.
+- "Ficha <api>" é a ficha da API da pergunta, com o nome que aparece no mapa. O nome da ficha pode ser diferente do caminho da URL.
+- Muitas obrigatoriedades estão só na descrição do campo. Leia a descrição inteira, não apenas a coluna de obrigatório.
+- O mesmo nome de campo muda de regra entre APIs. Confira na ficha da API certa.
+- Para regra de campo, confira também as orientações da família e os problemas conhecidos, com as datas.
+
+## 4. Outra versão da API
+
+O mapa e a busca mostram só o vigente. Para versão anterior, use `--tudo`, abra o arquivo da versão em `conhecimento/openapi/` e consulte o changelog. Diga na resposta que o conteúdo é histórico.
+
+"Publicada" não quer dizer "obrigatória em produção". Datas de entrada em vigor e fim de convivência: skill `ofb-informes`.
+
+## 5. Como responder
+
+- Comece direto pela conclusão, sem comentar o que leu ou vai fazer. Só a escreva depois de ler todas as ocorrências, e confira se o resto da resposta não a contradiz. Depois, a regra com o **trecho literal**, a versão da API, o arquivo, a data da página e o link.
+- **Seja breve:** responda o que foi perguntado. Cite cada regra uma vez, com o menor trecho que a comprove. Assunto vizinho, histórico e lista de buscas só se mudarem a resposta.
+- **Documentos divergentes** (ou um documento que se contradiz): a **primeira frase** diz que há divergência e quais são os lados. Não comece por "sim", "não" ou por um dos lados. Mostre os dois, com data e trecho, sem escolher nem sugerir qual seguir. Só diga qual prevalece se um documento da base der essa ordem, e cite-o.
+- **"Não há divergência"** só pode ser dito dos trechos que você leu. Cite quais foram; se não leu todas as ocorrências, diga isso.
+- **Não achou:** antes de dizer isso, pesquise cada termo da pergunta, e o nome do endpoint ou campo, em todos os documentos da skill (sem `--doc`). Só então diga que não encontrou na base e quais termos e documentos consultou. Não complete por dedução. O que for conclusão sua, identifique como tal.
+- **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para testes unitários, para desenvolver e para o que a especificação não diz; nesse caso, diga que veio do motor. Busque com `--motor`. Se os dois divergirem, siga a especificação e aponte a divergência, para abrir um ticket ao motor (skill `ofb-certificacao`, "Divergência entre especificação e motor"). Essa ordem vale só entre especificação e motor: entre a especificação e uma página da wiki, mostre os dois, como acima.

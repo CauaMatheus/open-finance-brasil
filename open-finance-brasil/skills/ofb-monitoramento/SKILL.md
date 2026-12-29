@@ -1,175 +1,86 @@
 ---
 name: ofb-monitoramento
-description: "Monitoramento, NFR e testes em produção do Open Finance Brasil: tempo de resposta P95, disponibilidade 95%/99,5%, HTTP 429/423/529/504, TPM, TPS, limites operacionais, pagination-key, /outages e indisponibilidade programada, IN BCB 706, itens monitorados 2.1 a 2.6, limiares e notas, IQD, taxa de conversão e efetivação, contestação, Relatório de Desconformidade, Plano de Adequação, ocorrência reiterada, FVP manual (ciclo aberto/restrito) e automática, waiver, Software Statements da FVP, ciclo de UX, piloto, onboarding, flag Homologacao, painéis QuickSight. Use para saber se uma métrica está conforme, responder ticket de gestão de consequência, tratar falha de FVP ou dimensionar APIs. NÃO use para como reportar à PCM ou instalar o MQD (ofb-pcm-mqd), certificação pré-produção (ofb-certificacao) ou regras de cada API."
+description: "Guia para achar, na documentação oficial, tudo sobre monitoramento, requisitos não funcionais e testes em produção do Open Finance Brasil: tempo de resposta (percentil), disponibilidade, limite de tráfego (TPM, TPS), limites operacionais, pagination-key, timeout, /outages e indisponibilidade programada, itens monitorados, limiares e notas, IQD, taxa de conversão e efetivação, contestação, Relatório de Desconformidade, Plano de Adequação, ocorrência reiterada, FVP manual (ciclo aberto/restrito) e automática, waiver, Software Statements da FVP, ciclo de UX, piloto, onboarding, flag Homologacao, painéis QuickSight. Use para saber se uma métrica está conforme, responder ticket de gestão de consequência, tratar falha de FVP ou dimensionar APIs. NÃO use para como reportar à PCM ou instalar o MQD (ofb-pcm-mqd), certificação pré-produção (ofb-certificacao) ou regras de cada API."
 ---
 
-# Monitoramento, NFR, FVP e testes em produção
+# Monitoramento, requisitos não funcionais, FVP e testes em produção: como encontrar na documentação
 
+> **Esta skill é um guia, não uma fonte.** Ela não traz regras, prazos, valores nem códigos. A resposta sai sempre do documento aberto agora em `conhecimento/`. Não responda de memória nem pelo resumo da busca.
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
-> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
-> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
 
-Abreviações das fontes (dentro de `conhecimento/docs/`):
+## 1. Passo a passo
 
-Detalhe por assunto (leia só o necessário):
-- `references/requisitos-nao-funcionais.md`: limites por endpoint, TPM, TPS, pagination-key, indisponibilidade programada
-- `references/itens-monitorados.md`: cálculo, exclusões, limiar e nota de cada item da IN 706
-- `references/conversao-e-efetivacao.md`: taxa de conversão, efetivação, tempos de experiência, painéis PF/PJ
-- `references/gestao-de-consequencias.md`: ticket, contestação, Relatório, Plano, reiteradas, avaliação específica
-- `references/fvp.md`: automática, manual, módulos, tickets, clients, erros
-- `references/testes-em-producao-e-ux.md`: piloto, onboarding, restrição de usuários, ciclos de UX, painel unificado
+1. **Situe a pergunta**: se é requisito técnico da API, apuração de item monitorado, ticket recebido ou teste em produção; e o papel da instituição. Se a pessoa usa outra versão, veja a seção 4.
+2. **Escolha na seção 2** a linha do assunto: os documentos e os termos.
+3. **Pesquise tudo em um comando só**, com todos os documentos e termos da linha, mais os que a pergunta trouxer:
+   `python3 "<raiz>/scripts/ocorrencias.py" ofb-monitoramento "termo" "outro termo" --doc "Documento A; Documento B"`
+   Ele traz cada ocorrência exata, com o título e a versão, a data, o link, a seção e a linha. Não precisa abrir o mapa antes.
+4. **Leia cada ocorrência.** Abra o arquivo só se o trecho estiver cortado ou depender do que vem em volta, e leia apenas aquela seção, pela linha indicada. Se o comando listar linhas não mostradas que importam, repita só com aquele documento.
+5. **Pare quando a regra estiver clara em todos os documentos da linha.** Não repita a mesma pesquisa com outra ferramenta. Se faltar algo, pesquise de novo sem `--doc`, que cobre todos os documentos da skill.
+6. **Compare a especificação com a página da wiki**, e cada documento com ele mesmo, antes de concluir. Uma regra pode estar em mais de um lugar, com condições diferentes.
+7. **Responda** como na seção 5.
 
-## 1. Versões
+## 2. Onde procurar
 
-| Tema | Versão na base | Página |
+Os nomes são títulos de documentos do mapa, inteiros ou em parte, sem a versão.
+
+| Assunto | Documento | Termos para a busca |
 |---|---|---|
-| Itens monitorados | IN BCB nº 706, de 29/01/2026 (Manual de Monitoramento 3.0) | `conhecimento/docs/monit/monitoramento-e-gestao-de-conseq/_index.md`, `conhecimento/docs/monit/procedimento-operacional-padrao/_index.md` |
-| POP das instituições | 002, 02/10/2026 | `conhecimento/docs/monit/procedimento-operacional-padrao/_index.md` |
-| 2.1.I Tempo de resposta | v5, 01/06/2026 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.1.i-tempo-de-resposta-de-apis.md` |
-| 2.1.II Disponibilidade | v5, 26/05/2026 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.1.ii-disponibilidade-das-apis.md` |
-| 2.1.III HTTP 529 | v3, 01/06/2026 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.1.iii-volume-de-requisicoes-com-status-cod.md` |
-| 2.4 Reporte | v4, 01/06/2026 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.4-reporte-de-informacoes.md` |
-| 2.6.2 Taxa de conversão | v4 vigente, 06/11/2026 | `conhecimento/docs/monit/2.6.2-taxa-de-conversao/2.6.2-taxa-de-conversao-v4-vigente.md` |
-| Efetivação de pagamento | v2 vigente, 07/12/2026 | `conhecimento/docs/monit/efetivacao-de-pagamento/efetivacao-de-pagamento-v2-vigente.md` |
-| NFR por endpoint | página de 28/10/2026 | `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` |
-| Indisponibilidade programada | página de 21/05/2026 | `conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md` |
-| FVP Manual restrita | ciclo de Dezembro de 2026 | `conhecimento/docs/ops/fvp-manual-fornecedor/_index.md` |
-| Ciclo de UX | 17º, Dez/2026 a Jan/2027 | `conhecimento/docs/geral/ciclo-monitoramento-da-jornada-d/17o-ciclo-de-monitoramento-da-jornada-ux.md` |
+| SLA, tráfego e limite de um endpoint | Referência | nome do endpoint |
+| Tempo de resposta exigido e apurado | Desempenho; Tempo de resposta de APIs | `percentil`, `SLA` |
+| Disponibilidade exigida e apurada | Disponibilidade; Disponibilidade das APIs | `disponibilidade`, `média móvel` |
+| TPM e TPS | Limites de tráfego; Volume de requisições com status code | `TPM`, `TPS` |
+| Limite de chamadas por mês, pagination-key | Limites operacionais; Referência | `pagination-key`, `limite operacional` |
+| Timeout | Timeout | `timeout` |
+| Parada programada | Indisponibilidade Programada; Informações Gerais - API Comum (Discovery) | `antecedência`, `outages` |
+| Versões, marcos e modalidades | Acompanhamento de implementação de versões iniciais; Acompanhamento de versões implementadas; Cumprimento regulatório das modalidades; Retirada das versões antigas | `marco`, `versão` |
+| Prazo de tickets | Metas de prazo máximo para atendimento de tickets | `tickets` |
+| Reporte à PCM e ao MQD, como item apurado | Reporte de Informações | `reporte` |
+| Qualidade de dados | Índice de Qualidade dos Dados (IQD) | `IQD` |
+| Conversão e efetivação | Taxa de Conversão; Efetivação de Pagamento; Funil de Conversão; Funil de Efetivação | `conversão`, `denominador` |
+| Tempo de autorização e efetivação | Tempo de Experiência de Autorização; Tempo de Experiência de Efetivação | `tempo` |
+| Jornada do cliente | Experiência do cliente - Jornada do cliente; Ciclo de Monitoramento da Jornada UX; Gestão dos tickets de Não Conformidade | `não conformidade` |
+| Contestar uma desconformidade | Análise da Desconformidade Apontada e Contestação | `contestação`, `prazo` |
+| Relatório, plano e reiteração | Relatório de Situações de Desconformidade; Guia de preenchimento do Modelo de Plano de Adequação; Procedimento Operacional Padrão | `reiterada`, `plano de adequação` |
+| Avaliação específica | Avaliação Específica / Diagnóstico; Taxa de Conversão | `avaliação específica` |
+| FVP: ciclos e quem executa | O que é Ciclo de Monitoramento?; FVP Manual; Quem executa os testes? | `ciclo`, `restrito` |
+| FVP: configuração de um plano | Planos e suas configurações; Pré-requisitos e configurações para execução; Planos de execução | nome do plano |
+| FVP: falha, reexecução, contestação | Ciclo Aberto; Ciclo Restrito; Reexecução e Contestação; Erros comuns nos testes | `reexecução` |
+| FVP: dispensa de teste | Solicitações de dispensas - Waiver | `waiver` |
+| FVP automática | Tabela de testes; Escopos de testes e base teórica; Fluxo de tickets; Deleção de clients | nome do teste, `software statement` |
+| Testes antes de publicar em produção | Diretrizes gerais dos testes em produção; Critérios de Onboarding; Critérios de Piloto; Critérios para novas versões | `onboarding`, `piloto` |
+| Painéis e acesso | Painel Unificado de Produtos; Visão Geral Painel Consolidador; Modelo de Especificação do Painel | `QuickSight` |
 
-Este tema não tem OpenAPI próprio. As fichas das APIs ficam em `conhecimento/specs/`.
+Assuntos vizinhos: campos e envio do reporte em `ofb-pcm-mqd`; abertura de chamado e aviso de parada em `ofb-operacao`; requisitos de tela em `ofb-experiencia-usuario`; mudanças de regra em `ofb-informes`.
 
-## 2. Regras essenciais
+## 3. Como buscar
 
-### Requisitos não funcionais
-| Frequência | P95 máx. | TPM por origem | Chamadas/mês (mínimo) |
-|---|---|---|---|
-| Alta | 1.500 ms | 2.500 a 12.000+ conforme consentimentos ativos | 240 (420 em saldos e limites de Contas) |
-| Média-alta | 1.500 ms | 2.000 | 120 |
-| Média | 2.000 ms | 1.500 | 30 |
-| Baixa | 4.000 ms | 1.000 (500 em Dados Abertos) | 8 |
-
-Fontes: `conhecimento/docs/geral/requisitos-nao-funcionais/desempenho.md`, `conhecimento/docs/geral/requisitos-nao-funcionais/limites-de-trafego.md`, `conhecimento/docs/geral/requisitos-nao-funcionais/limites-operacionais.md`, `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`.
-- Timeout do cliente: 15 segundos (`conhecimento/docs/geral/requisitos-nao-funcionais/timeout.md`).
-- TPS global mínimo: 300, com acréscimo de 150 a cada vez que o limite é atingido (`conhecimento/docs/geral/requisitos-nao-funcionais/limites-de-trafego.md`).
-- TPM não se aplica a Token, DCR/DCM, Consents, Resources e Serviços. Limite operacional também não se aplica a Segurança, Dados Abertos e Serviços.
-- Limite operacional é opcional para a transmissora; se existir, nunca abaixo do mínimo. Só conta resposta 2XX, e paginação não conta.
-
-### Itens monitorados: quando está desconforme
-| Item | Conforme se |
-|---|---|
-| 2.1.I | P95 diário dentro do SLA em ao menos 90% dos dias, e nos demais no máximo SLA x 1,2 |
-| 2.1.II diária | ≥ 95% em todos os dias |
-| 2.1.II longa | média móvel de 90 dias ≥ 99,5% no último dia do mês |
-| 2.1.III | 529 abaixo de 0,5% das requisições válidas em ao menos 90% dos dias, e nenhum dia acima de 5% |
-| 2.2 | sem marco, versão ou modalidade descumprida (ver referência) |
-| 2.3 | ≥ 80% dos tickets no SLA **e** nenhum com atraso acima de 2x o SLA |
-| 2.4 PCM | até 3 dias no mês abaixo de 95% até 8h de D+1, e ≥ 99% em 7 dias |
-| 2.4 MQD | até 3 dias sem reporte esperado por API no mês |
-| 2.5 | IQD ≥ 0,95 |
-| 2.6.1 | todos os tickets de Não Conformidade do ciclo tratados no SLA |
-| 2.6.2 | taxa ≥ (80% x TOP 3) - 3 p.p. |
-
-Cálculo, exclusões e notas: `references/itens-monitorados.md` e `references/conversao-e-efetivacao.md`.
-- Pagamentos na 2.1.II seguem a categoria do participante no Pix, por média mensal, e não os 95%/99,5% (mesma página da 2.1.II).
-- A avaliação é por **conglomerado**, com exceções descritas em cada página. Uma marca ou servidor ruim derruba o grupo.
-
-### Indisponibilidade programada (`conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md`)
-- Avisar por `/outages` ou Service Desk com pelo menos 12 horas de antecedência.
-- Sábado, domingo ou feriado: até as 12h00 do último dia útil anterior, quando isso resultar em antecedência maior.
-- Notificação incompleta é tratada como ausente, e a janela vira "não programada".
-- Programada ou não, **toda** indisponibilidade conta no SLA.
-
-### FVP e testes
-- Clients dos Software Statements `44ffd907-2318-496b-ad91-07bbb0a836da` e `25402dd0-7553-477b-b635-b9ce79da18f2` **nunca** são apagados (`conhecimento/docs/ops/fvp-automatica/escopos-de-testes-e-base-teorica.md`).
-- Contestação de FVP só existe para Testes Restritos (`conhecimento/docs/ops/tratamento-de-tickets-e-falhas/reexecucao-e-contestacao.md`).
-- Testes em produção são obrigatórios antes de disponibilizar nova marca, produto ou serviço (`conhecimento/docs/ops/politica-de-testes-em-producao/diretrizes-gerais-dos-testes-em-producao.md`).
-
-## 3. Fluxos
-
-**Ticket mensal de gestão de consequência** (`conhecimento/docs/monit/procedimento-operacional-padrao/`)
-```
-ticket consolidador
-  |- contestação (5 dias úteis) -- aceita --> métrica retirada ou ticket cancelado
-  |- Relatório de Situações de Desconformidade (5 dias úteis)
-  |       `- não entregue --> Plano de Adequação (10 dias úteis)
-  |- 1ª ocorrência reiterada --> Plano de Adequação
-  `- 2ª ocorrência reiterada --> Plano + comunicação ao BCB
-taxa de conversão inferior a 60% --> avaliação específica (10 dias úteis), fluxo à parte
-```
-
-**Ticket de não conformidade de UX** (SLA de 10 dias úteis; `conhecimento/docs/geral/ciclo-monitoramento-da-jornada-d/gestao-dos-tickets-de-nao-conformidade.md`)
-```
-ENCAMINHADO N2 ATENDIMENTO -> EM ANÁLISE N2 -> EM ATENDIMENTO N2
- -> AGUARDANDO IMPLEMENTAÇÃO N2 -> CORREÇÃO IMPLEMENTADA
- -> EM VALIDAÇÃO DE EVIDÊNCIA | AGUARDANDO VALIDAÇÃO DA NÃO CONFORMIDADE
- -> ATENDIMENTO ENCERRADO | volta a ENCAMINHADO N2 ATENDIMENTO
-```
-O SLA para em EM CONTESTAÇÃO, ENCAMINHADO N3 ANÁLISE TÉCNICA, CORREÇÃO IMPLEMENTADA, EM VALIDAÇÃO DE EVIDÊNCIA e AGUARDANDO VALIDAÇÃO DA NÃO CONFORMIDADE. **Não** para em IMPLEMENTADA CORREÇÃO PARCIAL.
-
-**Falha na FVP Manual**
-```
-Aberto:   ticket -> instituição corrige e executa -> anexa log (zip) ou link -> encerra
-Restrito: ticket -> corrige -> ticket de Reexecução (SLA pausado) -> fornecedor executa -> encerra ou retoma SLA
-                 -> falha não é sua -> ticket de Contestação -> procedente encerra | improcedente retoma SLA
-```
-
-## 4. Erros HTTP ligados a limites
-
-| Código | Quando | Conta como |
-|---|---|---|
-| 423 | excedeu o limite operacional mensal | excluído da 2.1.I |
-| 429 | excedeu o TPM; uso exclusivo | excluído da 2.1.I; 4XX não é indisponibilidade |
-| 529 | excedeu o TPS global | excluído da 2.1.I; mede a 2.1.III |
-| 504 | timeout segundo `conhecimento/docs/geral/requisitos-nao-funcionais/timeout.md` (página de 2022) | 5XX: erro na 2.1.II |
-| 408 | timeout no reporte do cliente à PCM | erro na 2.1.II |
-| 5XX | erro do servidor | erro na 2.1.II |
-| 422 | erro de negócio | **sucesso** na 2.1.II |
-
-## 5. Armadilhas
-
-1. **Duas disponibilidades.** `conhecimento/docs/geral/requisitos-nao-funcionais/disponibilidade.md` (2024) descreve consulta a `GET /discovery/status` a cada 30 segundos. A 2.1.II (05/2026) calcula por minuto com dados da PCM. Para apuração regulatória, prevalece a mais nova.
-2. **O tempo de resposta apurado é o do CLIENT.** O valor do SERVER só vale se a chamada estiver UNPAIRED. Latência de rede entra na conta.
-3. **Não reportar à PCM afeta mais de um item.** Reduz a 2.4 e retira a chamada não pareada do denominador da conversão.
-4. **`dropReason` mudou em 10/10/2026.** Antes só `NONE` e nulo entravam no denominador; agora só `NO_CREDENTIAL` sai. Falha técnica pesa contra a detentora ou transmissora.
-5. **Mês da conversão não é o mês civil.** São semanas de sábado a sexta; a semana pertence ao mês da sua sexta-feira.
-6. **Gatilho da avaliação específica.** O POP fala em "taxa de conversão inferior a 60%"; a página da 2.6.2 v4 usa a Taxa de Diagnóstico, 48% x TOP 3 (60% de 80%). A base não concilia os dois textos; confirme no ticket.
-7. **Sucesso na primeira etapa de teste de longa duração não encerra ticket.** Só a última etapa encerra.
-8. **FVP Manual aprovada não garante a Automática**: o plano espelho cobre só parte dos testes.
-9. **Contestação de item monitorado não reinicia o SLA**, e passada a janela não há outra.
-10. **Horário da FVP Automática**: uma página diz todos os dias às 04:00, outra diz dias úteis. A base não resolve.
-11. **Penalidades**: a base descreve plano, comunicação ao BCB e escalonamento; não traz valores de multa. Responda "a base não define".
-12. **Páginas `v2`, `v3` da conversão e `v1` da efetivação** estão superadas, embora com `historico: false`.
-
-## 6. Mapa de documentos
-
-| Pergunta | Arquivo |
-|---|---|
-| Limite de um endpoint específico | `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` |
-| Quando ampliar TPS | `conhecimento/docs/geral/requisitos-nao-funcionais/limites-de-trafego.md` |
-| Como avisar manutenção | `conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md` |
-| Por que fiquei desconforme em 2.1 | `conhecimento/docs/monit/bsc-resiliencia-de-apis/` |
-| Marcos, versões, modalidades, tickets | `conhecimento/docs/monit/governanca/` |
-| Cálculo do IQD | `conhecimento/docs/monit/indice-de-qualidade-de-dados-iqd/2.5.-indice-de-qualidade-dos-dados-iqd.md` |
-| Item de UX | `conhecimento/docs/monit/experiencia-do-usuario/2.6.i.-experiencia-do-cliente-jornada-do-cli.md` |
-| Tempo de autorização e efetivação | `conhecimento/docs/monit/bsc-payment-status/` |
-| Recortes PF e PJ | `conhecimento/docs/monit/bsc-monitoramento-pf-pj/` |
-| Contestar uma desconformidade | `conhecimento/docs/monit/procedimento-operacional-padrao/analise-da-desconformidade-apontada-e-contes.md` |
-| Preencher o Plano | `conhecimento/docs/monit/plano-de-adequacao/guia-de-preenchimento-do-modelo-de-plano-de.md` |
-| Painel consolidador | `conhecimento/docs/monit/painel-consolidador-metricas-reg/` |
-| Módulos exigidos no ciclo | `conhecimento/docs/ops/monitoramento-fvp-ciclos/fvp-manual-instituicao.md` e `.../fvp-manual-fornecedor/_index.md` |
-| Campos e JSON de um plano de teste | `conhecimento/docs/ops/planos-e-suas-configuracoes/` |
-| Waiver | `conhecimento/docs/ops/fvp-manual/solicitacoes-de-dispensas-waiver.md` |
-| Critérios de onboarding e piloto | `conhecimento/docs/ops/criterios-de-onboarding/`, `conhecimento/docs/ops/criterios-de-piloto/`, `conhecimento/docs/ops/criterios-para-novas-versoes/` |
-| Painel unificado e acesso ao QuickSight | `conhecimento/docs/geral/painel-unificado-de-produtos.md` |
-| Modelo em branco para especificar painel | `conhecimento/docs/geral/modelo-de-especificacao-do-painel.md` |
-
-## 7. Como buscar
+O comando do passo 3 procura termos exatos nos documentos da skill. Quando não souber o termo, use a busca por assunto, que mostra só os melhores trechos e não serve para concluir que algo não existe:
 
 ```bash
-python3 "<raiz>/scripts/buscar.py" "disponibilidade longa 99,5" -n 5
+python3 "<raiz>/scripts/buscar.py" "disponibilidade média móvel"
 python3 "<raiz>/scripts/buscar.py" "plano de adequação prazo" --em monitoramento-e-gestao
-python3 "<raiz>/scripts/buscar.py" "reexecução longa duração" --em guia-de-operacao-da-ferramenta
-python3 "<raiz>/scripts/buscar.py" "pagination-key" --em requisitos-nao-funcionais
 ```
-Várias fórmulas das páginas de métricas são imagens e não aparecem na busca. Se o texto não trouxer a fórmula, abra a página pela `url` do frontmatter.
+
+- Rode um comando por vez, sem `cd` e sem encadear com `;` ou `&&`: comandos encadeados podem ser barrados e custam uma nova tentativa.
+- O mapa, `conhecimento/mapas/ofb-monitoramento.md`, lista todos os documentos da skill com versões e seções. Consulte-o só para descobrir um documento, e pesquise nele em vez de ler tudo.
+
+- No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` e `conhecimento/specs/`.
+- Poucos termos por vez. Se não achar, tente um sinônimo, o nome em português ou o nome do campo.
+- O requisito técnico e o item monitorado têm páginas separadas e podem usar cálculos diferentes. Leia as duas e diga de qual veio cada número.
+- Várias fórmulas são imagens e não aparecem na busca. Abra a imagem em `conhecimento/assets/`; se não estiver lá, dê o link da página.
+- Confira exclusões, arredondamento e nível de apuração (marca, instituição ou conglomerado) na mesma página do limiar.
+- Separe dias úteis de dias corridos, como no texto.
+
+## 4. Outra versão
+
+O mapa e a busca mostram só o vigente. Para versão anterior, use `--tudo` e diga na resposta que o conteúdo é histórico. Datas de entrada em vigor: skill `ofb-informes`.
+
+## 5. Como responder
+
+- Comece direto pela conclusão, sem comentar o que leu ou vai fazer. Só a escreva depois de ler todas as ocorrências, e confira se o resto da resposta não a contradiz. Depois, a regra com o **trecho literal**, a versão da API, o arquivo, a data da página e o link.
+- **Seja breve:** responda o que foi perguntado. Cite cada regra uma vez, com o menor trecho que a comprove. Assunto vizinho, histórico e lista de buscas só se mudarem a resposta.
+- **Documentos divergentes** (ou um documento que se contradiz): a **primeira frase** diz que há divergência e quais são os lados. Não comece por "sim", "não" ou por um dos lados. Mostre os dois, com data e trecho, sem escolher nem sugerir qual seguir. Só diga qual prevalece se um documento da base der essa ordem, e cite-o.
+- **"Não há divergência"** só pode ser dito dos trechos que você leu. Cite quais foram; se não leu todas as ocorrências, diga isso.
+- **Não achou:** antes de dizer isso, pesquise cada termo da pergunta, e o nome do endpoint ou campo, em todos os documentos da skill (sem `--doc`). Só então diga que não encontrou na base e quais termos e documentos consultou. Não complete por dedução. O que for conclusão sua, identifique como tal.
+- **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para testes unitários, para desenvolver e para o que a especificação não diz; nesse caso, diga que veio do motor. Busque com `--motor`. Se os dois divergirem, siga a especificação e aponte a divergência, para abrir um ticket ao motor (skill `ofb-certificacao`, "Divergência entre especificação e motor"). Essa ordem vale só entre especificação e motor: entre a especificação e uma página da wiki, mostre os dois, como acima.
