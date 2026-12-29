@@ -8,6 +8,14 @@ for n,v in V.items():
 tok=set(re.findall(r'[A-Za-zÀ-ÿ0-9_]+(?:-[A-Za-z0-9_]+)*',blob));hist={x['arquivo'] for x in json.load(open(K+'/docs/index.json')) if x['historico']}
 tot=0
 sys.path.insert(0,R+'/scripts');from mapas import MAPAS,gera
+sys.path.insert(0,P+"/scripts");import ocorrencias as oc
+def acha(n,ts,docs):
+    """Os termos da linha aparecem em algum dos documentos dela?"""
+    ds=oc.documentos(n);qs=[re.sub(r'^\(seção "(.+)" do mapa\)$',r'\1',q.strip()) for q in docs.split(';')];ts=[oc.plano(x) for x in ts]
+    for d in ds:
+        if any(oc.plano(q) in oc.plano(d[0]) or oc.plano(q)==oc.plano(d[3]) for q in qs):
+            x=oc.plano(open(P+'/'+d[1],encoding='utf-8').read())
+            if any(y in x for y in ts):return True
 def guia(n,t):
     """Skill em formato de guia: só aponta para a documentação. Devolve o que ela afirma por conta própria e os apontamentos quebrados."""
     e=[];m=K+f'/mapas/{n}.md';atual=gera(n,MAPAS[n])
@@ -16,6 +24,8 @@ def guia(n,t):
     tit=re.findall(r'^- \*\*(.+?)\*\* \(\d{4}',atual,re.M);api=set(re.findall(r'^- \*\*([\w-]+) \d',atual,re.M))
     for tb in re.findall(r'^\| Assunto \| Documento \|.*\n\|[-|]+\|\n((?:\|.*\n?)+)',t,re.M):
         for l in tb.strip().split('\n'):
+            cs=l.strip('| ').split(' | ');ts=[x for x in re.findall(r'`([^`]+)`',cs[2]) if not x.startswith('--')] if len(cs)>2 else []
+            if ts and '<api>' not in cs[1] and not acha(n,ts,cs[1]):e.append(f'linha da tabela não acha nada no documento: {cs[0]}')
             for d in l.strip('| ').split(' | ')[1].split('; '):
                 f=re.match(r'Ficha(?: (\S+))?$',d)
                 if f and (f[1] in api|{None,'<api>'}) and api or re.match(r'\(seção "(.+)" do mapa\)$',d) and '\n## '+d[8:-10]+'\n' in atual or re.search(r'[Oo]rientações da família$|no mapa da skill dela$',d) or any(d in x for x in tit):continue

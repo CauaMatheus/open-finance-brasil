@@ -152,6 +152,12 @@ python3 open-finance-brasil/scripts/buscar.py "SALDO_INSUFICIENTE extradia"
 python3 open-finance-brasil/scripts/buscar.py --motor "APDN DETALHE_PAGAMENTO_INVALIDO"
 ```
 
+Todas as ocorrências de um termo nos documentos de uma skill, com data, link e linha:
+
+```bash
+python3 open-finance-brasil/scripts/ocorrencias.py ofb-consentimento "AWAITING_AUTHORISATION" --doc "Ficha consents; Orientações"
+```
+
 **Informes oficiais**, consultados ao vivo na wiki:
 
 ```bash

@@ -10,12 +10,15 @@ description: "Guia para achar, na documentação oficial, tudo sobre a PCM (Plat
 
 ## 1. Passo a passo
 
-1. **Abra o mapa**: `conhecimento/mapas/ofb-pcm-mqd.md`. Ele é gerado pelo script de atualização e traz a versão atual de cada API, os documentos vigentes, a data, o link e a linha de cada seção. Se for longo, pesquise nele o nome do documento em vez de ler tudo.
-2. **Situe a pergunta**: qual plataforma (PCM ou MQD), quem reporta (CLIENT ou SERVER), qual domínio (dados, pagamentos, consentimentos, CIBA, portabilidade, segurança) e se é envio, descarte, pareamento ou ticket. Se a pessoa usa outra versão, veja a seção 4.
-3. **Escolha os documentos** pela tabela da seção 2 e abra-os na linha indicada pelo mapa.
-4. **Procure o termo exato em todos os documentos da linha escolhida**, por pesquisa de texto no arquivo, e leia **cada ocorrência**, inclusive em tabelas, notas e anexos. A busca da base mostra só os melhores trechos; ela não serve para concluir que algo não existe.
-5. **Compare a especificação com a página da wiki**, e cada documento com ele mesmo, antes de concluir. Uma regra pode estar em mais de um lugar, com condições diferentes.
-6. **Responda** como na seção 5.
+1. **Situe a pergunta**: qual plataforma (PCM ou MQD), quem reporta (CLIENT ou SERVER), qual domínio (dados, pagamentos, consentimentos, CIBA, portabilidade, segurança) e se é envio, descarte, pareamento ou ticket. Se a pessoa usa outra versão, veja a seção 4.
+2. **Escolha na seção 2** a linha do assunto: os documentos e os termos.
+3. **Pesquise tudo em um comando só**, com todos os documentos e termos da linha, mais os que a pergunta trouxer:
+   `python3 "<raiz>/scripts/ocorrencias.py" ofb-pcm-mqd "termo" "outro termo" --doc "Documento A; Documento B"`
+   Ele traz cada ocorrência exata, com o título e a versão, a data, o link, a seção e a linha. Não precisa abrir o mapa antes.
+4. **Leia cada ocorrência.** Abra o arquivo só se o trecho estiver cortado ou depender do que vem em volta, e leia apenas aquela seção, pela linha indicada. Se o comando listar linhas não mostradas que importam, repita só com aquele documento.
+5. **Pare quando a regra estiver clara em todos os documentos da linha.** Não repita a mesma pesquisa com outra ferramenta. Se faltar algo, pesquise de novo sem `--doc`, que cobre todos os documentos da skill.
+6. **Compare a especificação com a página da wiki**, e cada documento com ele mesmo, antes de concluir. Uma regra pode estar em mais de um lugar, com condições diferentes.
+7. **Responda** como na seção 5.
 
 ## 2. Onde procurar
 
@@ -32,6 +35,7 @@ description: "Guia para achar, na documentação oficial, tudo sobre a PCM (Plat
 | additionalInfo de pagamentos | Iniciação de Pagamentos - Regras de Obrigatoriedade; Iniciação de Pagamentos Sem Redirecionamento - Regras de Obrigatoriedade; Pagamentos Automáticos - Regras de Obrigatoriedade | `paymentList`, `errorCodes` |
 | Motivo de descarte | Regras de Descarte; Reportes Descartados; Troubleshooting - PCM | `DISCARDED`, mensagem de descarte |
 | Validação e ticket de qualidade | Regras de Validação; Qualidade de Dados | nome do campo ou da regra |
+| Quem reporta, papel de cada lado | Processamento; Regras de Validação; Campos Obrigatórios e Opcionais | `CLIENT`, `SERVER`, sigla do domínio |
 | Pareamento | Processamento; Reporte, Processamento e Divergências; Reportes Não Pareados | `PAIRED`, `UNPAIRED`, `fapiInteractionId` |
 | Prazo de envio | SLA de Envio de Reportes; SLA de Envio - Estados de Pagamento | `SLA` |
 | Estados de pagamento | Dados Relativos aos Estados de Pagamento; Comportamento e Qualidade Pagamentos x Estados de Pagamento; Campos Obrigatórios e Opcionais - EP | nome do estado |
@@ -51,12 +55,15 @@ Assuntos vizinhos: limiar regulatório e nota de cada item em `ofb-monitoramento
 
 ## 3. Como buscar
 
+O comando do passo 3 procura termos exatos nos documentos da skill. Quando não souber o termo, use a busca por assunto, que mostra só os melhores trechos e não serve para concluir que algo não existe:
+
 ```bash
 python3 "<raiz>/scripts/buscar.py" "dropReason" --em plataforma-de-coleta-de-metricas
 python3 "<raiz>/scripts/buscar.py" "ValidateResponse" --em motor-de-qualidade-de-dados
-python3 "<raiz>/scripts/buscar.py" "paymentList" --spec
-grep -n "termo exato" "<raiz>/<arquivo do mapa>"
 ```
+
+- Rode um comando por vez, sem `cd` e sem encadear com `;` ou `&&`: comandos encadeados podem ser barrados e custam uma nova tentativa.
+- O mapa, `conhecimento/mapas/ofb-pcm-mqd.md`, lista todos os documentos da skill com versões e seções. Consulte-o só para descobrir um documento, e pesquise nele em vez de ler tudo.
 
 - No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` e `conhecimento/specs/`.
 - Poucos termos por vez. Se não achar, tente um sinônimo, o nome em português ou o nome do campo.
@@ -74,7 +81,8 @@ O mapa e a busca mostram só o vigente. Para versão anterior, use `--tudo`, abr
 ## 5. Como responder
 
 - Comece direto pela conclusão, sem comentar o que leu ou vai fazer. Só a escreva depois de ler todas as ocorrências, e confira se o resto da resposta não a contradiz. Depois, a regra com o **trecho literal**, a versão da API, o arquivo, a data da página e o link.
+- **Seja breve:** responda o que foi perguntado. Cite cada regra uma vez, com o menor trecho que a comprove. Assunto vizinho, histórico e lista de buscas só se mudarem a resposta.
 - **Documentos divergentes** (ou um documento que se contradiz): a **primeira frase** diz que há divergência e quais são os lados. Não comece por "sim", "não" ou por um dos lados. Mostre os dois, com data e trecho, sem escolher nem sugerir qual seguir. Só diga qual prevalece se um documento da base der essa ordem, e cite-o.
 - **"Não há divergência"** só pode ser dito dos trechos que você leu. Cite quais foram; se não leu todas as ocorrências, diga isso.
-- **Não achou:** diga que não encontrou na base e quais termos e documentos consultou. Não complete por dedução. O que for conclusão sua, identifique como tal.
+- **Não achou:** antes de dizer isso, pesquise cada termo da pergunta, e o nome do endpoint ou campo, em todos os documentos da skill (sem `--doc`). Só então diga que não encontrou na base e quais termos e documentos consultou. Não complete por dedução. O que for conclusão sua, identifique como tal.
 - **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para testes unitários, para desenvolver e para o que a especificação não diz; nesse caso, diga que veio do motor. Busque com `--motor`. Se os dois divergirem, siga a especificação e aponte a divergência, para abrir um ticket ao motor (skill `ofb-certificacao`, "Divergência entre especificação e motor"). Essa ordem vale só entre especificação e motor: entre a especificação e uma página da wiki, mostre os dois, como acima.

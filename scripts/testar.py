@@ -19,6 +19,8 @@ ok('índice bate com os arquivos',all((P/'conhecimento/docs'/x['arquivo']).is_fi
 c,s=roda([sys.executable,P/'scripts/buscar.py','SALDO_INSUFICIENTE extradia','-n','2'],{'XDG_CACHE_HOME':str(T/'cache')});ok('busca',c==0 and s.startswith('## Tentativas'),s[:90].replace('\n',' '))
 c,s=roda([sys.executable,P/'scripts/buscar.py','pagination-key','--em','requisitos-nao-funcionais'],{'XDG_CACHE_HOME':str(T/'cache')});ok('busca por seção',c==0 and s.startswith('## '))
 c,s=roda([sys.executable,P/'scripts/buscar.py','--motor','APDN DETALHE_PAGAMENTO_INVALIDO','-n','2'],{'XDG_CACHE_HOME':str(T/'cache')});ok('busca no motor de conformidade',c==0 and s.startswith('## Motor de conformidade'),s[:90].replace('\n',' '))
+c,s=roda([sys.executable,P/'scripts/ocorrencias.py','ofb-consentimento','ORIENTACOES','authorised','--doc','Orientações - [DC] Consentimento; Ficha consents']);ok('ocorrências exatas',c==0 and s.startswith('2 documentos pesquisados, 2 com') and 'https://' in s and 'conhecimento/specs/consents-' in s,s[:60].replace('\n',' '))
+c,s=roda([sys.executable,P/'scripts/ocorrencias.py','ofb-nao-existe','x']);ok('ocorrências: skill errada avisa',c==1 and 'ofb-consentimento' in s)
 m=json.loads((P/'.github/plugin/plugin.json').read_text(encoding='utf-8'));ag=list((P/m['agents']).glob('*.agent.md'))
 ok('agentes do Copilot no lugar declarado',len(ag)==6 and all(re.match(r'---\nname: ofb-[\w-]+\ndescription: ',a.read_text(encoding='utf-8')) for a in ag),str(len(ag)))
 c,s=roda([sys.executable,P/'scripts/informes.py','consents 3.4.0','--local']);ok('informes (cópia da base)',c==0 and '2026-11-26' in s and 'http' in s)

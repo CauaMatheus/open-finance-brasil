@@ -7,6 +7,7 @@ Leitor final: Claude ajudando engenheiros da Caixa (que é transmissora, recepto
 - `conhecimento/specs/<api>-<versao>.md`: ficha de cada API (endpoints, campos, enums, erros). `specs/versoes.json`: versões.
 - `conhecimento/openapi/<api>/<versao>.yaml`: OpenAPI original. `conhecimento/seguranca-repo/`: cópia do repositório de segurança (pode ser mais antiga que a wiki).
 - Busca: `python3 open-finance-brasil/scripts/buscar.py "termos" [-n N] [--em trecho/caminho] [--spec] [--tudo]`.
+- Ocorrências exatas nos documentos de uma skill, com título, data, link, seção e linha: `python3 open-finance-brasil/scripts/ocorrencias.py <skill> "termo" --doc "Documento A; Documento B"`. É o comando principal das skills: junta em uma consulta o que antes exigia mapa, busca e leitura, e é isso que mantém o custo baixo.
 - Leia de verdade os documentos vigentes do domínio (`historico: false`). Fichas enormes: leia descrição geral, tabela de endpoints e as respostas 422; o resto por busca.
 
 ## Princípio
@@ -30,4 +31,4 @@ Corpo, igual em todas: aviso "Esta skill é um guia, não uma fonte" e "Onde est
 Compatibilidade (Claude Code, Copilot e Codex): caminhos como `conhecimento/...`, a partir da raiz do plugin, e busca como `python3 "<raiz>/scripts/buscar.py"`. `${CLAUDE_PLUGIN_ROOT}` só aparece no aviso do topo, porque os outros assistentes não expandem a variável.
 
 ## Conferência
-`python3 scripts/verificar.py` falha se a skill trouxer versão, data, código HTTP fora dos termos de busca, prazo ou valor, se tiver `references/`, se citar documento que não está no mapa ou termo que não existe na base. Ele não percebe uma regra escrita em palavras: releia com isso em mente. Depois, compare respostas a perguntas reais com a documentação.
+`python3 scripts/verificar.py` falha se a skill trouxer versão, data, código HTTP fora dos termos de busca, prazo ou valor, se tiver `references/`, se citar documento que não está no mapa, se uma linha da tabela não achar nada no documento que indica ou se usar termo que não existe na base. Ele não percebe uma regra escrita em palavras: releia com isso em mente. Depois, compare respostas a perguntas reais com a documentação.
