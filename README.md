@@ -6,7 +6,7 @@ Inclui 15 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor
 
 ## Instalação
 
-**Você precisa de:** acesso a este repositório no GitHub (ele é privado), Git e cerca de 1 GB livre. Python 3.8 ou mais novo é recomendado, para a busca na base.
+**Você precisa de:** Git e cerca de 1 GB livre. Python 3.8 ou mais novo é recomendado, para a busca na base.
 
 Escolha a sua ferramenta. Os comandos são os mesmos nos três sistemas. O download tem cerca de 300 MB.
 
@@ -112,7 +112,7 @@ codex plugin add open-finance-brasil@ofb-local
 
 Vem desligado para este repositório. Para ligar:
 
-- **Claude Code:** abra `/plugin`, vá em **Marketplaces**, selecione `ofb-local` e ligue a atualização automática. O repositório é privado, então o Git precisa ter a sua credencial salva: rode `gh auth login` e depois `gh auth setup-git`. Sem isso, a atualização falha sem avisar.
+- **Claude Code:** abra `/plugin`, vá em **Marketplaces**, selecione `ofb-local` e ligue a atualização automática.
 - **Copilot CLI:** em `~/.copilot/settings.json`, acrescente `"autoUpdate": true` dentro de `extraKnownMarketplaces` → `ofb-local`, ao lado de `source`. Mesmo desligado, o painel `/plugin` indica quando há versão nova.
 - **Codex:** a documentação consultada não descreve atualização automática.
 
