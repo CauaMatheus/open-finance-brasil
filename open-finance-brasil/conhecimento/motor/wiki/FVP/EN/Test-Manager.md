@@ -70,7 +70,7 @@ too. Tracking is also per combination, with the criteria in
 [Which tickets FVP considers](#which-tickets-fvp-considers).
 
 - Failed: the combination's open tickets get a note with the module, the segment, the result with date and time, and the link to the test log.
-- Passed: the open tickets get the same note and are closed, with the solution "A instituição completou o teste sem falha." (the institution completed the test without failure).
+- Passed: the open tickets get the same note and are closed, with the solution "A instituição completou o teste sem falha." (the organization completed the test without failure).
 - No open ticket: nothing happens. FVP does not open a ticket for an open test.
 
 ## Exceptions
@@ -97,7 +97,7 @@ made, how many tickets were found, and what happened:
 
 - Success, as INFO: `Servicedesk: Opened new SR: <id>`, `Servicedesk: Updated SRs: <id>, <id>` or `Servicedesk: Closed SRs: <id>, <id>`.
 - Failure, as WARNING, with the action and the reason: for example `Servicedesk: Failed to open SR: HTTP 500 - <body>`. A connection failure reads `failed connection with ServiceDesk`.
-- Last, a `ServiceDesk summary` line with the institution, the test, the segment and the action taken.
+- Last, a `ServiceDesk summary` line with the AS (brand), the test, the segment and the action taken.
 
 So the log itself tells you which ticket was opened, updated or closed,
 or which action failed and why.
@@ -112,4 +112,4 @@ https://gitlab.com/groups/raidiam-conformance/open-finance/-/issues.
 
 [↑ FVP](FVP/EN) · [◀ Client Management](FVP/EN/Manual/Scheduled/Client-Management) · [Release Notes ▶](FVP/EN/Release-Notes)
 
-<!-- assuretools:published 7670f94641882 -->
+<!-- assuretools:published 8365440a215e7 -->

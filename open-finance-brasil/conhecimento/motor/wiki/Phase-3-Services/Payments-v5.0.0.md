@@ -261,7 +261,7 @@ When each version of a plan reached the suite. The date is the day the change en
 | payments_api_negative_test-module_v5 | Confirms a payment differing from the consent in currency or amount ends RJCT, PAGAMENTO_DIVERGENTE_CONSENTIMENTO, and a matching one reaches ACSC. Fails on a shared ISPB. |
 | payments_api_pixscheduling-dates-unhappy_test-module_v5 | Checks a scheduled consent is refused with DATA_PAGAMENTO_INVALIDA when the date is today, in the past, beyond D+740 or duplicated, and with PARAMETRO_NAO_INFORMADO when no date is sent. |
 | payments_api_pixscheduling-endtoend-unhappy_test-module_v5 | Checks a scheduled payment whose endToEndId carries the wrong hour, 01 instead of 15 UTC, is refused with PARAMETRO_INVALIDO. |
-| payments_api_pixscheduling-patch-detentora_test-module_v5 | Follows a scheduled payment cancelled at the holding institution from SCHD to CANC, with cancelledFrom as DETENTORA and reason CANCELADO_AGENDAMENTO. |
+| payments_api_pixscheduling-patch-detentora_test-module_v5 | Follows a scheduled payment cancelled at the account holding organization from SCHD to CANC, with cancelledFrom as DETENTORA and reason CANCELADO_AGENDAMENTO. |
 | payments_api_pixscheduling-patch-iniciadora_test-module_v5 | Checks a scheduled payment cancelled through PATCH by the initiator moves from SCHD to CANC, with cancelledFrom as INICIADORA and reason CANCELADO_AGENDAMENTO. |
 | payments_api_pixscheduling-patch-unhappy_test-module_v5 | Confirms PATCH is refused with PAGAMENTO_NAO_PERMITE_CANCELAMENTO for an invalid cancelledBy rel or a payment that cannot be cancelled. Fails if debtor and creditor share an ISPB. |
 | payments_api_pixscheduling-schd-accepted_test-module_v5 | Runs the core scheduled payment journey, with the payment dated 350 days ahead, through to SCHD. |
@@ -387,7 +387,7 @@ When each version of a plan reached the suite. The date is the day the change en
 
 | Date | What changed | Breaking | Issue |
 |---|---|---|---|
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
 | 02/12/2026 | The alphanumeric CNPJ plan for this API, payments_alphanumeric-cnpj_test-plan, moved here from the Alphanumeric CNPJ page. The suite now lists it under this product's profile. Its name and modules did not change. | No | [#2928](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2928) |
 | 01/12/2026 | Payments API v5.0.0 and Timezone, the recurring scheduled modules (custom, daily, weekly, monthly, large batch, patch, bulk cancel): every scheduled payment is now polled while RCVD, PDNG or ACCP before SCHD is required. A payment still pending a minute after the POST no longer fails the module. | No | - |
 | 01/12/2026 | Alphanumeric CNPJ, payments_api_recurring-payments-daily-core_alphanumeric_cnpj_test-module_v5: every scheduled payment is now polled while RCVD, PDNG or ACCP, each with a fresh token, before SCHD is required. A payment still pending shortly after the POST no longer fails the module. | No | - |
@@ -453,6 +453,6 @@ These versions no longer run in the suite. Their test plans were removed.
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*8 plans, 79 modules. Generated on 28/12/2026.*
+*8 plans, 79 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published 1c4dda5171a3be -->
+<!-- assuretools:published 1367fa6a11294f -->

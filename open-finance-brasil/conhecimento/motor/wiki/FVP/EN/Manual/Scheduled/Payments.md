@@ -87,7 +87,7 @@ _The date is the day the change reached the suite._
 | 13/07/2026 | Plan documentation restructured. | No | - | A dedicated page with summary, configuration form fields, modules, warnings and change history, in Portuguese and English. |
 | 16/10/2026 | The scheduled payment verification modules poll each payment until it leaves RCVD, PDNG or ACCP, instead of reading the status once. A holder that takes longer to settle used to fail here. | No | - |  |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |  |
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -97,4 +97,4 @@ _The date is the day the change reached the suite._
 
 [↑ Restricted FVP](FVP/EN/Manual/Scheduled) · [◀ Credit Portability](FVP/EN/Manual/Scheduled/Credit-Portability) · [Client Management ▶](FVP/EN/Manual/Scheduled/Client-Management)
 
-<!-- assuretools:published 304f9519757f5 -->
+<!-- assuretools:published 1a0ace14280a6c -->

@@ -4,9 +4,9 @@ title: CIBA
 
 # Overview
 
-CIBA (Client Initiated Backchannel Authentication) lets a receiving institution
+CIBA (Client Initiated Backchannel Authentication) lets a receiving organization
 obtain the customer's authorisation through a decoupled channel, with no browser
-redirect. The customer is notified in the transmitting institution's own app,
+redirect. The customer is notified in the transmitting organization's own app,
 approves there, and the receiver is told the result over the backchannel.
 
 CIBA is tested per product, because the consent, the scopes and the protected
@@ -82,6 +82,6 @@ One row per test plan a breaking change reached. Every breaking change in the su
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*Generated on 28/12/2026.*
+*Generated on 29/12/2026.*
 
-<!-- assuretools:published 1fc7653b36d588 -->
+<!-- assuretools:published 15ef0a4cae5417 -->

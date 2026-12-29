@@ -93,7 +93,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | --- | --- | --- | --- | --- |
 | 06/10/2026 | Plano publicado na versão 2.2.1, substituindo a 2.2.0. | Não | - |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 | 23/12/2026 | Agendamento de Pix Automático, módulos retry_2-3 e successful-retry_2-3: o teste agora para quando o dia não tem exatamente um pagamento com status RJCT, em vez de enviar a retentativa mesmo assim. Execute-os só depois que o pagamento original for rejeitado. | Não | [#2941](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2941) |  |
 
 </details>
@@ -104,4 +104,4 @@ _A data é o dia em que a mudança entrou na suíte._
 
 [↑ FVP Restrita](FVP/PT/Manual/Scheduled) · [◀ Enrollments](FVP/PT/Manual/Scheduled/Enrollments) · [Portabilidade de Crédito ▶](FVP/PT/Manual/Scheduled/Portabilidade)
 
-<!-- assuretools:published e87e846e02e6d -->
+<!-- assuretools:published 40a505a6124d6 -->

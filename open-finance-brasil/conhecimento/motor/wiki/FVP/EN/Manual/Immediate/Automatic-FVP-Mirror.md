@@ -70,7 +70,7 @@ This plan runs the same 60 modules as the Automatic FVP. Each one is described o
 | 29/10/2026 | The DCR modules that expect a connection without, or with a wrong, client certificate to be refused accept a connection closed without a response as that refusal, and no longer count a connection refused outright as one. | No | [#2895](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2895) | An interrupted run still unregisters its client. |
 | 30/10/2026 | The Credit Portability probe moved to version 1.1.0. | No | - | The plan no longer runs fvp_credit-portability_api_invalid_token_test-module_v1 and runs _v1-1 instead. What the module checks did not change and the plan still holds 55 modules. |
 | 06/11/2026 | Two new modules, on support for personal and business accounts. | No | - | The plan went from 55 to 57 modules. One checks that the Suporta Contas PF and PJ flags declared in the Directory agree with the data families the server registers; the other checks the same on the consent. |
-| 25/11/2026 | In the permission groups module, a 201 may return only the complete groupings of the request that the institution supports. | No | [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926) |  |
+| 25/11/2026 | In the permission groups module, a 201 may return only the complete groupings of the request that the AS (brand) supports. | No | [#2926](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2926) |  |
 | 27/11/2026 | New DCR module that checks the BRCAC issued by Certisign under the ICP-Brasil AE profile. | No | - | The plan went from 57 to 58 modules. |
 | 03/12/2026 | The form guidance now asks to leave Type, Cycle and SD Ticket blank. Those fields belong to the monitoring runs, and a run of this plan does not change an Automatic FVP ticket. | No | - |  |
 | 07/12/2026 | Automatic FVP Mirror: the configuration form asks again for the CPF and the CNPJ, which the Certisign module added on 27/11 had hidden for the whole plan. The internal homologation plan is unchanged. | No | [#2936](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2936) |  |
@@ -87,4 +87,4 @@ This plan runs the same 60 modules as the Automatic FVP. Each one is described o
 
 [↑ Open FVP](FVP/EN/Manual/Immediate) · [◀ Open FVP](FVP/EN/Manual/Immediate) · [Optimised Journey ▶](FVP/EN/Manual/Immediate/Optimised-Journey)
 
-<!-- assuretools:published bf128b8292b27 -->
+<!-- assuretools:published 3b3daa8b127c2 -->

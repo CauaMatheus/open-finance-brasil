@@ -552,7 +552,7 @@ When each version of a plan reached the suite. The date is the day the change en
 
 | Date | What changed | Breaking | Issue |
 |---|---|---|---|
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
 | 02/12/2026 | The alphanumeric CNPJ plan for this API, automatic-payments_alphanumeric-cnpj_test-plan, moved here from the Alphanumeric CNPJ page. The suite now lists it under this product's profile. Its name and modules did not change. | No | [#2928](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2928) |
 | 10/11/2026 | The module summaries were rewritten in markdown, so the step list in the spreadsheet reads as a list. No module was added or removed and no plan changed. | No | - |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |
@@ -602,6 +602,6 @@ When each version of a plan reached the suite. The date is the day the change en
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*9 plans, 66 modules. Generated on 28/12/2026.*
+*9 plans, 66 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published 12c591395a08a5 -->
+<!-- assuretools:published 60ae2ee64c37 -->

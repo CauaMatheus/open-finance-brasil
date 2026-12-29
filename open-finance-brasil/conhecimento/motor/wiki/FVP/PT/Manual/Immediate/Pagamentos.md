@@ -82,7 +82,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
 | 17/11/2026 | Removidas as instruções de agendamento, que pertencem ao plano Restricted. | Não | - | O plano Open roda numa única execução: os pagamentos recorrentes terminam agendados e não há módulos de acompanhamento. |
 | 01/12/2026 | Payments API v5.0.0 FVP Aberta, módulos recorrentes custom, custom-not-cancelled, monthly e patch: cada pagamento agendado agora é consultado enquanto estiver RCVD, PDNG ou ACCP antes de exigir SCHD. Um pagamento ainda pendente logo após o POST não reprova mais o módulo. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -92,4 +92,4 @@ _A data é o dia em que a mudança entrou na suíte._
 
 [↑ FVP Aberta](FVP/PT/Manual/Immediate) · [◀ Dados do Cliente](FVP/PT/Manual/Immediate/Dados) · [FVP Restrita ▶](FVP/PT/Manual/Scheduled)
 
-<!-- assuretools:published 1d5423219e180 -->
+<!-- assuretools:published 98feeb19c8c06 -->

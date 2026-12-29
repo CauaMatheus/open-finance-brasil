@@ -74,7 +74,7 @@ When each version of a plan reached the suite. The date is the day the change en
 | payroll-credit-portability_api_user-create-portability_test-module_v1 | Checks a portability request over an eligible payroll contract is accepted, with creditor, periodicity, term and amount taken from the original contract. |
 | payroll-credit-portability_api_x-fapi_test-module_v1 | Checks every eligibility, portability, account data and payment endpoint refuses a missing or malformed x-fapi-interaction-id and echoes a valid one back. |
 | payroll-credit-portability_api_expired-consent_test-module_v1 | Checks a portability request is refused with 401 when it carries a token from a consent that has expired and moved to REJECTED. |
-| payroll-credit-portability_api_invalid-token_test-module_v1 | Checks each endpoint refuses the wrong grant type, client_credentials on eligibility and creation, authorisation_code on the proposing institution's endpoints. |
+| payroll-credit-portability_api_invalid-token_test-module_v1 | Checks each endpoint refuses the wrong grant type, client_credentials on eligibility and creation, authorisation_code on the proposing organization's endpoints. |
 | payroll-credit-portability_api_portability-idempotency_test-module_v1 | Checks a repeated x-idempotency-key with the same payload returns the same accepted result, and with a changed payload is refused with ERRO_IDEMPOTENCIA. |
 | payroll-credit-portability_api_creditor-rejected-portability_test-module_v1 | Follows a portability to ACCEPTED_SETTLEMENT_COMPLETED and checks the creditor can still reject it for reasons unrelated to payment, with CLIENTE_COM_ACAO_JUDICIAL. |
 | payroll-credit-portability_api_user-cancelled-portability_test-module_v1 | Checks the customer can cancel a portability still in RECEIVED, leaving it CANCELLED with reason CANCELADO_PELO_CLIENTE. |
@@ -84,8 +84,8 @@ When each version of a plan reached the suite. The date is the day the change en
 | payroll-credit-portability_api_user-cancelled-settlement-completed_test-module_v1 | Checks a cancellation is refused with CANCELAMENTO_NAO_EFETUADO once the portability has reached ACCEPTED_SETTLEMENT_COMPLETED. |
 | payroll-credit-portability_api_creditor-rejected-payment-nofound_test-module_v1 | Checks the creditor rejects a portability with DECURSO_DO_PRAZO_PARA_PAGAMENTO when the settlement payment is never made. |
 | payroll-credit-portability_api_creditor-rejected-payment-error_test-module_v1 | Checks a settlement paid for the wrong amount moves to PAYMENT_ISSUE and, left uncorrected, ends REJECTED with DIVERGENCIA_DE_PAGAMENTO_EFETUADO. |
-| payroll-credit-portability_api_proposer-rejected-discharged_test-module_v1 | Checks a discharge request on a settled portability can end in rejection by the proposing institution with reason RESERVA_DA_MARGEM. |
-| payroll-credit-portability_api_proposer-rejected_test-module_v1 | Checks the proposing institution can reject a portability during settlement with SALDO_DEVEDOR_ATUALIZADO_SUBSTANCIALMENTE_DIVERGENTE. |
+| payroll-credit-portability_api_proposer-rejected-discharged_test-module_v1 | Checks a discharge request on a settled portability can end in rejection by the proposing organization with reason RESERVA_DA_MARGEM. |
+| payroll-credit-portability_api_proposer-rejected_test-module_v1 | Checks the proposing organization can reject a portability during settlement with SALDO_DEVEDOR_ATUALIZADO_SUBSTANCIALMENTE_DIVERGENTE. |
 | payroll-credit-portability_api_payment-issue-completed_test-module_v1 | Runs the journey with a settlement paid for the wrong amount, then corrected, and checks it recovers from PAYMENT_ISSUE through to PORTABILITY_COMPLETED. |
 | payroll-credit-portability_api_invalid-consent_test-module_v1 | Checks every portability endpoint answers 403 to a token from a consent carrying customer data permissions instead of Credit Operations. |
 | payroll-credit-portability_api_portability_completed_test-module_v1 | Runs the whole journey to PORTABILITY_COMPLETED, including the registering entity call that returns payrollContractNumber. |
@@ -125,6 +125,6 @@ When each version of a plan reached the suite. The date is the day the change en
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*1 plan, 21 modules. Generated on 28/12/2026.*
+*1 plan, 21 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published a5b3813c05002 -->
+<!-- assuretools:published 1f9ab2b54dceb -->

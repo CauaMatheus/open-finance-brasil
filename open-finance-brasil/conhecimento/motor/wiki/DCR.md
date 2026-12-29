@@ -5,8 +5,8 @@ title: DCR
 # Overview
 
 DCR (Dynamic Client Registration) and DCM (Dynamic Client Management) are how a
-receiving institution registers itself as a client on a transmitting
-institution's authorisation server, with no manual onboarding step. The client
+receiving organization registers itself as a client on a transmitting
+organization's authorisation server, with no manual onboarding step. The client
 is created from a Software Statement Assertion issued by the Participant
 Directory, and the roles carried in that assertion decide what the resulting
 client may ask for.
@@ -170,7 +170,7 @@ The fields each plan asks for, in the order the form presents them.
 
 | Date | What changed | Breaking | Issue |
 |---|---|---|---|
-| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
+| 22/12/2026 | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
 | 14/12/2026 | DCR modules with an AE profile BRCAC: the new SSA is obtained with the current BRCAC, and a client the AE BRCAC fails to unregister is unregistered again with the current one, so none is left registered. The AE failure is still reported; a failed retry shows as a warning. | No | [#2931](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2931) |
 | 07/12/2026 | Automatic FVP Mirror: the configuration form asks again for the CPF and the CNPJ, which the Certisign module added on 27/11 had hidden for the whole plan. The internal homologation plan is unchanged. | No | [#2936](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2936) |
 | 10/11/2026 | The module summaries were rewritten in markdown, so the step list in the spreadsheet reads as a list. No module was added or removed and no plan changed. | No | - |
@@ -217,6 +217,6 @@ The fields each plan asks for, in the order the form presents them.
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*5 plans, 11 modules. Generated on 28/12/2026.*
+*5 plans, 11 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published 1456cb771a9a1d -->
+<!-- assuretools:published 229bee5418ba8 -->

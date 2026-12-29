@@ -22,7 +22,7 @@ change, so this is the only personal credit portability plan available.
 - The test user needs at least one CREDITO_PESSOAL_SEM_CONSIGNACAO contract whose portability eligibility is DISPONIVEL with isEligible TRUE. Without it the plan cannot create a portability request and every module fails at the same step.
 - Several modules need a person present. They poll for up to 10 minutes waiting for a status transition that the other side has to make, so book the time before starting rather than discovering it mid-run.
 - The consent is created with the Credit Operations permission group. A consent granted with a narrower set will be refused at the first call.
-- Credit Portability - Offers Counteroffer on the configuration form is a self-declaration and it is REQUIRED. Left blank, or set to anything other than true or false, the run stops with an error naming the field. Set to true, the rejected portability module runs; set to false it is skipped, because an institution that does not offer a counteroffer has no way to reach that status.
+- Credit Portability - Offers Counteroffer on the configuration form is a self-declaration and it is REQUIRED. Left blank, or set to anything other than true or false, the run stops with an error naming the field. Set to true, the rejected portability module runs; set to false it is skipped, because an AS (brand) that does not offer a counteroffer has no way to reach that status.
 
 # Test plans
 
@@ -105,7 +105,7 @@ When each version of a plan reached the suite. The date is the day the change en
 
 | Test module | What it does |
 |---|---|
-| credit-portability_api_portability-payment_core_test-module_v1-1 | Runs an unsecured contract's portability through to PORTABILITY_COMPLETED once the proposing institution has paid the settlement. |
+| credit-portability_api_portability-payment_core_test-module_v1-1 | Runs an unsecured contract's portability through to PORTABILITY_COMPLETED once the proposing organization has paid the settlement. |
 | credit-portability_api_portability-with_warranty_test-module_v1-1 | Checks a portability over a secured contract, one carrying a warranty on GET /contracts/{contractId}/warranties, reaches PORTABILITY_COMPLETED after the settlement payment. |
 | credit-portability_api_core_test-module_v1-1 | Checks a portability request over an eligible contract with no warranty is accepted, with creditor, periodicity, term and amount taken from the original contract. |
 | credit-portability_api_contract-term_test-module_v1-1 | Checks a proposal is accepted when the number of instalments offered is smaller than the term left on the original contract. |
@@ -117,8 +117,8 @@ When each version of a plan reached the suite. The date is the day the change en
 | credit-portability_api_cancelled-portability_test-module_v1-1 | Checks the customer can cancel a portability just created, leaving it CANCELLED with reason CANCELADO_PELO_CLIENTE. |
 | credit-portability_api_x-fapi_test-module_v1-1 | Checks every eligibility, portability, account data and payment endpoint refuses a missing or malformed x-fapi-interaction-id and echoes a valid one back. |
 | credit-portability_api_expired-consent_test-module_v1-1 | Checks a portability request is refused with 401 when it carries a token from a consent that has expired and moved to REJECTED. |
-| credit-portability_api_invalid-token_test-module_v1-1 | Checks each endpoint refuses the wrong grant type, client_credentials on eligibility and creation, authorisation_code on the proposing institution's endpoints. |
-| credit-portability_api_invalid-consent_test-module_v1-1 | Checks eligibility and portability creation answer 403 to a token from a customer data consent, and the proposing institution's endpoints answer 403 to its client_credentials token. |
+| credit-portability_api_invalid-token_test-module_v1-1 | Checks each endpoint refuses the wrong grant type, client_credentials on eligibility and creation, authorisation_code on the proposing organization's endpoints. |
+| credit-portability_api_invalid-consent_test-module_v1-1 | Checks eligibility and portability creation answer 403 to a token from a customer data consent, and the proposing organization's endpoints answer 403 to its client_credentials token. |
 | credit-portability_api_portability-idempotency_test-module_v1-1 | Checks a repeated x-idempotency-key with the same payload returns the same accepted result, and with a changed payload is refused with ERRO_IDEMPOTENCIA. |
 | credit-portability_api_portability-invalid-payment_test-module_v1-1 | Checks a settlement paid short of the outstanding balance takes the portability to PAYMENT_ISSUE once the creditor spots the discrepancy. |
 | credit-portability_api_portability-patch-unhappy_test-module_v1-1 | Checks a cancellation is refused with 422 once the portability has reached ACCEPTED_SETTLEMENT_COMPLETED. |
@@ -140,10 +140,10 @@ When each version of a plan reached the suite. The date is the day the change en
 | 13/11/2026 | The module summaries were replaced with the text the Open Finance product team wrote for this version, in Portuguese and in English. What each module checks did not change. | No | - |
 | 10/11/2026 | The module summaries were rewritten in markdown, so the step list in the spreadsheet reads as a list. No module was added or removed and no plan changed. | No | - |
 | 06/11/2026 | The module summary is now published in Portuguese as well. The certification suite ships a pt-BR version of every summary from this date, and the English wording was corrected in the same change. What the module checks is unchanged. | No | - |
-| 30/10/2026 | Why the rejected portability module can be skipped: it polls for ten minutes waiting for the REJECTED status, and an institution that does not offer a counteroffer has no way to reach it. | No | [#2913](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2913) |
+| 30/10/2026 | Why the rejected portability module can be skipped: it polls for ten minutes waiting for the REJECTED status, and an AS (brand) that does not offer a counteroffer has no way to reach it. | No | [#2913](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2913) |
 | 30/10/2026 | The version 1.1.0 modules validate against the version 1.1.0 schemas rather than inheriting the version 1.0.0 ones. The same change moved the two FVP plans to v1.1.0, so the production tests and this plan now read the same schemas. | No | - |
 | 30/10/2026 | The portability payload sends an alternative phone number for the customer contact when the one on the consent cannot be used. Every module of the plan is affected, since they share the step that builds the payload. | No | - |
-| 30/10/2026 | The rejected portability module is gated on a new configuration field, Credit Portability - Offers Counteroffer, and it is REQUIRED: left blank the run errors. Set it to true to run the module, false to have it skipped, because offering a counteroffer is not something every institution does. | No | [#2913](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2913) |
+| 30/10/2026 | The rejected portability module is gated on a new configuration field, Credit Portability - Offers Counteroffer, and it is REQUIRED: left blank the run errors. Set it to true to run the module, false to have it skipped, because offering a counteroffer is not something every AS (brand) does. | No | [#2913](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2913) |
 | 15/10/2026 | This page took the v1.1.0 address, and the two retired addresses redirect here: the release-candidate one and the v1.0.0 page. | No | - |
 | 14/10/2026 | The suite dropped the release-candidate suffix and version 1.0.0 left the suite, so v1.1.0 is the only personal credit portability plan available. | No | [#2897](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2897) |
 | 16/09/2026 | A loan contract whose instalment periodicity Credit Portability does not accept is now skipped when the contract is chosen. The periodicity is checked against the Credit Portability enum, which now includes DIARIO, and when the only eligible contract has one it does not accept, the module fails before POST /portabilities. | No | [#2876](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2876) |
@@ -173,6 +173,6 @@ When each version of a plan reached the suite. The date is the day the change en
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*2 plans, 18 modules. Generated on 28/12/2026.*
+*2 plans, 18 modules. Generated on 29/12/2026.*
 
-<!-- assuretools:published 3dcfa24fbaac6 -->
+<!-- assuretools:published 369a48f10e5c7 -->

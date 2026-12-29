@@ -84,7 +84,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | 13/07/2026 | Documentação do plano reformulada. | Não | - | Página própria com resumo, campos do formulário, módulos, avisos e histórico, em português e inglês. |
 | 06/10/2026 | O plano passou para a API de Pagamentos Automáticos v2.2.1, e o nome técnico dos módulos agora termina em v2-2-1. | Não | - |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 | 23/12/2026 | Quando o retorno da autorização chega vazio, sete módulos agora dizem se o seu login na ferramenta ainda valia naquele momento: os seis da Jornada Otimizada que esperam uma recusa e o de escopo inválido de Automatic Payments v2.2.1. Antes mostravam uma mensagem genérica de login mesmo quando valia. | Não | [#2945](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2945) |  |
 
 </details>
@@ -168,8 +168,8 @@ _A data é o dia em que a mudança entrou na suíte._
 | 13/07/2026 | Documentação do plano reformulada. | Não | - | Página própria com resumo, campos do formulário, módulos, avisos e histórico, em português e inglês. |
 | 01/10/2026 | O plano passou para a API de Enrollments v2.3.0. | Não | - |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
-| 22/12/2026 | Optimised Journey v1.0, Enrollments, FVP Aberta, módulos de saldos e de consentimento revogado: o token client_credentials é renovado depois das esperas longas, então um token de 300s na instituição deixa de derrubar com 401 a revogação do vínculo e as chamadas após o poll de Resources. | Não | [#2944](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2944) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Optimised Journey v1.0, Enrollments, FVP Aberta, módulos de saldos e de consentimento revogado: o token client_credentials é renovado depois das esperas longas, então um token de 300s no AS (brand) deixa de derrubar com 401 a revogação do vínculo e as chamadas após o poll de Resources. | Não | [#2944](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2944) |  |
 | 23/12/2026 | Quando o retorno da autorização chega vazio, sete módulos agora dizem se o seu login na ferramenta ainda valia naquele momento: os seis da Jornada Otimizada que esperam uma recusa e o de escopo inválido de Automatic Payments v2.2.1. Antes mostravam uma mensagem genérica de login mesmo quando valia. | Não | [#2945](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2945) |  |
 
 </details>
@@ -247,4 +247,4 @@ Valida que a Jornada Otimizada (journey.isLinked=true) não pode ser executada c
 
 [↑ FVP Aberta](FVP/PT/Manual/Immediate) · [◀ Automatic FVP Mirror](FVP/PT/Manual/Immediate/Automatic-FVP-Mirror) · [Enrollments ▶](FVP/PT/Manual/Immediate/Enrollments)
 
-<!-- assuretools:published 104ee0b91cf41b -->
+<!-- assuretools:published 77d1e62c1ecea -->

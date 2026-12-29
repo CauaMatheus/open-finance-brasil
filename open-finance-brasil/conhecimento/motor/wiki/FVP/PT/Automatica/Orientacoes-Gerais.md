@@ -6,7 +6,7 @@ title: FVP Automática - Orientações Gerais
 
 # FVP Automática - Orientações Gerais
 
-O que a FVP Automática espera da sua instituição e o que ela faz com o seu servidor de autorização: quando roda, quais clients limpar, como os tickets se comportam e quais exceções estão em vigor. As regras oficiais da estrutura do Open Finance estão nas referências, ao final da página.
+O que a FVP Automática espera da sua organização e o que ela faz com o seu servidor de autorização: quando roda, quais clients limpar, como os tickets se comportam e quais exceções estão em vigor. As regras oficiais da estrutura do Open Finance estão nas referências, ao final da página.
 
 ## Quando a FVP Automática roda
 
@@ -66,7 +66,7 @@ precaução.
 </details>
 
 A lista inclui os dois Software Statements da FVP Manual porque a rotina de
-limpeza da sua instituição é uma só.
+limpeza da sua organização é uma só.
 
 Nunca apague os clients destes dois Software Statements:
 `44ffd907-2318-496b-ad91-07bbb0a836da` (pagamentos) e
@@ -141,7 +141,7 @@ Como a ferramenta funciona em geral está em
 Há três tipos de exceção, com efeitos diferentes:
 
 - Servidores fora das execuções: o servidor não é testado.
-- Módulos em manutenção: a falha do módulo não abre nem mantém ticket para nenhuma instituição.
+- Módulos em manutenção: a falha do módulo não abre nem mantém ticket para nenhum AS (brand).
 - Módulos dispensados para um servidor: a mesma coisa, só para aquele servidor.
 
 Um módulo em manutenção ou dispensado continua sendo executado, e a falha
@@ -150,7 +150,7 @@ ticket.
 
 <details><summary>Servidores fora das execuções</summary>
 
-| Instituição | Motivo | Até | Referência |
+| AS (brand) | Motivo | Até | Referência |
 |---|---|---|---|
 | Porto Bank e Porto Bank PJ | Waiver do Banco Central | 31/03/2027 | [#2898](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2898) |
 | Ifood Pago | Waiver do Banco Central | 28/02/2027 | [#2917](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2917) |
@@ -169,7 +169,7 @@ ticket.
 
 <details><summary>Módulos dispensados para um servidor</summary>
 
-| Instituição | Módulo | Issue |
+| AS (brand) | Módulo | Issue |
 |---|---|---|
 | Itaú Emps | `fvp_consents_api_bad-logged_test-module_v3-3-1` | [#2925](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2925) |
 | Itaú Emps | `fvp-consents_api_extension-invalid-status_test-module_v3-3-1` | [#2925](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2925) |
@@ -228,4 +228,4 @@ Onde um Informe ou uma página mais antiga diverge desta página quanto ao horá
 
 [↑ FVP Automática](FVP/PT/Automatica) · [◀ FVP Automática](FVP/PT/Automatica) · [Testes de DCR ▶](FVP/PT/Automatica/DCR)
 
-<!-- assuretools:published 1d8337247badde -->
+<!-- assuretools:published 8a35b89e28db2 -->

@@ -87,7 +87,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | 13/07/2026 | Documentação do plano reformulada. | Não | - | Página própria com resumo, campos do formulário, módulos, avisos e histórico, em português e inglês. |
 | 16/10/2026 | Os módulos de verificação de pagamento agendado consultam cada pagamento até que ele saia de RCVD, PDNG ou ACCP, em vez de ler o status uma única vez. Uma detentora que demora mais para liquidar falhava neste ponto. | Não | - |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -97,4 +97,4 @@ _A data é o dia em que a mudança entrou na suíte._
 
 [↑ FVP Restrita](FVP/PT/Manual/Scheduled) · [◀ Portabilidade de Crédito](FVP/PT/Manual/Scheduled/Portabilidade) · [Gerenciamento de Cliente ▶](FVP/PT/Manual/Scheduled/Gerenciamento-de-Cliente)
 
-<!-- assuretools:published fc4829ac8d3c1 -->
+<!-- assuretools:published cc9c9cf1b6583 -->

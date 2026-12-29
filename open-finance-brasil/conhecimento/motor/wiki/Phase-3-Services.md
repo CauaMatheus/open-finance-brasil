@@ -32,7 +32,7 @@ Pix, and Enrollments v2.3.0, which covers the no-redirect journey.
 | Date | Page | What changed | Breaking | Issue |
 |---|---|---|---|---|
 | 23/12/2026 | [Enrollments API v2.3.0](Phase-3-Services/Enrollments-v2.3.0) | enrollments_api_embedded-revoked-top-origin-rejection_test-module_v2-3 no longer fails a client registered beforehand with several redirect_uris. The response has to carry the same redirect_uris the test sent, instead of only the one of the run. | No | [#2946](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2946) |
-| 22/12/2026 | [Automatic Payments API v2.2.1](Phase-3-Services/Automatic-Payments-v2.2.1), [Enrollments API v2.3.0](Phase-3-Services/Enrollments-v2.3.0), [Payments API v5.0.0](Phase-3-Services/Payments-v5.0.0) | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different institution from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
+| 22/12/2026 | [Automatic Payments API v2.2.1](Phase-3-Services/Automatic-Payments-v2.2.1), [Enrollments API v2.3.0](Phase-3-Services/Enrollments-v2.3.0), [Payments API v5.0.0](Phase-3-Services/Payments-v5.0.0) | Every module that expects a payment to reach ACSC: the test now fails when that payment has the debtor and creditor accounts on the same ISPB, since it could have been settled by book transfer. Run these modules with a debtor account at a different organization from the creditor's. | No | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |
 | 02/12/2026 | [Automatic Payments API v2.2.1](Phase-3-Services/Automatic-Payments-v2.2.1) | The alphanumeric CNPJ plan for this API, automatic-payments_alphanumeric-cnpj_test-plan, moved here from the Alphanumeric CNPJ page. The suite now lists it under this product's profile. Its name and modules did not change. | No | [#2928](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2928) |
 | 02/12/2026 | [Enrollments API v2.3.0](Phase-3-Services/Enrollments-v2.3.0) | The alphanumeric CNPJ plan for this API, enrollments_alphanumeric-cnpj_test-plan, moved here from the Alphanumeric CNPJ page. The suite now lists it under this product's profile. Its name and modules did not change. | No | [#2928](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2928) |
 | 02/12/2026 | [Payments API v5.0.0](Phase-3-Services/Payments-v5.0.0) | The alphanumeric CNPJ plan for this API, payments_alphanumeric-cnpj_test-plan, moved here from the Alphanumeric CNPJ page. The suite now lists it under this product's profile. Its name and modules did not change. | No | [#2928](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2928) |
@@ -138,6 +138,6 @@ Pix, and Enrollments v2.3.0, which covers the no-redirect journey.
 
 If a test exercises behaviour the specification does not define, or the specification itself is unclear, open a [GitLab issue](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues) so the engineering team can evaluate it.
 
-*Generated on 28/12/2026.*
+*Generated on 29/12/2026.*
 
-<!-- assuretools:published f9ed7807a0f34 -->
+<!-- assuretools:published 7c3b856465f03 -->

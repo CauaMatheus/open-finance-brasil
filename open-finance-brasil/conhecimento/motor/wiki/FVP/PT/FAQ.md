@@ -22,11 +22,11 @@ A mensagem "Failed to fetch" está relacionada ao timeout da sessão da FVP, esp
 
 **Recebi um ticket de notificação da FVP Manual Restrita, mas não consigo comentar nem encerrá-lo. O que devo fazer?**
 
-Os tickets de notificação da FVP Manual Restrita não podem ser comentados ou encerrados pela instituição. O encerramento depende de uma reexecução bem-sucedida do módulo, feita exclusivamente pelo fornecedor responsável pelos testes. Para pedir uma reexecução, abra um chamado em Requisição > Reexecução > FVP Manual - Testes restritos. Para dúvidas sobre a FVP, abra em Requisições > Solicitação de Informações > Conformidade > Ferramenta de Validação em Produção.
+Os tickets de notificação da FVP Manual Restrita não podem ser comentados ou encerrados pela organização. O encerramento depende de uma reexecução bem-sucedida do módulo, feita exclusivamente pelo fornecedor responsável pelos testes. Para pedir uma reexecução, abra um chamado em Requisição > Reexecução > FVP Manual - Testes restritos. Para dúvidas sobre a FVP, abra em Requisições > Solicitação de Informações > Conformidade > Ferramenta de Validação em Produção.
 
 **Solicitei uma reexecução. Como não tenho nenhuma ação até o retorno do resultado, o SLA do meu ticket será impactado?**
 
-Não. Ao abrir um pedido de reexecução, o ticket passa ao status "Aguardando Requisitante - Essencial". Como a instituição não tem nenhuma ação a realizar enquanto aguarda, a cada 24h o ticket ganha 24h adicionais de SLA. Após o encerramento do pedido, o status volta para "Encaminhado N2 Atendimento" e o SLA volta a ser contado normalmente.
+Não. Ao abrir um pedido de reexecução, o ticket passa ao status "Aguardando Requisitante - Essencial". Como a organização não tem nenhuma ação a realizar enquanto aguarda, a cada 24h o ticket ganha 24h adicionais de SLA. Após o encerramento do pedido, o status volta para "Encaminhado N2 Atendimento" e o SLA volta a ser contado normalmente.
 
 **Em vez dos logs, recebi como evidência um JSON com a mensagem "DCR Error – Failure on generating a client". O que isso quer dizer?**
 
@@ -56,7 +56,7 @@ Problema: o servidor não aceita um novo DCR porque já existe um client_id para
 
 **Test was unable to call the Consents API on test**
 
-Problema: no módulo consents-bad-logged, a API POST Consents não pôde ser chamada porque o URI da API de Consentimento não foi fornecido no plano de teste. Solução: confirme no Diretório que o Authorisation Server está registrado com uma API de Consentimentos válida para a fase em que a instituição participa. Consulte o Guia Operacional do Diretório.
+Problema: no módulo consents-bad-logged, a API POST Consents não pôde ser chamada porque o URI da API de Consentimento não foi fornecido no plano de teste. Solução: confirme no Diretório que o Authorisation Server está registrado com uma API de Consentimentos válida para a fase em que a organização participa. Consulte o Guia Operacional do Diretório.
 
 **DCR is not being accepted because of missing optional fields on the request**
 
@@ -110,4 +110,4 @@ Problema: é a forma genérica da mensagem, emitida quando não há informação
 
 [↑ FVP](FVP/PT) · [◀ Notas de versão](FVP/PT/Release-Notes)
 
-<!-- assuretools:published a80593cbebd2d -->
+<!-- assuretools:published 6f6c98930155e -->

@@ -63,7 +63,7 @@ Valida o agendamento de pagamento automático Pix pela jornada No Redirect (JSR)
 
 ### Observações
 - O Módulo 2 é agendado automaticamente pela suite para D+3 às 21:00 BRT, usando o consentId, paymentId, clientId e refresh_token guardados pelo Módulo 1; não o execute manualmente.
-- Executar o Módulo 2 manualmente abre um ticket indevido contra a instituição, com link incorreto do Test Manager.
+- Executar o Módulo 2 manualmente abre um ticket indevido contra o AS (brand), com link incorreto do Test Manager.
 - O servidor do participante deve estar online e responsivo a partir das 21:00 BRT em D+3; se estiver offline na janela, o Módulo 2 falha e é preciso reexecutar desde o Módulo 1.
 - Para o Pix Automático, o CPF/CNPJ da conta credora (Creditor Account CPF/CNPJ) deve ser um CNPJ.
 
@@ -90,7 +90,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | 07/10/2026 | Plano documentado em página própria, com resumo, campos do formulário, módulos e avisos. | Não | - |  |
 | 20/10/2026 | O plano deixa de pedir os campos do devedor do contrato. Os módulos preenchem contractDebtorName e contractDebtorIdentification por conta própria. | Não | [#2900](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2900) |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -146,7 +146,7 @@ Valida o agendamento e a liquidação de pagamentos Pix pela Jornada Sem Redirec
 </details>
 
 ### Observações
-- O Módulo 2 é agendado automaticamente pela Conformance Suite após a conclusão bem-sucedida do Módulo 1; não o execute diretamente (isso abre um ticket indevido contra a instituição, com link incorreto no Test Manager).
+- O Módulo 2 é agendado automaticamente pela Conformance Suite após a conclusão bem-sucedida do Módulo 1; não o execute diretamente (isso abre um ticket indevido contra o AS (brand), com link incorreto no Test Manager).
 - Garanta que o servidor do participante esteja online e responsivo no horário agendado (05:00 BRT de D+3); se estiver offline, o Módulo 2 falha.
 - D+N refere-se a N dias corridos após a execução do Módulo 1 (não dias úteis).
 
@@ -173,7 +173,7 @@ _A data é o dia em que a mudança entrou na suíte._
 | 07/10/2026 | Plano documentado em página própria, com resumo, campos do formulário, módulos e avisos. | Não | - |  |
 | 06/11/2026 | O resumo do módulo passou a ser publicado também em português. A suite de certificação entrega uma versão pt-BR de cada resumo a partir desta data, e o texto em inglês foi corrigido na mesma mudança. O que o módulo verifica não mudou. | Não | - |  |
 | 01/12/2026 | Enrollments API v2.3.0 Payments Scheduling FVP Restrita, enrollments_api_payments_scheduled-pix-verification_1-2_test-module_v5: cada pagamento agendado agora é consultado enquanto estiver RCVD, PDNG ou ACCP antes de exigir SCHD. Um pagamento ainda pendente logo após o POST não reprova mais o módulo. | Não | - |  |
-| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em instituição diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
+| 22/12/2026 | Todos os módulos que esperam que um pagamento chegue a ACSC: o teste agora falha quando as contas do pagador e do recebedor desse pagamento têm o mesmo ISPB, pois ele poderia ter sido liquidado por transferência interna. Execute esses módulos com a conta do pagador em organização diferente da do recebedor. | Não | [#2939](https://gitlab.com/raidiam-conformance/open-finance/certification/-/issues/2939) |  |
 
 </details>
 
@@ -183,4 +183,4 @@ _A data é o dia em que a mudança entrou na suíte._
 
 [↑ FVP Restrita](FVP/PT/Manual/Scheduled) · [◀ Onboarding](FVP/PT/Manual/Scheduled/Onboarding) · [Pagamentos Automáticos ▶](FVP/PT/Manual/Scheduled/Pagamentos-Automaticos)
 
-<!-- assuretools:published ac37356556e9b -->
+<!-- assuretools:published 4277639c7a67a -->
