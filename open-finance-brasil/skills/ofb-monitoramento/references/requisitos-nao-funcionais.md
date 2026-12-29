@@ -68,7 +68,7 @@ Fonte: `conhecimento/docs/geral/requisitos-nao-funcionais/limites-operacionais.m
 Fonte: `conhecimento/docs/geral/requisitos-nao-funcionais/disponibilidade.md` (03/06/2024)
 - 95% a cada 24 horas e 99,5% a cada 3 meses, por endpoint. Serviços: a mesma do arranjo associado.
 - Checagem de `GET /discovery/status` a cada 30 segundos, com timeout de 1s. Uptime só com `OK`. `PARTIAL_FAILURE`, `SCHEDULED_OUTAGE` e `UNAVAILABLE` contam como downtime. Base de 86.400 segundos.
-- A apuração regulatória vigente usa outro método: item 2.1.II em `itens-monitorados.md`.
+- O item 2.1.II (v5, 26/05/2026) descreve outro método, por minuto, com dados da PCM: ver `itens-monitorados.md`. A base não diz qual prevalece.
 
 ## Indisponibilidade programada
 Fonte: `conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md` (21/05/2026)
@@ -84,5 +84,3 @@ Conteúdo mínimo: data e hora de início, duração prevista, classificação d
 
 - Antecipar a janela exige nova contagem da antecedência. Ampliar o escopo exige novo aviso só para os itens acrescentados. Cancelar: pelo mesmo canal.
 - Reclassificar não muda o SLA: toda indisponibilidade já conta.
-
-Exemplo: janela no domingo às 02h00. As 12 horas dariam sábado às 14h00, mas o limite é sexta-feira às 12h00, se sexta for dia útil.

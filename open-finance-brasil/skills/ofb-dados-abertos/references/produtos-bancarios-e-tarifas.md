@@ -30,13 +30,18 @@ Cálculo:
 5. Mediana dos valores dentro de cada faixa.
 6. Percentual de clientes em cada faixa; a soma é 100%.
 
-As faixas têm **igual amplitude de valor**, não igual número de clientes: não são quartis.
+As faixas têm **igual amplitude de valor**.
 
 - Tarifas: só avulsas, fora de pacote; as de valor zero ou isentas entram na conta.
 - Juros: só operações **concedidas** em M-1, por modalidade, indexador e percentual aplicado.
 - Investimentos e câmbio contam por **operação**, sem média por cliente: ver `references/investimentos-cambio-credenciamento-seguros.md`.
 
-No payload: array de exatamente 4 itens, `interval` = `1_FAIXA`, `2_FAIXA`, `3_FAIXA`, `4_FAIXA`; `value` é a mediana; `customers.rate` o percentual; `minimum` e `maximum` à parte. O que enviar numa faixa sem nenhum cliente não está no texto da página (há imagens de convenções, não salvas na base): a base não define.
+No payload: array de exatamente 4 itens, `interval` = `1_FAIXA`, `2_FAIXA`, `3_FAIXA`, `4_FAIXA`; `value` é a mediana; `customers.rate` o percentual; `minimum` e `maximum` à parte.
+
+Faixa vazia e mês sem ocorrência, pelas imagens de exemplo da página (2023-12-07):
+- Faixa sem nenhum cliente: valor `0` e `customers/rate` `0`, em tarifas (`conhecimento/assets/17367790/image-20210901-192907.png`) e em taxas remuneratórias (`conhecimento/assets/17367790/exemplo-taxas_remuneratorias-distribuicao_de_fre-01d4c6.png`). No exemplo de VET, faixa sem operação também aparece com mediana `0` e `OperationRate` `0` (`conhecimento/assets/17367790/image-20230426-215424.png` e `conhecimento/assets/17367790/image-20230426-215455.png`).
+- **Conflito**, mês sem nenhuma ocorrência: as duas primeiras imagens trazem `NA` em mínimo, máximo, valores e percentuais, e as de VET, `N/A` no grupo sem operação. `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md` (2023-11-28) diz que é "vetado" o uso de "NA". A base não diz qual prevalece.
+- Produtos puramente pós-fixados: loans, financings, invoicefinancings e unarranged mandam `0.000000` nas faixas 1 a 4 e, nesse caso, `customers/rate` `1.000000`.
 
 ## Tarifas de contas: o que enviar
 
@@ -48,7 +53,7 @@ No payload: array de exatamente 4 itens, `interval` = `1_FAIXA`, `2_FAIXA`, `3_F
 | Possui outros serviços, isentos | `otherServices` preenchido, valores `0.00` |
 | Não possui outros serviços | não enviar `otherServices` |
 
-Pacotes (`serviceBundles`):
+Pacotes (`serviceBundles`), pela tabela-verdade (2023-11-28):
 
 | Produto | Enviar? |
 |---|---|
@@ -56,8 +61,8 @@ Pacotes (`serviceBundles`):
 | Poupança sem pacote / com pacote | não / sim |
 | Pré-paga sem pacote / com pacote | não / sim |
 
-**Conflito**: a restrição na spec de opendata-accounts 1.1.0 (2026-04-17) trata `serviceBundles` como obrigatório também para poupança; a tabela-verdade (2023-11-28) dispensa poupança sem pacote. A spec é mais nova, mas a tabela responde diretamente ao caso; o schema não acusa a ausência. Confirmar por ticket.
-Na tabela dos demais produtos, o "0.00" dos mínimos aparece deslocado para a linha de `currency`: ler como `value` 0.00.
+**Conflito**: a restrição na spec de opendata-accounts 1.1.0 (2026-04-17) trata `serviceBundles` como obrigatório também para poupança; a tabela-verdade (2023-11-28) diz "Não Envia" para poupança sem pacote. No schema, o campo não é required. A base não diz qual prevalece.
+Na tabela-verdade dos demais produtos, com tarifa isenta, `fees/services/minimum/value` consta como "preenchido" e `fees/services/minimum/currency` como "preenchido com 0.00".
 
 ### Contas (opendata-accounts)
 - `type`: `CONTA_DEPOSITO_A_VISTA`, `CONTA_POUPANCA`, `CONTA_PAGAMENTO_PRE_PAGA`.
@@ -67,7 +72,7 @@ Na tabela dos demais produtos, o "0.00" dos mínimos aparece deslocado para a li
 - `incomeRate.savingAccount` obrigatório para poupança.
 
 ### Cartão (opendata-creditcards)
-- Taxas: várias descrições (também nos mínimos e máximos de loans, financings e invoicefinancings) mandam 4 casas decimais, mas o pattern é `^\d{1}\.\d{6}$` e o exemplo `0.150000`. Enviar **6 casas**: com 4, falha no schema.
+- Taxas: várias descrições (também nos mínimos e máximos de loans, financings e invoicefinancings) mandam "respeitar as 4 casas decimais" (ex.: `0.1500`); nos mesmos campos o pattern é `^\d{1}\.\d{6}$`, com 6 casas. A base não diz qual prevalece.
 - `otherCredits`: `SAQUE_A_CREDITO`, `PAGAMENTOS_CONTAS`, `OUTROS`.
 - `rewardProgramInfo` só quando `hasRewardProgram` for true.
 - Bandeira fora da lista: o enum é `OUTRAS`, embora a restrição escreva "OUTROS".
@@ -81,7 +86,7 @@ Na tabela dos demais produtos, o "0.00" dos mínimos aparece deslocado para a li
 | financings | `FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AUTOMOTORES`, `FINANCIAMENTO_AQUISICAO_BENS_OUTROS_BENS`, `FINANCIAMENTO_MICROCREDITO`, `FINANCIAMENTO_RURAL_CUSTEIO`, `FINANCIAMENTO_RURAL_INVESTIMENTO`, `FINANCIAMENTO_RURAL_COMERCIALIZACAO`, `FINANCIAMENTO_RURAL_INDUSTRIALIZACAO`, `FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANCEIRO_HABITACAO_SFH`, `FINANCIAMENTO_IMOBILIARIO_SISTEMA_FINANCEIRO_HABITACAO_SFI` |
 | invoicefinancings | `DESCONTO_DUPLICATAS`, `DESCONTO_CHEQUES`, `ANTECIPACAO_FATURA_CARTAO_CREDITO`, `OUTROS_DIREITOS_CREDITORIOS_DESCONTADOS`, `OUTROS_TITULOS_DESCONTADOS` |
 
-Os nomes diferem dos `productSubType` de Dados do Cliente (`CREDITO_PESSOAL_COM_CONSIGNACAO` lá, `EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO` aqui): fazer de-para explícito.
+Os nomes diferem dos `productSubType` de Dados do Cliente (`CREDITO_PESSOAL_COM_CONSIGNACAO` lá, `EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO` aqui).
 
 `requiredWarranties`: `CESSAO_DIREITOS_CREDITORIOS`, `CAUCAO`, `PENHOR`, `ALIENACAO_FIDUCIARIA`, `HIPOTECA`, `OPERACOES_GARANTIDAS_PELO_GOVERNO`, `OUTRAS_GARANTIAS_NAO_FIDEJUSSORIAS`, `SEGUROS_ASSEMELHADOS`, `GARANTIA_FIDEJUSSORIA`, `BENS_ARRENDADOS`, `GARANTIAS_INTERNACIONAIS`, `OPERACOES_GARANTIDAS_OUTRAS_ENTIDADES`, `ACORDOS_COMPENSACAO`, `NAO_EXIGE_GARANTIA`.
 `interestRates`: de 1 a 20 itens em loans, financings e invoicefinancings; opcional em unarranged.

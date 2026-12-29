@@ -11,7 +11,7 @@ IP = Proponente, IC = Credora, CP = crédito pessoal sem consignação, CF = con
 | CF | `conhecimento/docs/ux/v.26.00.00-consignado-federal/` |
 | Motivos de cancelamento | `conhecimento/docs/ux/v.26.00.00-anexos/v.26.00.00-motivos-de-cancelamento-do-pedido.md` |
 
-Os requisitos `REQ.PC` não mudaram entre v24 e v26. As páginas de UX dentro da documentação das APIs apontam para versões antigas do Guia: use a v26.
+Os requisitos `REQ.PC` não mudaram entre v24 e v26. As páginas de UX dentro da documentação das APIs apontam para versões anteriores do Guia: v.23.00.00 (CP) e v.22.00.01 (CF).
 
 ## Solicitação (IP)
 - Só pessoa física (REQ.PC-00100).
@@ -37,7 +37,7 @@ Comparativo obrigatório (REQ.PC-01500 no CP; REQ.PC-01501 no CF). No CP: saldo 
 ## Contraproposta (IC)
 - Oferta no canal digital (REQ.PC-03100); aceite ou recusa **só** nele, salvo assinatura física exigida (REQ.PC-03200).
 - Prazo: até as **9h do 3º dia útil** após a disponibilização (REQ.PC-03300).
-- Não obrigar resposta (REQ.PC-03400) e dizer que o silêncio segue com a proponente (REQ.PC-03500); recusou, dizer o mesmo (REQ.PC-02801).
+- Não obrigar resposta (REQ.PC-03400) e dizer que o silêncio segue com a proponente (REQ.PC-03500); no CP, se o usuário recusar, informar que a portabilidade seguirá com a proponente (REQ.PC-02801).
 - Comparar contraproposta e proposta (REQ.PC-03600).
 
 ## Gestão: status
@@ -51,23 +51,12 @@ Comparativo obrigatório (REQ.PC-01500 no CP; REQ.PC-01501 no CF). No CP: saldo 
 | Portabilidade cancelada | sim | sim | **14 dias corridos** (REQ.PC-06200, REQ.PC-08000) |
 | Portabilidade concluída | sim | sim | **14 dias corridos** (REQ.PC-06600, REQ.PC-08500) |
 
-Fonte dos rótulos: REQ.PC-04100 (IP), REQ.PC-07000 (IC).
+Fonte dos rótulos: REQ.PC-04100 (IP), REQ.PC-07000 (IC). A base não traz correspondência entre os estados da API e esses rótulos.
 
 Motivos exibidos em "Portabilidade cancelada" na IP (REQ.PC-06300): Proposta recusada; Proposta expirada; Usuário cancelou a portabilidade; Proponente cancelou a portabilidade; Contraproposta aceita. Na IC: REQ.PC-08100.
 
 - Desistência permitida antes da liquidação (REQ.PC-05800 na IP, REQ.PC-07600 na IC); em liquidação, desabilitar o cancelamento (REQ.PC-06000, REQ.PC-07800).
-- Repetir o aviso sobre garantias nos detalhes de cada status (REQ.PC-04601, REQ.PC-05301, REQ.PC-05601, REQ.PC-06701, REQ.PC-07501, REQ.PC-08601).
-
-### Sugestão de de/para com a API
-A base não traz tabela oficial. Inferência a partir dos nomes:
-
-| Estado da API | Rótulo no Guia |
-|---|---|
-| RECEIVED, PENDING, ACCEPTED_SETTLEMENT_IN_PROGRESS, ACCEPTED_SETTLEMENT_COMPLETED, PAYMENT_ISSUE, AWAITING_CONTRACT_DISCHARGE | Portabilidade em andamento |
-| PORTABILITY_COMPLETED | Portabilidade concluída |
-| CANCELLED, REJECTED | Portabilidade cancelada, com o motivo |
-
-"Pedido em análise", "Sem proposta" e "Proposta disponível" são anteriores ao POST e só existem na IP.
+- Aviso sobre garantias na tela de detalhes. CP e CF: Pedido em análise (REQ.PC-04601). Só no CP: Proposta disponível (REQ.PC-05301), Portabilidade em andamento (REQ.PC-05601 na IP, REQ.PC-07501 na IC) e Portabilidade concluída (REQ.PC-06701 na IP, REQ.PC-08601 na IC).
 
 ## Notificações ativas
 - IP: Proposta disponível, Proposta indisponível (assíncrona), Cancelamento e Efetivação (REQ.PC-03800).
@@ -75,6 +64,9 @@ A base não traz tabela oficial. Inferência a partir dos nomes:
 Push, e-mail e SMS são citados como exemplos válidos.
 
 ## Conflitos com outras fontes
-- Validade do consentimento: Guia, 15 dias **úteis**; PRD da API, 15 dias **corridos**. O critério do Guia é o mais longo e atende aos dois.
-- Desistência na IC: o Guia fala "antes da liquidação"; a máquina de estados só deixa a credora cancelar até PENDING. A tela da IC deve seguir a API: ocultar o cancelamento quando o pedido sair de PENDING.
+- Validade do consentimento: Guia v26 (29/10/2026), 15 dias **úteis** a partir da solicitação (REQ.PC-00200); PRD do CP (02/10/2026) e PRD do CF (06/05/2026), no mínimo 15 dias **corridos** após a solicitação. A base não diz qual prevalece.
+- Desistência no canal da IC. A base não diz qual prevalece:
+  - Guia v26 (29/10/2026): permitir "antes da liquidação" (REQ.PC-07600) e, em fase de liquidação, "desabilitar a opção de cancelamento do pedido" (REQ.PC-07800).
+  - Máquina de estados do CP (22/09/2026) e do CF (06/05/2026): "enquanto a solicitação estiver no estado PENDING".
+  - PRD do CP (02/10/2026) e do CF (06/05/2026): "a qualquer momento antes de ocorrer a liquidação da operação", com prazo final no primeiro evento entre "9h do terceiro dia útil após a solicitação" e "atualização da máquina de estados pela instituição credora original".
 - REQ.PC-03700 aparece como "Remoção total do catálogo" no changelog da v24, mas continua na página de jornada do CF na v26.

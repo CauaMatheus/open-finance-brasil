@@ -8,7 +8,7 @@ description: "API Consents 3.4.0 e API Resources 3.1.0 do Open Finance Brasil (d
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 > **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
+> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: onde abrir está na skill `ofb-certificacao`, seção 8.
 
 As siglas entre colchetes apontam para os arquivos da seção 6. Detalhe em `references/`:
 - `references/permissoes-agrupamentos.md`: grupos exatos de permissions, escopos e como validar.
@@ -27,7 +27,7 @@ As siglas entre colchetes apontam para os arquivos da seção 6. Detalhe em `ref
 | PRD CIBA | sem número (2026-11-26) | - | [PRD-CIBA] |
 
 - Caminhos base: `/open-banking/consents/v3` e `/open-banking/resources/v3`.
-- A publicação da 3.4.0 saiu no informe de 26/11/2026; motor estável e orientações de certificação em 18/12/2026 [INFORMES]. A base **não informa a data em que a 3.4.0 é obrigatória em produção**; o último go live da API citado em informe é o da 3.3.1 (lembrete de 19/01/2026). Confirme antes de afirmar.
+- A publicação da 3.4.0 saiu no informe de 26/11/2026; motor estável e orientações de certificação em 18/12/2026 [INFORMES]. A base **não informa a data em que a 3.4.0 é obrigatória em produção**; o último go live da API citado em informe é o da 3.3.1 (lembrete de 19/01/2026).
 - Mudança da 3.3.1 para a 3.4.0: `loggedUser.name` e o motivo `CONSENT_MISSING_INFORMATION`. Da 3.4.0-rc.1 para a estável mudaram só descrições.
 
 ## 2. Regras essenciais
@@ -42,7 +42,7 @@ As siglas entre colchetes apontam para os arquivos da seção 6. Detalhe em `ref
    - Não sobrou permission funcional: 422 `SEM_PERMISSOES_FUNCIONAIS_RESTANTES`.
 5. **PF e PJ não se misturam**: `CUSTOMERS_PERSONAL_*` e `CUSTOMERS_BUSINESS_*` no mesmo pedido dão 422. PJ exige `businessEntity`.
 6. **Prazo**: até um ano à frente, ou **omitir** `expirationDateTime` para prazo indeterminado. O valor `2300-01-01T00:00:00Z` só existia na 2.2.0.
-7. **Prazo para autorizar**: o PRD fixa **24 horas**; o swagger e as Orientações ainda dizem **60 minutos**. Ver Armadilhas, item 1.
+7. **Prazo para autorizar**: o PRD fixa **24 horas**; o swagger e as Orientações dizem **60 minutos**. Ver Armadilhas, item 1.
 8. **Reutilizar o mesmo consentimento** ao trocar de hybrid flow para CIBA. É proibido criar outro sem anuência do usuário presente na jornada [PRD-C §3.1.1.3].
 9. **CIBA com PJ exige `loggedUser.name`** (máximo 50 caracteres). Sem ele, a transmissora rejeita o consentimento com `CONSENT_MISSING_INFORMATION` [PRD-C RF-CRI-011].
 10. **Consentimento `AUTHORISED` não garante recurso disponível.** Consulte `GET /resources`: pode haver `PENDING_AUTHORISATION`.
@@ -97,28 +97,28 @@ Não existem estados `CONSUMED`, `REVOKED` ou `EXPIRED` nesta API: revogado e ve
 | DELETE | `CONSENTIMENTO_EM_STATUS_REJEITADO` | Já está em `REJECTED` |
 | POST .../extends | `ESTADO_CONSENTIMENTO_INVALIDO` | Não está `AUTHORISED` |
 | | `DEPENDE_MULTIPLA_ALCADA` | PJ que exige múltiplas aprovações |
-| | `DATA_EXPIRACAO_INVALIDA` | No passado, ou menor ou igual à data atual de expiração |
+| | `DATA_EXPIRACAO_INVALIDA` | No passado, menor ou igual à expiração atual, ou acima do limite máximo (ex.: superior a 1 ano quando não for prazo indeterminado) |
 | | `ERRO_NAO_MAPEADO` | Idem |
 
-- **Segurança vem antes de negócio**: com token ou documento inválido, devolva 401/403 mesmo que também haja erro 422 [ORIENT-C].
-- Permission que não existe no enum: 400, pelo swagger; grupo mal montado com valores válidos: 422.
+- **Renovação, segurança antes de negócio** [ORIENT-C]: acesso inválido por questões de segurança, 401 ou 403. "Tipicamente, erros de segurança tem precedência, pois são avaliados primeiro, ao invés de erros de negócio": o 401 ocorre mesmo que exista outro erro funcional (422) na requisição.
+- **Permissions fora dos agrupamentos, 400 ou 422.** O swagger 3.4.0 (2026-11-26) manda 400 para "permissões não existentes nos agrupamentos especificados na tabela" e, na lista de códigos do 422, traz `COMBINACAO_PERMISSOES_INCORRETA` para combinação ou agrupamento "desalinhado com a matriz oficial". [ORIENT-C] (2026-11-26) manda 422 para "permissões divergentes ao agrupamento". A base não diz qual prevalece.
 - `/resources` sem recursos a listar: **200** com lista vazia, não 404 [ORIENT-R].
 - Tokens de consentimento `REJECTED`: 401 [PRD-C RF-REV-005]. Não insista com o token.
 
 ## 5. Armadilhas
 
-1. **60 minutos ou 24 horas.** Swagger 3.4.0, [ORIENT-C] e [ERROS] dizem 60 minutos; [PRD-C] (RF-CRI-007) e [PRD-CIBA] §6.2 dizem 24 horas. Swagger, Orientações e os dois PRDs têm a **mesma data** (2026-11-26), então a data não desempata. A favor das 24 horas: a [ESTADOS] remete expressamente ao "SLA estabelecido, conforme as regras definidas no PRD do Consentimento". Recomende 24 horas e confirmação com a governança, sobretudo para o hybrid flow. Receptora: trate `REJECTED` antes de 24 horas como possível.
+1. **60 minutos ou 24 horas.** Swagger 3.4.0 (2026-11-26), [ORIENT-C] (2026-11-26) e [ERROS] (2023-12-15) dizem 60 minutos. [PRD-C] RF-CRI-007 (2026-11-26) e [PRD-CIBA] §6.2 (2026-11-26) dizem 24 horas, assim como o Guia de UX v26 (2026-11-12, REQ.DC-15100) nas jornadas com CIBA. A [ESTADOS] (2026-11-26) não traz número: remete ao "SLA estabelecido, conforme as regras definidas no PRD do Consentimento". A base não diz qual prevalece.
 2. **Quem pode renovar em PJ.** Swagger: qualquer `loggedUser` com permissão, sem redirecionar. [PRD-C] RF-REN-004 e 006: novo fluxo se o operador for diferente do aprovador original ou houver múltiplas alçadas.
-3. **`DEPENDE_MULTIPLA_ALCADA`**: o swagger manda criar novo consentimento; o PRD fala em novo fluxo de aprovação. Nos dois casos, `/extends` direto não serve.
-4. **Prazo acima de 12 meses**: o PRD cita a Resolução Conjunta nº 7/2023 como permitindo, mas a API rejeita data acima de um ano. O caminho técnico é o prazo indeterminado.
-5. **Grafia literal**: `CUSTOMERS_PERSONAL_ADITTIONALINFO_READ` e `CUSTOMERS_BUSINESS_ADITTIONALINFO_READ` (com "ADITTIONAL"). Corrigir quebra a integração.
-6. **Permission truncada em [ORIENT-C]**: a tabela traz `UNARRANGED_ACCOUNTS_OVERDRAFT_SCHEDULED_INSTALMENTS_RE`. O valor correto, no swagger, termina em `_READ`.
-7. **[PRD-C] §3.2.1.3 cita `AUTHORISED` como estado final não revogável.** Contradiz [ESTADOS] e o próprio RF-REV-001: é erro de redação. `AUTHORISED` é revogável.
-8. **CNPJ alfanumérico**: `businessEntity` aceita `^[0-9A-Z]{12}[0-9]{2}$`. Não valide só dígitos.
+3. **`DEPENDE_MULTIPLA_ALCADA`**: o swagger diz que "a extensão direta não é permitida para este perfil" e manda criar novo consentimento, com redirecionamento ou CIBA; o PRD fala em novo fluxo de aprovação, por hybrid flow ou CIBA.
+4. **Prazo acima de 12 meses**: o PRD cita a Resolução Conjunta nº 7/2023 como permitindo, mas a API rejeita data acima de um ano.
+5. **Grafia literal**: `CUSTOMERS_PERSONAL_ADITTIONALINFO_READ` e `CUSTOMERS_BUSINESS_ADITTIONALINFO_READ` (com "ADITTIONAL").
+6. **Permission truncada em [ORIENT-C]**: a tabela traz `UNARRANGED_ACCOUNTS_OVERDRAFT_SCHEDULED_INSTALMENTS_RE`. No swagger 3.4.0 o valor é `UNARRANGED_ACCOUNTS_OVERDRAFT_SCHEDULED_INSTALMENTS_READ`.
+7. **Revogação de `AUTHORISED`.** [PRD-C] §3.2.1.3 (2026-11-26) diz que a revogação é "não aplicável a estados finais como `REJECTED` ou `AUTHORISED`". A [ESTADOS] (2026-11-26) diz que `AUTHORISED` pode ir para `REJECTED` "quando o cliente solicitar sua revogação". A base não diz qual prevalece.
+8. **CNPJ alfanumérico**: `businessEntity` aceita `^[0-9A-Z]{12}[0-9]{2}$`.
 9. **Deduzir produtos pelas permissions.** Desde a v3 elas ficam mesmo sem produto; use `/resources`.
 10. **`UNAVAILABLE` é ambíguo**: conta encerrada ou recurso negado pelo aprovador [PRD-R ADR-004].
 11. **`page-size` menor que 25** é tratado como 25.
-12. **"CIBA é opcional"** no [FAQ] é de 2023-09-12. Vale o [PRD-CIBA] (2026-11-26): obrigatório para transmissoras, opcional para receptoras.
+12. **CIBA opcional ou obrigatório.** O [FAQ] (2023-09-12) diz "A oferta de CIBA é opcional". O [PRD-CIBA] §3.2 (2026-11-26) diz obrigatório para transmissoras e opcional para receptoras. A base não diz qual prevalece.
 
 ## 6. Mapa de documentos
 

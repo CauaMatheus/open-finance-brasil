@@ -26,9 +26,11 @@ Conta por **operação** (todas entram, sem média por cliente). Faixas e median
 |---|---|
 | CDI, DI, SELIC | percentual do indexador (RATE) |
 | TR, IPCA, IGP_M, IGP_DI, INPC, BCP, TLC, OUTROS | cupom (SPREAD), só operações com 100% do indexador |
-| PRE_FIXADO | cupom |
+| PRE_FIXADO | cupom (ver o segundo conflito abaixo) |
 
-**Conflito**, operação mista em CDI, DI ou SELIC (percentual mais spread): `conhecimento/docs/da/dados-abertos-da/_index.md` (2023-12-07) manda desprezar o spread **e considerar a operação**; a spec investments 1.1.0 (2026-04-17), na descrição de `indexer`, manda **ignorar a operação**. A spec foi publicada depois; a base não explica a diferença. Confirmar por ticket antes de mudar o cálculo.
+**Conflito**, operação mista em CDI, DI ou SELIC (percentual mais spread): `conhecimento/docs/da/dados-abertos-da/_index.md` (2023-12-07) manda desprezar o spread **e considerar a operação**; a spec investments 1.1.0 (2026-04-17), na descrição de `indexer`, manda **ignorar a operação**. A base não diz qual prevalece.
+
+**Conflito**, PRE_FIXADO com percentual do indexador diferente de 100%: a página geral (2023-12-07) manda, nos indexadores fora CDI, DI e SELIC, considerar o SPREAD "para operações cujo RATE = 100%" e desconsiderar as demais; o Exemplo 1 dela põe PRE_FIXADO nesse grupo (`conhecimento/assets/17367790/image-20230426-214459.png`). A spec investments 1.1.0 (2026-04-17) diz que "será utilizado apenas o cupom, mesmo que haja outro indexador misturado". A base não diz qual prevalece.
 
 ## Câmbio (`/opendata-exchange/v1`, 1.1.0)
 
@@ -53,7 +55,7 @@ Endpoints `/personals` e `/businesses`. `feeName` `TAXA_DESCONTO_MODALIDADE_CRED
 
 ## Previdência, seguros e capitalização (2.1.0)
 
-Estrutura `data[].participant` + `data[].society.products[]`: `participant` é quem distribui; `society` é a sociedade seguradora ou de previdência. A instituição divulga o produto **mesmo quando é de empresa parceira**. A interoperabilidade com o Open Insurance (OPIN, SUSEP) decorre da Resolução Conjunta n.º 5, Art. 1º; cada página traz o de-para de campos.
+Estrutura `data[].participant` + `data[].society.products[]`: `participant` traz as informações "relativas ao participante do produto de Open Finance"; `society` "representa a empresa regulada pela SUSEP que oferta produtos definidos em OPIN". A instituição divulga o produto **mesmo quando é de empresa parceira**. A interoperabilidade com o Open Insurance (OPIN, SUSEP) decorre da Resolução Conjunta n.º 5, Art. 1º; cada página traz o de-para de campos.
 
 | API | Prefixo | Endpoints | Equivalente OPIN | Página |
 |---|---|---|---|---|
@@ -62,12 +64,13 @@ Estrutura `data[].participant` + `data[].society.products[]`: `participant` é q
 | Seguros | `/opendata-insurance/v2` | `/personals` | person | `conhecimento/docs/da/v2.1.0-da-seguros/informacoes-gerais-da-seguros-v2.1.0.md` |
 | Capitalização | `/opendata-capitalization/v2` | `/bonds` | capitalization-title | `conhecimento/docs/da/v2.1.0-da-titulos-de-capitalizac/informacoes-gerais-da-titulos-de-capitalizac.md` |
 
-- Previdência, `type`: `PGBL`, `PRGP`, `PAGP`, `PRSA`, `PRI`, `PDR`, `VGBL`, `VRGP`, `VAGP`, `VRSA`, `VRI`, `VDR`, `DEMAIS_PRODUTOS_PREVIDENCIA`; `segment` `SEGURO_PESSOAS`, `PREVIDENCIA`; `modality` `CONTRIBUICAO_VARIAVEL`, `BENEFICIO_DEFINIDO`.
-- Capitalização, `modality`: `TRADICIONAL`, `INSTRUMENTO_GARANTIA`, `COMPRA_PROGRAMADA`, `POPULAR`, `INCENTIVO`, `FILANTROPIA_PREMIAVEL`; `costType` `PAGAMENTO_UNICO`, `MENSAL`, `PERIODICO`.
+- Previdência, `/survival-coverages`: `type` `PGBL`, `PRGP`, `PAGP`, `PRSA`, `PRI`, `PDR`, `VGBL`, `VRGP`, `VAGP`, `VRSA`, `VRI`, `VDR`, `DEMAIS_PRODUTOS_PREVIDENCIA`; `segment` `SEGURO_PESSOAS`, `PREVIDENCIA`; `modality` `CONTRIBUICAO_VARIAVEL`, `BENEFICIO_DEFINIDO`.
+- Previdência, `/risk-coverages`: `modality` `FUNERAL`, `PRESTAMISTA`, `VIAGEM`, `EDUCACIONAL`, `DOTAL`, `ACIDENTES_PESSOAIS`, `VIDA`, `PERDA_CERTIFICADO_HABILITACAO_VOO`, `DOENCAS_GRAVES_DOENCA_TERMINAL`, `DESEMPREGO_PERDA_RENDA`, `EVENTOS_ALEATORIOS`, `PECULIO`, `PENSAO_PRAZO_CERTO`, `PENSAO_MENORES_21`, `PENSAO_MENORES_24`, `PENSAO_CONJUGE_VITALICIA`, `PENSAO_CONJUGE_TEMPORARIA`.
+- Capitalização, `modality`: `TRADICIONAL`, `INSTRUMENTO_GARANTIA`, `COMPRA_PROGRAMADA`, `POPULAR`, `INCENTIVO`, `FILANTROPIA_PREMIAVEL`; `costType` `PAGAMENTO_UNICO`, `PAGAMENTO_MENSAL`, `PAGAMENTO_PERIODICO`.
 
-### Literais irregulares (copiar como estão)
+### Literais irregulares
 - Capitalização: a periodicidade usa `DIARIO`, mas `draws.timeInterval` usa `DIÁRIO`, com acento.
-- Índice de preços: `IGP_M` em um campo e `IGPM` em outro, inclusive dentro da mesma API de previdência (`updateIndexes` x `premiumUpdateIndex`). Validar por campo.
+- Índice de preços: `IGP_M` em um campo e `IGPM` em outro, inclusive dentro da mesma API de previdência (`updateIndexes` x `premiumUpdateIndex`).
 - Seguros: o campo se chama `paymentMethodAdittionalInfo`; a opção residual de frequência é `OUTRA`; `IPCA-IBGE` e `IPCA` coexistem, assim como `IGPM-FGV` e `IGP_M`.
-- A página de seguros descreve `/personals` como lista de títulos de capitalização: erro de cópia.
+- A página de seguros descreve `GET /personals` como "Lista de todos os títulos de capitalização de uma instituição".
 - `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md` lista SLA para `/automotives` e `/homes` em seguros; a spec 2.1.0 só tem `/personals`.

@@ -7,11 +7,11 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 | Produção | `https://servicedesk.openfinancebrasil.org.br/` |
 | Sandbox | `https://servicedesksandbox.openfinancebrasil.org.br/` |
 
-Requer usuário N2, local e exclusivo para integração. Comece pelo sandbox; testes em produção precisam ser combinados com o N1.
+Requer usuário N2 com credenciais locais; "recomenda-se utilizar um usuário exclusivo para integrações via API". Comece pelo sandbox; testes em produção precisam ser combinados com o N1.
 
 ## Autenticação
 
-`POST {URL}/api/v1/login` com `user_name` e `password`. Guarde o cookie `JSESSIONID` e o `id` dentro de `user_groups` (grupo de atendimento). Cinco falhas seguidas: `Wrong Captcha` e bloqueio de 60 minutos; não faça retry automático de login.
+`POST {URL}/api/v1/login` com `user_name` e `password`. Guarde o cookie `JSESSIONID` e o `id` dentro de `user_groups` (grupo de atendimento). Cinco falhas seguidas: `Wrong Captcha` e bloqueio temporário. "Aguarde 60 minutos antes de tentar novamente."
 
 ## Operações
 
@@ -59,7 +59,7 @@ Várias categorias têm template próprio: consulte a FAQ do portal (API SysAid 
 | Especialista atribuído | `responsibility` | enviar `"0"` |
 | Notas | `notes` | lista com `userName`, `createDate` (ms), `text` |
 
-IDs de status: [service-desk.md](service-desk.md).
+IDs de status da página do modelo: [service-desk.md](service-desk.md). A página da API remete à FAQ do Service Desk para a lista atualizada.
 
 ## Agir como solicitante
 
@@ -67,8 +67,7 @@ Enviar o header `Referer: /servicePortal`; em nota de solicitante, mandar só `n
 
 ## Cuidados
 
-- **Validação automática** desde 28/11/2025: campo vazio ou fora do padrão devolve o chamado em `AGUARDANDO REQUISITANTE`, e 5 dias úteis sem resposta o encerram. Monitore esse status.
-- A tabela grafa `uptade_time`; os exemplos usam `update_time`. Use o segundo.
+- **Validação automática** desde 28/11/2025: campo vazio ou fora do padrão devolve o chamado em `AGUARDANDO REQUISITANTE`. Sem atualização em até 5 dias úteis, ele é encerrado e arquivado, e "é necessário abrir um novo chamado". Requisitante e equipe de atendimento recebem e-mail a cada mudança de status.
+- Na mesma página (2026-11-24), a tabela DE/PARA grafa `uptade_time`; a tabela de campos de retorno e os exemplos grafam `update_time`. A base não diz qual prevalece.
 - O exemplo `Incidentes_APIs_Erros` não existe na lista de categorias atual.
 - Em `PUT`, envie só o que muda.
-- Senha em cofre; não registre `JSESSIONID` em log.

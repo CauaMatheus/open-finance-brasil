@@ -33,7 +33,7 @@ Discovery: `backchannel_authentication_endpoint`, `backchannel_token_delivery_mo
 - Não usar poll como fluxo principal (§6.3.4.1).
 
 ## Endpoint de callback do RP (guia §4.6)
-O AS envia `Authorization: Bearer <client_notification_token>` e o corpo com `auth_req_id`.
+Na jornada (§4.7.2), o AS envia `Authorization: Bearer <client_notification_token>` e o corpo com `auth_req_id`. O PRD descreve outro formato: ver "Divergências entre documentos".
 
 | Resposta | Quando | Efeito |
 |---|---|---|
@@ -43,37 +43,47 @@ O AS envia `Authorization: Bearer <client_notification_token>` e o corpo com `au
 | 5xx ou 408 | Falha transitória | Retentar |
 | 3xx | **Nunca** | Trocar o endpoint via DCM |
 
-Responder antes de processar: a chamada ao `/token` é assíncrona. SLA de resposta: 1000 ms.
+Antes de responder, o RP deve "realizar todas as validações de segurança especificadas em FAPI-CIBA de forma síncrona", por exemplo TLS/mTLS, integridade e autenticidade, `client_notification_token` e formato. Depois de responder, executa de forma assíncrona as validações de negócio adicionais e a chamada ao `/token`. SLA de resposta: 1000 ms, "considerando apenas validações síncronas essenciais" (guia §4.6.1).
 
 ## Fallback por poll
-1. Só com suspeita ou evidência de falha do PING.
-2. Consultar primeiro `GET /consents/{consentId}`; chamar `/token` quando virar `AUTHORISED` (guia §4.7 e PRD §3.4.2).
+1. Só quando "houver suspeita ou evidência de falha na entrega da notificação de ping" ou quando ela não chegar "dentro de um prazo operacionalmente adequado em relação ao valor de `expires_in`" (perfil §6.3.4.1). A nota do §6.2.2 inclui também "cenários de degradação técnica temporária".
+2. Consultar primeiro `GET /consents/{consentId}`; chamar `/token` quando virar `AUTHORISED` (guia §4.7 e PRD §3.4.2). A jornada §5.4 difere: ver a tabela de divergências.
 3. Respeitar `interval`; parar em `expires_in`.
 4. Exemplo da jornada: `expires_in` 86400 e `interval` 600.
 
-Efeito colateral: por esse gatilho, rejeição e expiração são percebidas pelo status `REJECTED` do consentimento, não pelo `/token`.
+Negação e expiração: a jornada §5.4 diz que o `/token` "pode retornar erro `access_denied`" e "retornará `expired_token`"; o PRD §3.3 associa o consentimento `REJECTED` a "access_denied ou expired_token". No motor, o teste da jornada otimizada espera o consentimento `REJECTED` e depois 400 com `access_denied` no `/token` (`conhecimento/motor/planos/cs-ciba-1c3246.md`).
 
 ## Erros
-| Onde | Código | Ação do RP |
+| Onde | Código | O que a fonte diz |
 |---|---|---|
-| Requisição backchannel | 400 `invalid_login_hint` | Conferir se o consentimento existe, é seu e está ativo |
-| | `invalid_request` | Assinatura/parâmetros; remover `user_code` |
-| | `invalid_scope`, `unauthorized_client` | Rever escopo e registro |
-| /token | `authorization_pending` | Aguardar o PING ou o `interval` |
-| | `slow_down` | Reduzir a frequência (citado no PRD) |
+| Requisição backchannel | 400 `invalid_login_hint` | Valor inválido, que o AS não interpreta ou que não se associa a consentimento ou vínculo "válido e ativo no contexto daquele Cliente" (perfil §6.2.3) |
+| | `invalid_request` | "request object malformado, assinatura inválida, parâmetros inconsistentes" (guia §4.3.4); requisição com `user_code` (perfil §6.2.4) |
+| | `invalid_scope` | "scope incompatível com o consentimento/contexto" (guia §4.3.4) |
+| | `unauthorized_client` | "falha de autenticação/autorização" (guia §4.3.4) |
+| /token | `authorization_pending` | Usuário ainda não decidiu; continuar aguardando PING ou fazer polling respeitando `interval` e `expires_in` (guia §4.8.2) |
+| | `slow_down` | "se a Receptora fizer polling rápido demais" (PRD §3.4.2) |
 | | `access_denied` | Encerrar; não reutilizar o `auth_req_id` |
-| | `expired_token` | Encerrar; recomeçar com novo contexto |
-| DCR/DCM | 400 `invalid_client_metadata` | Remover `backchannel_user_code_parameter: true` |
+| | `expired_token` | Encerrar; se necessário, recomeçar com novo contexto/consentimento |
+| DCR/DCM | 400 `invalid_client_metadata` | Requisição com `backchannel_user_code_parameter: true` (perfil §6.2.4) |
 
 ## Divergências entre documentos
-| Tema | PRD (2026-11-26) | Guia/jornada beta2 (2026-08-28) | Conduta |
-|---|---|---|---|
-| Formato do PING | "HTTPS POST assinada via JWS" | Bearer `client_notification_token` e `auth_req_id`, sem JWS | O PRD é mais novo, mas é documento de produto; confirmar no perfil 2.1.0 estável e no motor |
-| Timeout do PING | 5 segundos | conexão de 10 segundos | Não dá para conciliar pela base; quem recebe deve mirar 1000 ms, que atende aos dois |
-| Retentativas | até 2 | sem número | Usar 2 |
-| Status HTTP de `authorization_pending` | 403 | não fixa | RP deve decidir pelo campo `error`, não pelo status |
-| Gatilho do poll | Só após `AUTHORISED` | Guia igual; a jornada §5.4 manda fazer poll no `/token` respeitando `interval` | Seguir PRD e guia |
-| Caminho do endpoint | `/bc-authorize`, também `/backchannel` | `/bc-authorize`, também `/bc-authorise` | Ler do discovery |
-| Escopo | - | exemplos com `consents:urn:...` | Normativo é `consent:` (FAPI-BR 2.2.1 §7.1) |
+| Tema | PRD (2026-11-26) | Guia/jornada beta2 (2026-08-28) |
+|---|---|---|
+| Formato do PING | "HTTPS POST assinada via JWS" (§2.1 e §3.4.2) | `Authorization: Bearer` com o `client_notification_token` e corpo com `auth_req_id`; não cita JWS no PING (jornada §4.7.2) |
+| Timeout do PING | "Timeout de ping notification": 5 segundos (§6.2) | "OP e RP devem configurar timeout de conexão HTTP em 10 segundos" (guia §4.6.1) |
+| Retentativas | "por até 2 vezes conforme documentação de segurança" (§3.4.1) | Guia §4.6.1 cita "retentativas do OP", sem número. O perfil §6.2.8 exige "mecanismos de retentativa", sem número |
+| Status HTTP de `authorization_pending` | "HTTP 403 com erro `authorization_pending`" (§3.4.2) | Guia §4.8.2 descreve o erro, sem status HTTP |
+| Gatilho do poll | "o polling no `/token` só deve ser iniciado quando o status do consentimento mudar de `AWAITING_AUTHORISATION` para `AUTHORISED`" (§3.4.2) | Guia §4.7: "deve prioritariamente verificar mudanças de estado na API de consentimento" e chamar o `/token` ao detectar `AUTHORISED`. Jornada §5.4: sem PING no prazo, "deve fazer polling no `/token` respeitando o `interval`" |
+| Caminho do endpoint | `/bc-authorize`; `/backchannel` no RNF-01 | `/bc-authorize` na jornada; `/bc-authorise` no guia |
 
-O exemplo de CIBA do guia do usuário de 2023 (`user_code`, `id_token_hint`, `binding_message`) contraria o perfil atual.
+O guia (§1.5) diz que, em divergência entre ele e as especificações oficiais (CIBA-BR, CIBA-Core, FAPI-CIBA e OFB-FAPI-BR), "prevalecem sempre as especificações oficiais". Entre o PRD e o guia ou a jornada, a base não diz qual prevalece.
+
+Outras fontes sobre o formato do PING:
+- Perfil 2.1.0-beta2 (2026-08-28), §6.3.4: o cliente deve validar "a autenticidade da origem, a integridade da mensagem e a associação correta ao `auth_req_id`". Não cita JWS nem bearer para o PING.
+- Motor (coleta de 2026-12-28): o teste valida "that the Authorization header carries the client_notification_token as a bearer token". O resumo do teste não cita JWS no PING (`conhecimento/motor/planos/cs-ciba-1c3246.md`).
+
+Outros pontos:
+- Caminho do endpoint: o RP extrai o `backchannel_authentication_endpoint` do discovery do OP (guia §2.1).
+- Escopo: a FAPI-BR 2.2.1 (2026-07-29, §7.1) define a string "consent" seguida de ":"; os exemplos da jornada (2026-08-28, §4.4) usam `consents:urn:...`. A jornada "não substitui as especificações técnicas oficiais" (§1.2).
+
+O exemplo de CIBA do guia do usuário de 2023 (A.4) usa `user_code`, `id_token_hint` e `binding_message`. O perfil 2.1.0-beta2 não aceita `user_code` (§6.2.4), permite aceitar `binding_message` como opcional (§6.2.5) e não cita `id_token_hint`.

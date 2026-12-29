@@ -24,7 +24,7 @@ Tipos: `CONTA_DEPOSITO_A_VISTA`, `CONTA_POUPANCA`, `CONTA_PAGAMENTO_PRE_PAGA`. C
 ## Identificação
 
 - `branchCode` (`^\d{4}$`) e `checkDigit`: obrigatórios quando `type` for diferente de pré-paga. Se a pré-paga tiver dígito, enviar.
-- No schema os dois são opcionais (sem `required`) desde a 2.5.x: a validação de schema passa mesmo com a regra violada.
+- No schema da 2.5.1 os dois estão fora de `required`: `checkDigit` deixou de ser required na 2.5.0; `branchCode` já não era na 2.4.2.
 - Não informar "NA" em `compeCode` nem em `partieCompeCode` (BCLOG-208 e 209).
 
 ## Saldos
@@ -58,7 +58,7 @@ Conta sem limite: 200 com objeto `data` vazio, sem atributos.
 
 - Filtros `fromBookingDate` e `toBookingDate` vão **em par** e atuam sobre `transactionDateTime`. Sem filtro, a resposta é o dia atual; por isso lançamentos futuros não aparecem numa chamada sem datas (BCLOG-F02-221).
 - 12 meses = ano civil, 365 ou 366 dias.
-- Só estes dois endpoints declaram 422.
+- 422: a spec o declara em todos os endpoints de contas. As orientações mandam usá-lo nestes dois, "quando algum parâmetro da consulta for enviado semanticamente incorreto, ou seja, desrespeitando uma regra de negócio".
 - As transações devem ser iguais às do canal digital mais completo da instituição.
 
 ### `type`
@@ -75,7 +75,7 @@ Conta sem limite: 200 com objeto `data` vazio, sem atributos.
 | Valor | Significado para o id |
 |---|---|
 | `TRANSACAO_EFETIVADA` | id imutável |
-| `LANCAMENTO_FUTURO` | id pode mudar; hora `00:00:00.000` |
+| `LANCAMENTO_FUTURO` | id pode mudar; em `transactionDateTime`, os campos de hora "podem ser enviados como 0 (00:00:00.000)" |
 | `TRANSACAO_PROCESSANDO` | id pode mudar |
 
 `transactionId` é obrigatório já em D0 para todos os tipos. Prazo de **imutabilidade** (tabela das orientações):
@@ -86,7 +86,7 @@ Conta sem limite: 200 com objeto `data` vazio, sem atributos.
 - "D+1" é dia calendário em geral, e não janela de 24 horas; as orientações abrem exceção para transações D+1 com status `TRANSACAO_EFETIVADA`, em que D+1 são dias úteis.
 
 Regras de consolidação: não expor o provisório e o definitivo ao mesmo tempo; o mesmo id não coexiste em status diferentes; na passagem D0 para D+1 não pode haver duplicidade; data e valor podem mudar; tarifa avulsa de D0 pode ser eliminada em D+1.
-Transação ainda não efetivada e sem id próprio **deve** usar `0000000000` (outro trecho das mesmas orientações cita `9999999` só como exemplo). Esse id pode se repetir entre transações em `TRANSACAO_PROCESSANDO` e `LANCAMENTO_FUTURO`: a receptora não pode usá-lo como chave única.
+Transação ainda não efetivada e sem id próprio **deve** usar `0000000000` (outro trecho das mesmas orientações cita `9999999` só como exemplo). Esse id pode se repetir entre transações em `TRANSACAO_PROCESSANDO` e `LANCAMENTO_FUTURO`.
 
 ### Contraparte (IN BCB nº 371, desde 02/05/23)
 
@@ -112,11 +112,14 @@ S = enviar, N = não exigido, R = em avaliação pelo Banco Central.
 ## Situação da conta e recurso
 
 - Conta fora do consentimento ou inexistente: 403 `RESOURCE_FORBIDDEN` (BCLOG-F02-210).
-- Conta encerrada: a tabela de status diz `UNAVAILABLE` com 403, mas os casos de uso das orientações tratam encerrada há menos de 12 meses com acesso ao canal como `AVAILABLE`. Seguir o caso de uso, que é o mais específico, e confirmar.
-- O code de indisponibilidade temporária está grafado `STATUS_RESOURCE_TEMPORARY_UNAVAILABLE` nesta família; cartão, investimentos e câmbio usam `TEMPORARILY`.
+- **Conflito** sobre conta encerrada, dentro das mesmas orientações (2026-04-24):
+  - Tabela de status, "Encerrada/Migrada": `UNAVAILABLE` em Resources, não aparece na listagem e 403 `STATUS_RESOURCE_UNAVAILABLE`.
+  - Casos de uso: encerrada nos últimos 12 meses, `AVAILABLE`; há mais de 12 meses, `UNAVAILABLE`; em situações nas quais o cliente não mais possua acesso aos canais eletrônicos, `UNAVAILABLE`. Outro trecho diz que, "se o cliente ainda tiver acesso ao canal eletrônico e houver transações nos últimos 12 meses, os dados devem continuar sendo compartilhados".
+  - A base não diz qual prevalece.
+- **Conflito** na grafia do code de indisponibilidade temporária: `STATUS_RESOURCE_TEMPORARY_UNAVAILABLE` nas orientações de contas (2026-04-24); `STATUS_RESOURCE_TEMPORARILY_UNAVAILABLE` no BCLOG-F02-215 (2024-06-03), que lista a API Accounts. A base não diz qual prevalece. As orientações de cartão, investimentos e câmbio usam `TEMPORARILY`.
 
 ## Mudanças
 
 - 2.5.1 x 2.5.0: apenas a descrição de `/reserved-balances` (`conhecimento/docs/dc/documentacao-tecnica-api-contas/changelog-dc-contas-v2.5.1-v2.5.0.md`).
 - 2.5.x x 2.4.2: `/reserved-balances` e `hasReservedBalance`; `codeISPB`; `typeAdditionalInfo`; CNPJ alfanumérico; `checkDigit` deixou de ser required; ordenação das transações; `transactionDateTime` detalhado.
-- O PRD ainda é o da 2.5.0; continua útil porque a 2.5.1 só mudou descrição.
+- O PRD na base é o da v2.5.0.

@@ -58,4 +58,4 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). O glo
 | Instalment | prestação regular |
 | Bill | fatura |
 
-"Overdraft" isolado não é cheque especial no glossário: confira a definição antes de mapear produto.
+No glossário, "Overdraft" isolado é Crédito Rotativo; Cheque Especial é "Arranged Overdraft".

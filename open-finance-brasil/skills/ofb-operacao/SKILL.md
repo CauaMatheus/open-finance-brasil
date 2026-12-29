@@ -28,18 +28,18 @@ Base: `conhecimento/`.
 ### Diretório (detalhe em [references/diretorio.md](references/diretorio.md))
 
 1. **Papéis**: `DADOS` (transmissora e/ou receptora), `CONTA` (detentora), `PAGTO` (iniciadora). `CCORR` não é utilizado atualmente. Uma organização pode ter vários. Registro: `[ISPB]-OBB-[FUNÇÃO]`, ex. `12345678-OBB-DADOS`.
-2. **Não inative papel nem marca por conta própria**: excluir papel ou instituição passa por chamado (Gestão de Cadastro).
+2. **Inativar papel**: "só ocorre mediante autorização explícita da Associação Open Finance", pedida por ticket no Service Desk. Excluir papel ou instituição tem categoria própria em Gestão de Cadastro.
 3. **Marca = Authorisation Server**; é vedado duplicar marca. Aplicação consumidora = Software Statement. Iniciadora pura não precisa de AS.
 4. **Certificados**: BRSEAL fica na organização; BRCAC, no software statement. Em produção são ICP-Brasil, enviados com a opção EXTERNAL. **Nunca envie a chave privada (`.key`)**.
-5. **Chave estável de um AS é o `AuthorisationServerId`**. Nome e descrição mudam.
-6. **Descontinuar AS**: `Deprecation Date` com pelo menos 10 dias de antecedência; `Retirement Date` depois. Os campos **são só informativos**: a transmissora precisa recusar novos consentimentos por si.
+5. **Chave forte de um AS**: o guia recomenda o `AuthorisationServerId`. Nome e descrição "são especialmente susceptíveis a atualizações pelas organizações e não devem ser utilizados para esse fim".
+6. **Descontinuar AS**: `Deprecation Date` informada "com pelo menos 10 dias antes do início da descontinuação", e também `Retirement Date`. As datas "devem ser informadas e acordadas com o regulador". Os campos **são só informativos**: a transmissora precisa recusar novos consentimentos por si.
 7. **`/participants` é público, atualizado a cada 15 minutos e lista só AS ativos.** Respeite `Cache-Control: public, max-age=900`; use-o antes das APIs autenticadas.
 8. Sandbox e produção têm cadastros, usuários e certificados separados.
 
 ### Service Desk (detalhe em [references/service-desk.md](references/service-desk.md))
 
 9. **O dia da abertura não conta.** O prazo começa às 23:59:59 desse dia e vence às 23:59:59 do último dia. Só há feriados nacionais (ANBIMA).
-10. **`AGUARDANDO REQUISITANTE` sem resposta em 5 dias úteis: chamado encerrado.** Reabertura até 3 dias úteis após o encerramento.
+10. **`AGUARDANDO REQUISITANTE` sem atualização em até 5 dias úteis: chamado encerrado e arquivado.** Após o arquivamento, "não será possível reabrir o chamado, sendo necessário registrar uma nova solicitação". O requisitante pode reabrir um chamado encerrado em até 3 dias úteis após o encerramento; depois disso, ele é arquivado.
 11. **Pausa não apaga atraso já ocorrido**, e pausa que começa e termina no mesmo dia não soma.
 12. **IN BCB nº 588**: degradação até 2 dias úteis; erro de desconformidade até 10; demais erros até 30.
 
@@ -55,33 +55,37 @@ Chamado como convidado: Instituição Financeira Participante > Gestão de cadas
 
 ### Publicar como transmissora ou detentora
 
-Papel -> BRSEAL -> Authorisation Server -> certificações de segurança do AS -> API Resources (family type, versão, `Certification URL`, endpoints).
+Papel DADOS ou CONTA -> Authorisation Server -> certificação de segurança (OP) -> registro da certificação OP no servidor -> desenvolvimento das APIs -> certificação funcional das APIs (sandbox) -> integração com ferramentas do perímetro central -> API Resources no Diretório de produção (family type, versão, `Certification URL`, endpoints). Na linha geral: papéis -> usuários e contatos de notificação -> upload do BRSEAL. (Imagem `conhecimento/assets/941817857/image-20250428-180944.png`.)
+
+Criar o AS em produção e publicar os recursos "deve ocorrer apenas após as etapas mencionadas acima realizadas em ambiente sandbox": testes funcionais, certificação funcional e de segurança e integrações com o perímetro central (`conhecimento/docs/ops/guia-de-operacao-do-diretorio-ce/organizacoes-provedoras-de-dados-transmissor.md`).
 
 ### Publicar como receptora ou iniciadora
 
-Papel -> Software Statement -> claims -> certificação RP -> BRCAC -> SSA -> DCR em cada AS (skill `ofb-seguranca`).
+Papel DADOS ou PAGTO -> Software Statement -> upload do BRCAC -> certificação de segurança RP -> SSA -> integração com ferramentas do perímetro central -> onboarding de ITP (iniciadoras) -> entrada em produção. (Mesma imagem.)
+
+As claims do software definem as funções regulatórias que serão inseridas no SSA (guia 13). O SSA é utilizado no DCR (skill `ofb-seguranca`).
 
 ### Descontinuar um Authorisation Server
 
-Ativo -> `Deprecation Date` (não aceita novos consentimentos) -> convivência, boa prática de ao menos 1 mês -> `Retirement Date` -> Inativo. `SupersededByAuthorisationServerId` só se houver substituto. Marca encerrada com histórico ainda acessível: envia dados por 12 meses e depois o recurso vira `UNAVAILABLE`. A matriz dos 13 cenários está em `conhecimento/docs/ops/organizacoes-provedoras-de-dados/11.-ciclo-de-vida-de-authorization-server.md`.
+Ativo -> `Deprecation Date` (não aceita novos consentimentos) -> convivência, boa prática sugerida de pelo menos 1 mês (30 dias corridos), "a ser validada caso a caso junto ao regulador" -> `Retirement Date` -> Inativo. `SupersededByAuthorisationServerId` só se houver substituto. Marca encerrada com histórico ainda acessível: envia dados por 12 meses e depois o recurso vira `UNAVAILABLE`. A matriz dos 13 cenários está em `conhecimento/docs/ops/organizacoes-provedoras-de-dados/11.-ciclo-de-vida-de-authorization-server.md`.
 
 ### Atender um chamado como N2
 
-`ENCAMINHADO N2 ATENDIMENTO` -> `EM ANÁLISE N2` -> `EM ATENDIMENTO N2` -> solução. Desvios:
+`ENCAMINHADO N2 ATENDIMENTO` -> `EM ATENDIMENTO N2` -> solução. `EM ANÁLISE N2` é "para os tickets que não possuem uma tratativa imediata". Desvios:
 - Falta informação: `ENCAMINHADO N1 ANÁLISE` com nota; o N1 muda para `AGUARDANDO REQUISITANTE`.
 - Precisa desenvolver: `AGUARDANDO IMPLEMENTAÇÃO N2` com "Data Prevista para Implementação". **Só pausa o SLA em Solicitação de Melhorias.**
-- Implementado: pedir validação; status `AGUARDANDO REQUISITANTE - VALIDAÇÃO DA IMPLEMENTAÇÃO`.
+- Implementado: o N2 "poderá solicitar a validação ao requisitante ou encerrar o ticket". Para validar, muda para `ENCAMINHADO N1 ANÁLISE` com o pedido em **Notas**; o N1 altera para `AGUARDANDO REQUISITANTE - VALIDAÇÃO DA IMPLEMENTAÇÃO`.
 - Reclassificar para "Demais erros": apontar o trecho não previsto, divergente ou ambíguo da documentação.
 
 ### Incidente crítico (`conhecimento/docs/ops/plano-de-resposta-a-incidentes-c/`)
 
 Critérios: interrupção dos serviços, perda financeira significativa, impacto na reputação.
-1. Registrar no Service Desk **e** avisar a DTO por telefone e e-mail `tecnologia@openfinancebrasil.org.br` nos primeiros minutos.
+1. Registrar no Service Desk **e**, em seguida, reportar à DTO por telefone e e-mail `tecnologia@openfinancebrasil.org.br`, com o número do incidente, "preferencialmente" nos primeiros minutos após a identificação.
 2. A DTO decide: suporte normal ou Sala de Crise.
 3. Sala de Crise: Incident Commander, representantes autorizados da instituição, GTs; canal privado no Teams.
 4. Relatório da sala e reunião pós-crise.
 
-Cobertura indicada: segunda a sexta, 09:00h às 18:00h. **A base não define prazo numérico de resolução.** Contatos de sobreaviso: consulte a página, não os copie para código ou documentos.
+Cobertura indicada: segunda a sexta, 09:00h às 18:00h. **A base não define prazo numérico de resolução.** Lista de Sobreaviso: `conhecimento/docs/ops/plano-de-resposta-a-incidentes-c/02.-registro-e-reporte-do-incidente.md`.
 
 ### Incidente de segurança (MISP)
 
@@ -89,11 +93,11 @@ Evento com TLP obrigatória e Sharing Group “Open Finance Brasil”; título `
 
 ## 4. Erros comuns
 
-| Sintoma | Causa provável | Ação |
+| Sintoma | Causa | Ação |
 |---|---|---|
 | Erro `7005` ao entrar no Service Desk pelo Diretório | usuário sem vínculo com nenhuma instituição no Diretório | administrador da instituição faz o vínculo |
 | Entra pelo Diretório, mas sem as telas de N2 | falta a função PSDC ou SSDC | incluir a função no Diretório |
-| Senha local do Service Desk parou | o primeiro acesso via Diretório descarta a senha local | entrar pelo Diretório; para API, usar usuário N2 local exclusivo |
+| Senha local do Service Desk parou | o primeiro acesso via Diretório descarta a senha local | entrar pelo Diretório; para API, usuário N2 com credenciais locais ("recomenda-se utilizar um usuário exclusivo") |
 | `Wrong Captcha` na API do Service Desk | 5 tentativas de senha erradas | aguardar 60 minutos |
 | Chamado aberto por API volta como `AGUARDANDO REQUISITANTE` | validação automática (campos vazios ou fora do padrão), ativa desde 28/11/2025 | corrigir campos obrigatórios do template |
 | API de Dados Abertos não publica no Diretório | teste automático falhou ao salvar | ver skill `ofb-certificacao` |
@@ -101,15 +105,15 @@ Evento com TLP obrigatória e Sharing Group “Open Finance Brasil”; título `
 
 ## 5. Armadilhas
 
-- **Host das APIs do Diretório diverge**: guias 18 a 21 usam `matls-auth`; o de boas práticas (23) e o guia de certificação usam `matls-api`. As datas são iguais, então a base não decide. Leia o `token_endpoint` no well-known e teste o host em sandbox.
-- **`openfinance.ae`** aparece em exemplos do guia 23: é outro ecossistema. Não use.
-- **Lista de family types do guia é antiga** (v1/v2, sem enrollments, pagamentos automáticos, portabilidade). Consulte `/config/apiresources`.
-- **`customers-bussines`** e `UNAVAIABLE` são erros de digitação da wiki; o status correto é `UNAVAILABLE`. Confirme o family type em `/config/apiresources`.
+- **Host das APIs do Diretório diverge**: os guias 18 a 21 (2025-05-03) usam `matls-auth`; o de boas práticas (23, 2025-05-03), o guia de certificação (2024-08-14) e o guia do usuário para receptoras e iniciadoras (2023-12-15) usam `matls-api`. A base não diz qual prevalece. O endpoint de token é localizado no well-known (guia 17).
+- **`openfinance.ae`** aparece no guia 23 nos endpoints de token (`https://matls-auth.directory.openfinance.ae/token`) e nas URLs do host da API (`https://matls-api.directory.openfinance.ae`). A mesma página dá `https://matls-api.directory.openbankingbrasil.org.br/{endpoint}` como URL base das APIs protegidas.
+- **Family types do guia 10** (2025-05-03): as tabelas são de exemplo e não trazem enrollments, pagamentos automáticos nem portabilidade. `/config/apiresources` informa os recursos de API disponíveis para publicação.
+- **Grafias divergentes na wiki**: o guia 10 traz `Customers-business` no texto e `customers-bussines` na tabela; a matriz do guia 11 traz `UNAVAIABLE` no cenário 1 e `UNAVAILABLE` nos cenários 5 e 12. A API Resources define `UNAVAILABLE` (`conhecimento/specs/resources-3.1.0.md`).
 - **Webhook do Diretório x API Webhook**: `Notification Webhook Endpoint` avisa mudanças no Diretório. A API Webhook avisa mudanças de pagamento.
-- **`CORREÇÃO IMPLEMENTADA`**: pausa o SLA segundo o modelo (26/11/2026) e não pausa segundo os anexos (24/11/2026). O modelo é mais novo.
+- **`CORREÇÃO IMPLEMENTADA`**: pausa o SLA segundo o modelo (26/11/2026), a página de abertura (24/11/2026) e a de gestão dos tickets de não conformidade (02/04/2026); não pausa segundo os anexos (24/11/2026). A base não diz qual prevalece.
 - **SLA "a partir de 10"** em Erro na Jornada ou Dados: começa em 10 e pode ir a 30 se reclassificado.
-- **Lista de categorias é de 24/11/2026**; informes de 27/11 e 09/12/2026 anunciam categorias novas que podem faltar nela.
-- **Lançamento escalonado** (R$ 1.000,00, erro 425) é da estreia da Fase 3. Não aplique a pagamentos atuais.
+- **Lista de categorias é de 24/11/2026**; informes de 27/11 e 09/12/2026 anunciam novas categorias, em data posterior à da lista.
+- **Lançamento escalonado** (R$ 1.000,00, erro 425): limite "estabelecido nesta fase inicial" da Fase 3. A página é de 2022-10-27 e está na base como histórico.
 
 ## 6. Mapa de documentos
 

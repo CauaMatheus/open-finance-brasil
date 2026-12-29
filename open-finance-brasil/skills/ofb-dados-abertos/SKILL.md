@@ -8,7 +8,7 @@ description: "APIs [DA] do Open Finance Brasil, públicas e sem consentimento: o
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 > **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
+> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: onde abrir está na skill `ofb-certificacao`, seção 8.
 
 ## 1. Versões
 
@@ -35,8 +35,8 @@ Fichas em `conhecimento/specs/`; páginas em `conhecimento/docs/da/dados-abertos
 Marcos das versões 1.1.0/2.1.0 (títulos em `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`): estáveis em 17/04/2026, motor em 04/05/2026, lembrete de "Marco 100%" em 28/05/2026. A data exata de obrigatoriedade está no calendário externo; a base não a traz.
 
 ### Versões que enganam
-- **channels 3.0.0**: o arquivo existe em `conhecimento/openapi/channels/3.0.0.yaml`, mas a wiki não o reconhece. A vigente é a **2.1.0**.
-- **products-services** (inclusive a 3.0.0): a wiki anunciou a descontinuação em 27/05/2024, substituída pelas APIs `opendata-*` de Contas, Cartão, Financiamentos, Empréstimos, Direitos Creditórios e Adiantamento. Fonte: `conhecimento/docs/geral/da-api-produtos-e-servicos/_index.md`. Não iniciar nada nela, embora a tabela de SLA ainda a mencione.
+- **channels 3.0.0**: o arquivo existe em `conhecimento/openapi/channels/3.0.0.yaml`, mas a página de Canais de Atendimento da wiki não a lista; fora do histórico, ela traz a **2.1.0**.
+- **products-services** (inclusive a 3.0.0): a wiki anunciou a descontinuação em 27/05/2024, substituída pelas APIs `opendata-*` de Contas, Cartão, Financiamentos, Empréstimos, Direitos Creditórios e Adiantamento. Fonte: `conhecimento/docs/geral/da-api-produtos-e-servicos/_index.md`. A tabela de SLA a menciona (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`, 2026-10-28).
 
 ## 2. Regras essenciais
 
@@ -44,8 +44,8 @@ Marcos das versões 1.1.0/2.1.0 (títulos em `conhecimento/docs/geral/comunicado
 2. **Limites operacionais mensais não se aplicam** a Dados Abertos. Valem TPM 500 e TPS 300 nos produtos.
 3. **SLA de 4000 ms**, exceto `/online-rates`: 1500 ms.
 4. **Paginação**: `page` (padrão 1) e `page-size` (1 a 1000, padrão 25).
-5. **Única mudança da 1.1.0/2.1.0**: CNPJ de `^\d{14}$` para `^[0-9A-Z]{12}[0-9]{2}$`. Quem valida só dígitos rejeita dado válido.
-6. **Distribuição de frequência**: 10 valores (mínimo, máximo, 4 medianas, 4 percentuais), com 4 faixas de igual amplitude, sobre M-1, atualização até o décimo dia útil. Não são quartis.
+5. **Única mudança da 1.1.0/2.1.0**: CNPJ de `^\d{14}$` para `^[0-9A-Z]{12}[0-9]{2}$`.
+6. **Distribuição de frequência**: 10 valores (mínimo, máximo, 4 medianas, 4 percentuais), com 4 faixas de igual amplitude, sobre M-1. Admite-se atualização mensal, divulgada no décimo dia útil de cada mês.
 7. **Tarifa isenta é `0.00`**, não ausência. Serviço que a instituição não oferece não é enviado.
 8. **Produto de parceiro também se divulga** em previdência, seguros e capitalização.
 9. **Discovery e Admin são obrigatórias para todos** e cobrem todas as APIs da instituição, não só as abertas.
@@ -56,20 +56,13 @@ Marcos das versões 1.1.0/2.1.0 (títulos em `conhecimento/docs/geral/comunicado
 1. Fechar M-1 e separar PN de PJ.
 2. Tarifas avulsas e juros de operações concedidas: um valor por cliente, com média aritmética se houver mais de um evento. Investimentos e câmbio: um valor por operação.
 3. Calcular faixas, medianas e percentuais.
-4. Publicar no décimo dia útil.
+4. Divulgação: a Instrução Normativa nº 32 admite base atualizada mensalmente, "divulgada no décimo dia útil de cada mês".
 
 Fórmula e casos especiais em `references/produtos-bancarios-e-tarifas.md`.
 
 ### Status do ambiente (Discovery)
 
-| De | Para | Gatilho |
-|---|---|---|
-| `OK` | `SCHEDULED_OUTAGE` | começa janela já publicada em `/outages` |
-| `OK` | `PARTIAL_FAILURE` | falha em um ou mais endpoints |
-| `OK` | `UNAVAILABLE` | falha em uma ou mais APIs |
-| qualquer | `OK` | serviço restabelecido |
-
-Falha não programada nunca é `SCHEDULED_OUTAGE`.
+Significado de cada `code` e hierarquia em casos concomitantes: `references/comum-e-admin.md`.
 
 ## 4. Erros
 
@@ -96,13 +89,15 @@ As specs de credenciamento, câmbio, investimentos, previdência, seguros e capi
 - **Conflitos na base** (citar os dois lados):
   - `serviceBundles` em poupança sem pacote: spec x tabela-verdade.
   - Operação de renda fixa com CDI mais spread: spec manda ignorar, a página geral manda considerar.
+  - PRE_FIXADO com percentual do indexador diferente de 100%: spec manda usar o cupom, a página geral manda desconsiderar.
+  - Mês sem nenhuma ocorrência: os exemplos da página geral trazem `NA`; `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md` veta o uso de "NA".
   - Campos regulatórios de canais: `postalCode` na página, `postCode` na spec.
-- Taxas: algumas descrições falam em 4 casas decimais, mas o pattern exige 6 (`0.150000` = 15%).
+- Taxas: algumas descrições falam em 4 casas decimais (`0.1500` = 15%) e o pattern dos mesmos campos tem 6 (`^\d{1}\.\d{6}$`).
 - Horários de canais são UTC.
 - `averageResponse` é em milissegundos e os downtimes em segundos.
 - Datas da Discovery não aceitam milissegundos.
-- Literais irregulares (`DIÁRIO` com acento, `IGPM` x `IGP_M`, `paymentMethodAdittionalInfo`) são os oficiais: não normalizar.
-- Os exemplos numéricos de cálculo de frequência estão em imagens que não foram salvas na base: indicar ao usuário a página original (campo `url` do frontmatter).
+- Literais irregulares nas specs: `DIÁRIO` com acento, `IGPM` x `IGP_M`, `paymentMethodAdittionalInfo`.
+- Os exemplos numéricos de cálculo de frequência estão em imagens, em `conhecimento/assets/17367790/`, citadas em `conhecimento/docs/da/dados-abertos-da/_index.md`.
 
 ## 6. Mapa de documentos
 

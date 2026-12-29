@@ -25,7 +25,7 @@ Não há ficha de API: o Guia não é uma especificação OpenAPI. A partir da v
 
 Como ler: `REQ` é obrigatório e `REC` é facultativo. O ID é permanente e não indica ordem. Famílias: DC dados, PG pagamentos, VC vinculação de conta, PC portabilidade. Telas e textos com "Ex." são ilustrativos.
 
-Valem em todas as jornadas:
+Cada regra vale nas páginas que trazem os IDs citados (DC, PG e VC). No CIBA de pagamentos, "não aplicar os requisitos das etapas de direcionamento e redirecionamento à jornada CIBA" (REQ.PG-11900).
 1. **Não criar atrito.** Autenticação igual à de fora do Open Finance, sem etapa adicional (REQ.DC-07400, REQ.DC-07500, REQ.PG-03700, REQ.PG-03900, REQ.VC-02900, REQ.VC-03100).
 2. **Uma única confirmação** na IT/ID (REQ.DC-09500, REQ.PG-05600, REQ.VC-05200).
 3. **Sem Termos e Condições na confirmação** da IT/ID (REQ.DC-09600, REQ.PG-05800, REQ.VC-05400). Na IR/ITP são opcionais e **sem opt-in** (REQ.DC-06400, REQ.PG-02300, REQ.VC-00400).
@@ -49,7 +49,7 @@ Prazos que aparecem na tela:
 ## 3. Fluxos
 
 **Dados**: Consentimento (IR) -> Direcionamento -> Autenticação (IT) -> Confirmação (IT) -> Redirecionamento -> Efetivação (IR).
-**Dados CIBA**: Consentimento (IR) -> Conclusão da solicitação (IR) -> Notificação (IT) -> Autenticação -> Confirmação -> Efetivação (IT). Sem redirecionamento.
+**Dados CIBA**: Consentimento (IR) -> Conclusão da solicitação (IR) -> Notificação (IT) -> Autenticação -> Confirmação -> Efetivação (IT; em PJ via CIBA, também na IR, REQ.DC-16300). Sem redirecionamento.
 **Pagamento**: Solicitação (ITP) -> Direcionamento -> Autenticação e confirmação (ID) -> Redirecionamento -> Efetivação (ITP). Em JSR, a confirmação ocorre na ITP com a credencial do dispositivo.
 **Vinculação (JSR)**: mesmas etapas, terminando com a criação da chave no dispositivo.
 **Portabilidade**: Solicitação -> (análise) -> Oferta -> Formalização -> Contraproposta na IC -> Efetivação.
@@ -85,16 +85,16 @@ Textos de exemplo nas references.
 1. **SMS e e-mail mudam por jornada.** CIBA de dados PF: proibidos (REQ.DC-06695). PJ: SMS proibido, e-mail só sem deeplink (REQ.DC-13800, REQ.DC-13900). CIBA de pagamentos: ambos aceitos (REQ.PG-12500).
 2. **20 ou 60 segundos.** PF, MEI e sócio único: 20 s. Demais PJ: 60 s (REQ.DC-06710, REQ.DC-14100, REQ.DC-14200).
 3. **24 horas e 15 dias** são prazos diferentes: consentimento CIBA e aprovação de dados por alçada.
-4. **O alerta pós-login agora leva à gestão**, não à confirmação (REQ.DC-06760, mudou na v26). O deeplink da IT leva à confirmação (REQ.DC-06712).
+4. **O alerta pós-login agora leva à gestão**, não à confirmação (REQ.DC-06760, mudou na v26). O deeplink da IT leva à confirmação (REQ.DC-06712 em PF, REQ.DC-14000 em PJ).
 5. **A IT não oferece alteração nem renovação** (REQ.DC-03500 a REQ.DC-03700).
 6. **Renovação simplificada é vedada** com múltiplas alçadas (REQ.DC-03200) ou solicitante diferente do aprovador original (REQ.DC-33000).
 7. **Rótulos de status em conflito** no próprio Guia: REQ.DC-00400 e REQ.DC-03800. Ver `references/gestao-de-consentimentos.md`.
-8. **ID repetido**: `REQ.PG-09900` tem dois significados (erros de Pix e erros de vinculação). Cite a página junto.
-9. **R$ 500,00 no vínculo de conta acabou** em 01/10/2026 (IN BCB 746): o REQ.VC-08405 da v24 não existe na v26, e campo vazio é "sem limite adicional", não zero. Ver `references/jsr-vinculacao-de-conta.md`.
+8. **ID repetido**: `REQ.PG-09900` tem dois significados (erros de Pix e erros de vinculação).
+9. **R$ 500,00 no vínculo de conta**: a partir de 01/10/2026 (IN BCB 746), o valor padrão de R$ 500,00 para o limite por transação não deve mais ser apresentado, e limite não preenchido é "não há limite adicional", não zero. O REQ.VC-08405 da v24 não existe na v26. Ver `references/jsr-vinculacao-de-conta.md`.
 10. **Seleção de origem** na IT só para contas e cartões (REQ.DC-08700, REQ.DC-08800).
 11. **Portabilidade**: consentimento que expira em até 15 dias **úteis** (REQ.PC-00200); o PRD da API fala em 15 dias corridos.
-12. **Links antigos**: páginas de API de portabilidade ainda apontam para versões anteriores do Guia. Use a v26.
-13. **Trechos perdidos na coleta**: algumas páginas trazem "Erro ao renderizar macro 'excerpt-include'" (sobretudo gestão de Pix, Agendado, Automático, Transferências Inteligentes e JSR). Ausência ali não prova que o requisito não existe: confira a página original.
+12. **Links antigos**: as páginas de UX das APIs de portabilidade apontam para versões anteriores do Guia: v.23.00.00 (crédito pessoal) e v.22.00.01 (consignado federal).
+13. **Trechos ausentes**: a gestão de Pix Agendado, a gestão de vinculação de conta (JSR) e o hand-off de dados PJ trazem o marcador "[Trecho ausente na fonte oficial]".
 
 ## 6. Mapa de documentos
 

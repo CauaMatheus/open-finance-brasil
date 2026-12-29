@@ -45,8 +45,8 @@ IR = Receptora, IT = Transmissora. `REQ` obrigatório, `REC` facultativo. "Ex." 
 
 ### 4. Confirmação (IT)
 - Mostrar quem recebe, prazo e dados (REQ.DC-08100, REQ.DC-08110, REQ.DC-08120), somente o que foi escolhido na IR (REQ.DC-08300).
-- Seleção de origem **só** para contas e cartões (REQ.DC-08700); as demais categorias não têm seleção (REQ.DC-08800). Origens vêm todas pré-selecionadas, com opção de desmarcar (REQ.DC-08500).
-- Não detalhar nomes de agrupamentos nem a tabela de dados (REQ.DC-09100, REQ.DC-09200).
+- Seleção de origem **só** para contas e cartões (REQ.DC-08700); as demais categorias não têm seleção (REQ.DC-08800). Com mais de uma origem, todas vêm pré-selecionadas, com opção de desmarcar, "mantendo no mínimo uma origem selecionada" (REQ.DC-08500).
+- Não exibir de forma detalhada o nome dos agrupamentos nem informações da tabela de dados (REQ.DC-09100, REQ.DC-09200). Para os detalhamentos que a IT julgar necessários, "deve-se utilizar recursos de User Experience conforme padrões da instituição", por exemplo tooltips, mouseover ou link "Mostrar mais".
 - **Uma única confirmação** (REQ.DC-09500).
 - **Sem Termos e Condições, nem por link** (REQ.DC-09600).
 - Permitir interromper (REQ.DC-09700), sem que essa opção seja mais proeminente que prosseguir (REQ.DC-09800). Cancelou: volta à IR (REQ.DC-09900).
@@ -67,7 +67,7 @@ Sucesso ou insucesso (REQ.DC-10800); caminho da área de gestão (REQ.DC-10810);
 
 | Tema | PF | PJ |
 |---|---|---|
-| Nº de transmissoras | até cinco; avançar exige ao menos uma (REQ.DC-05110 a REQ.DC-05130) | igual (mesmos requisitos) |
+| Nº de transmissoras | quando houver seleção múltipla, até cinco; avançar exige ao menos uma (REQ.DC-05110 a REQ.DC-05130) | igual (mesmos requisitos) |
 | Sem cadastro na IR | coleta CPF | não pode solicitar (REQ.DC-04210) |
 | SMS na notificação | proibido (REQ.DC-06695) | proibido (REQ.DC-13800) |
 | E-mail | **proibido** (REQ.DC-06695) | permitido, **sem deeplink** (REQ.DC-13900) |
@@ -80,9 +80,9 @@ Sucesso ou insucesso (REQ.DC-10800); caminho da área de gestão (REQ.DC-10810);
 Comum às duas:
 - Mesmos dados e mesmo prazo para todas as transmissoras da jornada (REQ.DC-05710, REQ.DC-05720, REQ.DC-06110, REQ.DC-06120), com aviso de que elas não trocam dados entre si (REQ.DC-05730).
 - Tela **Conclusão da solicitação** na IR: orientar o acesso à área de gestão das transmissoras, data e hora limite, nome, logotipo e status inicial de cada uma, e alerta antes de sair (REQ.DC-06610 a REQ.DC-06680).
-- IT: notificar ao menos uma vez (REQ.DC-06690). Conteúdo mínimo: nome da IR, que há pendência e como acessá-la (REQ.DC-06720). Deeplink da IT leva à **confirmação** (REQ.DC-06712); deeplink enviado pela IR leva à **gestão** (REQ.DC-06781).
+- IT: notificar ao menos uma vez (REQ.DC-06690). Conteúdo mínimo: nome da IR, que há pendência e como acessá-la (REQ.DC-06720). Deeplink da IT leva à **confirmação** (REQ.DC-06712 em PF, REQ.DC-14000 em PJ); deeplink enviado pela IR leva à **gestão** (REQ.DC-06781 em PF, REQ.DC-14500 em PJ).
 - IT, dentro do app: indicador na home (REQ.DC-06730), alerta de alta prioridade logo após o login enquanto houver pendência (REQ.DC-06750), com botão para a **área de gestão** (REQ.DC-06760), que o usuário pode fechar sem cancelar (REQ.DC-06770).
-- Efetivação acontece na IT (REQ.DC-11410 a REQ.DC-11460), sem estímulo a cancelar (REQ.DC-11420), avisando sobre o carregamento dos dados (REQ.DC-11431).
+- Efetivação acontece na IT (REQ.DC-11410 a REQ.DC-11460), sem estímulo a cancelar (REQ.DC-11420), informando sobre o carregamento dos dados em caso de sucesso (REQ.DC-11431 em PF, REQ.DC-15700 em PJ). Em PJ via CIBA, a IR também tem requisitos de efetivação: "Após a autenticação, exibir a tela de efetivação do compartilhamento" (REQ.DC-16300), com o nome da IT (REQ.DC-16400) e a data da conclusão (REQ.DC-16500).
 
 Só PJ: na conclusão, dizer que os aprovadores são pessoas da própria empresa (REQ.DC-06683); na confirmação, exibir solicitante, aprovador, nome e CNPJ da empresa (REQ.DC-14900 a REQ.DC-15200); a IR notifica a conclusão, sem SMS e sem deeplink por e-mail (REQ.DC-15800 a REQ.DC-16200).
 
@@ -103,4 +103,4 @@ Só PJ: na conclusão, dizer que os aprovadores são pessoas da própria empresa
 Não confunda: 24 horas é o prazo do **consentimento** CIBA; 15 dias corridos é o prazo dos **aprovadores dos dados**.
 
 ## Casos de erro
-Toda mensagem deve cobrir o que houve, a causa, a orientação e a ação possível. Se a IT tiver apenas parte dos dados, a jornada pode ser concluída. Detalhes nas páginas de erro PF e PJ.
+Toda mensagem deve cobrir o que houve, a causa, a orientação e a ação possível. Se a IT tiver parte dos dados, "deve permitir que o usuário conclua a confirmação do compartilhamento e seja redirecionado para a Receptora, disponibilizando todos os dados disponíveis", e "não deverá orientar o usuário sobre seguir ou não com o compartilhamento dos dados". Se não tiver nenhum, "poderá enviar mensagem ao usuário e orientá-lo a voltar à Receptora ou seguir com a jornada mesmo sem nenhum dado". Detalhes nas páginas de erro PF e PJ.

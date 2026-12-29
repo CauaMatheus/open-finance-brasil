@@ -7,13 +7,13 @@ Regras gerais:
 - Endpoints escritos sem o prefixo `/open-banking`. No reporte, o prefixo e a versão são obrigatórios.
 - "sem erro" = todos os códigos HTTP exceto 4xx e 5xx. "todos" = inclui 4xx e 5xx.
 - Se a origem vier em lista, envie só o primeiro item, salvo indicação.
-- Obrigatoriedade está em `regras-de-obrigatoriedade-*`; o que gera ticket está em `regras-de-validacao-*`. Se divergirem, a validação é o que será cobrado.
+- Obrigatoriedade está em `regras-de-obrigatoriedade-*`; o que gera ticket está em `regras-de-validacao-*`.
 
 ## Campos comuns
 
 | Campo | Onde | HTTP | Preenchimento |
 |---|---|---|---|
-| `tokenId` | todas as APIs privadas e `/token` | sem erro (`/token`: 200) | 72 primeiros bits (9 bytes) de SHA-256(token + pepper), em Base64URL: 12 caracteres. Pepper de 128 a 256 bits, próprio da instituição |
+| `tokenId` | todas as APIs privadas e `/token` | sem erro (`/token`: 200) | 72 primeiros bits (9 bytes) de SHA-256(token + pepper), em Base64URL: 12 caracteres. Pepper: valor aleatório e criptograficamente forte, gerenciado internamente pela instituição; "Recomenda-se um tamanho de 128 a 256 bits" |
 | `consentId` | GETs de dados | todos (dados cadastrais: sem erro) | `.data.consentId` do `POST /consents` |
 | `companyProfileInfo` | POST que cria consentimento ou vínculo, só PJ | todos | objeto com `naturezaJuridica` (4 dígitos, sem acento) e `porteEmpresa` (2 dígitos), de fonte oficial de CNPJ |
 | `personType` | criação de consentimento ou vínculo | ver API | `PJ` se `.data.businessEntity` existir, senão `PF`. Domínio: PF, PJ, PESSOA_NATURAL, PESSOA_JURIDICA |
@@ -47,12 +47,12 @@ Fonte: `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/consentimento-reg
 | `rejectionReasonCode` | GET | sem erro, status REJECTED | CONSENT_EXPIRED, CUSTOMER_MANUALLY_REJECTED, CUSTOMER_MANUALLY_REVOKED, CONSENT_MAX_DATE_REACHED, CONSENT_TECHNICAL_ISSUE, INTERNAL_SECURITY_REASON, CONSENT_MISSING_INFORMATION |
 | `dropReason` (SERVER) | POST | todos | |
 
-O guia CIBA pede ainda `auth_req_id`, `login_hint`, `os` e `platform` (APP, BROWSER) no reporte de consentimento. Os três primeiros não estão na tabela v1.0.9 nem na OpenAPI 3.9.3, e o enum de `platform` na 3.9.3 é ANDROID, BROWSER, CROSS_PLATFORM, IOS (sem APP). Confirme no sandbox.
+O guia CIBA pede ainda `auth_req_id`, `login_hint`, `os` e `platform` (APP, BROWSER) no reporte de consentimento. Os três primeiros não estão na tabela v1.0.9 nem na OpenAPI 3.9.3, e o enum de `platform` na 3.9.3 é ANDROID, BROWSER, CROSS_PLATFORM, IOS (sem APP).
 
 ## Recursos v3
 Fonte: mesma pasta, `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi/recursos-regras-de-obrigatoriedade-additiona.md` (v1.0.6)
 - `consentId`: GET, todos.
-- `statusSummary`: GET, só 200. Objeto com `available`, `unavailable`, `temporarilyUnavailable`, `pendingAuthorisation` (contagens como string). A regra de validação cita os nomes em snake_case (`temporary_unavailable`, `pending_authorisation`); confirme no sandbox.
+- `statusSummary`: GET, só 200. Objeto com `available`, `unavailable`, `temporarilyUnavailable`, `pendingAuthorisation` (contagens como string). A regra de validação cita os nomes em snake_case (`temporary_unavailable`, `pending_authorisation`).
 
 ## Contas, cartões, crédito, investimentos, câmbio, cadastrais
 Só `consentId` e `tokenId`. Em dados cadastrais o `consentId` é "sem erro" desde 08/12/2026. Fonte: arquivos da mesma pasta.
@@ -85,7 +85,8 @@ Fonte: mesma pasta, `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212
 
 | Campo | Endpoint | HTTP | Valores / regra |
 |---|---|---|---|
-| `enrollmentId` | POST `/enrollments`, `/recurring-consents/{recurringConsentId}/authorise`: 2xx; demais: todos | | |
+| `enrollmentId` | POST `/enrollments`, `/recurring-consents/{recurringConsentId}/authorise` | 2xx | |
+| `enrollmentId` | POST `/fido-registration`, `/fido-sign-options`, `/risk-signals`, `/consents/{consentId}/authorise` | todos | |
 | `authenticatorAttachment` | `/fido-registration` | todos | platform, cross-platform; sem valor, enviar string vazia |
 | `platform`, `rp` | `/fido-registration-options`, `/fido-sign-options` | todos | platform: ANDROID, BROWSER, CROSS_PLATFORM, IOS |
 | `consentId` **ou** `recurringConsentId` | `/fido-sign-options`, `/authorise` | sem erro | mutuamente excludentes em `/fido-sign-options` |
@@ -96,7 +97,8 @@ Fonte: mesma pasta, `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212
 | `revocationReasonCode` | `/{enrollmentId}` | GET 200, PATCH todos | REVOGADO_FALHA_INFRAESTRUTURA, REVOGADO_MANUALMENTE, REVOGADO_OUTRO, REVOGADO_SEGURANCA_INTERNA, REVOGADO_VALIDADE_EXPIRADA |
 | `cancelledFrom` | `/{enrollmentId}` GET | 2xx | com REVOKED: INICIADORA, DETENTORA |
 | `errorCodes` | todos | 422 | |
-| `personType` (2xx), `companyProfileInfo`, `dropReason` (POST, todos) | `/enrollments` | | |
+| `personType` | `/enrollments`, `/{enrollmentId}` (POST, GET) | 2xx | PF, PJ, PESSOA_NATURAL, PESSOA_JURIDICA |
+| `companyProfileInfo`, `dropReason` | POST `/enrollments` | todos | |
 
 ## Pagamentos Automáticos v2
 Fonte: mesma pasta, `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/pagamentos-automaticos-regras-de-obrigatorie.md` (v1.1.3)
@@ -112,26 +114,30 @@ Só quando `paymentType` = AUTOMATIC (Pix Automático), em `/recurring-consents`
 | `interval` | SEMANAL, MENSAL, TRIMESTRAL, SEMESTRAL, ANUAL |
 | `referenceStartDate` | 2xx |
 
-Demais campos:
+Demais campos (`tokenId`, `companyProfileInfo` e `dropReason` estão em Campos comuns):
 
 | Campo | Onde | HTTP | Valores / regra |
 |---|---|---|---|
 | `paymentType` | consentimentos e pagamentos | POST todos; GET/PATCH sem erro | AUTOMATIC, SWEEPING e demais do domínio |
-| `recurringConsentId` | POST `/recurring-consents`: sem erro; `/{recurringConsentId}`, `/pix/recurring-payments`, `/retry`: todos | | substitui o `consentId` |
+| `recurringConsentId` | `/recurring-consents` (POST), `/pix/recurring-payments/{recurringPaymentId}`: sem erro; `/recurring-consents/{recurringConsentId}`, `/pix/recurring-payments`, `/retry`: todos | | substitui o `consentId` |
 | `recurringPaymentId` | pagamentos e `/retry` | sem erro | |
-| `originalRecurringPaymentId` | obrigatório em `/retry` | sem erro | nos demais, quando for retentativa |
+| `originalRecurringPaymentId` | obrigatório em `/retry`; também em `/pix/recurring-payments` e `/{recurringPaymentId}` | POST `/retry` e GET: sem erro; POST `/pix/recurring-payments` e PATCH: todos | nos GET e PATCH, "só deve ser enviada se retornado no response da API"; fora do `/retry`, preenchido quando `paymentType` for AUTOMATIC |
 | `recurringPaymentDate` | POST `/pix/recurring-payments` | 201 | `.data.date` |
 | `paymentReference` | pagamentos | POST/PATCH todos; GET sem erro | obrigatório no Pix Automático |
-| `localInstrument` | pagamentos | POST todos; PATCH sem erro | DICT, INIC, MANU, AUTO (AUTO: Pix Automático) |
+| `localInstrument` | pagamentos | POST todos; PATCH sem erro | DICT, INIC, MANU, AUTO. Pix Automático: só AUTO com `paymentReference` diferente de "zero", só MANU com "zero" (pagamento inicial avulso). Transferências Inteligentes: só MANU, DICT e INIC |
 | `paymentList` | GET `/pix/recurring-payments` | 200 | itens com `paymentId`, `recurringConsentId`, `statusUpdateDateTime`, `status`, `rejectionReasonCode`, `rejectionReasonDetail` |
 | `authorisationFlowIntent` / `authorisationFlow` | consentimentos / pagamentos | todos | CIBA_FLOW, FIDO_FLOW, HYBRID_FLOW |
 | `status` | todos | 2xx | consentimento inclui REVOKED |
-| `rejectedBy` | `/{recurringConsentId}` | sem erro | DETENTORA, INICIADORA, USUARIO |
-| `rejectedFrom` | idem | sem erro | DETENTORA, INICIADORA |
+| `rejectedBy` | `/{recurringConsentId}` (GET, PATCH) | sem erro | com RJCT ou REJECTED: DETENTORA, INICIADORA, USUARIO |
+| `rejectedFrom` | idem | sem erro | com RJCT ou REJECTED: DETENTORA, INICIADORA |
 | `rejectionReasonCode` | consentimentos e pagamentos | sem erro | com RJCT ou REJECTED |
 | `revocationReasonCode` | | POST/GET todos; PATCH sem erro | com REVOKED: NAO_INFORMADO, REVOGADO_RECEBEDOR, REVOGADO_USUARIO |
 | `cancellationReason` | pagamentos | 2xx | com CANC ou PATCH: CANCELADO_AGENDAMENTO, CANCELADO_PENDENCIA |
 | `errorCodes` | | 422 | |
+| `personType` | `/recurring-consents`, `/{recurringConsentId}` (POST, GET, PATCH) | 2xx | PF, PJ, PESSOA_NATURAL, PESSOA_JURIDICA |
+| `cancelledFrom` | `/pix/recurring-payments`, `/{recurringPaymentId}` (POST, GET, PATCH) | 2xx | com CANC: DETENTORA, INICIADORA |
+| `rejectionReasonDetail` | `/recurring-consents`, `/{recurringConsentId}` (POST, GET, PATCH) | sem erro | com RJCT ou REJECTED |
+| `revocationReasonDetail` | consentimentos e pagamentos | POST/GET todos; PATCH sem erro | com REVOKED |
 | `journeyIsLinked`, `journeyLinkId` | `/recurring-consents` | POST, GET, todos | |
 
 ## Segurança

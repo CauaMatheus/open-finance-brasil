@@ -8,7 +8,7 @@ description: "Iniciação de Pagamentos Pix do Open Finance Brasil, API payments
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 > **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
+> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: onde abrir está na skill `ofb-certificacao`, seção 8.
 
 ## 1. Versões
 
@@ -84,13 +84,13 @@ Base: `/open-banking/payments/v5`.
 - `schedule` diferente de `single` só aceita `MANU`, `DICT` ou `QRES`.
 - O POST `/pix/payments` leva todos os pagamentos em um único array `data`. Em até 60 minutos, ou todos vão para `SCHD`, ou todos para `RJCT` com `FALHA_AGENDAMENTO_PAGAMENTOS`; o consentimento vai para `CONSUMED`.
 - Dia 29, 30 ou 31 inexistente no mês: o `endToEndId` leva o dia seguinte.
-- Antes de liquidar um agendado, a detentora reconsulta o DICT. Divergência: não envia, e todos os pagamentos do consentimento vão para `RJCT` com `CHAVE_PIX_DIVERGENTE_AGENDAMENTO_LIQUIDACAO`.
+- Antes de liquidar um agendado, a detentora reconsulta o DICT. Se a chave Pix não está registrada ou os dados dela divergem dos do agendamento, não deve enviar o Pix para liquidação: todos os pagamentos do consentimento devem ser rejeitados com `CHAVE_PIX_DIVERGENTE_AGENDAMENTO_LIQUIDACAO`, e o usuário pagador deve ser notificado.
 
 ### Cancelamento (FICHA)
 
 | | PATCH `/pix/payments/{paymentId}` | PATCH `/consents/{consentId}/pix/payments` |
 |---|---|---|
-| Alcança | `SCHD` ou `PDNG` | Só `SCHD` (todos os do consentimento) |
+| Alcança | `SCHD` ou `PDNG` | Todos os do consentimento: só `SCHD` na descrição do endpoint; `PDNG` e `SCHD` na seção "Cancelamento de Pagamentos" (armadilha 3) |
 | Prazo para `SCHD` | 23:59 (Brasília) do dia anterior | 22:00 (Brasília) do dia anterior |
 | Sucesso | 200 | 202, efetivado em até 60 minutos |
 | Não cancelável | 422 `PAGAMENTO_NAO_PERMITE_CANCELAMENTO` | idem, quando nenhum é cancelável |
@@ -108,7 +108,7 @@ Base: `/open-banking/payments/v5`.
 
 ### Requisitos não funcionais
 
-Endpoints de pagamentos: SLA de 1500 ms, timeout de 15 s, 300 TPS (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`). A tabela não lista `/consents/{consentId}/pix/payments` nem webhook: para eles a base não define.
+Endpoints de pagamentos e de webhook: SLA de 1500 ms, timeout de 15 s, 300 TPS (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`). A tabela não lista `/consents/{consentId}/pix/payments`: para ele a base não define.
 
 ## 3. Fluxos e máquinas de estado
 
@@ -128,21 +128,23 @@ Fluxo: POST `/consents` (201) -> autenticação e autorização na detentora -> 
 
 Outros códigos HTTP no POST de pagamento mantêm `AUTHORISED`. `CONSUMED` e `REJECTED` são finais.
 
-### Pagamento (ESTADOS)
+### Pagamento (ESTADOS e QR)
 
-| De | Para |
-|---|---|
-| `RCVD` | `ACCP`, `PDNG`, `SCHD`, `RJCT` |
-| `PDNG` (retido para análise) | `ACCP`, `RJCT`, `CANC` |
-| `SCHD` (agendado) | `ACCP`, `RJCT`, `CANC` |
-| `ACCP` | `ACPD`, `RJCT` |
-| `ACPD` | `ACSC`, `RJCT` |
+O diagrama de ESTADOS (2026-05-05, `conhecimento/assets/1767146236/image-20231122-132520.png`) e a seção 6.2 do QR (2026-06-01) divergem. A base não diz qual prevalece.
 
-Terminais: `ACSC`, `RJCT`, `CANC`. `PDNG` não se aplica a contas de mesma titularidade.
+| De | Para, no diagrama de ESTADOS | Para, no QR |
+|---|---|---|
+| `RCVD` | `ACCP`, `PDNG`, `RJCT` | `ACCP`, `PDNG`, `SCHD`, `RJCT`, `CANC` |
+| `PDNG` (retido para análise) | `ACCP`, `RJCT`, `CANC` | `ACCP`, `RJCT`, `CANC` |
+| `SCHD` (agendado) | `ACPD`, `RJCT`, `CANC` | `ACCP`, `RJCT`, `CANC` |
+| `ACCP` | `SCHD`, `ACPD`, `RJCT` | `ACPD`, `RJCT` |
+| `ACPD` | `ACSC`, `RJCT` | `ACSC` |
+
+Terminais: `ACSC`, `RJCT`, `CANC`. `PDNG` não se aplica quando a conta recebedora e a pagadora possuem a mesma titularidade (FICHA).
 
 ## 4. Erros e quando retornar
 
-Lista completa em `references/campos-e-erros.md`. Os mais confundidos:
+Lista completa em `references/campos-e-erros.md`.
 
 | Situação | Retorno |
 |---|---|
@@ -165,13 +167,13 @@ Fontes: FICHA, DICT. A FICHA diz que os tipos de validação listados não deter
 
 1. **Validar chave Pix no POST `/consents`.** Não: nesse momento não se consulta o DICT, não se valida o usuário e não se devolve informação do cliente (FICHA).
 2. **422 no pagamento consome o consentimento**; é preciso novo consentimento para tentar de novo. Exceção: `CONSENTIMENTO_PENDENTE_AUTORIZACAO` (ESTADOS, FICHA).
-3. **PDNG no cancelamento em lote.** A FICHA se contradiz: um trecho geral cita `PDNG` e `SCHD`; a descrição do endpoint diz que `PDNG` não é passível de cancelamento ali. Seguir a do endpoint, mais específica.
-4. **Agendamento recorrente com APES.** O guia QR (2026-06-01) lista `RECURRENT_SCHEDULED` para `APES`, mas ele mesmo e a FICHA restringem a `MANU`, `DICT` e `QRES`. Seguir a restrição.
-5. **Diagrama v5 desatualizado.** `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/diagrama-de-sequencia-v5.0.0-sv-pagamentos.md` ainda diz que Saque/Troco e agendamento de QR com vencimento não são ofertados. Prevalecem `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/escopo-da-api-de-pagamentos-v5.0.0-sv-pagame.md`, a FICHA e o guia QR.
-6. **`conhecimento/docs/hist/sv/sv-iniciacao-de-pagamentos-guias/agendamento-recorrente.md` é de 2023**, escrito para a v4.0.0-beta. Exemplos JSON e prazo de cancelamento estão superados pela FICHA.
+3. **PDNG no cancelamento em lote.** A FICHA (5.0.0, de 2026-05-05) se contradiz. Seção "Cancelamento de Pagamentos": "passíveis de cancelamento (ainda não liquidados, com os status PDNG e SCHD) deverão ser cancelados". Descrição do endpoint: pagamentos "Pendentes (PDNG) ou em outro estado diferente de SCHD não são passíveis de cancelamento neste endpoint". A base não diz qual prevalece.
+4. **Agendamento recorrente com APES.** O guia QR (2026-06-01) lista `RECURRENT_SCHEDULED` para `APES` na seção 1.1 e no Anexo A. O mesmo guia, na "Restrição de agendamento recorrente", e a FICHA (5.0.0, de 2026-05-05) dizem que apenas `MANU`, `DICT` ou `QRES` são permitidos com `schedule` diferente de `single`. A base não diz qual prevalece.
+5. **Saque, Troco e agendamento de QR com vencimento.** `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/diagrama-de-sequencia-v5.0.0-sv-pagamentos.md` (2026-05-05) diz que "não serão ofertados, no primeiro momento, Pix Saque e Pix troco" e que "não será possível agendamentos para Pix QR Codes Dinâmico com vencimento". `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/escopo-da-api-de-pagamentos-v5.0.0-sv-pagame.md` (2026-05-05) inclui "Pix Saque e Troco"; a FICHA (5.0.0, de 2026-05-05) diz que, a partir da versão 5.0.0, "passa a ser possível a realização de Saques e Trocos"; o guia QR (2026-06-01) lista `SINGLE_SCHEDULED` para COBV. A base não diz qual prevalece.
+6. **`conhecimento/docs/hist/sv/sv-iniciacao-de-pagamentos-guias/agendamento-recorrente.md` é de 2023**, escrito para a v4.0.0-beta. O arquivo na base traz `superado_por: "specs payments-5.0.0 e automatic-payments-2.2.1"`.
 7. **`SALDO_INSUFICIENTE` em agendado** só na liquidação, nunca no consentimento (FICHA).
 8. **`paymentId` é diferente de `endToEndId`** (FICHA).
-9. **`FALHA_INFRAESTRUTURA` e `CONTAS_ORIGEM_DESTINO_IGUAIS` no pagamento** existem só por retrocompatibilidade; usar os códigos específicos (FICHA).
+9. **`FALHA_INFRAESTRUTURA` e `CONTAS_ORIGEM_DESTINO_IGUAIS` no pagamento** "não serão excluídos, apenas deixaram de ser utilizados, permitindo assim, retrocompatibilidade e integridade com as versões anteriores da API" (FICHA).
 10. **Cancelamento que exige mais de um autorizador**: 422 `PAGAMENTO_NAO_PERMITE_CANCELAMENTO`, orientando fazer direto na detentora. A fonte é um problema conhecido da v2 (2023-07-13); a base não confirma a regra para a v5 (`conhecimento/docs/hist/apis/problemas-conhecidos-fase-3/v2.0.0-problemas-conhecidos.md`).
 11. **Webhook não traz o status**: só avisa. A iniciadora deve consultar o recurso (WHPAG).
 

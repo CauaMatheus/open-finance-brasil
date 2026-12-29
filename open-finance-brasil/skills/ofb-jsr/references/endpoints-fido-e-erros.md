@@ -27,7 +27,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 | Item | Regra |
 |---|---|
 | `platform` | `ANDROID`, `BROWSER`, `CROSS_PLATFORM`, `IOS` |
-| `timeout` | 300000 (5 minutos) |
+| `timeout` | Em fido-registration-options, 300000 (5 minutos). Em fido-sign-options, "Expiração, em milissegundos, do challenge", sem valor fixado |
 | `fidoAssertion` | `id`, `rawId`, `type`, `response` com `clientDataJSON`, `authenticatorData`, `signature`, `userHandle` |
 
 ## Rejeição do vínculo

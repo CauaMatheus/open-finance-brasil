@@ -51,5 +51,4 @@ Massa: contrato com `productSubTypeCategory = CONSIGNADO_SIAPE`, campo que a loa
   1. cria a portabilidade e guarda os dados;
   2. espera ACCEPTED_SETTLEMENT_IN_PROGRESS (reagendando para o próximo dia útil se PENDING) e cancela com `rejectedBy = USUARIO`, `CANCELADO_PELO_CLIENTE`, esperando CANCELLED;
   3. em D+1 confere que o contrato voltou a `DISPONIVEL` e apaga o consentimento.
-- Consequência para a credora: depois de um cancelamento, o contrato precisa voltar a `DISPONIVEL` até o dia seguinte.
 - Datas e grupos: `regras-e-prazos.md`, seção "Vigência".

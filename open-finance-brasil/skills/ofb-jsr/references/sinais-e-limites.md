@@ -15,7 +15,7 @@ Enviados em `risk-signals` e, de novo, em `riskSignals` de cada `authorise`.
 | Opcionais | `isDevModeEnabled`, `isEmulated`, `isMonkeyRunner`, `isCharging`, `antennaInformation`, `isUsbConnected`, `integrity` |
 
 - `accountTenure` é a data de cadastro do cliente na iniciadora.
-- `geolocation.type`: `COARSE`, `FINE`, `INFERRED`.
+- `geolocation`: "A ITP deve solicitar ao usuário a permissão para compartilhamento de sua localização." O campo "poderá ser omitido caso o GPS esteja indisponível, isto é, sem sinal, ou em dispositivos sem o hardware necessário; ou caso o usuário negue o consentimento". `geolocation.type`: `COARSE`, `FINE`, `INFERRED`.
 - `integrity`: `appRecognitionVerdict` e `deviceRecognitionVerdict`.
 - Os condicionais aparecem como não obrigatórios no schema; a obrigatoriedade está na restrição do campo. Faltando: `FALTAM_SINAIS_OBRIGATORIOS_DA_PLATAFORMA`.
 - A detentora pode negar por falta de sinais opcionais (FAQ).

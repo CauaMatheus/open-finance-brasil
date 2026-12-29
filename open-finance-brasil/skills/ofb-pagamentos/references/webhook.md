@@ -19,7 +19,7 @@ Base: `/open-banking/webhook/v1`. `versionApi` é a versão da API notificada. R
 ## Mensagem
 
 - `data.timestamp`: obrigatório.
-- `data.eventType`: obrigatório em enrollments e recurring-consents. Enum na especificação: `STATE_CHANGED`, `DATA_CHANGED`. Se uma página trouxer outra grafia, vale a especificação.
+- `data.eventType`: obrigatório em enrollments e recurring-consents. Enum na especificação (1.3.0, de 2026-01-12): `STATE_CHANGED`, `DATA_CHANGED`. As páginas de pagamentos automáticos e de pagamentos sem redirecionamento (2026-01-12) dão o domínio "DATA_CHANGED e STATE_CHANGED", mas na lista de valores escrevem `STATUS_CHANGED`. A base não diz qual prevalece.
 - Header `x-webhook-interaction-id`: obrigatório; não reaproveitar em retentativa. A página de pagamentos traz a grafia truncada `x-webhook-interaction-i`.
 - Em enrollments, a especificação também exige `x-authorization-server-id`.
 - Segurança só por mTLS; não há scopes.

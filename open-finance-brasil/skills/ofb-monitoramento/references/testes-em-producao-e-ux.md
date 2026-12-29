@@ -11,12 +11,12 @@ Fonte: `conhecimento/docs/ops/politica-de-testes-em-producao/diretrizes-gerais-d
 | Prazo | o do cronograma | obrigatórios: até 6 semanas da entrada; voluntários: sem prazo |
 | Não atingiu | consumidor não oferta ao público; provedor pode ser ocultado pelos consumidores | não disponibiliza |
 
-Indicadores: comportamento funcional (FVP), UX, 95% de pareamento na PCM com todos os `additionalInfos`, testes bilaterais, incidentes bilaterais resolvidos.
+Indicadores: comportamento funcional (FVP); UX; 95% de pareamento na PCM com todos os `additionalInfos` "ou dados equivalentes do produto"; para quem tem utilização obrigatória do MQD, "não haver apontamentos relativos a não envio ou qualidade"; testes bilaterais; incidentes bilaterais resolvidos.
 
 ## Restrição de usuários
 Fonte: `conhecimento/docs/ops/politica-de-testes-em-producao/restricao-de-recursos-e-habilitacao-de-usuar.md` (01/04/2026)
 - Quem restringe é o **consumidor** (receptora, iniciadora, proponente). O provedor não bloqueia usuários; só sinaliza no Diretório.
-- Marca nova: flag `Homologacao` no servidor de autorização, exclusiva de novas organizações. Produto novo: metadado `Em homologacao` na família da API.
+- Marca nova: flag `Homologacao` no servidor de autorização, exclusiva de novas organizações. Produto novo: metadado na família da API, `Em homologacao` "ou metadado específico a ser definido para cada piloto" (no da Jornada Otimizada, `Homologacao JO`). As páginas de onboarding de detentora (22/10/2026) e de credora (10/09/2026) trazem o metadado `Homologacao`.
 - Lista de testadores por formulário ou CSV: CPF só com números, OrgID com traços, CNPJ com 14 caracteres.
 - Consulta dos habilitados: `https://api.openfinance-brasil.org.br/participantes-piloto`, credencial via Service Desk.
 - Consumidores deveriam ter o mecanismo até 06/02/2026.
@@ -28,14 +28,14 @@ Pasta `conhecimento/docs/ops/criterios-de-onboarding/`
 |---|---|
 | Transmissora | 100 consentimentos únicos com 10 receptoras |
 | Receptora | 100 consentimentos únicos com 20 transmissoras, 50% do grupo de controle |
-| Detentora | liquidados com 10 ITPs; 200 em Pagamentos (100 imediatos, 100 agendados) e 200 em Automáticos |
+| Detentora | liquidados com 10 ITPs. Pagamentos: 200 (100 imediatos, 100 agendados). Automáticos: 200 (100 Transferências Inteligentes, 100 Pix Automático; 30 *first payments*, 70 *recurring payments*). Vínculo de Dispositivo: "100 pagamentos, sendo" 100 pagamentos, com pelo menos 30 agendados e 15 PJ, e 100 pagamentos (Pix Automático), com pelo menos 30 *first payments*, 70 *recurring payments* e 15 PJ |
 | ITP | liquidados com 20 detentoras, 50% do grupo de controle; 100 por produto |
 | Credora | 5 portabilidades concluídas |
 | Proponente | 10 portabilidades concluídas; precisa atuar como credora |
 
-- A Caixa integra o grupo de controle listado nas páginas de ITP e receptora: outras instituições testam contra ela.
+- A Caixa integra o grupo de controle listado nas páginas de ITP e receptora.
 - Pedido: Service Desk, `Requisições > Processo de onboarding > Solicitação de interesse de participação`.
-- As páginas ainda citam planos de FVP de versões antigas (Pagamentos v4, Portabilidade v1.0.0). Confirme o plano atual em `fvp.md`.
+- Planos de FVP citados nas páginas: detentora (22/10/2026), `fvp-payments-e2e_open_test-plan-v4`, `fvp-automatic-payments_open_test-plan-v1` e `fvp-no_redirect_payments_open_test-plan-v2`; credora (10/09/2026), `Credit Portability API - v1.0.0 - Personal - Open FVP`.
 
 ## Pilotos e versões
 
@@ -43,7 +43,7 @@ Pasta `conhecimento/docs/ops/criterios-de-onboarding/`
 |---|---|
 | `conhecimento/docs/ops/criterios-de-piloto/piloto-de-jornada-otimizada-diretrizes-gerai.md` | 22/04/2026 a 22/06/2026, encerrado; IN BCB 740 |
 | `conhecimento/docs/ops/criterios-de-piloto/piloto-de-jornada-sem-redirecionamento-jsr-2.md` | 06/02/2026 a 21/04/2026, encerrado |
-| `conhecimento/docs/ops/criterios-de-piloto/piloto-de-portabilidade-de-credito-sem-consi.md` | iniciado em 03/11/2025; traz a abertura gradual da Caixa como proponente (07/04 a 19/05/2026) |
+| `conhecimento/docs/ops/criterios-de-piloto/piloto-de-portabilidade-de-credito-sem-consi.md` | 03/11/2025 a 01/02/2026; traz a abertura gradual da Caixa como proponente (07/04 a 19/05/2026) |
 | `conhecimento/docs/ops/criterios-para-novas-versoes/portabilidade-de-credito-sem-consignacao-v1.md` | versão mais nova; IN BCB 759/2026; go-live 03/11/2026, FVP de 09/11 a 13/11/2026 |
 | `conhecimento/docs/ops/criterios-de-piloto/piloto-ciba.md` | página vazia: a base não define os critérios |
 

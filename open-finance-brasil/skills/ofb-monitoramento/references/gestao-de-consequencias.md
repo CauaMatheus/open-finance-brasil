@@ -13,7 +13,9 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 | Avaliação Específica da Taxa de Conversão | 10 dias úteis | abertura do ticket |
 | Diagnóstico por terceiro independente | 65 dias úteis | solicitação |
 
-Em todas as entregas: anexar ao ticket, mudar o status para `ENCAMINHADO PARA OPERAÇÃO DE MONITORAMENTO` e **salvar**. Sem salvar, nada é registrado.
+Na contestação, no Relatório, na correção do Plano, na Avaliação Específica e no diagnóstico: anexar ao ticket, alterar o status para `ENCAMINHADO PARA OPERAÇÃO DE MONITORAMENTO` e **salvar**. "Sem o devido salvamento, as alterações não são aplicadas."
+
+Na autodeclaração do Plano (`conhecimento/docs/monit/plano-de-adequacao/_index.md`), "Não é necessária a alteração" para esse status: "O status deve ser mantido em AGUARDANDO IMPLEMENTAÇÃO N2". Se o prazo do SLA se encerrar com autodeclaração pendente, o ticket volta à instituição, que registra a autodeclaração em Nota, anexa a evidência de ciência e altera o status para `ENCAMINHADO PARA OPERAÇÃO DE MONITORAMENTO`.
 
 ## Tipos de ticket
 Fonte: `conhecimento/docs/monit/procedimento-operacional-padrao/analise-da-desconformidade-apontada-e-contes.md` (02/10/2026)

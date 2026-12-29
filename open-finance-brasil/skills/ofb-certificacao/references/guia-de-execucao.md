@@ -60,7 +60,7 @@ O guia sugere `by_value` em Request Object Method, a menos que o servidor suport
 | Directory API base | sandbox: `https://matls-api.sandbox.directory.openbankingbrasil.org.br/` |
 | Directory keystore base | sandbox: `https://keystore.sandbox.directory.openbankingbrasil.org.br/` |
 
-Nunca coloque chave de produção nesses campos: os artefatos do teste ficam visíveis a outros participantes.
+Os dados do teste, "incluindo chaves públicas e privadas dos certificados", ficam visíveis aos demais participantes. Quem certifica em ambiente produtivo "é responsável por revogar os certificados utilizados durante os testes" (2.2.1). O guia do motor CIBA (2026-08-13) diz: "Nunca utilize chaves de produção em ambiente de teste" (`conhecimento/docs/cert/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md`).
 
 ## Pedido funcional
 
@@ -84,7 +84,7 @@ Categorias do Service Desk (`conhecimento/docs/ops/service-desk-open-finance-bra
 
 Submissão no site da OIDF. Dúvidas do motor de segurança: `certificate@oidf.org`, segundo o guia. Pagamento direto à OIDF; intermediação pela Chicago Advisory é exceção, sujeita a análise, com prazo de pagamento de até 20 dias.
 
-Exceção histórica: FAPI e DCR emitidas até 27/06/2022 usavam a expiração mais longa das duas. Já não tem efeito prático.
+Exceção (2.3.3.1): para FAPI e DCR emitidas até 27/06/2022, "será considerado o prazo de expiração mais longo dentre as duas".
 
 ## Checagem antes de submeter
 

@@ -19,13 +19,13 @@ Base `/open-banking/customers/v2`. Todos GET, sem id de recurso.
 `ADITTIONALINFO` é a grafia oficial (dois T, um D). Não corrigir.
 Qualifications e financial-relations não declaram resposta 422 na spec.
 
-## Regras de recurso (RN001 a RN006, informações gerais v2.3.0)
+## Regras de recurso (RN001 a RN006, orientações de 2024-09-04)
 
 1. Cadastro **não gera recurso** na API Resources. A situação de múltiplas alçadas é reportada na própria API de cadastro, por HTTP 403.
 2. Consentimento só com permissões cadastrais: Resources responde 200 com lista vazia.
 3. Resources ainda preparando a lista: 202 com body vazio; a receptora faz polling.
-4. Sem cadastro unificado entre marcas/empresas do conglomerado, pode haver mais de um registro, cada um indicando `companiesCnpj`.
-5. Com cadastro unificado, um registro só, com todos os CNPJs em `companiesCnpj`.
+4. Sem cadastro unificado, a transmissora "poderá entregar mais de um registro". No caso de PJ, deve indicar em `companiesCnpj` o CNPJ das empresas que usam o cadastro.
+5. Com cadastro unificado das empresas da marca, a transmissora "poderá entregar apenas um registro", devendo indicar em `companiesCnpj` o CNPJ das empresas que usam o cadastro.
 6. Exigir múltipla alçada para dados cadastrais fica a critério da transmissora.
 
 ### Codes do 403: a base se contradiz
@@ -36,25 +36,25 @@ Qualifications e financial-relations não declaram resposta 422 na spec.
 | Temporariamente indisponível | `STATUS_RESOURCE_TEMPORARILY_UNAVAILABLE` | `STATUS_TEMPORARY_UNAVAILABLE` |
 | Indisponível | `STATUS_RESOURCE_UNAVAILABLE` | `STATUS_UNAVAILABLE` |
 
-Na página de informações gerais os dois primeiros aparecem com um espaço após o sublinhado (`STATUS_PENDING_ AUTHORISATION`), quebra de formatação. O schema 2.3.0 não fecha enum de `code`. O documento mais novo é o de informações gerais, mas todas as outras famílias usam o prefixo `STATUS_RESOURCE_`. Receptora: tolerar as duas formas. Transmissora: confirmar com o motor de conformidade ou por ticket antes de fixar.
+Na página de informações gerais os dois primeiros aparecem com um espaço após o sublinhado (`STATUS_PENDING_ AUTHORISATION`). O schema 2.3.0 não fecha enum de `code`. O BCLOG-F02-215 (2024-06-03), que lista a API Customers, traz `STATUS_RESOURCE_PENDING_AUTHORISATION`, `STATUS_RESOURCE_UNAVAILABLE` e `STATUS_RESOURCE_TEMPORARILY_UNAVAILABLE`, com a orientação "Utilizar o formato com letras maiúsculas". A base não diz qual prevalece.
 
 ## Campos que geram dúvida
 
 ### Identificação PF
-- `civilName` acima de 70 caracteres: abreviar nomes intermediários, sem reticências (orientações).
+- `civilName` acima de 70 caracteres (spec 2.3.0): "devem ser mantidos o primeiro e o último nome completos, realizando abreviação progressiva dos nomes intermediários"; se ainda exceder, "aplicar truncamento simples ao final do campo". Não utilizar reticências.
 - `cpfNumber` obrigatório quando não houver passaporte, e vice-versa.
 - `maritalStatusCode`: `SOLTEIRO`, `CASADO`, `VIUVO`, `SEPARADO_JUDICIALMENTE`, `DIVORCIADO`, `UNIAO_ESTAVEL`, `OUTRO`. Com `OUTRO`, preencher `maritalStatusAdditionalInfo`.
 - `otherDocuments[].type`: `CNH`, `RG`, `NIF`, `RNE`, `OUTROS`. `filiation[].type`: `MAE`, `PAI`.
 - Telefones: `type` `FIXO`, `MOVEL`, `OUTRO` (complementar com `additionalInfo`); `countryCallingCode` obrigatório quando diferente de 55; `number` com pattern `^([0-9]{6,13})$`.
-- Um BCLOG antigo (216, em `conhecimento/docs/apis/problemas-conhecidos-fase-2/v2.0.1-problemas-conhecidos.md`, 2024-06-03) mandava não compartilhar telefone com DDI diferente de 55. A 2.3.0 trata DDI estrangeiro: prevalece a spec.
+- Um BCLOG antigo (216, em `conhecimento/docs/apis/problemas-conhecidos-fase-2/v2.0.1-problemas-conhecidos.md`, 2024-06-03) orientava, "até publicação do ajuste", não compartilhar telefone com DDI diferente de 55, com a explicação de que o pattern `^([0-9]{8,11})$` "não é adequado para telefones de alguns países". Na 2.3.0 o pattern é `^([0-9]{6,13})$` e `countryCallingCode` é obrigatório quando diferente de 55.
 
 ### Identificação PJ
 - `companyName` passou de 70 para 144 caracteres na 2.3.0.
 - `parties[]` representa o quadro societário e administradores: `personType` `PESSOA_NATURAL`/`PESSOA_JURIDICA`; `type` `SOCIO`/`ADMINISTRADOR`; `documentType` `CPF`, `PASSAPORTE`, `OUTRO_DOCUMENTO_VIAGEM`, `CNPJ`.
-- `shareholding`: pattern `^[01]\.\d{6}$` (1.000000 = 100%). O sócio só deve ser informado com participação igual ou superior a 25%; o campo é obrigatório quando `type` for `SOCIO` e a participação for maior que 25%. Com exatos 25% o sócio pode constar, mas a obrigatoriedade literal do campo não o alcança (enviar é o caminho seguro).
+- `shareholding`: pattern `^[01]\.\d{6}$` (1.000000 = 100%). O sócio só deve ser informado com participação igual ou superior a 25%; o campo é obrigatório quando `type` for `SOCIO` e a participação for maior que 25%.
 
 ### Qualificação
-- `employers[]` (`cnpjCpf`, `name`) é novo em `/personal/qualifications` na 2.3.0. No beta.1 eram campos soltos (`employerCnpjCpf`, `employerName`): código feito contra o beta quebra.
+- `employers[]` (`cnpjCpf`, `name`) é novo em `/personal/qualifications` na 2.3.0. No beta.1 eram campos soltos (`employerCnpjCpf`, `employerName`).
 - `occupationCode`: `RECEITA_FEDERAL`, `CBO`, `OUTRO`. `occupationDescription` é obrigatório se `occupationCode` for enviado; para `RECEITA_FEDERAL` e `CBO` vai só o código.
 - `informedIncome.frequency` e `informedRevenue.frequency`: `DIARIA`, `SEMANAL`, `QUINZENAL`, `MENSAL`, `BIMESTRAL`, `TRIMESTRAL`, `SEMESTRAL`, `ANUAL`, `OUTROS`.
 - `economicActivities[].code`: CNAE com 7 dígitos; uma única atividade com `isMain` true.
@@ -88,7 +88,7 @@ Fonte: `conhecimento/docs/dc/v2.3.0-dc-dados-cadastrais/changelog-dc-dados-cadas
 
 - CNPJ alfanumérico (`^[0-9A-Z]{12}[0-9]{2}$`) e ISPB alfanumérico (`^[0-9A-Z]{8}$`).
 - `companyName` 144; `employers[]`; header `x-v`.
-- `contacts`: envio obrigatório, salvo se a transmissora não possuir a informação.
+- `contacts` em `/personal/identifications`: "Os dados deste campo são de envio obrigatório. Só não devem ser enviados caso a instituição não os possua."
 
 ## Armadilhas
 

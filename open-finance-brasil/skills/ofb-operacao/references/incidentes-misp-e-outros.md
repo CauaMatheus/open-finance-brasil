@@ -8,7 +8,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 |---|---|
 | API de outra instituição fora ou lenta | Service Desk, Incidentes > APIs (1 ou 2 dias úteis) |
 | Erro em jornada ou dado de outra instituição | Service Desk, Erro na Jornada ou Dados |
-| Parada planejada da sua API | `/outages` ou Service Desk, 12 horas antes |
+| Parada planejada da sua API | `/outages` ou Service Desk, pelo menos 12 horas antes; para sábado, domingo ou feriado, até as 12h00 do último dia útil anterior |
 | Interrupção ampla, perda financeira ou dano à reputação | plano de incidente crítico: chamado + telefone + e-mail à DTO |
 | Incidente de segurança da informação | MISP; em contingência, Incidentes > Segurança da Informação > Notificação (1 dia útil) |
 
@@ -29,7 +29,7 @@ A instituição precisa manter representantes autorizados a decidir, indicados n
 | Tema | Regra |
 |---|---|
 | Instância | própria ou compartilhada da Estrutura |
-| Versão | até 5 versões anteriores à atual |
+| Versão | recomendado: até 5 versões (considerando o *revision*) anteriores à atual |
 | Sistema | Linux LTS recomendado; hardening obrigatório |
 | Conexão | HTTPS obrigatório, certificado de CA pública, sem autoassinado; HSTS recomendado |
 | Classificação | TLP obrigatória; ECSIRT e RSIT complementares |
@@ -40,8 +40,6 @@ A instituição precisa manter representantes autorizados a decidir, indicados n
 Credenciamento por Service Desk (Solicitação de Acessos > MISP, 5 dias úteis):
 - **Instância própria**: ORGNAME, CNPJ, UUID, URL, IP, descrição e Authkey do SYNC USER.
 - **Compartilhada**: ORGNAME, CNPJ, range de IPs, descrição e até 3 usuários.
-
-A Authkey é segredo: confirme o meio de envio antes de anexá-la a um chamado.
 
 ## Prevenção a fraudes (`conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/guia-de-prevencao-a-fraudes.md`, 2025-04-15)
 
@@ -58,7 +56,7 @@ Recomendações, não norma, com foco em iniciação de pagamento. Quatro pilare
 ## Boas práticas de implementação (`conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/guia-de-boas-praticas.md`, 2024-11-22)
 
 - **OCSP**: a resposta pode ser cacheada, conforme a política de risco da instituição.
-- **Callback do authorization code**: página mínima, sem captcha, analytics, imagens ou dependência externa ao domínio; sem cache no usuário.
+- **Callback do authorization code**: implementações "as mais simples possíveis". Entre outras, "deve-se evitar (em ordem decrescente de criticidade)": dependências externas ao domínio da URL (exemplo: captcha, analytics); conteúdo da página cacheado no lado do usuário; dependências externas ao host da URL; páginas com várias imagens; demais implementações que possam não funcionar por indisponibilidade de rede ou dependência a partir da máquina do usuário.
 - **Payload**: pode ser cacheado no gateway se a arquitetura invalidar registros desatualizados.
 - Navegadores no Android e hybrid flow: `conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/solucao-de-contorno-de-hybrid-flow-em-navega.md`.
 

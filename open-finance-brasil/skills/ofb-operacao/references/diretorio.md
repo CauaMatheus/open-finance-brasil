@@ -1,6 +1,6 @@
 # Diretório Central: cadastros
 
-Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Quase tudo de 2025-05-03; telas podem ter mudado.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Quase tudo de 2025-05-03.
 
 ## Quem é quem
 
@@ -49,6 +49,8 @@ Authority Domain Role Claims > New Role Claim. Campos: `Authority Name*` (Banco 
 | `Retirement Date` | aposentadoria do servidor | limite para consultar consentimentos |
 | `SupersededByAuthorisationServerId` | AS substituto; obrigatório só em substituição | para onde levar novos consentimentos |
 
+As datas "devem ser informadas e acordadas com o regulador". Boa prática sugerida: `Deprecation Date` anterior a `Retirement Date` em pelo menos 1 mês (30 dias corridos), "a ser validada caso a caso junto ao regulador".
+
 Migrar AS para outra instituição "não é recomendável" no patamar atual. Entre CNPJs do mesmo conglomerado, o pedido vai ao Banco Central, de preferência antes do fato gerador ou em no máximo 10 dias corridos. Migrar instância dentro do mesmo CNPJ mantém os consentimentos.
 
 ## API Resources (guia 10)
@@ -65,7 +67,7 @@ Migrar AS para outra instituição "não é recomendável" no patamar atual. Ent
 - Opcionais relevantes: `Policy URL`, `Terms of Service URL`, `API Webhook URL` (notificações de pagamento; opcional para iniciadoras), `software_origin_uris` (jornada com FIDO).
 - **Certificação RP**: `Certification type`, `variant`, `Profile version`, `Certification payload`, `Start date`.
 - **Claims** (guia 13): definem as funções regulatórias que serão inseridas no SSA; exigem o papel já cadastrado na organização.
-- **SSA** (guia 14): JWT assinado pelo Diretório, usado no DCR. Se o software statement mudar, gere outro SSA (orientação prática, não texto da base).
+- **SSA** (guia 14): JWT assinado pelo Diretório, usado no DCR.
 
 ## Certificados (guias 07 e 08)
 

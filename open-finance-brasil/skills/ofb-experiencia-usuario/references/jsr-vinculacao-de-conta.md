@@ -34,7 +34,7 @@ Pagar com um vínculo já criado está em `pagamentos.md`. API, FIDO2 e enrollme
 - Limites diário e por transação: **vazios por padrão** (REQ.VC-04600, REQ.VC-04700); por transação não pode superar o diário (REQ.VC-04800); avisar que os limites do Pix também contam (REQ.VC-04900).
 - Conta conjunta PF: cada titular autoriza o próprio dispositivo (REQ.VC-05000).
 - Uma confirmação (REQ.VC-05200), sem termos (REQ.VC-05400) e sem elementos que desviem o foco (REQ.VC-05500).
-- Interromper é possível, sem maior proeminência (REQ.VC-05800, REQ.VC-05900), e retorna à ITP (REQ.VC-06000, REQ.VC-06100).
+- Interromper é possível, sem maior proeminência (REQ.VC-05800, REQ.VC-05900), e cancelar redireciona para a ITP (REQ.VC-06000); voltar à etapa anterior também, quando não for possível exibir a tela imediatamente anterior (REQ.VC-06100).
 
 **4. Redirecionamento (ID)**: REQ.VC-06200 a REQ.VC-06700.
 
@@ -62,7 +62,8 @@ Pagar com um vínculo já criado está em `pagamentos.md`. API, FIDO2 e enrollme
 ### Limites do vínculo desde 01/10/2026 (IN BCB 746)
 Fonte: `conhecimento/docs/sv/informacoes-gerais-sv-vinculo-de/faq-jsr-v2.3.0-sv-vinculo-de-dispositivo.md`
 
-- O valor padrão de R$ 500,00 por transação **não deve mais ser apresentado**, com ou sem contrato bilateral. Por isso o `REQ.VC-08405` da v24, que travava alterações acima de R$ 500,00, não existe na v26 (o changelog da v26 não o menciona).
+- O valor padrão de R$ 500,00 por transação **não deve mais ser apresentado**; "deixa de ser aplicável, para fins de preenchimento prévio desse campo, a diferenciação baseada na existência de contrato bilateral entre a iniciadora e a detentora".
+- O `REQ.VC-08405` da v24, "Impedir a alteração do limite por transação com valor superior a R$ 500,00, salvo quando houver previsão diversa em contrato bilateral entre ITP e ID", não existe na v26, e o changelog da v26 não o menciona.
 - Campo vazio significa **sem limite adicional**: não é zero e não pode rejeitar a transação. Continuam valendo os limites do Pix.
 - Limite do vínculo é adicional ao do Pix; prevalece o mais restritivo.
 - Valor informado acima do limite Pix **não impede** concluir o vínculo.
@@ -83,4 +84,4 @@ Notificar todos os eventos do vínculo, inclusive falhas e o motivo (REQ.VC-0930
 | REQ.VC-10700 | falha ao cancelar | "Falha no cancelamento. Não foi possível cancelar o vínculo de conta. Tente novamente mais tarde." |
 | REQ.VC-10900 | erro ao alterar | "Atenção! O valor máximo por transação não pode ser maior que o valor máximo por dia." |
 
-**ID duplicado no Guia**: a página de erros da vinculação usa `REQ.PG-09900` para "dados do usuário diferentes", mas nas páginas de Pix o mesmo ID significa "limite excedido". Ao abrir ticket ou evidência, cite o ID **e a página**.
+**ID duplicado no Guia**: a página de erros da vinculação usa `REQ.PG-09900` para "dados do usuário diferentes", mas nas páginas de Pix o mesmo ID significa "limite excedido".

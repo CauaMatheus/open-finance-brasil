@@ -11,7 +11,7 @@ Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-9
   - esperados: recebidos até D+1 08:00 + faltantes
 - Um único endpoint abaixo de 95% já abre ticket, seja qual for o total do dia.
 - Exemplo da página: 18 recebidos, 2 faltantes: `[1 - (2/20)] * 100 = 90%`, abre ticket.
-- Tolerância citada na FAQ (`conhecimento/docs/pcm/gestao-operacional/faq-pcm.md`): a meta diária pode ser infringida até 4 vezes em 30 dias corridos e até 10 vezes em 90 dias. A página do ticket não menciona a tolerância. Para a apuração regulatória vale o item 2.4: desconforme acima de 3 dias no mês (skill `ofb-monitoramento`).
+- Tolerância: a FAQ (`conhecimento/docs/pcm/gestao-operacional/faq-pcm.md`, 2026-12-09) diz que a meta diária pode ser infringida até 4 vezes em 30 dias corridos e até 10 vezes em 90 dias. O item 2.4 (`conhecimento/docs/monit/bsc-resiliencia-de-apis/2.4-reporte-de-informacoes.md`, 2026-06-09) dá como desconformidade o não atendimento da meta diária "superior a 3 dias do mês de apuração". A página do ticket não menciona tolerância. A base não diz qual prevalece.
 
 ## SLA de 99% (7 dias)
 Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-99-ate-7-dias-da-tr.md` (v1.0.2)
@@ -25,12 +25,12 @@ Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-9
 ## Estados de Pagamento
 Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-estados-de-pagamento-sv.md` (v1.0.2)
 - Sem percentual mínimo. Cada reporte recebido após D+1 08:00 abre ticket. Apuração em D+2.
-- Data de referência: `eventDateTime`. Um estado final descoberto tarde ainda conta pela data do evento.
+- Data de referência: `eventDateTime`.
 
 ## Não pareados
 Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/reportes-nao-pareados.md` (v1.0.1)
 - Escopo inclui Portabilidade de Crédito. Mínimo de 95% de pareamento desde 01/07/2025, citando a Normativa 575.
-- O exemplo da página é inconsistente: 5 reportes contra A, só 2 enviados por A, e calcula "não pareamento" de 2/5 = 40%. Pela definição, seriam 3/5 = 60%.
+- Exemplo da página: 5 reportes enviados contra A (2, 3, 4, 5 e 8) e não pareamento de 2/5 = 40%. O texto diz que 3 e 5 "foram enviados pela organização A"; o diagrama da mesma página os traz como "Não Pareado com A" e calcula (3+5)/(2+3+4+5+8).
 
 ## Tipos de ticket e evidências
 
@@ -43,14 +43,13 @@ Fonte: `conhecimento/docs/pcm/notificacoes-via-ticket/reportes-nao-pareados.md` 
 | Descartados | `conhecimento/docs/pcm/notificacoes-via-ticket/reportes-descartados.md` | `error1` a `error6`, `evidencias_de_fapi_discarded`, `evidencias_de_reportid_discarded` |
 | Não pareados | `conhecimento/docs/pcm/notificacoes-via-ticket/reportes-nao-pareados.md` | `contagem_unpaired_referencia`, `perc_unpaired_referencia`, `evidencias_de_xfapi` |
 
-Cada caso traz até 5 identificadores de exemplo por dia, não a lista completa: use-os para achar a causa, depois varra os próprios logs.
+Cada caso traz até 5 identificadores por dia, "para facilitar a investigação das causas pelas organizações".
 
-### Roteiro de investigação
-1. **Faltante**: procure o `fapiInteractionId` no log de tráfego. Não existe: a requisição não chegou ou o ID não foi propagado. Existe: veja se o reporte saiu, foi descartado (207) ou foi enviado depois do prazo.
-2. **PAIRED_INCONSISTENT**: compare `clientOrgId`, `serverOrgId`, `statusCode`, `httpMethod`, `endpoint`. Suspeitos: 408 no CLIENT com 200 no SERVER, versão da API no template, organização mãe no lugar da filha.
-3. **Qualidade**: abra `regras-de-validacao-*` do domínio e procure o campo citado em `message`.
-4. **Descartado**: abra `regras-de-descarte-*` do domínio e procure o texto de `error1`.
-5. Passados 7 dias da transação não há como reenviar; corrija a causa e registre no ticket.
+### Onde consultar as regras
+- **PAIRED_INCONSISTENT**: os campos comparados são `clientOrgId`, `serverOrgId`, `statusCode`, `httpMethod` e `endpoint`.
+- **Qualidade**: as regras de validação de cada campo estão em `regras-de-validacao-*` do domínio.
+- **Descartado**: as mensagens de descarte de cada campo estão em `regras-de-descarte-*` do domínio.
+- **Fora da janela de 7 dias**: ajustes e correções são "situações excepcionais, não sendo prevista a realização de análises ou reprocessamentos retroativos fora da janela estabelecida".
 
 ## Mensagens de descarte (API privada)
 Fontes: `conhecimento/docs/pcm/especificacoes-por-dominio-dados-1279426561/regras-de-descarte-dc.md`, `conhecimento/docs/pcm/especificacoes-por-dominio-pagam/regras-de-descarte-sv.md`, `conhecimento/docs/pcm/gestao-operacional/troubleshooting-pcm.md`
@@ -60,10 +59,11 @@ Formato: `<tipo do erro>: <detalhe do erro>`, vários separados por `;`.
 | Campo | Mensagem | Causa |
 |---|---|---|
 | corpo | `Invalid payload format` | não é array |
-| `additionalInfo` | `additionalInfo should not be empty` | ausente ou vazio; mande `{}` |
+| `additionalInfo` | `Invalid type: additionalInfo: Required` | não enviado |
+| `additionalInfo` | `additionalInfo should not be empty` | vazio. A página de descarte (v1.0.1, 2026-11-17) diz "deve ser informada uma matriz vazia"; a tabela de campos (v1.0.2, 2026-11-18) e a OpenAPI 3.9.3 (página de 2026-11-18), "enviar como um objeto vazio: {}". A base não diz qual prevalece. |
 | `clientOrgId`, `serverOrgId` | `Requester id mismatch with clientOrgId` / `serverOrgId` | papel reportado não é o da organização do certificado do token |
-| `clientOrgId` | `clientOrgId 'xxxx' is invalid to role 'CLIENT'` | organização sem esse papel |
-| `clientSSId`, `endpointUriPrefix` | `Unrecognized key(s) in object` | enviados no reporte SERVER, ou nome com caixa errada |
+| `clientOrgId` | `clientOrgId 'xxxx' is invalid to role 'CLIENT'` | `clientOrgId` informado é inválido para o role CLIENT |
+| `clientSSId`, `endpointUriPrefix` | `Unrecognized key(s) in object` | conteúdo do campo inválido |
 | `fapiInteractionId` | `fapiInteractionId is required` | ausente |
 | `fapiInteractionId` | `fapiInteractionId mismatch. Ensure the ID is not "00000000-...` | UUID zerado |
 | `httpMethod` | `Invalid enum value` | ex.: HEAD, OPTIONS |
@@ -72,9 +72,9 @@ Formato: `<tipo do erro>: <detalhe do erro>`, vários separados por `;`.
 | `timestamp` | `Report is too old` | mais de 7 dias |
 | `endpoint` | `Unlisted endpoint` | fora da lista aceita |
 
-A página de troubleshooting sugere, para `Report is too old`, alterar o `timestamp`. O campo é o momento em que a chamada foi disparada: não o altere para contornar o prazo; isso falsifica o dado regulatório. Só corrija se o valor estava errado (ex.: fuso).
+Para `Report is too old`, a página de troubleshooting (2025-11-18) diz: "altere a propriedade timestamp para que o campo tenha data inferior a 7 dias". A tabela de campos (2026-11-18) define `timestamp` como a data e hora "do momento em que a chamada foi disparada". A FAQ (2026-12-09) diz que a PCM "não aceitará reportes enviados após decorrido este prazo" (D+7).
 
-## Mudanças recentes que quebram implementações
+## Mudanças recentes
 Fonte: `conhecimento/docs/pcm/controle-de-versoes/changelog-completo.md`
 
 | Release | Mudança |

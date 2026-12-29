@@ -72,10 +72,10 @@ Extraído de `conhecimento/specs/versoes.json` e das páginas da wiki. "Estável
 
 Notas:
 - **Contas, cartão, consentimento e portabilidade** não têm pasta por versão na wiki: a vigente fica em "documentação técnica" e as antigas em `historico-de-especificacoes-*`.
-- **channels**: existe `conhecimento/openapi/channels/3.0.0.yaml`, mas ele descreve a antiga "fase OpenData" e aponta para `/open-banking/channels/v1`. A publicada na wiki é 2.1.0.
-- **products-services 3.0.0**: última no repositório de YAML, com servidor `/products-services/v2`. A wiki só tem histórico até v1.0.2. Substituída, por tema, pelas APIs `opendata-*` (inferência pela organização da wiki; a base não traz um comunicado de desligamento).
+- **channels**: existe `conhecimento/openapi/channels/3.0.0.yaml`, mas ele se descreve como das "APIs da fase OpenData do Open Finance Brasil" e aponta para `/open-banking/channels/v1`. A publicada na wiki é 2.1.0.
+- **products-services 3.0.0**: última no repositório de YAML, com servidor `/products-services/v2`. A wiki só tem histórico até v1.0.2. Segundo `conhecimento/docs/geral/da-api-produtos-e-servicos/_index.md` (2024-03-14), a API "será descontinuada em 27/05/2024, após período de convivência, e substituída pela versão corrente (1.0.0) das APIs de Contas, Cartão de Créditos, Financiamentos, Empréstimos, Direitos Creditórios Descontados e Adiantamento a Depositantes".
 - **automatic-payments 3.0.0-beta.1**: há YAML e ficha, sem prazo na base.
-- **emprestimos v2.6.0 e v2.6.0-beta.1** seguem marcadas como não históricas na wiki, mas a v2.7.0 (2026-10-01) é a mais nova.
+- **emprestimos v2.6.0** segue marcada como não histórica na wiki, mas a v2.7.0 (2026-10-01) é a mais nova. A v2.6.0-beta.1 está no histórico.
 
 ## Etapas do ciclo de vida (`conhecimento/docs/apis/politica-de-versionamento/ciclo-de-vida.md`, 2024-10-22)
 
@@ -116,7 +116,7 @@ Notas:
 
 P1 25%, P2 50%, P3 75%, P4 100%, P5 certificação e submissão. Referência: duas semanas para cada um de P1 a P4, e cinco semanas para P5. O percentual é sobre a quantidade de testes no início do período. Detalhes na skill `ofb-certificacao`.
 
-Observação: informes de 2026 citam marcos diferentes desses (40%, 70%, "Marco A", "Marco A2"), então o cronograma de cada API prevalece sobre a referência geral.
+Observação: informes de 2026 citam marcos diferentes desses (40%, 70%, "Marco A", "Marco A2"). A página diz que as durações de referência podem ser flexibilizadas "para mais ou para menos" e que as regras "podem ser ajustadas para atender as particularidades de cada uma das especificações, fases ou produtos".
 
 ## Legenda do calendário oficial (`conhecimento/docs/geral/comunicados-eventos-tecnicos/calendario-de-eventos.md`)
 
@@ -133,4 +133,4 @@ E especificação publicada; D desenvolvimento; DD pelas detentoras; DT pelas tr
 
 - Dúvida: "Solicitação de informações > API's". Problema ou sugestão na especificação: "Solicitação de melhorias > API's". Problema com outra instituição: "Incidentes > API's / Interoperabilidade". Esses nomes são de 2023; a árvore atual está na skill `ofb-operacao`.
 - Versão nova: tickets à Convenção a partir da publicação da beta.1; bilaterais a partir do início em produção.
-- Versão antiga, depois que a nova entrou em produção: à Convenção, só segurança; bilaterais, só indisponibilidade, segurança ou mudança relevante de comportamento.
+- Versão antiga, depois que a nova entrou em produção: à Convenção, melhoria ou problema só sobre segurança, e pedido de esclarecimento até a data de aposentadoria da versão antiga; bilaterais, só indisponibilidade, segurança ou mudança relevante de comportamento.

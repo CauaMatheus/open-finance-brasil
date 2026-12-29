@@ -8,7 +8,7 @@ description: "Monitoramento, NFR e testes em produção do Open Finance Brasil: 
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 > **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
+> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: onde abrir está na skill `ofb-certificacao`, seção 8.
 
 Abreviações das fontes (dentro de `conhecimento/docs/`):
 
@@ -72,7 +72,7 @@ Fontes: `conhecimento/docs/geral/requisitos-nao-funcionais/desempenho.md`, `conh
 
 Cálculo, exclusões e notas: `references/itens-monitorados.md` e `references/conversao-e-efetivacao.md`.
 - Pagamentos na 2.1.II seguem a categoria do participante no Pix, por média mensal, e não os 95%/99,5% (mesma página da 2.1.II).
-- A avaliação é por **conglomerado**, com exceções descritas em cada página. Uma marca ou servidor ruim derruba o grupo.
+- A avaliação é por **conglomerado**, com exceções descritas em cada página. Na 2.2.III, "basta uma regra em desconformidade, em qualquer nível, para o conglomerado ficar em desconformidade". Na 2.3, ele fica em desconformidade "se qualquer instituição do grupo estiver não conforme". Na 2.6.1, basta "pelo menos um ticket" fora do SLA, "de qualquer uma de suas marcas participantes". No IQD, "As métricas de todas as organizações do grupo são somadas e as mesmas fórmulas são aplicadas".
 
 ### Indisponibilidade programada (`conhecimento/docs/geral/requisitos-nao-funcionais/indisponibilidade-programada.md`)
 - Avisar por `/outages` ou Service Desk com pelo menos 12 horas de antecedência.
@@ -82,7 +82,7 @@ Cálculo, exclusões e notas: `references/itens-monitorados.md` e `references/co
 
 ### FVP e testes
 - Clients dos Software Statements `44ffd907-2318-496b-ad91-07bbb0a836da` e `25402dd0-7553-477b-b635-b9ce79da18f2` **nunca** são apagados (`conhecimento/docs/ops/fvp-automatica/escopos-de-testes-e-base-teorica.md`).
-- Contestação de FVP só existe para Testes Restritos (`conhecimento/docs/ops/tratamento-de-tickets-e-falhas/reexecucao-e-contestacao.md`).
+- O processo de contestação da FVP "aplica-se exclusivamente aos Testes Restritos" (`conhecimento/docs/ops/tratamento-de-tickets-e-falhas/reexecucao-e-contestacao.md`). Para a Automática, a wiki do motor diz outra coisa: ver `references/fvp.md`.
 - Testes em produção são obrigatórios antes de disponibilizar nova marca, produto ou serviço (`conhecimento/docs/ops/politica-de-testes-em-producao/diretrizes-gerais-dos-testes-em-producao.md`).
 
 ## 3. Fluxos
@@ -105,11 +105,12 @@ ENCAMINHADO N2 ATENDIMENTO -> EM ANÁLISE N2 -> EM ATENDIMENTO N2
  -> EM VALIDAÇÃO DE EVIDÊNCIA | AGUARDANDO VALIDAÇÃO DA NÃO CONFORMIDADE
  -> ATENDIMENTO ENCERRADO | volta a ENCAMINHADO N2 ATENDIMENTO
 ```
-O SLA para em EM CONTESTAÇÃO, ENCAMINHADO N3 ANÁLISE TÉCNICA, CORREÇÃO IMPLEMENTADA, EM VALIDAÇÃO DE EVIDÊNCIA e AGUARDANDO VALIDAÇÃO DA NÃO CONFORMIDADE. **Não** para em IMPLEMENTADA CORREÇÃO PARCIAL.
+O SLA para em EM CONTESTAÇÃO, ENCAMINHADO N3 ANÁLISE TÉCNICA, CORREÇÃO IMPLEMENTADA, EM VALIDAÇÃO DE EVIDÊNCIA e AGUARDANDO VALIDAÇÃO DA NÃO CONFORMIDADE. **Não** para em IMPLEMENTADA CORREÇÃO PARCIAL. Sobre CORREÇÃO IMPLEMENTADA, os anexos do Service Desk (24/11/2026) dizem que não pausa: ver a skill `ofb-operacao`.
 
 **Falha na FVP Manual**
 ```
-Aberto:   ticket -> instituição corrige e executa -> anexa log (zip) ou link -> encerra
+Aberto:   ticket -> instituição corrige e executa -> anexa log (zip) e/ou link -> direciona ao requisitante
+          -> validação pela Associação -> encerra
 Restrito: ticket -> corrige -> ticket de Reexecução (SLA pausado) -> fornecedor executa -> encerra ou retoma SLA
                  -> falha não é sua -> ticket de Contestação -> procedente encerra | improcedente retoma SLA
 ```
@@ -119,8 +120,8 @@ Restrito: ticket -> corrige -> ticket de Reexecução (SLA pausado) -> fornecedo
 | Código | Quando | Conta como |
 |---|---|---|
 | 423 | excedeu o limite operacional mensal | excluído da 2.1.I |
-| 429 | excedeu o TPM; uso exclusivo | excluído da 2.1.I; 4XX não é indisponibilidade |
-| 529 | excedeu o TPS global | excluído da 2.1.I; mede a 2.1.III |
+| 429 | excedeu o TPM; uso exclusivo | excluído da 2.1.I; fora das requisições válidas da 2.1.II ("2xx, 5xx, 408 ou 422") |
+| 529 | excedeu o TPS global | excluído da 2.1.I; medido na 2.1.III; 5XX: erro na 2.1.II |
 | 504 | timeout segundo `conhecimento/docs/geral/requisitos-nao-funcionais/timeout.md` (página de 2022) | 5XX: erro na 2.1.II |
 | 408 | timeout no reporte do cliente à PCM | erro na 2.1.II |
 | 5XX | erro do servidor | erro na 2.1.II |
@@ -128,18 +129,18 @@ Restrito: ticket -> corrige -> ticket de Reexecução (SLA pausado) -> fornecedo
 
 ## 5. Armadilhas
 
-1. **Duas disponibilidades.** `conhecimento/docs/geral/requisitos-nao-funcionais/disponibilidade.md` (2024) descreve consulta a `GET /discovery/status` a cada 30 segundos. A 2.1.II (05/2026) calcula por minuto com dados da PCM. Para apuração regulatória, prevalece a mais nova.
-2. **O tempo de resposta apurado é o do CLIENT.** O valor do SERVER só vale se a chamada estiver UNPAIRED. Latência de rede entra na conta.
+1. **Duas disponibilidades.** `conhecimento/docs/geral/requisitos-nao-funcionais/disponibilidade.md` (03/06/2024) descreve consulta a `GET /discovery/status` a cada 30 segundos. `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.1.ii-disponibilidade-das-apis.md` (v5, 26/05/2026) calcula por minuto com dados da PCM. A base não diz qual prevalece.
+2. **O tempo de resposta apurado é o do CLIENT.** O valor do SERVER só vale se a chamada estiver UNPAIRED.
 3. **Não reportar à PCM afeta mais de um item.** Reduz a 2.4 e retira a chamada não pareada do denominador da conversão.
-4. **`dropReason` mudou em 10/10/2026.** Antes só `NONE` e nulo entravam no denominador; agora só `NO_CREDENTIAL` sai. Falha técnica pesa contra a detentora ou transmissora.
+4. **`dropReason` mudou em 10/10/2026.** Antes só `NONE` e nulo entravam no denominador; agora só `NO_CREDENTIAL` sai.
 5. **Mês da conversão não é o mês civil.** São semanas de sábado a sexta; a semana pertence ao mês da sua sexta-feira.
-6. **Gatilho da avaliação específica.** O POP fala em "taxa de conversão inferior a 60%"; a página da 2.6.2 v4 usa a Taxa de Diagnóstico, 48% x TOP 3 (60% de 80%). A base não concilia os dois textos; confirme no ticket.
+6. **Gatilho da avaliação específica.** O POP (`conhecimento/docs/monit/procedimento-operacional-padrao/avaliacao-especifica-diagnostico.md`, 13/10/2026) fala em "Taxa de Conversão inferior a 60%"; a página da 2.6.2 v4 (17/12/2026) usa a Taxa de Diagnóstico, 48% x TOP 3 (60% de 80% x TOP 3). A base não concilia os dois textos.
 7. **Sucesso na primeira etapa de teste de longa duração não encerra ticket.** Só a última etapa encerra.
-8. **FVP Manual aprovada não garante a Automática**: o plano espelho cobre só parte dos testes.
+8. **Plano espelho.** O `Automatic FVP Mirror - Open FVP` "reúne parte dos testes realizados pela FVP Automática" (`conhecimento/docs/ops/fvp-automatica/testes-e-validacoes.md`). Segundo a wiki do motor, "Passar no Mirror não garante passar na FVP Automática" (`conhecimento/motor/wiki/FVP/PT/Automatica/Orientacoes-Gerais.md`).
 9. **Contestação de item monitorado não reinicia o SLA**, e passada a janela não há outra.
-10. **Horário da FVP Automática**: uma página diz todos os dias às 04:00, outra diz dias úteis. A base não resolve.
+10. **Horário da FVP Automática.** `conhecimento/docs/ops/fvp-automatica/escopos-de-testes-e-base-teorica.md` (18/08/2026): "todos os dias às 04:00". `conhecimento/docs/ops/fvp-automatica/_index.md` (04/12/2026): "diariamente em dias úteis". Wiki do motor, `conhecimento/motor/wiki/FVP/PT/Automatica/Orientacoes-Gerais.md` (sem data na página): "de segunda a sexta, às 04:00 UTC (01:00 BRT)". A wiki diz que, onde "um Informe ou uma página mais antiga diverge desta página quanto ao horário de execução ou à lista de clients, esta página descreve a ferramenta como ela roda hoje".
 11. **Penalidades**: a base descreve plano, comunicação ao BCB e escalonamento; não traz valores de multa. Responda "a base não define".
-12. **Páginas `v2`, `v3` da conversão e `v1` da efetivação** estão superadas, embora com `historico: false`.
+12. **Páginas `v2` e `v3` da conversão e `v1` da efetivação** estão em `conhecimento/docs/hist/monit/`, com `historico: true`. Os títulos marcam como vigentes a v4 da conversão e a v2 da efetivação.
 
 ## 6. Mapa de documentos
 

@@ -29,7 +29,7 @@ Filtros sempre em par: `fromTransactionDate`/`toTransactionDate`; em Fundos, `fr
 
 - `resourceId` = `investmentId`. A listagem só traz investimentos `AVAILABLE` (RN006). Status tratado por recurso (RN007).
 - Ao completar 12 meses do resgate, vencimento ou transferência, passa a `UNAVAILABLE` (RN002).
-- **Fundos e Renda Variável**: nova movimentação depois disso devolve o recurso a `AVAILABLE` **com o mesmo `investmentId`**. Nas demais famílias a base não prevê esse retorno.
+- **Fundos e Renda Variável**: nova movimentação depois disso devolve o recurso a `AVAILABLE` **com o mesmo `investmentId`**. Fora desses dois produtos, `UNAVAILABLE` "é um status final e não permite mais transições aos demais status" (`conhecimento/docs/dc/dc-api-recursos/orientacoes-dc-recursos.md`).
 - Investimento contratado durante a vigência entra sem novo consentimento (RN004).
 - Saldo bloqueado ou dado em garantia: `AVAILABLE`. Bloqueio temporário de acesso: `TEMPORARILY_UNAVAILABLE`. Bloqueio definitivo, ou encerrado sem acesso ao canal: `UNAVAILABLE`.
 - Fora do escopo: produtos com aplicação e resgate automático (ver API Contas, `automaticallyInvestedAmount`).
@@ -40,7 +40,12 @@ Filtros sempre em par: `fromTransactionDate`/`toTransactionDate`; em Fundos, `fr
 
 ## `type` x `transactionType`
 
-**Conflito na base, mesma data (2025-12-19):** as orientações mapeiam `PAGAMENTO_JUROS` e `AMORTIZACAO` como `ENTRADA`; as specs de Renda Fixa Bancária, Renda Fixa Crédito e Tesouro convencionam `SAIDA`. Não dá para saber pela base qual prevalece. O texto da spec é explícito ("convencionado") e é o que acompanha o contrato da API; confirmar por ticket antes de alterar. Receptora: usar `transactionType` para classificar, não `type`.
+**Conflito na base, mesma data (2025-12-19)**, sobre `PAGAMENTO_JUROS` e `AMORTIZACAO`:
+
+- Orientações: "o mapeamento padrão deve ser observado", com os dois como `ENTRADA`.
+- Specs 1.1.0: Renda Fixa Bancária e Renda Fixa Crédito listam os dois só em `SAIDA`; Tesouro diz que "fica convencionado que será considerado que o tipo de movimento será saída".
+
+A base não diz qual prevalece.
 Na Renda Variável, dividendos, JCP e aluguéis são `SAIDA`.
 As orientações citam `EVENTO_PROGRAMADO` como exemplo de `transactionType`; esse valor não existe nos enums.
 
@@ -53,7 +58,7 @@ As orientações citam `EVENTO_PROGRAMADO` como exemplo de `transactionType`; es
 | variable-incomes | `COMPRA`, `VENDA`, `DIVIDENDOS`, `JCP`, `ALUGUEIS`, `TRANSFERENCIA_CUSTODIA`, `TRANSFERENCIA_TITULARIDADE`, `OUTROS` |
 
 - `OUTROS` exige `transactionTypeAdditionalInfo`.
-- `CANCELAMENTO` usa o `type` contrário ao da movimentação cancelada.
+- `CANCELAMENTO`: "tipicamente, será o type contrário ao evento originário" (specs de Renda Fixa Bancária e Renda Fixa Crédito).
 - `TRANSFERENCIA_CUSTODIA` sem PU da instituição de origem: informar o PU marcado na data da transferência.
 
 ## Remuneração
@@ -63,7 +68,7 @@ As orientações citam `EVENTO_PROGRAMADO` como exemplo de `transactionType`; es
 
 ## Por família
 
-**Renda Fixa Bancária**: `remunerationTransactionRate` e `indexerPercentage` obrigatórios em `ENTRADA`, conforme o produto seja pré, pós ou híbrido. IR e IOF em `SAIDA`, só para produtos em que incidem. Quantidade e PU com até 10 casas decimais.
+**Renda Fixa Bancária**: `remunerationTransactionRate` e `indexerPercentage` obrigatórios em `ENTRADA`, conforme o produto seja pré, pós ou híbrido. IR e IOF em `SAIDA`, só para produtos em que incidem. Em `/balances`, `quantity` e `updatedUnitPrice` aceitam de 2 a 10 casas decimais; `purchaseUnitPrice`, `issueUnitPrice`, `transactionUnitPrice` e `transactionQuantity`, de 2 a 8.
 
 **Renda Fixa Crédito**: `isinCode` ou `clearingCode` (um deles); dados do devedor para CRI/CRA; `taxExemptProduct` `SIM`/`NAO`; `voucherPaymentPeriodicity` quando o indicador for `SIM`; `transactionQuantity` obrigatória em compra, venda, vencimento e transferências.
 
@@ -72,11 +77,11 @@ As orientações citam `EVENTO_PROGRAMADO` como exemplo de `transactionType`; es
 **Tesouro Direto**: `isinCode` obrigatório; `voucherPaymentIndicator` `SIM`/`NAO`.
 
 **Renda Variável**
-- `/balances`: `data` passou de array para **objeto** na 1.3.0. Quebra o parser de quem consumia a 1.2.1. Isso resolve o problema conhecido BCLOG-F04-001.
+- `/balances`: `data` passou de array para **objeto** na 1.3.0. O BCLOG-F04-001 apontava que "O retorno deveria ser um objeto, com uma única resposta".
 - `transactionUnitPrice`, `transactionQuantity` e `brokerNoteId` obrigatórios em `COMPRA` e `VENDA`.
 - `brokerNoteId` é o identificador gerado pela transmissora, um para cada `brokerNoteNumber`; `brokerNoteNumber` não deve ser usado como chave. `investmentId` e `brokerNoteId` têm relação N:N.
 - `issuerInstitutionCnpjNumber`: opcional no schema, obrigatório se a transmissora possuir.
-- `priceFactor`: a descrição diz "maior que zero", mas a regra de posição zerada manda `0.00`. Tratar o zero como caso especial.
+- `priceFactor`: a descrição diz "maior que zero", mas a regra de posição zerada manda `0.00`.
 
 ## Mudanças da última versão
 

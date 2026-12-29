@@ -27,7 +27,9 @@ ITP = Iniciadora, ID = Detentora.
 | Hand-off | conforme o tipo de transação | REQ.PG-03402 |
 | Vinculação de conta (JSR) | até 15 minutos | REQ.VC-02700 |
 
-## Núcleo comum (hybrid flow)
+## Requisitos por etapa (hybrid flow)
+
+Nem todo ID está na página hybrid flow de todos os produtos: cada regra vale nas páginas que trazem o ID citado.
 
 **1. Solicitação (ITP)**: não desqualificar outros arranjos (REQ.PG-00100); mencionar Open Finance (REQ.PG-00200); busca e seleção da ID por marca, uma vez cada (REQ.PG-00300 a REQ.PG-00700); tarifa da ITP, se houver (REQ.PG-01100); nome e CPF mascarado ou CNPJ do recebedor (REQ.PG-01800); nome da ITP (REQ.PG-02000); aviso de que depende de saldo e limite (REQ.PG-02100); termos, se houver, sem opt-in (REQ.PG-02200 a REQ.PG-02400); aviso do direcionamento (REQ.PG-02500).
 
@@ -40,7 +42,7 @@ ITP = Iniciadora, ID = Detentora.
 - **Sem oferta de crédito**, exceto limite já contratado (REQ.PG-05400).
 - Uma única confirmação (REQ.PG-05600); método adicional só se for o padrão da casa (REQ.PG-05700).
 - **Sem Termos e Condições** (REQ.PG-05800).
-- Interromper é possível e não pode ser mais proeminente (REQ.PG-05900, REQ.PG-06000); cancelou ou voltou: retorna à ITP (REQ.PG-06100, REQ.PG-06200).
+- Interromper é possível e não pode ser mais proeminente (REQ.PG-05900, REQ.PG-06000); cancelou: redirecionar para a ITP (REQ.PG-06100); voltou à etapa anterior e não é possível exibir a tela imediatamente anterior: redirecionar para a ITP (REQ.PG-06200).
 
 **4. Redirecionamento (ID)**: REQ.PG-06300 a REQ.PG-06800.
 
@@ -57,11 +59,11 @@ ITP = Iniciadora, ID = Detentora.
 - Avisar sobre datas inexistentes, como dias 29, 30 e 31 (REQ.PG-01202).
 - Cancelar um pagamento não cancela os futuros (REQ.PG-08912).
 - Conta do recebedor encerrada: notificar o motivo (REQ.PG-09001).
-- A v24 retirou das páginas de erro do Agendado as verificações de saldo e limite (REQ.PG-09800, REQ.PG-09900). Leitura nossa: saldo ou limite do dia não é motivo previsto no Guia para impedir a confirmação de um agendamento.
+- A v24 retirou da página de erros do Agendado o REQ.PG-09800 (saldo) e o REQ.PG-09900 (limite). Na v26, o REQ.PG-10600 dessa página ainda cita "saldo insuficiente" entre os erros na confirmação da solicitação.
 
 **Pix Automático**
 - Onboarding obrigatório no primeiro acesso (REQ.PG-00701 a REQ.PG-00707).
-- Valor variável: usuário define valor máximo por pagamento (REQ.PG-01001), nunca abaixo do mínimo do recebedor (REQ.PG-01002). Pagamento acima do máximo não é efetivado (REQ.PG-01003). O pagamento inicial avulso não está sujeito ao máximo (REQ.PG-01004).
+- Valor variável: usuário define valor máximo por pagamento, "podendo inclusive ser um valor indeterminado" (REQ.PG-01001), nunca abaixo do mínimo do recebedor (REQ.PG-01002). Pagamento acima do máximo não é efetivado (REQ.PG-01003). O pagamento inicial avulso não está sujeito ao máximo (REQ.PG-01004).
 - Mostrar CNPJ e Nome Fantasia (REQ.PG-01007) e periodicidade Semanal, Mensal, Trimestral, Semestral ou Anual (REQ.PG-01010). **Não** mostrar agência, conta e instituição do recebedor (REQ.PG-01401, REQ.PG-05201).
 - Retentativas e juros/multa: informar (REQ.PG-02101, REQ.PG-02102).
 - Novo valor máximo só vale para pagamentos ainda não agendados (REQ.PG-08905).
@@ -79,13 +81,14 @@ ITP = Iniciadora, ID = Detentora.
 - Só contas de mesma titularidade (REQ.PG-00803).
 - Gatilhos claros (REQ.PG-00801); avisar que transferências sem a presença do usuário são automáticas (REQ.PG-00802).
 - Limites por transferência, por autorização e por período, podendo combinar (REQ.PG-00804 a REQ.PG-00806). Os limites da ID prevalecem (REQ.PG-00807).
-- A ID não deixa alterar parâmetros definidos na ITP (REQ.PG-05801). Limite ou saldo insuficiente não bloqueia: avisar que a efetivação depende de ajuste ou recomposição (REQ.PG-04604, REQ.PG-04605).
+- A ID não deixa alterar parâmetros definidos na ITP (REQ.PG-05801).
+- Limite e saldo, em duas páginas da v26.00.00 (29/10/2026). Página da jornada: se os limites definidos na ITP forem superiores aos da conta na ID, exibir mensagem de que a efetivação "estará condicionada ao ajuste dos limites" (REQ.PG-04604); se houver valor fixo e saldo insuficiente na confirmação, mensagem de que estará "condicionada à recomposição do saldo" (REQ.PG-04605). Página de erros: informar se o valor ultrapassar o limite transacional disponível "e impedir a confirmação da solicitação" (REQ.PG-09900). A base não diz qual prevalece.
 - Jornada Otimizada (compartilhar saldo e limite): opcional, **desabilitada por padrão**, e o usuário avança sem aceitar (REQ.PG-02501 a REQ.PG-02503). Cancelar a autorização cancela o compartilhamento (REQ.PG-08911).
 
 **CIBA com conta salva**
 - Só se ambas as instituições suportarem (REQ.PG-11600). Oferecer "lembrar" a instituição (REQ.PG-11700).
 - Orientar a não fechar o checkout (REQ.PG-12400).
-- A ID notifica pelo canal padrão; aqui **SMS e e-mail são aceitos** (REQ.PG-12500), ao contrário do CIBA de dados.
+- A ID notifica pelo "canal eletrônico padrão da instituição. Ex.: SMS, push, e-mail etc." (REQ.PG-12500). No CIBA de dados PF, SMS e e-mail são proibidos (REQ.DC-06695); em PJ, o SMS é proibido e o e-mail não usa deeplink (REQ.DC-13800, REQ.DC-13900).
 - Gestão em "Minhas contas salvas" (REQ.PG-13000 a REQ.PG-13600).
 
 **Múltiplos aprovadores**: poderes vigentes (REQ.PG-13700), prazo conforme o tipo de transação (REQ.PG-14000), aprovação assíncrona (REQ.PG-14400), notificar aprovadores imediatamente (REQ.PG-15400) e solicitante ao final (REQ.PG-15300).

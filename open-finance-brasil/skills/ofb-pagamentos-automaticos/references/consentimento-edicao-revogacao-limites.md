@@ -15,11 +15,11 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 
 - Só Pix Automático em `AUTHORISED`; o solicitante precisa de poderes plenos.
 - `riskSignals` e `loggedUser` são obrigatórios, exceto quando só muda `/data/creditors/name`.
-- Enviar também os campos obrigatórios que não mudaram.
+- A iniciadora deverá informar todos os campos marcados como obrigatórios e também os que não deseja alterar, enviando o valor atual do campo.
 - Omitir `expirationDateTime` ou `maximumVariableAmount` significa indeterminado, exceto na edição só do nome.
 - Com `fixedAmount`, não editar `maximumVariableAmount`. O novo máximo não pode ficar abaixo de `minimumVariableAmount`.
 - `expirationDateTime` mínimo: o próprio dia, 23:59:59 UTC. Encurtar cancela os agendados posteriores.
-- A edição gera webhook `DATA_CHANGED` (`conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-automaticos-webhook-v1.3.0.md`). EDICAO traz "-" na coluna de webhook; prevalece a API Webhook 1.3.0.
+- `conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-automaticos-webhook-v1.3.0.md` (2026-01-12) diz que, a partir da versão 1.3.0, "também será necessária a notificação de mudanças nos parâmetros da autorização" (edição do consentimento), com `DATA_CHANGED`. EDICAO (2026-09-08) traz "-" na coluna Webhook. A base não diz qual prevalece.
 - A detentora deve notificar o cliente ao alterar valor máximo ou uso do limite de crédito (GUIA-PA).
 
 ## Revogação e pagamentos agendados (FICHA)
@@ -27,8 +27,8 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 | Quem e quando | Agendados até 23:59h do próximo dia | Posteriores |
 |---|---|---|
 | Recebedor, entre 22:00h e 23:59h | Mantidos | Cancelados |
-| Recebedor, até 22:00h | Cancelados | Cancelados |
-| Pagador, até 23:59h | Cancelados | Cancelados |
+| Recebedor, até 22:00h | Cancelados | A FICHA não diz |
+| Pagador, até 23:59h | Cancelados | Cancelados (GUIA-PA) |
 
 ESTADOS e GUIA-PA acrescentam: o pagamento do próprio dia da revogação é liquidado normalmente.
 

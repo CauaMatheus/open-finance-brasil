@@ -22,13 +22,13 @@ As orientações citam o caminho como `/exchanges`; o da spec é `/operations`.
 
 - `resourceId` = `operationId`.
 - Entram: operações abertas, canceladas ou liquidadas em até 12 meses antes do consentimento, com todos os eventos, mesmo que contratadas antes desse prazo; e as contratadas durante a vigência.
-- Não entram: canceladas ou liquidadas há mais de 12 meses e as **anuladas**.
+- Não entram: canceladas ou liquidadas em período maior que 12 meses anterior ao início do consentimento; as de "clientes que estão sob algum tipo de bloqueio conforme políticas internas das instituições"; e as **anuladas**.
 - Passa a `UNAVAILABLE` ao completar 12 meses da liquidação ou do cancelamento (RN002).
 - Cliente sem operação: Resources 200 com lista vazia (RN008).
 
 ## Operação x eventos
 
-A operação original é fotografia da contratação. **Só** `operationOutstandingBalance` e `dueDate` são atualizados nela. Qualquer outra alteração vai em `/events`. Para saber o estado atual, a receptora precisa ler os eventos.
+A operação original é fotografia da contratação. **Só** `operationOutstandingBalance` e `dueDate` são atualizados nela. Qualquer outra alteração vai em `/events`.
 
 | `eventType` | Significado |
 |---|---|
@@ -47,7 +47,7 @@ O enum é string e não tem `7` nem `8`.
 | Campo | Regra |
 |---|---|
 | `operationOutstandingBalance` | obrigatório em operação de liquidação futura; em eventos, para `eventDate` a partir de 15/04/2024 |
-| `localCurrencyAdvancePercentage` | ligado a liquidação futura; 6 casas decimais (0.150000 = 15%) |
+| `localCurrencyAdvancePercentage` | obrigatório em operação de liquidação futura; 6 casas decimais (0.150000 = 15%) |
 | `vetAmount` | obrigatório em câmbio pronto até US$ 100.000 |
 | `intermediaryInstitutionCnpjNumber` | obrigatório se houver intermediadora; exige também `intermediaryInstitutionName` |
 | `operationNumber` | enviar após o registro no Sistema de Câmbio, quando disponível |

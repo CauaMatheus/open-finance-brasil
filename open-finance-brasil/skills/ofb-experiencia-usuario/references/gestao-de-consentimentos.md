@@ -23,8 +23,9 @@ O ambiente Open Finance fica no primeiro nível do menu principal (REQ.DC-00100)
 ## Histórico e detalhes
 - Seção com histórico completo (REQ.DC-00200), separando transmitidos e recebidos (REQ.DC-00300).
 - Filtros (REQ.DC-20100) e logotipo da outra instituição (REQ.DC-20200 na IR; REQ.DC-33100 na IT).
-- Detalhes: validade (REQ.DC-00600), escopo (REQ.DC-00700), finalidade (REQ.DC-00800), prazos anteriores se houve renovação simplificada (REQ.DC-00900), motivo do cancelamento (REQ.DC-20300).
-- Pendente: dizer que há ação necessária e onde (REQ.DC-00950), com data e hora limite, 24 horas após a conclusão da solicitação (REQ.DC-00970, REQ.DC-00997).
+- Detalhes, na IR e na IT: validade (REQ.DC-00600) e escopo (REQ.DC-00700). Requisitos só da IR: finalidade (REQ.DC-00800), prazos anteriores se houve renovação simplificada (REQ.DC-00900), motivo do cancelamento (REQ.DC-20300).
+- Pendente, na IR: informar que há ação necessária e a instituição onde realizá-la (REQ.DC-00950), com data e hora limite, "em até 24 horas a partir da conclusão da solicitação" (REQ.DC-00970; REQ.DC-00997 em CIBA).
+- Pendente, na IT, em CIBA: informar que há ação necessária (REQ.DC-00760), com data e hora limite no mesmo prazo (REQ.DC-00770, REQ.DC-00780).
 
 ## Status exibidos
 
@@ -51,7 +52,7 @@ Motivos de rejeição (REQ.DC-03950):
 - `INTERNAL_SECURITY_REASON`: não usar termos que afirmem fraude.
 - `CONSENT_EXPIRED`, `CUSTOMER_MANUALLY_REJECTED`, `CONSENT_TECHNICAL_ISSUE`: não precisam aparecer na consulta.
 
-**Conflito interno do Guia**: REQ.DC-00400 pede Ativo/Pendente/Cancelado; REQ.DC-03800 usa Aguardando aprovação/Vencido/Encerrado. A base não diz qual rótulo prevalece. Um caminho compatível é agrupar pelos três status e mostrar o rótulo específico no detalhe; valide com a governança antes de tratar como conformidade.
+**Conflito interno do Guia**: REQ.DC-00400 pede Ativo/Pendente/Cancelado; REQ.DC-03800 usa Aguardando aprovação/Vencido/Encerrado. A base não diz qual rótulo prevalece.
 
 ## Revogar e cancelar
 - Revogar ativo, ou "Liberando acesso" (REQ.DC-01000); PJ inclui os status de alçada (REQ.DC-32900).
@@ -87,4 +88,4 @@ Renovação simplificada é **vedada** com múltiplas alçadas (REQ.DC-03200) e,
 - IT informa todos os aprovadores do consentimento (REQ.DC-33500).
 
 ## Atenção
-REC.DC-00500 trata filtros como opcionais, mas REQ.DC-20100, novo na v26, exige filtros na gestão. Siga o requisito.
+Filtros na página de gestão da v26 (PF, atualizada em 12/11/2026; PJ, em 13/11/2026): REC.DC-00500 diz "Disponibilizar, de forma opcional para cada instituição, filtros de busca"; REQ.DC-20100, incluído na v26, diz "permitir que o usuário aplique filtros". O Guia define requisitos como "Disposições obrigatórias que devem ser seguidas por todas as instituições participantes" e não trata desta divergência.

@@ -23,6 +23,7 @@ Uma única autenticação aprova dois consentimentos: dados (saldo e limites) e 
 | Permissões de dados restritas a `ACCOUNTS_READ`, `ACCOUNTS_BALANCES_READ`, `ACCOUNTS_OVERDRAFT_LIMITS_READ`, `RESOURCES_READ`; fora disso, 422 `COMBINACAO_PERMISSOES_INCORRETA` | TI, JSR |
 | Estender o secundário diretamente: 422 `ALTERACAO_NAO_PERMITIDA` | TI, JSR |
 | Revogar o primário revoga o de dados; o inverso não | TI, JSR |
+| Vínculo rejeitado também revoga o de dados | JSR |
 | TI em `CONSUMED` revoga o de dados | TI |
 | TI: não se altera prazo de validade | TI |
 | Vínculo: mudar o prazo estende o de dados para a mesma data | JSR |
@@ -30,8 +31,8 @@ Uma única autenticação aprova dois consentimentos: dados (saldo e limites) e 
 
 ## Contradições na base
 
-- GERAL admite aprovar o serviço e rejeitar os dados; TI e JSR falam em aprovação simultânea. A base não resolve; conferir o guia de experiência em `conhecimento/docs/ux/v.26.00.00-vinculacao-de-conta-j/_index.md`.
-- O campo aparece como `linkId` e `linkedId`. Vale `linkId`, como nas fichas `conhecimento/specs/automatic-payments-2.2.1.md` e `conhecimento/specs/enrollments-2.3.0.md`.
-- Aparece `APPROVED` no lugar de `AUTHORISED`. Valem os enums das fichas.
-- GERAL cita TI com JSR, mas a permissão do vínculo só cobre Pix Automático.
-- Os exemplos `POST /payments` e status `Initiated` são ilustrativos; não existem na API payments 5.0.0.
+- GERAL admite aprovar o serviço e rejeitar os dados; TI e JSR listam como cenários possíveis só a aprovação simultânea e a rejeição simultânea. GERAL diz que "cada produto poderá adotar adaptações específicas conforme suas particularidades, e essas variações estarão detalhadas nas páginas específicas da respectiva Jornada Otimizada".
+- TI e JSR (15/09/2025) escrevem o campo como `linkId` e `linkedId`. As fichas `conhecimento/specs/automatic-payments-2.2.1.md` (08/09/2026) e `conhecimento/specs/enrollments-2.3.0.md` (24/09/2026) trazem `linkId`. A base não diz qual prevalece.
+- TI e JSR (15/09/2025) dizem que o consentimento de dados aprovado muda para `APPROVED`. O enum de `data.status` em `conhecimento/specs/consents-3.4.0.md` (26/11/2026) tem `AUTHORISED`, `AWAITING_AUTHORISATION` e `REJECTED`. A base não diz qual prevalece.
+- GERAL (15/09/2025) lista a jornada "Vínculo de dispositivo e Transferências Inteligentes com JSR". Em `conhecimento/specs/enrollments-2.3.0.md` (24/09/2026), `RECURRING_PAYMENTS_INITIATE` é descrita como "iniciação de Pix Automático sem redirecionamento". A base não diz qual prevalece.
+- TI e JSR (15/09/2025) iniciam o pagamento com `POST /payments` e retorno `Initiated`. A ficha `conhecimento/specs/payments-5.0.0.md` (05/05/2026) tem `POST /pix/payments` e os status `RCVD`, `CANC`, `ACCP`, `ACPD`, `RJCT`, `ACSC`, `PDNG`, `SCHD`. A base não diz qual prevalece.

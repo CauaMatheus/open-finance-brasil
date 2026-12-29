@@ -19,7 +19,7 @@ Fontes: `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-inf
 - Quatro jornadas novas: PJ via CIBA; PJ hybrid flow com CIBA fallback; PJ via CIBA com múltiplos aprovadores; gestão PJ em página própria.
 - PF e PJ foram separados: REQ.DC-04200 e REQ.DC-04400 saem das páginas PF; REQ.DC-04300 sai das PJ.
 
-Mudanças que costumam exigir código:
+Mudanças de requisito:
 
 | Tema | Antes (v24) | v26 |
 |---|---|---|
@@ -29,12 +29,12 @@ Mudanças que costumam exigir código:
 | Revogar (REQ.DC-01000) | no histórico e nos detalhes | nos detalhes; inclui "Liberando acesso" |
 | Status (REQ.DC-00400) | ativos, pendentes e inativos | Ativo, Pendente, Cancelado; PJ com outros dois (REQ.DC-30200) |
 | Aprovadores que perdem o prazo (REQ.DC-12400) | novo pedido | novo pedido só para os dados não aprovados |
-| Filtros na gestão (REQ.DC-20100) | recomendação | requisito |
-| Múltiplos aprovadores | REQ.DC-12600 a REQ.DC-13200 | substituídos pela série REQ.DC-16600 a REQ.DC-20000 |
+| Filtros na gestão | recomendação (REC.DC-00500) | requisito incluído (REQ.DC-20100); REC.DC-00500 continua na página |
+| Múltiplos aprovadores | REQ.DC-12600 a REQ.DC-13200 | REQ.DC-12600 a REQ.DC-13200 removidos; REQ.DC-16600 a REQ.DC-20000 incluídos |
 
-Requisitos que existiam na v24 e sumiram do catálogo v26 (comparação de IDs feita na base): REQ.DC-00790, REQ.DC-00795, REQ.DC-00998, REQ.DC-12000, REQ.DC-12600, REQ.DC-12700, REQ.DC-12800, REQ.DC-12900, REQ.DC-13000, REQ.DC-13100, REQ.DC-13200, REQ.DC-13400, REQ.DC-13600, REC.DC-04000, REC.DC-04100 e **REQ.VC-08405** (trava de R$ 500,00 por transação; o changelog da v26 não o menciona, mas a retirada é coerente com a IN BCB 746, ver `jsr-vinculacao-de-conta.md`).
+Requisitos que existiam na v24 e sumiram do catálogo v26 (comparação de IDs feita na base): REQ.DC-00790, REQ.DC-00795, REQ.DC-00998, REQ.DC-12000, REQ.DC-12600, REQ.DC-12700, REQ.DC-12800, REQ.DC-12900, REQ.DC-13000, REQ.DC-13100, REQ.DC-13200, REQ.DC-13400, REQ.DC-13600, REC.DC-04000, REC.DC-04100 e **REQ.VC-08405** (trava de R$ 500,00 por transação; o changelog da v26 não o menciona; ver `jsr-vinculacao-de-conta.md`).
 
-IDs corrigidos em pagamentos, com o mesmo texto: avisos de tarifa do Pix Saque/Troco passaram de REQ.PG-02101 e REQ.PG-02102 para REQ.PG-02110 e REQ.PG-02120; REQ.PG-07610, REQ.PG-07620 e REQ.PG-07710 separam textos que dividiam o mesmo ID na v24. Planilhas de rastreabilidade feitas sobre a v24 precisam ser revistas.
+IDs corrigidos em pagamentos, com o mesmo texto: avisos de tarifa do Pix Saque/Troco passaram de REQ.PG-02101 e REQ.PG-02102 para REQ.PG-02110 e REQ.PG-02120; REQ.PG-07610, REQ.PG-07620 e REQ.PG-07710 separam textos que dividiam o mesmo ID na v24.
 
 Portabilidade (`REQ.PC`): nenhuma diferença de texto entre v24 e v26.
 
@@ -48,6 +48,6 @@ Fontes: `conhecimento/docs/geral/ciclo-monitoramento-da-jornada-d/17o-ciclo-de-m
 
 - 17º ciclo: dez/2026 a jan/2027, Guia v26.00.00, jornada **compartilhamento de dados PF via hybrid flow com hand-off**, transmissoras PF, alçada simples. A **CAIXA** está na lista de marcas.
 - Não conformidade gera ticket. Prazo da instituição para corrigir: **10 dias úteis**. Reteste: 5 dias úteis.
-- O SLA para em `EM CONTESTAÇÃO` e `CORREÇÃO IMPLEMENTADA`; **não** para em `IMPLEMENTADA CORREÇÃO PARCIAL`.
+- O SLA para em `EM CONTESTAÇÃO`, `ENCAMINHADO N3 ANÁLISE TÉCNICA`, `CORREÇÃO IMPLEMENTADA`, `EM VALIDAÇÃO DE EVIDÊNCIA` e `AGUARDANDO VALIDAÇÃO DA NÃO CONFORMIDADE`; **não** para em `IMPLEMENTADA CORREÇÃO PARCIAL`. Sobre `CORREÇÃO IMPLEMENTADA`, os anexos do Service Desk (24/11/2026) dizem que não pausa: ver a skill `ofb-operacao`.
 - Evidência: de preferência vídeo em produção, com dados sensíveis tratados e a minutagem da correção.
-- A página do ciclo diz que a v26 foi publicada em 08/10/2026; o informe dessa data trata da v25 e o da v26 é de 29/10/2026. Prevalece o informe, que é o registro datado de cada publicação.
+- Data de publicação da v26: a página do 17º ciclo (atualizada em 08/12/2026) diz 08/10/2026; o índice do Guia v26 diz 29/10/2026, e o repositório de informes (atualizado em 28/12/2026) traz a v25 em 08/10/2026 e a v26 em 29/10/2026. A base não diz qual prevalece.

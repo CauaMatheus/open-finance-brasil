@@ -8,7 +8,7 @@ description: "Portabilidade de crédito no Open Finance Brasil: crédito pessoal
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 > **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
+> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: onde abrir está na skill `ofb-certificacao`, seção 8.
 
 Dois produtos, duas APIs, mesma espinha dorsal. **CP** = crédito pessoal sem consignação; **CF** = consignado federal. As siglas entre colchetes (`[ME-CP]`) são as fontes da seção 6.
 
@@ -21,8 +21,8 @@ Papéis: **proponente** (oferece o novo contrato, chama a API, liquida) e **cred
 | credit-portability (CP) | 1.1.0 | Go live regulatório em **03/11/2026** [VIG-CP] | `conhecimento/specs/credit-portability-1.1.0.md` | [SW-CP] |
 | payroll-credit-portability (CF) | 1.0.0-RC.1 | Publicada como *release candidate*; **cronograma suspenso**, sem data de obrigatoriedade [IDX-CF] | `conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md` | [SW-CF] |
 
-- CP: v1.0.0 rodou o piloto (03/11/2025 a 01/02/2026) e foi sucedida pela 1.1.0. Diferenças: `totalNumberOfInstallments` virou `totalNumberOfInstalments`, `installmentAmount` virou `instalmentAmount` (POST e GET) e a descrição de `isEligible` mudou para incluir contratos com garantia [CL-CP].
-- CF: a suspensão visa a integração com a averbadora e será "retomado oportunamente" [IDX-CF]. Nunca diga que CF está em produção. Reconfira a página antes de afirmar datas.
+- CP: v1.0.0 rodou o piloto (03/11/2025 a 01/02/2026) e foi sucedida pela 1.1.0. Diferenças: `totalNumberOfInstallments` virou `totalNumberOfInstalments`, `installmentAmount` virou `instalmentAmount` (POST e GET) e a descrição de `isEligible` passou a dizer que o contrato do CADOC 3040 domínio 02, subdomínio 03, sem "nenhum outro bloqueio que impeça a portabilidade (pela registradora ou OFB)", deve informar `TRUE` e, caso contrário, `FALSE` [CL-CP].
+- CF: a suspensão "visa viabilizar a construção da integração entre a jornada do Open Finance e a jornada da averbadora para gestão da margem consignável", e o cronograma "será retomado oportunamente" [IDX-CF].
 
 ## 2. Regras essenciais
 
@@ -44,7 +44,7 @@ Papéis: **proponente** (oferece o novo contrato, chama a API, liquida) e **cred
 
 **Liquidação**
 9. A proponente liquida por **STR0052 no mesmo dia** em que o pedido entra em ACCEPTED_SETTLEMENT_IN_PROGRESS, com os dados de `GET /portabilities/{portabilityId}/account-data` [ME-CP].
-10. A ausência do `POST .../payment` não autoriza a credora a rejeitar: a STR identifica o pedido [FICHA-CP]. A credora confirma pelo STR, não pela notificação.
+10. Sem a notificação (`POST .../payment`) após a STR0052, a credora "não deverá cancelar o Pedido de Portabilidade pela falta dessa notificação, dado que a STR0052 possui informações que ajudam a identificar o referido Pedido de Portabilidade" [PRD-CP].
 11. O contrato novo só é efetivado após PORTABILITY_COMPLETED [ME-CP].
 
 **Transporte**
@@ -77,9 +77,9 @@ Só a **credora** muda o estado. Prazos: [ME-CP] e [ME-CF].
 | AWAITING_CONTRACT_DISCHARGE (CF) | PORTABILITY_COMPLETED | desaverbação feita | 2 dias úteis |
 | AWAITING_CONTRACT_DISCHARGE (CF) | REJECTED | sem desaverbação; estorno STR0010 motivo 85 | 10 dias corridos do envio da STR0052 |
 
-Terminais: PORTABILITY_COMPLETED, REJECTED, CANCELLED. Regra prática: `rejectedBy=USUARIO` no PATCH leva a CANCELLED; `PROPONENTE` leva a REJECTED.
+Terminais: PORTABILITY_COMPLETED, REJECTED, CANCELLED. No mapeamento por motivo de [ME-CP] e [ME-CF], CANCELLED tem `rejectedBy` `USUARIO`; REJECTED tem `CREDORA` ou `PROPONENTE`, conforme o motivo.
 
-Consulta sugerida ao GET: a cada 2 horas, das 8h às 18h, em dias úteis, mais consultas por ação do usuário.
+Consulta ao GET: "Cada portabilityId deve respeitar o prazo de consulta. Fortemente recomendado que ocorra a cada 2 horas, entre 8h e 18h, em dias úteis." Consultas esporádicas, conforme ação do usuário, ficam "sem restrição de dia e horário" (`conhecimento/docs/pc/documentacao-tecnica-api-portabi/_index.md`; mesmo texto em [TEC-CF]).
 
 ## 4. Erros e quando retornar
 
@@ -90,7 +90,7 @@ Consulta sugerida ao GET: a cada 2 horas, das 8h às 18h, em dias úteis, mais c
 | `EM_ANDAMENTO` | já há portabilidade ativa para o contrato |
 | `CONTRATO_INVALIDO` | contrato não identificado/ inválido |
 | `CONTRATO_NAO_ELEGIVEL` | contrato inelegível |
-| `PRAZO_ACIMA_LIMITE` | prazo proposto maior que o original |
+| `PRAZO_ACIMA_LIMITE` | "Prazo do empréstimo maior ao restante das parcelas a serem liquidadas no contrato original" |
 | `PERIODICIDADE_INVALIDA` | periodicidade diferente da original |
 | `CAMPO_INCONSISTENTE` | dado divergente do contrato |
 | `SEM_EVIDENCIA_ASSINATURA` | falta a evidência em `digitalSignatureProof` |
@@ -104,7 +104,8 @@ Outros:
 | validação genérica, qualquer endpoint | 422 `PARAMETRO_NAO_INFORMADO`, `PARAMETRO_INVALIDO`, `NAO_INFORMADO` |
 | `/payment` fora de ACCEPTED_SETTLEMENT_IN_PROGRESS ou PAYMENT_ISSUE | 422 `PAGAMENTO_EFETUADO_FORA_PRAZO` |
 | `/cancel` em estado que não permite | 422 `CANCELAMENTO_NÃO_EFETUADO` (CP) / `CANCELAMENTO_NAO_EFETUADO` (CF) |
-| `/request-discharge` recusado (CF) | 422 `SOLICITAÇÃO_NÃO_EFETUADA`, `CAMPO_INCONSISTENTE` |
+| `/request-discharge` fora de AWAITING_CONTRACT_DISCHARGE (CF) | 422 `SOLICITAÇÃO_NÃO_EFETUADA` |
+| `/request-discharge` com CNPJ da proponente igual ao da credora (CF) | 422 `CAMPO_INCONSISTENTE` |
 | `x-fapi-interaction-id` ausente ou inválido | 400, devolvendo um id gerado |
 | assinatura inválida | 400 `BAD_SIGNATURE` |
 | consentimento expirado no POST | 401 (cenário 11) |
@@ -114,22 +115,22 @@ Detalhes, ordem de validação e enums: `references/campos-e-erros.md`. Nunca mo
 
 ## 5. Armadilhas
 
-1. **Garantia.** O FAQ do índice [IDX-CP] (24/08/2026) ainda exclui contratos com garantia; o PRD 1.1.0 (02/10/2026) inclui. Vale o PRD.
+1. **Garantia.** O FAQ do índice [IDX-CP] (24/08/2026) lista "empréstimos com qualquer tipo de garantia" entre as modalidades não inclusas "nesta primeira entrega"; o [PRD-CP] 1.1.0 (02/10/2026) inclui os contratos "independentemente da existência de garantia vinculada à operação".
 2. **Retenção não é cancelamento.** Aceite de contraproposta = REJECTED com `RETENCAO_DO_CLIENTE` e `statusReason.digitalSignatureProof`, nunca CANCELLED.
-3. **Til no código de erro.** CP escreve `CANCELAMENTO_NÃO_EFETUADO` (só na descrição, sem enum), CF escreve `CANCELAMENTO_NAO_EFETUADO`. Como cliente, aceite ambos.
+3. **Til no código de erro.** CP escreve `CANCELAMENTO_NÃO_EFETUADO` (só na descrição, sem enum), CF escreve `CANCELAMENTO_NAO_EFETUADO`.
 4. **Valor maior que o saldo.** Os cenários CP esperam `NAO_INFORMADO`; os CF esperam `VALOR_DIVERGENTE`.
-5. **Nomes antigos com dois "l"** (`installmentAmount`) quebram na 1.1.0.
+5. **Nomes antigos com dois "l"** (`totalNumberOfInstallments`, `installmentAmount`) foram removidos na 1.1.0 [CL-CP].
 6. **`/payment` difere**: CP exige `data.portabilityId` no corpo; CF não tem esse campo.
 7. **Caminho de account-data** é `/portabilities/{portabilityId}/account-data`, embora páginas e RNF escrevam `/account-data`.
-8. **`DESAVERBACAO_NAO_REALIZADA`** está na máquina de estados CF, mas não no enum da RC.1. Enviar esse valor viola o schema.
-9. **Margem tem três grafias**: `RESERVA_DA_MARGEM` (enum RC.1), `RESERVA_MARGEM` (máquina de estados), `RESERVA_DE_MARGEM` (cenário CF 13). Use a do enum.
-10. **`/payment-reversal`** citado no índice técnico CF só existia na beta.1; na RC.1 o endpoint é `/request-discharge`.
+8. **`DESAVERBACAO_NAO_REALIZADA`** está na máquina de estados CF (06/05/2026), mas não no enum da RC.1 (30/04/2026). A base não diz qual prevalece.
+9. **Margem tem três grafias**: `RESERVA_DA_MARGEM` (enum da RC.1, 30/04/2026), `RESERVA_MARGEM` (máquina de estados, 06/05/2026), `RESERVA_DE_MARGEM` (cenário CF 13, 01/12/2025, e descrição de `typeAdditionalInfo` no `/cancel` da RC.1). A base não diz qual prevalece.
+10. **`/payment-reversal`** está no índice técnico CF [TEC-CF] (01/12/2025) como "Solicita o estorno da STR efetuada para liquidar o contrato consignado" e na especificação beta.1; não está na RC.1. A RC.1 tem `/request-discharge`, "usado para relembrar a instituição credora que a desaverbação do contrato ainda está pendente".
 11. **Produto na API Empréstimos**: a 2.7.0 removeu `productSubTypeCategory`; o filtro passa a ser `productSubType = CREDITO_PESSOAL_SEM_CONSIGNACAO`. Os cenários antigos ainda citam `CREDITO_PESSOAL_CLEAN` [CL-LOANS].
-12. **Motivo `DIVERGENCIA_DE_PAGAMENTO_EFETUADO`** pertence a PAYMENT_ISSUE; a rejeição final usa `DECURSO_DO_PRAZO_PARA_PAGAMENTO` (mas o cenário CF 12 espera o primeiro em REJECTED).
+12. **Motivo `DIVERGENCIA_DE_PAGAMENTO_EFETUADO`.** Em [ME-CP] (22/09/2026) e [ME-CF] (06/05/2026) ele é de PAYMENT_ISSUE, e a rejeição por falta de ajuste usa `DECURSO_DO_PRAZO_PARA_PAGAMENTO`. O [PRD-CP] (02/10/2026) lista "Divergência de dados referente ao pagamento efetuado" entre os motivos de recusa pela credora: "Proponente realizou a liquidação com valor divergente e retentativas não foram satisfatórias". O cenário CF 12 (01/12/2025) espera `DIVERGENCIA_DE_PAGAMENTO_EFETUADO` em REJECTED. A base não diz qual prevalece.
 13. **Idempotência não é consulta**: repetir a mesma chave devolve o recurso com o status atual, mas a página pede para não usar isso no lugar do GET.
 
-14. **Validade do consentimento**: o PRD pede 15 dias **corridos**; o Guia de UX v26 (`REQ.PC-00200`) manda renovar se expira em até 15 dias **úteis**. O critério em dias úteis é mais longo e atende aos dois.
-15. **Desistência na credora**: o Guia de UX v26 (`REQ.PC-07600`) fala em permitir a desistência até a liquidação; a máquina de estados só aceita cancelamento pela credora até PENDING. A API segue a máquina.
+14. **Validade do consentimento**: o PRD (02/10/2026) pede "no mínimo, 15 dias corridos após a solicitação"; o Guia de UX v26 (`REQ.PC-00200`, 29/10/2026) manda direcionar o usuário para a Jornada de Compartilhamento de Dados se o consentimento "expirar em até 15 dias úteis a partir da data de solicitação". A base não diz qual prevalece.
+15. **Desistência na credora**: o Guia de UX v26 (`REQ.PC-07600`, 29/10/2026) manda a credora "Permitir desistência da Portabilidade de Crédito antes da liquidação". O [PRD-CP] (02/10/2026) admite a desistência "a qualquer momento antes de ocorrer a liquidação da operação", nos canais da proponente e da credora, e também fixa o prazo final no primeiro evento entre "9h do terceiro dia útil após a solicitação" e a "atualização da máquina de estados pela instituição credora original". Em [ME-CP] (22/09/2026), o cancelamento no canal da credora vai até PENDING; em ACCEPTED_SETTLEMENT_IN_PROGRESS, "somente no canal digital da instituição proponente". A base não diz qual prevalece.
 
 ## 6. Mapa de documentos
 

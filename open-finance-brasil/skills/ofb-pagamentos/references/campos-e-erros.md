@@ -21,7 +21,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 | `payment.date` | Imediato; exclui `schedule` |
 | `payment.currency`, `payment.amount` | `BRL`; `^((\d{1,16}\.\d{2}))$` |
 | `payment.ibgeTownCode` | 7 dígitos; obrigatório para QR Code com vencimento |
-| `debtorAccount` | Opcional na requisição. Na consulta, obrigatório em `AUTHORISED` e `CONSUMED` |
+| `debtorAccount` | Opcional na requisição. Na consulta, obrigatório em `AUTHORISED` e `CONSUMED`; em `REJECTED`, condicional: obrigatório nos casos em que o usuário selecionou a conta |
 
 ### schedule
 
@@ -42,7 +42,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 | Campo | Regra |
 |---|---|
 | `localInstrument` | `MANU`, `DICT`, `QRDN`, `QRES`, `INIC`, `APES`, `APDN` (os dois últimos são NFC) |
-| `proxy` | Até 77. `MANU`: não preencher. `INIC`: opcional. Demais: obrigatório |
+| `proxy` | Até 77. `MANU`: não deve ser preenchido. `INIC`, `DICT`, `APDN`, `APES`, `QRDN`, `QRES`: deve ser sempre preenchido com a chave Pix. A validação no DICT pela detentora é opcional em `INIC` |
 | `qrCode` | Até 512. Obrigatório em `QRDN`, `APDN`, `QRES`, `APES` |
 | `payloadJWS` | Até 16384. Obrigatório em `QRDN` e `APDN` |
 | `creditorAccount` | `ispb` (8), `issuer` (obrigatório em `CACC` e `SVGS`), `number`, `accountType` (`CACC`, `SVGS`, `TRAN`) |
@@ -97,7 +97,7 @@ Prioridade quando há mais de um motivo (seção 5.2 da descrição da API):
 | Autorização do cliente | 1 `AUTENTICACAO_DIVERGENTE`; 2 `CONTA_NAO_PERMITE_PAGAMENTO`; 3 `CONTAS_ORIGEM_DESTINO_IGUAIS`; 4 `VALOR_INVALIDO`; 5 `QRCODE_INVALIDO`; 6 `VALOR_ACIMA_LIMITE`; 7 `SALDO_INSUFICIENTE`; 8 `FALHA_INFRAESTRUTURA`; 9 `NAO_INFORMADO` |
 | Authorisation code emitido | 1 `FALHA_INFRAESTRUTURA`; 2 `NAO_INFORMADO`; 3 `TEMPO_EXPIRADO_CONSUMO` |
 
-A página do diagrama de sequência v5 omite `AUTENTICACAO_DIVERGENTE`; usar a ficha.
+Na etapa "Autorização do cliente", a ficha (5.0.0, de 2026-05-05) traz `AUTENTICACAO_DIVERGENTE` com prioridade 1. `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/diagrama-de-sequencia-v5.0.0-sv-pagamentos.md` (2026-05-05) não traz esse código e começa em `CONTA_NAO_PERMITE_PAGAMENTO` com prioridade 1. A base não diz qual prevalece.
 
 Em JSR (seção 5.3), a rejeição do consentimento só usa `TEMPO_EXPIRADO_AUTORIZACAO`, `TEMPO_EXPIRADO_CONSUMO` e `FALHA_INFRAESTRUTURA`; as demais validações ficam para o pagamento. A API enrollments também manda usar `CONTA_NAO_PERMITE_PAGAMENTO` quando a conta diverge do vínculo: ver a skill ofb-jsr.
 
@@ -111,8 +111,8 @@ Em JSR (seção 5.3), a rejeição do consentimento só usa `TEMPO_EXPIRADO_AUTO
 | `PAGAMENTO_DIVERGENTE_CONSENTIMENTO`, `DETALHE_PAGAMENTO_INVALIDO` | |
 | `PAGAMENTO_RECUSADO_DETENTORA`, `CONTA_NAO_PERMITE_PAGAMENTO` | |
 | `PAGAMENTO_RECUSADO_SPI` | `detail` com o código da PACS.002 |
-| `FALHA_INFRAESTRUTURA_SPI`, `FALHA_INFRAESTRUTURA_DICT`, `FALHA_INFRAESTRUTURA_ICP`, `FALHA_INFRAESTRUTURA_PSP_RECEBEDOR`, `FALHA_INFRAESTRUTURA_DETENTORA` | Preferir ao genérico |
-| `FALHA_INFRAESTRUTURA`, `CONTAS_ORIGEM_DESTINO_IGUAIS` | Só retrocompatibilidade |
+| `FALHA_INFRAESTRUTURA_SPI`, `FALHA_INFRAESTRUTURA_DICT`, `FALHA_INFRAESTRUTURA_ICP`, `FALHA_INFRAESTRUTURA_PSP_RECEBEDOR`, `FALHA_INFRAESTRUTURA_DETENTORA` | |
+| `FALHA_INFRAESTRUTURA`, `CONTAS_ORIGEM_DESTINO_IGUAIS` | "não serão excluídos, apenas deixaram de ser utilizados" |
 | `FALHA_AGENDAMENTO_PAGAMENTOS` | Agendamento recorrente; ausente do enum do 201 do POST |
 | `CHAVE_PIX_DIVERGENTE_AGENDAMENTO_LIQUIDACAO` | Reconsulta ao DICT antes da liquidação |
 

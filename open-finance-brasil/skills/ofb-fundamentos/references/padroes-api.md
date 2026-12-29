@@ -1,12 +1,12 @@
 # Padrões transversais das APIs
 
-Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Quando a especificação de uma API for mais estrita que esta página geral, siga a especificação da API.
+Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## URI (`conhecimento/docs/apis/padroes/estrutura-da-uri.md`, 2022-10-27)
 
 `<host>/open-banking/<api>/<versão>/<recurso>`, ex.: `<host>/open-banking/channels/v1/electronic-channels`.
 - `<versão>` é `v` + major. Minor e patch não aparecem na URI.
-- O segmento é `open-banking`, com hífen. O guia de certificação traz exemplos com `/openbanking/`; não copie.
+- O segmento é `open-banking`, com hífen, "uma string constante". O guia de certificação (`conhecimento/docs/cert/certificacao-de-conformidade/guia-de-certificacao-de-conformidade.md`, 2024-08-14) traz exemplos com `/openbanking/`.
 
 ## Cabeçalhos de requisição (`conhecimento/docs/apis/padroes/cabecalhos-http.md`, 2025-09-25)
 
@@ -24,7 +24,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Quand
 | `x-customer-user-agent` | Condicional | user agent do usuário |
 | `x-webhook-interaction-id` | Sim | um por tentativa de notificação (contexto de webhook) |
 
-**Nota sobre `x-fapi-interaction-id`**: divergência real. Os parâmetros em `conhecimento/openapi/accounts/2.5.1.yaml`, `payments/5.0.0.yaml` e `consents/3.4.0.yaml` têm `required: true`. O texto de accounts 2.5.1: "Caso não seja recebido ou se for recebido um valor inválido, a transmissora deve gerar um x-fapi-interaction-id e retorná-lo na resposta com o HTTP Status Code 400."
+**Nota sobre `x-fapi-interaction-id`**: os documentos divergem. A página geral (2025-09-25) diz "Não" obrigatório. Os parâmetros em `conhecimento/openapi/accounts/2.5.1.yaml` (página de 2026-07-10), `conhecimento/openapi/payments/5.0.0.yaml` (2026-05-05) e `conhecimento/openapi/consents/3.4.0.yaml` (2026-11-26) têm `required: true`. A base não diz qual prevalece. O texto de accounts 2.5.1: "Caso não seja recebido ou se for recebido um valor inválido, a transmissora deve gerar um x-fapi-interaction-id e retorná-lo na resposta com o HTTP Status Code 400."
 
 ## Cabeçalhos de resposta
 
@@ -75,7 +75,6 @@ Lista sem registros: 200 com lista vazia, se `data` é array e o mínimo definid
 - **Ajuste de offset**: pedida a 2ª página de 1000 a uma instituição com teto 800, ela devolve os itens 801 a 1600.
 - **Mínimo**: pedidos 5 por página com 47 registros, devolve 25 na primeira e 22 na segunda.
 - `first`: obrigatório se não for a primeira. `last`: obrigatório se não for a última **e** se o endpoint especificar o campo. `prev`/`next`: só quando existem.
-- Consequência para a receptora: navegue por `links.next`, não calcule páginas com o `page-size` pedido.
 - Filtros e paginação são independentes.
 - `PAGE_NOT_FOUND` não aparece em nenhum YAML da base; vem só desta página geral.
 
@@ -95,8 +94,6 @@ Lista sem registros: 200 com lista vazia, se `data` é array e o mínimo definid
 | Enum | maiúsculas, `_` no lugar de espaço, sem acento, artigo ou preposição |
 | CountryCode / IbgeCode | alpha3 / 7 dígitos |
 
-O `pattern` do YAML da API prevalece para validação de cada campo.
-
 ## Obrigatoriedade (`conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md`, 2023-11-28)
 
 Duas dimensões: regulatória (IN nº 371, de 10/04/2023) e técnica (IN nº 306, de 19/09/2022).
@@ -114,15 +111,16 @@ Duas dimensões: regulatória (IN nº 371, de 10/04/2023) e técnica (IN nº 306
 | 9 | Opcional | Opcional | faz sentido no contexto | A critério da instituição |
 | 10 | Opcional | Opcional | não faz sentido | Não |
 
-- Vetado enviar null, string vazia, "NA" ou valor fora do domínio. Nas Fases 1 e 4A, durante a transição, omitido equivale a `null`, mas string vazia não.
-- Sem o dado obrigatório (índices 1 e 4): abrir chamado no Service Desk e ter plano de ação.
-- O atributo aparece grafado `x-regulatory-required` e `x-regulatoryrequired` na mesma página; nos YAML da base a grafia é sempre `x-regulatory-required`, e ele só existe em Dados Abertos, consents e resources.
+- Vetado enviar null, string vazia, "NA" ou valor fora do domínio. Nas Fases 1 e 4A, durante a transição: omitido equivale a `null`, mas string vazia não; campo obrigatório que a instituição não possui recebe "NA", exceto ENUM, sempre preenchido com valor válido.
+- Sem o dado obrigatório e sem poder omiti-lo pelas regras de obrigatoriedade técnica (índices 1 e 4): a instituição deverá abrir chamado no Service Desk, para que o grupo técnico analise e recomende a ação a ser adotada.
+- Qualquer divergência das regras das especificações deve ser comunicada ao ecossistema e ao regulador, e a instituição estabelece um plano de ação para regularizar.
+- O atributo aparece grafado `x-regulatory-required` e `x-regulatoryrequired` na mesma página; nos YAML da base a grafia é sempre `x-regulatory-required`. Nas versões mais recentes, ele aparece em consents, resources, channels 2.1.0, capitalization-bonds, insurances, pension e `opendata-*`; acquiring-services, exchange e investments não o têm.
 
 ## IDs de recurso (`conhecimento/docs/apis/padroes/formacao-e-estabilidade-do-id.md`, 2023-08-14)
 
 - Opaco: não pode ser combinação de outros campos nem permitir extrair conteúdo sensível.
 - String de até 100 caracteres, RFC 2141 seção 2.1; sem dado pessoal.
-- Único no contexto da API; não depende da data de consulta nem do consentimento.
+- Único no contexto da API; estável e imutável "independente da data de consulta e do consentimento". Pode haver exceções, documentadas no Swagger das APIs.
 - Muda se mudar a identificação natural do recurso (banco, agência, conta).
 - Nome específico (`accountId`), nunca `id`.
 
@@ -137,4 +135,4 @@ Duas dimensões: regulatória (IN nº 371, de 10/04/2023) e técnica (IN nº 306
 | Campo ou query param | prefixo `<PID>-`; em requisição, sempre opcional |
 | Versão da extensão | header `x-<PID>-v` |
 
-Proibido alterar campo ou enum existente ou tornar obrigatório o que é opcional.
+Campos existentes não devem ser modificados, o que inclui adicionar opções em Enum. Um campo obrigatório não deve se tornar opcional como resultado de uma extensão.

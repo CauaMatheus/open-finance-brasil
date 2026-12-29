@@ -51,5 +51,5 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 
 ## Outros pontos
 
-- Valores atrasados só podem ser somados no próximo ciclo se o consentimento não tiver `fixedAmount`.
-- Um exemplo de TENT admite reaproveitar o `endToEndId` no extradia após `SALDO_INSUFICIENTE`; a regra da página exige um novo. Seguir a regra.
+- O recebedor pode consolidar os valores em atraso e incluí-los na próxima cobrança do novo ciclo, desde que respeitados os limites do consentimento e da conta do pagador, e desde que o consentimento não possua um valor fixo (`fixedAmount`).
+- `endToEndId` no extradia: TENT (2026-09-08) se contradiz. No exemplo de `SALDO_INSUFICIENTE`: "O mesmo e2eID pode ser usado na nova tentativa intradia ou extradia". Na regra do fluxo extradia, o novo pagamento pode alterar apenas "novo e2eID; adição do originalRecurringPaymentId; e nova data". A base não diz qual prevalece.

@@ -32,20 +32,19 @@ O scope `resources` acompanha todos.
 Não dá para pedir só empréstimos: faltando uma, 422 `COMBINACAO_PERMISSOES_INCORRETA`. O mesmo vale para investimentos.
 
 ## Validação na transmissora
-Ordem sugerida (a base só fixa que segurança vem antes de negócio):
-1. Token e cabeçalhos: 401, 403 ou 400.
-2. Valor fora do enum ou payload malformado: 400.
-3. PF e PJ juntos: `PERMISSAO_PF_PJ_EM_CONJUNTO`.
-4. `CUSTOMERS_BUSINESS_*` sem `businessEntity`: `INFORMACOES_PJ_NAO_INFORMADAS`.
-5. `businessEntity` com `CUSTOMERS_PERSONAL_*`: `PERMISSOES_PJ_INCORRETAS`.
-6. O conjunto pedido é união de grupos completos? Se não: `COMBINACAO_PERMISSOES_INCORRETA`.
-7. `expirationDateTime` no passado ou acima de um ano: `DATA_EXPIRACAO_INVALIDA`.
-8. Remover grupos de contas/cartões que a instituição não oferece. Se nada funcional restar: `SEM_PERMISSOES_FUNCIONAIS_RESTANTES`.
-9. Devolver 201 com as permissions **efetivas**.
+Casos de 422 no `POST /consents`, pelas Orientações. A base não dá uma ordem entre eles.
+- Permissions cadastrais de PF e PJ em conjunto: `PERMISSAO_PF_PJ_EM_CONJUNTO`.
+- `CUSTOMERS_BUSINESS_*` sem `businessEntity`: `INFORMACOES_PJ_NAO_INFORMADAS`.
+- `businessEntity` com `CUSTOMERS_PERSONAL_*`: `PERMISSOES_PJ_INCORRETAS`.
+- Permissions divergentes do agrupamento da tabela: `COMBINACAO_PERMISSOES_INCORRETA` (400 ou 422: ver SKILL.md, seção 4).
+- `expirationDateTime` no passado ou maior que um ano: `DATA_EXPIRACAO_INVALIDA`.
+- Sem permissões funcionais após a remoção de um agrupamento: `SEM_PERMISSOES_FUNCIONAIS_RESTANTES`.
 
-A receptora deve ler as permissions da resposta, que podem ser menos do que as pedidas.
+No 201, a transmissora deve retornar "apenas o subconjunto de permissions por ela suportada". A exceção são os produtos agrupados (Operações de Crédito, Investimentos e Câmbio), em que todas as permissões do agrupamento devem ser mantidas.
 
 ## Manter ou remover
+Pelas Orientações (2026-11-26):
+
 | Situação | Contas e cartões | Crédito, investimento e câmbio |
 |---|---|---|
 | Transmissora não oferece o produto | Remove o grupo | Mantém |
@@ -53,7 +52,7 @@ A receptora deve ler as permissions da resposta, que podem ser menos do que as p
 | Cliente contrata depois | Recurso novo não entra sozinho (seleção individual) | Entra na lista de recursos |
 
 - Até a 2.1.0, os grupos não oferecidos eram sempre removidos. Consentimentos antigos mantêm as permissions da época.
-- O PRD (RF-CRI-004) fala em manter o grupo "mesmo quando a transmissora não comercialize o produto", sem separar os tipos. A regra detalhada está nas Orientações, da mesma data: use a tabela acima.
+- **Conflito**, contas e cartões que a transmissora não oferece: o PRD (RF-CRI-004, 2026-11-26) diz "Manter as permissions do agrupamento solicitado, mesmo quando a transmissora não comercialize o produto", sem separar os tipos. As Orientações (2026-11-26) dizem que os produtos com seleção por identificador "devem ter o agrupamento de permissões removidos quando a instituição transmissora não oferecer o produto", e o swagger 3.4.0 (2026-11-26) também manda remover, exceto nos agrupados. A base não diz qual prevalece.
 - Consequência no AS: o well-known declara os escopos de crédito, investimento e câmbio mesmo sem produto (skill `ofb-seguranca`).
 
 ## Marcas na jornada

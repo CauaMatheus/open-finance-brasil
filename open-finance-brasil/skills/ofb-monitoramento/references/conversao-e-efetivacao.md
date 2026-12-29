@@ -4,7 +4,8 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## Regras comuns
 - Mês = semanas de sábado a sexta cuja sexta-feira cai no mês. Junho/2026 vai de 30/05/2026 a 26/06/2026.
-- Fonte: PCM, reporte do **client**. Tráfego da FVP e chamadas para si mesmo ficam fora.
+- Fonte da conversão: só a PCM, com o reporte do **client** (`orgid = clientorgid`). Fonte da efetivação: a PCM e a Base de Status de Pagamento, esta com o `PAYMENTSTATUS` reportado pela detentora (server).
+- Tráfego da FVP e chamadas para si mesmo ficam fora.
 - Tolerância = (80% x TOP 3) - 3 p.p. Diagnóstico = 48% x TOP 3.
 
 | Estado | Condição |
@@ -14,8 +15,6 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 | Diagnóstico | taxa < Diagnóstico: avaliação por empresa especializada |
 
 - Nota: 0 abaixo do Diagnóstico; 0 a 7 linear até a Tolerância; 7 a 10 linear até 100%. Uma casa decimal, para baixo.
-
-Exemplo: TOP 3 = 80%. Tolerância = 64 - 3 = 61%. Diagnóstico = 38,4%.
 
 ## Conversão (item 2.6.2)
 Fonte: `conhecimento/docs/monit/2.6.2-taxa-de-conversao/2.6.2-taxa-de-conversao-v4-vigente.md` (v4, 06/11/2026)
@@ -35,16 +34,16 @@ Sai do denominador:
 2. chamada não pareada;
 3. `dropReason` igual a `NO_CREDENTIAL`. Até 09/10/2026 saía qualquer valor diferente de `NONE` ou nulo;
 4. `consentId` nulo (`enrollmentId` no vínculo);
-5. cliente nunca redirecionado à detentora: sem `consentId` na base de Hybrid Flow. Vale desde o fechamento de outubro/2026.
+5. cliente nunca redirecionado à detentora: sem `consentId` na base de Hybrid Flow. Vale desde o fechamento de outubro/2026. "Não entram nesse filtro os consentimentos que foram autorizados (visão negócio ou /token), mas não possuem reporte de direcionamento."
 
 Numerador: `/token` com `AUTHORIZATION_CODE` e 2xx, ou uso em API de negócio. Vínculo só usa negócio: `POST /open-banking/enrollments/v2/enrollments/{enrollmentId}/fido-registration`.
 
 - Pagamentos = média ponderada, pelo volume válido, entre redirecionamento, Pix Automático e Transferências Inteligentes. JSR (FIDO) fica fora.
-- TOP 3: as três maiores taxas em janela de três meses, entre os conglomerados que somam 99% da base do produto.
+- TOP 3: "taxa de conversão ponderada das três instituições selecionadas", as de maiores taxas em janela de três meses, entre os conglomerados que somam 99% da base do produto.
 - Desde o fechamento de setembro/2026 só vale a PCM; a planilha acabou.
 - Histórico: `conhecimento/docs/hist/monit/2.6.2-taxa-de-conversao/2.6.2-taxa-de-conversao-v3.md` e `-v2.md` estão superadas.
 
-Para melhorar a taxa: reporte o Hybrid Flow completo e o `dropReason` correto (skill `ofb-pcm-mqd`) e use o Coeficiente de Impacto (válidas menos autorizadas) para achar a contraparte que mais pesa.
+Coeficiente de Impacto = solicitações válidas menos consentimentos autorizados. No painel, os *clients* aparecem em ordem decrescente desse coeficiente.
 
 ## Efetivação de pagamento
 Fonte: `conhecimento/docs/monit/efetivacao-de-pagamento/efetivacao-de-pagamento-v2-vigente.md` (v2, 07/12/2026)

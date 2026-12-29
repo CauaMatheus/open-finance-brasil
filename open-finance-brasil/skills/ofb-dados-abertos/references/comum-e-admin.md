@@ -52,7 +52,7 @@ Dos blocos de `invocations` em diante, cada um tem `currentDay` e `previousDays`
 
 ### Restrição de acesso por IP
 
-Restringir é opcional. Quem restringe deve liberar (lista de 2025-11-11; conferir a página antes de aplicar em firewall):
+Restringir é opcional. Quem restringe deve liberar (lista de 2025-11-11):
 
 - Diretório: 54.184.72.46, 44.236.37.249, 44.225.153.192
 - Conformance Suite: 52.42.104.2

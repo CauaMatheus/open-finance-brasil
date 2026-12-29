@@ -45,27 +45,27 @@ O consentimento é por agrupamento: o cliente compartilha todas as modalidades, 
 | Liquidado há mais de 12 meses, já compartilhado | `UNAVAILABLE` | não aparece | 403 |
 | Liquidado há mais de 12 meses, nunca compartilhado | não aparece | não aparece | 403 |
 | Cancelado, em perda ou portado, já compartilhado | `UNAVAILABLE` | não aparece | 403 |
-| Cancelado, em perda ou portado, consentimento novo | não é exposto | não aparece | 403 |
+| Cancelado, em perda ou portado, consentimento novo | não é escopo de exposição | não é escopo de exposição | as orientações não dizem o retorno |
 | Bloqueio temporário | `TEMPORARILY_UNAVAILABLE` | não aparece | 403 |
 | Pendente de múltipla alçada | `PENDING_AUTHORISATION` | não aparece | 403 |
 | Inexistente | não aparece | não aparece | 403 `RESOURCE_FORBIDDEN` |
 
 Os 12 meses são contados da **data da consulta** da receptora.
-Grafias divergentes nas orientações: `STATUS_RESOURCE_PEDING_AUTHORISATION` (erro de digitação) e `STATUS_RESOURCE_TEMPORARY_UNAVAILABLE`; as demais famílias usam `STATUS_RESOURCE_PENDING_AUTHORISATION` e `STATUS_RESOURCE_TEMPORARILY_UNAVAILABLE`. A tabela também escreve o prefixo como `status_RESOURCE_`, corrigido para maiúsculas pelo BCLOG-215.
+Grafias divergentes nas orientações: `STATUS_RESOURCE_PEDING_AUTHORISATION` e `STATUS_RESOURCE_TEMPORARY_UNAVAILABLE`; as orientações de cartão, investimentos e câmbio usam `STATUS_RESOURCE_PENDING_AUTHORISATION` e `STATUS_RESOURCE_TEMPORARILY_UNAVAILABLE`. A tabela de crédito também escreve o prefixo como `status_RESOURCE_`. O BCLOG-F02-215 manda "Utilizar o formato com letras maiúsculas", mas a coluna de API dele lista só Accounts, Customers e Credit-card-accounts.
 
 ## Regras de preenchimento comuns
 
 - `contractAmount`: sem taxas, tarifas, encargos e seguros (texto de loans); `0.00` se o contrato não traz o valor.
-- `CET`: obrigatório para PF em contratos a partir de 2008 (Resolução CMN 3.517), PJ a partir de 2011 (CMN 3.909) e rural a partir de 2019 (CMN 4.699, em financings). `^\d{1,6}\.\d{6}$`, 0.150000 = 15%. É required no schema de loans, financings e invoice-financings; opcional em unarranged.
+- `CET`: obrigatório para PF em contratos a partir de 2008 (Resolução CMN 3.517), PJ a partir de 2011 (CMN 3.909) e rural a partir de 2019 (CMN 4.699, em financings). "O campo poderá ser preenchido com 0.00 em cenários nos quais a casa não tenha a informação de CET (Custo efetivo total) apenas para as exceções": contratos anteriores a 2008 (PF), anteriores a 2011 (PJ), público PJ de médio ou grande porte e, em financings, rural anterior a 2019. Esses textos estão em loans, financings e invoice-financings. `^\d{1,6}\.\d{6}$`, 0.150000 = 15%. É required no schema de loans, financings e invoice-financings; opcional em unarranged.
 - `interestRates`: lista vazia = contrato sem taxa; taxa zero = objeto explícito com zero. Em renegociação, manter a taxa vigente até o fim do processo (loans).
-- `preFixedRate` e `postFixedRate` (loans): cada um é obrigatório na falta do outro. A instrução antiga de enviar `0.000000` (BCLOG-F02-217) está superada.
+- `preFixedRate` e `postFixedRate` (loans): cada um é obrigatório na falta do outro. O BCLOG-F02-217 (2024-06-03) orientava, "até publicação do ajuste", preencher o campo não aplicável ao contrato com zeros (`0.000000`).
 - `contractedFees`: `feeCharge` = `PERCENTUAL` exige `feeRate` (`^\d{1}\.\d{6}$`); `MINIMO`, `MAXIMO`, `FIXO` exigem `feeAmount`. `feeChargeType`: `UNICA`, `POR_PARCELA`.
 - `taxType`: `NOMINAL`, `EFETIVA`. `taxPeriodicity`: `AM`, `AA`. `calculation`: `21/252`, `30/360`, `30/365`.
 - `instalmentPeriodicity`: `SEM_PERIODICIDADE_REGULAR`, `SEMANAL`, `QUINZENAL`, `MENSAL`, `BIMESTRAL`, `TRIMESTRAL`, `SEMESTRAL`, `ANUAL`, `OUTROS` (este exige `instalmentPeriodicityAdditionalInfo`).
 - `ipocCode` `^[\w\W]{22,67}$`; `contractNumber` `^[\w\W]{1,100}$`.
 - `disbursementDates`: liberação feita em D0 com referência retroativa D-1 usa D-1.
 - `/warranties` sem garantia: 200 com `data` vazio (BCLOG-231, que manda desconsiderar o 222). `GARANTIA_FIDEJUSSORIA` sem valor: `warrantyAmount` `0.00`.
-- `/scheduled-instalments`: `totalNumberOfInstalments` obrigatório se `typeNumberOfInstalments` for diferente de `SEM_PRAZO_TOTAL`. Sem parcelas: `paidInstalments`, `dueInstalments`, `pastDueInstalments` iguais a 0.
+- `/scheduled-instalments`: `totalNumberOfInstalments` obrigatório se `typeNumberOfInstalments` for diferente de `SEM_PRAZO_TOTAL`. Modalidade sem parcelas: `paidInstalments` igual a 0 nas quatro APIs; `dueInstalments` e `pastDueInstalments` iguais a 0 em loans, invoice-financings e unarranged. Em financings esses dois estão fora de `required`, com "[Restrição] Obrigatório para modalidades que possuam parcelas."
 - `/payments`: `instalmentId` obrigatório quando `isOverParcelPayment` for false. `paymentId` é required em loans, financings e unarranged e opcional em invoice-financings.
 - `chargeType`: `JUROS_REMUNERATORIOS_POR_ATRASO`, `MULTA_ATRASO_PAGAMENTO`, `JUROS_MORA_ATRASO`, `IOF_CONTRATACAO`, `IOF_POR_ATRASO`, `SEM_ENCARGO`, `OUTROS`.
 - `/payments` e `/scheduled-instalments` não são paginados em financings, invoice-financings e unarranged nas versões atuais.
@@ -99,8 +99,8 @@ Na 2.7.0, passam a ser obrigatórios quando `productSubType` = `CREDITO_PESSOAL_
 
 Na 2.6.0 o gatilho era `productSubTypeCategory` igual a `CREDITO_PESSOAL_CLEAN` ou `CONSIGNADO_SIAPE`. Na 2.7.0 o consignado deixou de acionar a obrigatoriedade.
 
-Todos são opcionais no schema: validação OpenAPI não acusa a falta.
-Contratos já liquidados no go-live da 2.5.0: envio opcional desses campos (orientações).
+No schema, `interestRates` está em `required`; os outros quatro campos não estão.
+Contratos já liquidados no go-live da 2.5.0: envio opcional desses quatro campos (orientações).
 
 - `contractOutstandingBalance` é o saldo do DDC. A transmissora ajusta o valor do dia **até as 10:00 do mesmo dia**; a receptora proponente usa esse número para pagar a credora.
 - `totalRemainingAmount`: soma de todas as parcelas vencidas e a vencer com encargos; em pós-fixado, considerar só a parte pré-fixada.
@@ -114,7 +114,7 @@ Contratos já liquidados no go-live da 2.5.0: envio opcional desses campos (orie
 | 2.7.0 x 2.6.0: removido `productSubTypeCategory`; gatilho da obrigatoriedade passou a ser `productSubType` | `conhecimento/docs/dc/v2.7.0-dc-emprestimos/changelog-dc-emprestimos-v2.7.0-2.6.0.md` |
 | 2.6.0 x 2.5.0: `cnpjConsignee` virou `cnpjConsignor`; `CONSIGNADO_SIAPE`; regra de soma das parcelas | `conhecimento/docs/dc/v2.6.0-dc-emprestimos/changelog-dc-emprestimos-v2.6.0-2.5.0.md` |
 
-Cuidado: as orientações (2025-09-25) ainda mandam enviar `productSubtypeCategory` = "OUTRO". Na 2.7.0 o campo não existe; prevalece a spec. O changelog 2.7.0 também cita o campo antigo na linha de `totalRemainingAmount`; o YAML usa `productSubType`.
+Cuidado: as orientações (2025-09-25) dizem que, "para os contratos já liquidados até a entrada em produção - Go Live - do versionamento 2.5.0", o campo `productSubtypeCategory` "poderá ser enviado" com a opção `OUTRO`. O changelog da 2.7.0 traz `productSubTypeCategory` como "Removido". O changelog 2.7.0 também cita o campo antigo na linha de `totalRemainingAmount`; o YAML usa `productSubType`.
 A tabela de rotativos cita `lastUpdatedcontractOutstandingBalanceDateTime`; o nome na spec é `lastUpdatedContractOutstandingBalance`.
 
 Go live: a loans 2.7.0 foi publicada como estável em 01/10/2026. O informe de 30/10/2026 lembra do go live junto com a Portabilidade v1.1.0, e a data 03/11/2026 está em `conhecimento/docs/ops/criterios-para-novas-versoes/portabilidade-de-credito-sem-consignacao-v1.md` (referente à portabilidade).

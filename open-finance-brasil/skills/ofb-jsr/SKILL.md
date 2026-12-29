@@ -8,7 +8,7 @@ description: "Jornada sem Redirecionamento (JSR) e vínculo de dispositivo do Op
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 > **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
+> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: onde abrir está na skill `ofb-certificacao`, seção 8.
 
 ## 1. Versões
 
@@ -38,7 +38,7 @@ Referências desta skill:
 
 ### Endpoints e tokens (FICHA)
 
-Base: `/open-banking/enrollments/v2`. `x-idempotency-key` é obrigatório, até 40 caracteres.
+Base: `/open-banking/enrollments/v2`. `x-idempotency-key` é obrigatório nos POST e no PATCH, até 40 caracteres.
 
 | Operação | Token |
 |---|---|
@@ -51,7 +51,7 @@ Base: `/open-banking/enrollments/v2`. `x-idempotency-key` é obrigatório, até 
 ### Permissões do vínculo (FICHA)
 
 - `PAYMENTS_INITIATE`: pagamentos da API payments.
-- `RECURRING_PAYMENTS_INITIATE`: Pix Automático. Transferências Inteligentes não são cobertas.
+- `RECURRING_PAYMENTS_INITIATE`: "iniciação de Pix Automático sem redirecionamento" (2.3.0, 24/09/2026). Já as orientações gerais da Jornada Otimizada (15/09/2025) listam a jornada "Vínculo de dispositivo e Transferências Inteligentes com JSR". A base não diz qual prevalece.
 
 ### FIDO (FICHA)
 
@@ -86,11 +86,17 @@ SLA de 1500 ms, timeout de 15 s, 300 TPS (`conhecimento/docs/geral/requisitos-na
 | `AWAITING_RISK_SIGNALS` | 5 minutos | POST risk-signals com sucesso |
 | `AWAITING_ACCOUNT_HOLDER_VALIDATION` | 15 minutos | Autenticação na detentora com redirecionamento |
 | `AWAITING_ENROLLMENT` | 5 minutos | POST fido-registration com sucesso |
-| `AUTHORISED` | Até `expirationDateTime`, se houver | Revogação |
+| `AUTHORISED` | Até `expirationDateTime`, se houver (FICHA); janela de 5 minutos citada em ESTADOS, abaixo | Revogação |
 | `REJECTED` | Final | |
 | `REVOKED` | Final; só a partir de `AUTHORISED` | |
 
-Falha ou expiração em qualquer etapa anterior a `AUTHORISED` leva a `REJECTED`.
+Prazo vencido em qualquer dos três primeiros estados leva a `REJECTED`.
+
+Para `AUTHORISED`, a mesma página tem dois textos:
+- Seção AUTHORISED: "O usuário possui uma janela de 5 minutos para expiração após a vinculação da conta para concluir a autorização enviando suas credenciais a detentora, caso usuário não conclua a autorização, o estado deve ser alterado para REVOKED."
+- Seção REJECTED: "Se o usuário não respeitar a janela máxima de tempo para conclusão de alguma etapa anteriormente citada, o enrollment deve ser enviado para o estado REJECTED."
+
+A base não diz qual prevalece.
 
 ### Criar o vínculo (DIAG)
 
@@ -104,8 +110,10 @@ Falha ou expiração em qualquer etapa anterior a `AUTHORISED` leva a `REJECTED`
 
 1. POST `/consents` na API payments (ou `/recurring-consents`).
 2. POST `fido-sign-options`, com `consentId` ou `recurringConsentId`.
-3. Usuário faz o gesto; POST `/consents/{consentId}/authorise`.
-4. POST `/pix/payments` com `authorisationFlow` = `FIDO_FLOW` e `consentId`.
+3. Usuário faz o gesto.
+4. POST `/token` com `grant_type=refresh_token` e `refresh_token = enrollment_refresh_token` -> `payment_access_token`.
+5. POST `/consents/{consentId}/authorise` com o `payment_access_token` -> 204.
+6. POST `/pix/payments` com o `payment_access_token`, `authorisationFlow` = `FIDO_FLOW` e `consentId`.
 
 ## 4. Erros e quando retornar
 
@@ -128,16 +136,16 @@ Fonte: FICHA. Em risk-signals e fido-registration, a falha também rejeita o ví
 
 ## 5. Armadilhas
 
-1. **`RP_ID_HASH_INVALIDO` ou `RP_INVALIDA`.** No 422 de fido-registration, o enum tem o primeiro e a descrição fala do segundo. Pelo schema, só `RP_ID_HASH_INVALIDO` é válido ali. Em fido-registration-options e fido-sign-options é `RP_INVALIDA` (`conhecimento/openapi/enrollments/2.3.0.yaml`).
-2. **Conta divergente.** FICHA manda rejeitar o consentimento com `CONTA_NAO_PERMITE_PAGAMENTO`; a seção 5.3 de `conhecimento/specs/payments-5.0.0.md` lista só três motivos em JSR, sem esse. Contradição; a ficha de enrollments é a mais nova e específica.
+1. **`RP_ID_HASH_INVALIDO` ou `RP_INVALIDA`.** No 422 de fido-registration da 2.3.0 (24/09/2026), o enum tem o primeiro e a descrição fala do segundo. A base não diz qual prevalece. Em fido-registration-options e fido-sign-options é `RP_INVALIDA` (`conhecimento/openapi/enrollments/2.3.0.yaml`).
+2. **Conta divergente.** FICHA (2.3.0, 24/09/2026) manda rejeitar o consentimento com `CONTA_NAO_PERMITE_PAGAMENTO`; a seção 5.3 de `conhecimento/specs/payments-5.0.0.md` (05/05/2026) diz que, em JSR, "os únicos motivos de rejeição cabíveis são" `TEMPO_EXPIRADO_AUTORIZACAO`, `TEMPO_EXPIRADO_CONSUMO` e `FALHA_INFRAESTRUTURA`. A base não diz qual prevalece.
 3. **Limites do vínculo em Pix Automático.** Um trecho da FICHA diz que não são validados nem no ciclo de vida; outro, que valem para o pagamento inicial avulso. Nos dois, não valem para as recorrências.
-4. **FAQ com respostas antigas.** Diz que todo vínculo terá limite obrigatoriamente. A resposta sobre 01/10/2026 prevalece.
+4. **Duas respostas da FAQ (24/09/2026) sobre limite.** A do período de piloto diz que "todo vínculo realizado obrigatoriamente terá um limite". A que começa em "A partir de 1º de outubro de 2026" diz: "Caso o cliente não estabeleça um dos limites, deve ser considerado que não há limite adicional definido para o vínculo".
 5. **Limite indefinido não é zero** (EDICAO).
 6. **Editar o vínculo é só da detentora**: `transactionLimit`, `dailyLimit`, `expirationDateTime` (este, em vínculos criados a partir da 2.2.0). Toda edição gera webhook (EDICAO).
 7. **Revogar o vínculo não cancela agendados** (FAQ).
 8. **Sinal opcional ausente**: não é erro de schema, mas a detentora pode negar por risco (FAQ).
 9. **Máquina de estados de pagamentos**: as páginas de JSR ainda apontam para a v4.0.0, histórica. Usar a skill ofb-pagamentos.
-10. **Datas de piloto não são vigência.** O piloto da JSR 2.2.0 foi de 06/02/2026 a 21/04/2026.
+10. **Piloto da JSR 2.2.0.** A página (04/05/2026) diz que ele "está previsto para ocorrer entre 06/02/2026 e 21/04/2026".
 
 ## 6. Mapa de documentos
 

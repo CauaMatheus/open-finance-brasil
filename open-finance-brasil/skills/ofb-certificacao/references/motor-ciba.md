@@ -2,7 +2,7 @@
 
 Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte: `conhecimento/docs/cert/certificacao-de-conformidade/guia-de-uso-do-motor-de-conformidade-ciba.md` (2026-08-13).
 
-**Situação**: o guia descreve uma etapa **preparatória** ("A certificação será conduzida posteriormente na versão estável do motor"). Depois dele vieram informes de que a base só tem o título: errata de padronização dos testes FAPI-CIBA (27/10/2026), pagamento (04/11/2026), novos planos para o marco de 100% (19/11/2026) e motor estável com orientações de certificação (18/12/2026). Peça o conteúdo desses informes antes de executar a certificação oficial.
+**Situação**: o guia descreve uma etapa **preparatória** ("A certificação será conduzida posteriormente na versão estável do motor"). Depois dele vieram informes de que a base só tem o título: errata de padronização dos testes FAPI-CIBA (27/10/2026), pagamento (04/11/2026), novos planos para o marco de 100% (19/11/2026) e motor estável com orientações de certificação (18/12/2026).
 
 ## Ambientes
 
@@ -28,7 +28,7 @@ Create a new test -> Open Finance Brazil -> perfil (OP ou Relying Party) -> CIBA
 | OP | `OFB-<organizationId>-<Descrição>` | `OFB-14c057d6-17bb-11ec-9621-0242ac130002 Testes CIBA` (espaço, não hífen) |
 | RP | `OFB-<organizationId>-CIBA-RP-<Descrição>` | `OFB-14c057d6-17bb-11ec-9621-0242ac130002 Testes CIBA RP` |
 
-As tabelas-resumo dizem só `OFB-<organizationId>`. Texto e exemplo divergem; houve errata sobre padronização em 27/10/2026. Confirme nela; na falta, siga o texto normativo com hífens.
+As tabelas-resumo dizem só `OFB-<organizationId>`. Texto e exemplo são do mesmo guia (2026-08-13) e divergem. A base não diz qual prevalece. Depois do guia há dois informes, só com título na base: "Atenção a padronização para testes FAPI-CIBA na OIDF" (23/10/2026) e a errata de mesmo assunto (27/10/2026).
 
 ## OP: campos
 
@@ -61,7 +61,7 @@ As tabelas-resumo dizem só `OFB-<organizationId>`. Texto e exemplo divergem; ho
 | `server.jwks` | sim | chaves da organização (ver abaixo) |
 | `directory.keystore_base` | sim | igual ao de OP |
 
-**Contradição em `server.jwks`**: a tabela diz chaves **privadas**; o detalhamento diz chaves **públicas**. A base não resolve. Pergunte pelo Service Desk antes de colar chave privada.
+**Contradição em `server.jwks`**: a tabela diz chaves **privadas**; o detalhamento diz chaves **públicas**. A base não resolve.
 
 ## Cuidados
 

@@ -8,14 +8,16 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 | Critério | todos os servidores do Diretório | fornecedor **sem** conta na marca | fornecedor **com** conta na marca |
 | Escopo | DCR, FAPI, testes funcionais, cadastro no Diretório | jornada completa com usuário | jornada completa e longa duração |
 | Frequência | diária | ciclo mensal | ciclo mensal |
-| Contestação | por ticket de dúvida | não há | sim |
+| Contestação | documentos divergem (ver "Automática") | não há | sim |
 
 Fontes: `conhecimento/docs/ops/fvp-automatica/_index.md`, `conhecimento/docs/ops/monitoramento-fvp-ciclos/quem-executa-os-testes.md`. Múltipla alçada não é suportada (`conhecimento/docs/ops/faq-fvp/duvidas-comuns.md`).
 
 ## Automática
-- Roda às 04:00; tickets saem após as 14h, só em caso de falha.
+- Horário: documentos divergem. `conhecimento/docs/ops/fvp-automatica/escopos-de-testes-e-base-teorica.md` (18/08/2026) diz "todos os dias às 04:00"; `conhecimento/docs/ops/fvp-automatica/_index.md` (04/12/2026), "diariamente em dias úteis"; a wiki do motor (sem data na página), "de segunda a sexta, às 04:00 UTC (01:00 BRT)". Ver SKILL.md, seção 5, item 10. Tickets saem após as 14h, só em caso de falha.
 - Planos por servidor = software statements x variantes de autorização suportadas.
 - Nova falha vira nota no ticket existente. Sucesso em todos os módulos fecha o ticket sozinho.
+- Contestação: `conhecimento/docs/ops/tratamento-de-tickets-e-falhas/reexecucao-e-contestacao.md` (19/08/2026) diz que o processo "aplica-se exclusivamente aos Testes Restritos". A wiki do motor, `conhecimento/motor/wiki/FVP/PT/Automatica/Orientacoes-Gerais.md` (sem data na página), diz: "Para questionar um resultado, abra um novo ticket (contestação)". A mesma wiki diz que "As regras oficiais da estrutura do Open Finance estão nas referências, ao final da página", e lista ali a página Reexecução e Contestação.
+- Dúvidas: "a instituição deve abrir um novo ticket no Service Desk de conformidade" (`conhecimento/docs/ops/fvp-automatica/fluxo-de-tickets.md`).
 - Reproduzir na FVP Manual: plano `Automatic FVP Mirror - Open FVP`. No Sandbox: `DCR - Automatic FVP Mirror - Conformance Suite`. Ambos parciais.
 
 ### Clients da FVP
@@ -30,7 +32,9 @@ Fonte: `conhecimento/docs/ops/fvp-automatica/escopos-de-testes-e-base-teorica.md
 | `f61e3065-ca7b-4982-8ff5-86dff43ece63` | |
 | `d52c9049-a67b-432f-bdde-fe613099f83b` | |
 
-Um job de limpeza de clients precisa ter os dois da direita em lista de exceção. Se forem apagados por engano: Service Desk, `Requisição > Reexecução > Deleção de Client`, citando o ticket afetado. SLA pausado; exclusão em até 5 dias úteis (`conhecimento/docs/ops/fluxo-de-ticket-testes-de-longa/delecao-de-clients.md`).
+A wiki do motor (`conhecimento/motor/wiki/FVP/PT/Automatica/Orientacoes-Gerais.md`, sem data na página) diverge da coluna da esquerda: acrescenta `47aafce9-280f-44e3-a2fe-d89a42d60982` aos Software Statements para limpar e pede a limpeza "fora da janela entre 00:59 e 11:59 BRT, de segunda a sexta". Sobre a ordem entre as páginas, ver SKILL.md, seção 5, item 10.
+
+Se os clients da coluna da direita forem apagados por engano: Service Desk, `Requisição > Reexecução > Deleção de Client`, citando o ticket afetado. SLA pausado; exclusão em até 5 dias úteis (`conhecimento/docs/ops/fluxo-de-ticket-testes-de-longa/delecao-de-clients.md`).
 
 ## Manual: acesso e execução
 Fonte: `conhecimento/docs/ops/fvp-manual/pre-requisitos-e-configuracoes-para-execucao.md`
@@ -38,7 +42,7 @@ Fonte: `conhecimento/docs/ops/fvp-manual/pre-requisitos-e-configuracoes-para-exe
 - Diretório: Sistema `Production Validation Tool (FVP)`, função `PFVPC`.
 - PF: Authorisation Server ID e `brazilCpf`. PJ: acrescenta `brazilCnpj`. O CPF deve poder autorizar os consentimentos.
 - Conta com saldo. No QR Code, o navegador do celular também precisa estar logado na FVP.
-- Logs ficam disponíveis por até 1 hora e podem conter dados reais: baixe logo e trate como sensível.
+- Logs ficam disponíveis por até 1 hora após o início do teste. Se exportados, "poderão conter informações sensíveis"; "recomenda-se atenção no armazenamento e compartilhamento desses arquivos" (`conhecimento/docs/ops/fvp-manual/_index.md`).
 
 ## Módulos do ciclo aberto
 Fonte: `conhecimento/docs/ops/monitoramento-fvp-ciclos/fvp-manual-instituicao.md`. Exigidos conforme APIs publicadas e segmento (PF, PJ).
@@ -59,7 +63,8 @@ O ciclo restrito de Dezembro de 2026 troca dois deles por módulos de longa dura
 ## Longa duração
 Fontes: `conhecimento/docs/ops/fvp-manual-fornecedor/testes-de-longa-duracao.md`, `conhecimento/docs/ops/fluxo-de-ticket-testes-de-longa/_index.md`
 - De 2 a 3 etapas em dias posteriores, automáticas. Só são agendadas se a anterior passar.
-- `client_id`, `consent_id`, `payment_id` e refresh token são reaproveitados entre etapas. Por isso o client não pode ser apagado entre as etapas.
+- `client_id`, `consent_id`, `payment_id` e refresh tokens são armazenados entre execuções "para garantir a continuidade do fluxo".
+- Os clients dos dois Software Statements de longa duração (coluna da direita em "Clients da FVP") "NÃO devem ser deletados nem modificados, pois o mesmo ClientId será utilizado em novos testes".
 - SLA pausado até o resultado da última etapa.
 
 ## Reexecução ou contestação
@@ -91,7 +96,7 @@ Fonte: `conhecimento/docs/ops/faq-fvp/erros-comuns-nos-testes.md`
 | `Server returned that the client presented invalid certificates` | gateway não confia na CA emissora |
 | `State was passed in request, but is missing from response` | navegador do celular sem login na FVP |
 | `Failure when calling the directory endpoints - Token or Assertion` | 50x do Diretório; aguardar nova execução |
-| `Failed to fetch` | sessão expirada; não é falha de teste |
+| `Failed to fetch` | sessão expirada; "não significa, necessariamente, que o teste falhou" (`conhecimento/docs/ops/faq-fvp/duvidas-comuns.md`). Clicar em "Close" e recarregar a página |
 | `INTERRUPTED` | falha crítica ou botão Stop; olhe o **primeiro** erro do log |
 
-DELETE inesperado costuma ser a limpeza (Cleanup). O erro do DELETE raramente é a causa.
+As chamadas DELETE fazem parte da limpeza (Cleanup), ao final da execução ou durante ela, em caso de falha crítica. "Se o consentimento ou pagamento não chegou a ser criado, é esperado que a operação de limpeza também apresente erro. Nesses casos, deve ser considerada a primeira falha identificada durante a execução do teste" (`conhecimento/docs/ops/faq-fvp/duvidas-comuns.md`).

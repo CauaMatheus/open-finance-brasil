@@ -8,7 +8,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 | Transmissora | **Obrigatório**, coexistindo com o hybrid flow |
 | Receptora (PF ou PJ) | Opcional; mas a seleção de várias instituições (até 5) **só** por CIBA |
 
-O PRD não traz a data de início. O informe de 6/11/2026 cita a postergação do marco de 100% e o de 18/12/2026 trata de "pré-piloto" (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`): não afirme que já vale em produção. O FAQ que diz "opcional" é de 2023.
+O PRD não traz a data de início. O informe de 6/11/2026 cita a postergação do marco de 100% e o de 18/12/2026 trata de "pré-piloto" (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`). O FAQ de testes (`conhecimento/docs/cert/certificacao-de-conformidade/faq-testes-e-homologacao.md`, 2023-09-12) diz "A oferta de CIBA é opcional"; a base não diz qual prevalece.
 
 ## Papéis
 | Papel | Onde | PF | PJ |

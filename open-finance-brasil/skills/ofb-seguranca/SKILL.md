@@ -8,7 +8,7 @@ description: "Segurança do Open Finance Brasil: FAPI-BR 2.2.1 (private_key_jwt,
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 > **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
+> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: onde abrir está na skill `ofb-certificacao`, seção 8.
 
 As siglas entre colchetes (ex.: [FAPI §5.1]) apontam para os arquivos da seção 6. Detalhe em `references/`:
 - `references/fapi-tokens-jws.md`: Authorization Server, cliente, tokens, JWS/JWE/TLS, escopos.
@@ -53,14 +53,14 @@ Não há ficha em `conhecimento/specs/` para esses perfis; o DCR aponta para um 
 
 **CIBA** [CIBA §6.2]: só modo **ping**; poll apenas como fallback; `login_hint` = identificador opaco do consentimento ou vínculo; `user_code` proibido.
 
-**Certificados** [CERT §5.7]: BRCAC tem `UID` = Software Statement ID e `organizationIdentifier` = OrganizationId. BRSeal tem `UID` = **OrganizationId**. Na coexistência, aceitar BRCAC antigo e Família AE. BRSeal segue na cadeia V5: não exigir Família SE.
+**Certificados** [CERT §5.7]: BRCAC tem `UID` = Software Statement ID e `organizationIdentifier` = OrganizationId. BRSeal tem `UID` = **OrganizationId**. Na coexistência, aceitar BRCAC antigo e Família AE "enquanto estiverem válidos e admitidos" [CERT §6.2]. BRSeal segue na cadeia V5: não exigir Família SE.
 
 ## 3. Fluxos e estados
 
 ### Hybrid flow (redirecionamento)
 1. Receptora obtém token `client_credentials` e cria o consentimento (skill `ofb-consentimento`).
 2. Envia o request object assinado ao endpoint PAR (mTLS + `private_key_jwt`), com `code_challenge` e escopo `openid consent:<consentId> ...`; recebe `request_uri`.
-3. Redireciona o usuário ao `authorization_endpoint` (certificado EV, sem mTLS).
+3. Redireciona o usuário ao `authorization_endpoint` (certificado EV; a coluna mTLS está em branco na tabela [CERT §8.6]).
 4. AS autentica, compara CPF/CNPJ com o consentimento e consome o `request_uri` na autorização.
 5. Retorno por `fragment` com `code` e `id_token` criptografado.
 6. Troca do `code` em /token (mTLS, `private_key_jwt`, `code_verifier`) por access e refresh token.
@@ -97,7 +97,7 @@ Fase 1 preparação -> Fase 2 coexistência (aceitar os dois padrões) -> Fase 3
 | Token inválido no recurso | 401 | [FAPI §8.1.2] |
 | Sem `x-fapi-interaction-id` ou valor inválido | 400, com um id gerado pela transmissora | [FAPI §5.1.18] e fichas das APIs |
 | `webhook_uris` diferente do SSA | 400 `invalid_webhook_uris` | [DCR §7.1.16] |
-| Segundo DCR para o mesmo Software Statement | Error Response do item 3.2.2 da RFC7591 (a base não fixa o código) | [DCR §9.3.1] |
+| Segundo DCR para o mesmo Software Statement | Error Response do item 3.2.2 da RFC7591 (o DCR não fixa o código; no motor, o teste da FVP `dcr_api_fvp-multiple-clients_test-module` espera 400) | [DCR §9.3.1] |
 | DCR/DCM com `backchannel_user_code_parameter: true` | 400 `invalid_client_metadata` | [CIBA §6.2.4] |
 | Requisição CIBA com `user_code` | `invalid_request` | [CIBA §6.2.4] |
 | `login_hint` inválido ou sem vínculo ativo | 400 `invalid_login_hint` | [CIBA §6.2.3] |
@@ -107,20 +107,20 @@ Escopo além do necessário **não** é motivo de rejeição: o AS pode reduzir 
 
 ## 5. Armadilhas
 
-1. **`request_uri` queimado no Android.** O Chrome pré-valida o link e consome o `request_uri`. No AS, aplique o item 23/Nota 2 da FAPI-BR. No cliente, o contorno é abrir um *intent* com o *package* do app da transmissora [ANDROID].
-2. **Comparar o DN como texto.** Ordem, caixa e OID variam entre emissores. Use `distinguishedNameMatch` [DCR §7.1.13] e compare atributos [CERT §5.7.2.6]. Trocar de AC muda o subjectDN: planeje DCM [CERT21 §8.5].
+1. **`request_uri` queimado no Android.** O Chrome pré-valida o link e consome o `request_uri`. No AS, a FAPI-BR exige uso único "no ponto de autorização, não no ponto de carregamento de uma página de autorização" (item 23 e Nota 2). No cliente, o contorno é abrir um *intent* com o *package* do app da transmissora [ANDROID].
+2. **Comparar o DN como texto.** A representação textual "pode variar entre bibliotecas e ferramentas" [CERT §8.2]. No handshake TLS, o AS deve usar a regra `distinguishedNameMatch` [DCR §7.1.13]. Participantes "não deveriam depender de detalhes não normativos de formatação textual do Subject DN quando houver alternativa" [CERT §5.7.2.6]. Na troca de AC, o uso de "letras minúsculas, maiúsculas e caracteres especiais" pode ocasionar diferenças no `subjectDN`; para quem implementou OAuth mTLS (RFC 8705), o guia trata do DCM que atualiza o `tls_client_auth_subject_dn` [CERT21 §8.5].
 3. **UID do BRSeal não é Software Statement ID.** É o OrganizationId.
-4. **Exemplo do DCR desatualizado.** O payload traz `require_pushed_authorization_requests: false` e grant `implicit`; prevalece a FAPI-BR, que exige PAR (item 2).
+4. **PAR no exemplo do DCR.** O exemplo do DCR 2.1.0 (2026-11-26, §9.1) traz `require_pushed_authorization_requests: false` e grant `implicit`. A FAPI-BR 2.2.1 (2026-07-29, §5.1, item 2) diz que o AS "deve exigir requisições do tipo Pushed Authorization Requests (PAR)". A base não diz qual prevalece.
 5. **`consent:` ou `consents:`.** Exemplos CIBA usam `consents:urn:...`; o normativo é `consent:` [FAPI §7.1]. `consents` sozinho é o escopo da API.
-6. **DELETE no DCM.** Há informe de 28/03/2024 sobre riscos do DELETE em clientes OAuth [INFORMES]; a base só tem o título. Prefira PUT para atualizar.
+6. **DELETE no DCM.** Há informe de 28/03/2024 sobre riscos do DELETE em clientes OAuth [INFORMES]; a base só tem o título.
 7. **Claims `cpf` e `cnpj` no id_token** foram removidas na FAPI-BR 2.0 [CONVIVENCIA §4]. Guia do usuário, análise de ID_TOKEN e ID3 ainda as mostram.
-8. **Guia do usuário (2023)** serve para conceitos, mas traz `tls_client_auth`, fluxo sem PAR, `/consents/v1` e campos `transactionFromDateTime` que não existem na Consents 3.4.0.
-9. **`conhecimento/seguranca-repo/`** está marcado como a ser arquivado e contém só ID1 a ID3. Não use como fonte de regra vigente.
-10. **Tabela de versões da página de Segurança** ([SEG-INDEX]) cita Perfil 2.0 e Certificados 2.0: desatualizada.
-11. **Ping do CIBA: três divergências** entre PRD (2026-11-26) e guia (2026-08-28): assinatura, timeout e status HTTP. Ver `references/ciba-perfil.md`.
+8. **Guia do usuário (2023)** traz `tls_client_auth`, fluxo sem PAR, `/consents/v1` e campos `transactionFromDateTime` que não existem na Consents 3.4.0.
+9. **`conhecimento/seguranca-repo/`** tem no README o aviso "Este repositório será arquivado", com link para a página Segurança da wiki. As especificações dele são ID1 a ID3.
+10. **Tabela de versões da página de Segurança** ([SEG-INDEX]) é de 2023-12-15 e cita Perfil 2.0 e Certificados 2.0; a base tem a FAPI-BR 2.2.1 e Certificados 3.0.
+11. **CIBA: divergências** entre o PRD (2026-11-26) e o guia e a jornada (2026-08-28), como formato e timeout do PING e gatilho do poll. Ver a tabela em `references/ciba-perfil.md`.
 12. **60 minutos ou 24 horas** para autorizar o consentimento: ver `ofb-consentimento`.
 13. **Indisponibilidade da AC (OCSP/LCR) não isenta o SLA.** É preciso fallback [CERTVAL §7 e §8].
-14. **A FAPI-BR 2.2.1 aponta para Certificados 2.1** na regra de assinatura (§6.1). Para BRSeal o efeito é nulo: a 3.0 não mudou o perfil.
+14. **A FAPI-BR 2.2.1 aponta para Certificados 2.1** na regra de assinatura (§6.1). A 3.0 diz: "O perfil BRSeal não é alterado nesta etapa" [CERT §5.2].
 
 ## 6. Mapa de documentos
 

@@ -8,7 +8,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 
 | Caso | `localInstrument` | `purpose` | `amount` | Alterável? | `payloadJWS` |
 |---|---|---|---|---|---|
-| Estático | `QRES`, `APES` | `IMMEDIATE`, `SINGLE_SCHEDULED`; `RECURRENT_SCHEDULED` só com `QRES` | Campo 54 do EMV, ou o informado pelo pagador | Só se o campo 54 estiver ausente | Não enviar |
+| Estático | `QRES`, `APES` | `IMMEDIATE`, `SINGLE_SCHEDULED`, `RECURRENT_SCHEDULED` (para `APES`, há conflito: ver abaixo) | Campo 54 do EMV, ou o informado pelo pagador | Só se o campo 54 estiver ausente | Não enviar |
 | COB | `QRDN`, `APDN` | `IMMEDIATE` | `valor.original` | Se `valor.modalidadeAlteracao` = 1 | Obrigatório |
 | COBV | `QRDN`, `APDN` | `IMMEDIATE`, `SINGLE_SCHEDULED` | Original − abatimentos − descontos + juros + multa | Não | Obrigatório |
 | Saque estático | `QRES`, `APES` | `WITHDRAW` | Valor do saque | Sim (o Anexo A restringe: não, se o campo 54 já vier preenchido) | Não enviar |
@@ -17,7 +17,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 
 Valor divergente quando não é alterável: 422 `VALOR_INVALIDO`.
 
-O guia lista `RECURRENT_SCHEDULED` também para `APES`, mas a restrição do próprio guia e da ficha admite apenas `MANU`, `DICT` e `QRES`.
+O guia (2026-06-01) lista `RECURRENT_SCHEDULED` também para `APES` na seção 1.1 e no Anexo A. A "Restrição de agendamento recorrente" do mesmo guia e a ficha (5.0.0, de 2026-05-05) dizem que apenas `MANU`, `DICT` ou `QRES` são permitidos com `schedule` diferente de `single`. A base não diz qual prevalece.
 
 ## Campos
 
@@ -48,7 +48,7 @@ O guia lista `RECURRENT_SCHEDULED` também para `APES`, mas a restrição do pr�
 ## QR composto
 
 - Só com dados de recorrência: não suportado pela API Pagamentos.
-- Com cobrança (`QRES` ou `QRDN`) e recorrência: paga-se a cobrança, `IMMEDIATE` ou `SINGLE_SCHEDULED`. Pix Automático é outra API: skill ofb-pagamentos-automaticos.
+- Com cobrança (`QRES` ou `QRDN`) e recorrência: paga-se a cobrança, `IMMEDIATE` ou `SINGLE_SCHEDULED`. Sobre o Pix composto, `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/escopo-da-api-de-pagamentos-v5.0.0-sv-pagame.md` diz: "Não é aplicável ao Open Finance a criação de recorrências de Pix Automático a partir deste tipo de QR Code".
 
 ## Erros típicos
 

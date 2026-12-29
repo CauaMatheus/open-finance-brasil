@@ -8,7 +8,7 @@ description: "APIs [DC] de produto do Open Finance Brasil, com consentimento do 
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 > **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
+> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: onde abrir está na skill `ofb-certificacao`, seção 8.
 
 ## 1. Versões
 
@@ -38,10 +38,10 @@ Leia a reference da família antes de responder sobre campo. Ao citar regra, cit
 
 1. **Schema válido não basta.** Muitas obrigatoriedades estão só na descrição, como `[Restrição]`: `branchCode` e `checkDigit` em contas, campos de portabilidade em loans, `issuerInstitutionCnpjNumber` em RV. Ler a descrição do campo, não só `required`.
 2. **Campo sem informação**: opcional ausente é omitido. Vetados nulo, string vazia, "NA" e valor fora do domínio. Fonte: `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md`.
-3. **CNPJ é alfanumérico** nas versões atuais: `^[0-9A-Z]{12}[0-9]{2}$`. Tratar como texto. ISPB em customers e em `codeISPB` de contas: `^[0-9A-Z]{8}$`.
-4. **Filtros de data vão em par.** Em contas (transactions) e cartão (transactions), sem filtro a resposta é o dia atual, não os 12 meses.
-5. **`transactions-current` cobre 7 dias (D-6)**; em contas, mais 12 meses futuros. Usar `-current` no dia a dia: o limite é muito maior.
-6. **Regra dos 12 meses**: produto encerrado há menos de 12 meses continua `AVAILABLE`; ao passar disso vira `UNAVAILABLE` se já foi compartilhado e não aparece se nunca foi.
+3. **CNPJ é alfanumérico** nas versões atuais: `^[0-9A-Z]{12}[0-9]{2}$`. ISPB em customers e em `codeISPB` de contas: `^[0-9A-Z]{8}$`.
+4. **Filtros de data de transações vão em par.** Em contas (transactions) e cartão (transactions), sem filtro a resposta é o dia atual, não os 12 meses. Em `/bills` de cartão, a spec descreve `fromDueDate` e `toDueDate` só como "Data inicial de filtragem." e "Data final de filtragem.", sem essa restrição.
+5. **`transactions-current` cobre 7 dias (D-6)**; em contas, mais 12 meses futuros.
+6. **Regra dos 12 meses**: produto encerrado nos últimos 12 meses fica `AVAILABLE`; ao passar disso vira `UNAVAILABLE` se já foi compartilhado e não aparece se nunca foi. Encerrado sem que o cliente tenha acesso aos canais eletrônicos: `UNAVAILABLE`. Crédito cancelado, em perda ou portado não segue essa regra: ver `references/credito.md`. Em contas, as orientações divergem sobre a conta encerrada: ver `references/contas.md`.
 7. **Listagem só traz recurso `AVAILABLE`**, com 200 e lista vazia quando não há nada. O 403 aparece ao consultar o id.
 8. **Percentual é fração**: 0.150000 = 15%, 1.000000 = 100%.
 9. **Vazio e zero são diferentes**: limites de cartão e taxas de crédito usam lista vazia para "não há" e registro explícito com zero para "é zero".
@@ -60,10 +60,10 @@ Contados por mês, por endpoint, no objeto mais granular, por cliente e por rece
 | 240 | contas: transactions-current; cartão: limits, transactions-current |
 | 120 | cartão: `/accounts/{id}`; loans: payments; investimentos (exceto RV): balances, transactions-current |
 | 30 | cartão: bills e bills/transactions; crédito: contracts, scheduled-instalments, payments (exceto loans); loans: `/contracts/{contractId}`; investimentos: lista; RV: balances, transactions-current, broker-notes; câmbio: operations, events |
-| 8 | todo o cadastro; contas e cartão: lista e transactions; contas: `/accounts/{accountId}`; warranties; detalhe dos demais |
+| 8 | todo o cadastro; contas e cartão: lista e transactions; contas: `/accounts/{accountId}`; investimentos (inclusive RV): transactions; warranties; detalhe dos demais |
 
 `pagination-key`: evita que páginas seguintes da mesma consulta contem de novo; validade máxima de 60 minutos; inválida ou expirada, a transmissora gera outra, responde com sucesso e contabiliza. Fontes: `conhecimento/docs/geral/requisitos-nao-funcionais/limites-operacionais.md` e `conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`.
-`page-size`: 1 a 1000, padrão 25.
+`page-size`: 1 a 1000, padrão 25 na spec. Para Dados Cadastrais e Transacionais, "o comportamento esperado da transmissora/detentora é que o page size mínimo é 25 e o máximo é 1000, exceções se aplicam a primeira página, quando for única, e a última página" (`conhecimento/docs/apis/padroes/paginacao.md`).
 
 ## 3. Fluxos e máquinas de estado
 
@@ -71,8 +71,7 @@ Contados por mês, por endpoint, no objeto mais granular, por cliente e por rece
 1. Consentimento `AUTHORISED` (skill `ofb-consentimento`).
 2. `GET /resources`: 202 = lista em preparo, fazer polling com espera crescente; 200 = usar os `AVAILABLE`.
 3. Listagem do produto, para marca, CNPJ e tipo; depois detalhe pelo id. `resourceId` = `investmentId` = `operationId` conforme o produto.
-4. Carga histórica uma vez com `/transactions`; atualização com `/transactions-current`.
-5. Em 403, ler `errors[].code` e reconsultar Resources.
+4. Em 403, ler `errors[].code` e reconsultar Resources.
 
 ### Status do recurso
 
@@ -80,16 +79,18 @@ Contados por mês, por endpoint, no objeto mais granular, por cliente e por rece
 |---|---|---|
 | `PENDING_AUTHORISATION` | `AVAILABLE` | todos os aprovadores autorizam |
 | `PENDING_AUTHORISATION` | `UNAVAILABLE` | alçada recusada |
+| `PENDING_AUTHORISATION` | `TEMPORARILY_UNAVAILABLE` | transição prevista nas orientações de Recursos, sem gatilho descrito |
+| `TEMPORARILY_UNAVAILABLE` | `UNAVAILABLE` | transição prevista nas orientações de Recursos, sem gatilho descrito |
 | `AVAILABLE` | `TEMPORARILY_UNAVAILABLE` | bloqueio temporário nos canais |
 | `TEMPORARILY_UNAVAILABLE` | `AVAILABLE` | fim do bloqueio |
-| `AVAILABLE` | `UNAVAILABLE` | 12 meses do encerramento; bloqueio definitivo; crédito cancelado, em perda ou portado |
+| `AVAILABLE` | `UNAVAILABLE` | 12 meses do encerramento; encerrado sem acesso do cliente aos canais eletrônicos; bloqueio definitivo; crédito cancelado, em perda ou portado |
 | `UNAVAILABLE` | `AVAILABLE` | Fundos e RV: nova movimentação, com o mesmo `investmentId` |
 
 ### Transação de conta
-`LANCAMENTO_FUTURO` ou `TRANSACAO_PROCESSANDO` (id pode mudar) → `TRANSACAO_EFETIVADA` (id imutável). Prazo por tipo, D0 ou D+1, em `references/contas.md`. A receptora deve substituir o provisório pelo definitivo, não somar.
+`LANCAMENTO_FUTURO` ou `TRANSACAO_PROCESSANDO` (id pode mudar) → `TRANSACAO_EFETIVADA` (id imutável). Prazo por tipo, D0 ou D+1, em `references/contas.md`. Depois da mudança para `TRANSACAO_EFETIVADA`, "somente a transação com o identificador definitivo deve ser exposta".
 
 ### Transação de cartão
-Aberta ou futura (sem `billId`, `billPostDate` `0001-01-01`) → faturada (com `billId` e data real). Detalhe em `references/cartoes.md`.
+Futura ou agendada: sem `billId`, `billPostDate` `0001-01-01`. Faturada: com `billId` e data real. Em fatura aberta, `billPostDate` é a data real, ou `0001-01-01` enquanto não houver data de inserção na fatura; sobre o `billId`, orientações e spec divergem. Detalhe em `references/cartoes.md`.
 
 ## 4. Erros
 
@@ -99,15 +100,15 @@ Aberta ou futura (sem `billId`, `billPostDate` `0001-01-01`) → faturada (com `
 | 401 | sem consentimento, consentimento não autorizado, revogado ou expirado | |
 | 403 `RESOURCE_FORBIDDEN` | id inexistente ou fora do consentimento | não é 404 (BCLOG-F02-210 e 212) |
 | 403 `STATUS_RESOURCE_PENDING_AUTHORISATION` | múltipla alçada pendente | |
-| 403 `STATUS_RESOURCE_TEMPORARILY_UNAVAILABLE` | bloqueio temporário | contas e crédito grafam `TEMPORARY` |
+| 403 `STATUS_RESOURCE_TEMPORARILY_UNAVAILABLE` | bloqueio temporário | orientações de contas e de crédito grafam `TEMPORARY`; ver `references/contas.md` e `references/credito.md` |
 | 403 `STATUS_RESOURCE_UNAVAILABLE` | recurso indisponível | |
-| 404 | `reserved-balances` em instituição sem o produto | cliente sem reserva é 200 vazio |
-| 422 | requisição não processável | não declarado em qualifications e financial-relations; em contas, só nas duas de transactions; em cartão, bills e as três de transações |
+| 404 | endpoint não cadastrado no diretório; em contas, `reserved-balances` em instituição sem o produto | cliente sem reserva é 200 vazio |
+| 422 | requisição não processável | a spec não o declara em qualifications e financial-relations; em contas e cartão, declara em todos os endpoints. As orientações mandam usá-lo quando um parâmetro for "enviado semanticamente incorreto": em contas, nas duas de transactions; em cartão, em bills e nas três de transações |
 | 423 | limite operacional excedido | |
 | 429 | limite de tráfego | |
 | 529 | sobrecarga | skill de disponibilidade/monitoramento |
 
-Corpo de erro: `errors[]` com `code`, `title`, `detail`. Os códigos usam maiúsculas; `status_RESOURCE_...` em tabelas antigas é erro (BCLOG-215). Receptora: aceitar `TEMPORARY` e `TEMPORARILY`, e, em cadastro, também `STATUS_PENDING_AUTHORISATION`, `STATUS_TEMPORARY_UNAVAILABLE` e `STATUS_UNAVAILABLE`.
+Corpo de erro: `errors[]` com `code`, `title`, `detail`. Sobre a grafia `status_RESOURCE_...`, o BCLOG-F02-215 manda "Utilizar o formato com letras maiúsculas". Em cadastro, as informações gerais v2.3.0 (2026-02-09) trazem `STATUS_PENDING_AUTHORISATION`, `STATUS_TEMPORARY_UNAVAILABLE` e `STATUS_UNAVAILABLE`: ver `references/cadastro.md`.
 
 ## 5. Armadilhas
 
@@ -115,13 +116,15 @@ Corpo de erro: `errors[]` com `code`, `title`, `detail`. Os códigos usam maiús
   - `type` de juros e amortização em investimentos: `ENTRADA` nas orientações, `SAIDA` nas specs, mesma data.
   - `code` dos 403 de cadastro: ver `references/cadastro.md`.
   - Conta encerrada há menos de 12 meses: tabela x casos de uso, ver `references/contas.md`.
+  - `billId` em fatura aberta: orientações admitem, spec não espera; ver `references/cartoes.md`.
+  - A qual fatura o pagamento de cartão pertence: ver `references/cartoes.md`.
+  - Grafia do `code` de indisponibilidade temporária em contas: ver `references/contas.md`.
 - `loans`: `productSubTypeCategory` **não existe mais** na 2.7.0, embora as orientações de crédito (2025-09-25) ainda o citem.
 - `variable-incomes` 1.3.0: `data` de `/balances` agora é objeto, não array.
-- `billId` em fatura aberta: orientações admitem, spec não espera.
 - A permission é `ADITTIONALINFO`, com essa grafia.
 - `credit-cards` é o nome da ficha; o path é `credit-cards-accounts`.
-- Id `0000000000` em contas repete-se entre transações não efetivadas: não usar como chave.
-- Problemas conhecidos da fase 2 têm muitos itens já incorporados às specs. Conferir na spec atual antes de aplicar um BCLOG, principalmente 216, 217, 218, 219, 222 e 228.
+- Id `0000000000` em contas: o identificador "pode se repetir apenas para transações em status TRANSACAO_PROCESSANDO e LANCAMENTO_FUTURO".
+- Os problemas conhecidos da fase 2 trazem orientações "até que se publiquem as correções". O que a spec atual diz sobre alguns deles: 216 e 219 em `references/cadastro.md`; 217, 218 e 222 em `references/credito.md`; 228 na regra 10.
 - Informes de 2026 sobre contraparte (23/06) e filtros de faturas (22/07) só têm o título na base: indicar ao usuário o informe original.
 
 ## 6. Mapa de documentos
@@ -150,4 +153,4 @@ python3 "<raiz>/scripts/buscar.py" "billForecastDate" --spec
 grep -n -A12 'hasReservedBalance:' "conhecimento/openapi/accounts/2.5.1.yaml"
 ```
 
-Para regra de campo, a ordem é: YAML da versão atual, orientações da família, problemas conhecidos. `--tudo` inclui páginas históricas: usar só para comparar versões.
+`--tudo` inclui páginas históricas: usar só para comparar versões.

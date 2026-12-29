@@ -7,7 +7,7 @@ Fonte: `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.1.i-tempo-de-resposta-
 - P95 diário por servidor, endpoint e versão major. Valor do CLIENT; do SERVER se a chamada estiver UNPAIRED.
 - Fora do cálculo: `PAIRED_INCONSISTENT`, `DISCARDED`, status 423, 429 e 529, `processTimespan` não positivo. Não se aplica a Webhook.
 - Conforme: SLA respeitado em ao menos 90% dos dias (arredondado) e demais dias até SLA x 1,2.
-- Evidências do painel: no máximo 6 por endpoint, reprocessadas semanalmente. Baixe quando vir.
+- Evidências do painel: no máximo 6 por endpoint, reprocessadas semanalmente: "um xfapi exibido em uma semana pode não aparecer na próxima, mesmo com os mesmos filtros".
 
 ## 2.1.II Disponibilidade
 Fonte: `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.1.ii-disponibilidade-das-apis.md` (v5)
@@ -27,16 +27,18 @@ Pasta `conhecimento/docs/monit/governanca/`. A numeração dos títulos das pág
 
 | Página | O que mede |
 |---|---|
-| `2.2.i.-acompanhamento-de-implementacao-de-versoes-iniciais-e-de-novas.md` (28/04/2026) | marcos de maturidade, certificação, publicação e operação. Falha no go-live sempre sujeita a medida; os demais marcos, se corrigidos no SLA do ticket, não |
-| `2.2.ii.-acompanhamento-de-versoes-implementadas-de-apis-e-artefatos-as.md` (27/11/2026) | aderência medida por tickets da FVP. Corrigido no SLA: registrado, não considerado para medida |
-| `2.2.iii.-cumprimento-regulatorio-das-modalidades-de-participacao.md` (01/12/2026) | papéis, flags e APIs publicadas no Diretório, apurados no dia 1. Uma regra violada torna o conglomerado desconforme |
-| `2.2.iv.-retirada-das-versoes-antigas-das-apis-de-ambiente-produtivo-e.md` (28/04/2026) | versão aposentada ainda no Diretório ou respondendo em produção |
+| `2.2.i.-acompanhamento-de-implementacao-de-ve.md` (28/04/2026) | marcos de maturidade, certificação, publicação e operação. Falha no go-live sempre sujeita a medida; os demais marcos, se corrigidos no SLA do ticket, não |
+| `2.2.ii.-acompanhamento-de-versoes-implementa.md` (27/11/2026) | aderência medida por tickets da FVP. Corrigido no SLA: registrado, não considerado para medida |
+| `2.2.iii.-cumprimento-regulatorio-das-modalid.md` (01/12/2026) | papéis, flags e APIs publicadas no Diretório, apurados no dia 1. Uma regra violada torna o conglomerado desconforme |
+| `2.2.iv.-retirada-das-versoes-antigas-das-api.md` (28/04/2026) | versão aposentada ainda no Diretório ou respondendo em produção |
 
 Regras de modalidade (2.2.III):
 - Papel DADOS: cada servidor publica `consents`, `resources` e `customer`, exceto servidor só de pagamento.
-- Papel CONTA: `payments-consents`, `payments-pix`, `payments-recurring-consents`, `payments-pix-recurring-payments`; `enrollments`, a partir de 2026, para os obrigatórios no Pix; Pix Automático: `payments-recurring-consents-automatic` e `payments-pix-recurring-payments-automatic`, com dispensa por servidor exclusivamente PJ. Todos os servidores devem cumprir. A cabeça do conglomerado precisa da flag `Homologada no Pix Tester`.
-- Receptora precisa de servidor próprio de transmissão (reciprocidade).
-- Dispensa: comprovada com cópia da resposta do BCB.
+- Papel CONTA: `payments-consents`, `payments-pix`, `payments-recurring-consents`, `payments-pix-recurring-payments`; `enrollments`, a partir de 2026, para os obrigatórios no Pix; Pix Automático: `payments-recurring-consents-automatic` e `payments-pix-recurring-payments-automatic`, com opt-out por servidor exclusivamente PJ. Todos os servidores devem cumprir. A cabeça do conglomerado precisa da flag `Homologada no Pix Tester`.
+- Receptora (regra de reciprocidade): "ter pelo menos um servidor de autorização com o conjunto de APIs obrigatórias de dados". Apuração por instituição.
+- Waiver concedido pelo BCB: a instituição "apresenta a cópia da comunicação correspondente".
+- Opt-out de `enrollments`, para instituição não obrigatória no arranjo Pix: "se sustenta pela autodeclaração da instituição, desde que coerente com a regra". Vale por instituição.
+- Opt-out de Pix Automático: a instituição pode solicitar para os servidores exclusivamente PJ. Vale por servidor.
 
 ## 2.3 Tickets
 Fonte: `conhecimento/docs/monit/governanca/2.3.-metas-de-prazo-maximo-para-atendimento.md` (26/11/2026)
@@ -53,16 +55,17 @@ Fonte: `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.4-reporte-de-informaco
 | até 7 dias | 99% | UNPAIRED + PAIRED_INCONSISTENT acima de 1% |
 | MQD | reporte diário | mais de 3 dias sem reporte esperado em uma ou mais APIs |
 
+- Cálculo dos 99% em 7 dias: documentos divergem. `conhecimento/docs/monit/bsc-resiliencia-de-apis/2.4-reporte-de-informacoes.md` (09/06/2026) aponta desconformidade com "status UNPAIRED e PAIRED_INCONSISTENT>1%" e não cita exceção. `conhecimento/docs/pcm/notificacoes-via-ticket/sla-de-envio-de-reportes-99-ate-7-dias-da-tr.md` (v1.0.2, 08/12/2026) traz exceção: se o `PAIRED_INCONSISTENT` estiver no role CLIENT, com statusCode 408 e `processTimeSpan` igual ou superior a 15.000 ms, "tanto o reporte do role CLIENT quanto o do role SERVER da mesma interação são considerados enviados". A base não diz qual prevalece.
 - 70% e 75%, ainda no texto, são as metas antigas. As atuais valem desde 01/07/2025 (IN 575, mantidas pela IN 706).
 - Status de reporte no painel: `LATE` prejudica só a 8h; `PAIRED_INCONSISTENT` só a 7d; `MISSING` prejudica as duas. `Reportado por`: `SELF` ou `COUNTERPARTY`.
 - Instabilidade comprovada da PCM dispensa a meta das 8h, não a de 7 dias.
-- Nota: conforme de 7 (99%) a 10 (100%); não conforme de forma linear, com 85% ou menos valendo 0. A tabela de faixas da página é inconsistente ("<6" e ">5"); use o texto.
+- Nota: conforme de 7 (99%) a 10 (100%). Não conforme: o texto diz nota linear, "sendo 85% ou menos de reporte em 7 dias atribui-se nota 0 e 100% de reporte atribuída nota 10"; uma tabela da mesma página traz "<6" e a outra traz "5<= nota <7" e ">5". A página não diz qual prevalece.
 
 ## 2.5 IQD
 Fonte: `conhecimento/docs/monit/indice-de-qualidade-de-dados-iqd/2.5.-indice-de-qualidade-dos-dados-iqd.md` (27/11/2026)
 - Por família: IQF = IC x FC. Ponderado: IQA = IQF x IA. IQD = soma dos IQA. Conforme com 0,95 ou mais.
 - Mês civil; resultado a partir do dia 10. Família sem reporte obrigatório: FC = 1,0. Sem requisições: IQA = 0.
-- O FAQ do MQD diz que o cálculo é no dia 15; prevalece a página da métrica, mais nova.
+- Dia: `conhecimento/docs/integ/motor-de-qualidade-de-dados/faq-mqd.md` (06/08/2026) diz "cálculo do IQD no dia 15"; a página da métrica (30/11/2026) diz resultado disponibilizado "a partir do dia 10". A base não diz qual prevalece.
 
 ## 2.6.1 Jornada do cliente
 Fonte: `conhecimento/docs/monit/experiencia-do-usuario/2.6.i.-experiencia-do-cliente-jornada-do-cli.md` (v1, 14/05/2026)

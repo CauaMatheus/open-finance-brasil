@@ -30,9 +30,9 @@ Dados cadastrais não têm `type`: não espere recurso para `customers`.
 | 504 `RETRY_EXCEDIDO` | Passou do limite; `title` "Retry exponencial excedido." |
 | 200 com `data: []` | Nenhum recurso. É sucesso, não erro |
 
-A receptora usa retry **exponencial**. Em 5xx persistente, consultar a API Comum (Discovery) antes de insistir. Em 403 numa API de produto, ler o corpo e reconsultar `/resources`.
+É recomendado que a receptora implemente um retry **exponencial**. Em 5xx persistente, recomenda-se consultar a API Comum (Discovery) antes de nova tentativa. Em 403 numa API de produto, recomenda-se avaliar o JSON do corpo; em erro nas APIs de produto, consultar `/resources`.
 
-Quando consultar: logo após `AUTHORISED`, periodicamente, e quando um recurso some da listagem do produto.
+Recomenda-se consultar `/resources` logo após identificar que o consentimento está autorizado e periodicamente. Ela também pode ser utilizada quando recursos que existiam não aparecem mais na listagem do produto.
 
 ## Múltiplas alçadas em PJ
 São **duas camadas** distintas:
@@ -43,7 +43,7 @@ São **duas camadas** distintas:
 | 2 | Cada recurso | Operador(es) de dados | até **15 dias** (RN-04) |
 
 - Recurso nasce `PENDING_AUTHORISATION` e só vira `AVAILABLE` após a **última** assinatura.
-- Prazo vencido: o recurso passa a "um estado de indisponibilidade" (RN-04). O texto não nomeia o status; `UNAVAILABLE` é a leitura coerente com o caráter final.
+- Prazo vencido: o recurso passa a "um estado de indisponibilidade" (RN-04). O texto não nomeia o status.
 - Recurso negado: `UNAVAILABLE`, com o consentimento ainda `AUTHORISED`.
 - Cada recurso é independente: parte pode estar `AVAILABLE` e parte pendente.
 - Transmissora notifica os operadores de dados em até 5 minutos após a aprovação do consentimento (`conhecimento/docs/dc/documentacao-negocial-api-de-con-2122743821/documento-de-requisito-do-produto-prd-api-de.md` §3.1.2).

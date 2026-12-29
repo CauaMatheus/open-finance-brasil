@@ -3,7 +3,7 @@
 Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 ## MQD: o que é
-Aplicação de código aberto (`mqd-client`) instalada **na instituição**. Valida respostas GET contra JSON Schemas derivados dos OpenAPI oficiais e envia ao servidor central relatórios agregados que alimentam os tickets semanais e o IQD (`conhecimento/docs/integ/motor-de-qualidade-de-dados/faq-mqd.md`). A fórmula do IQD está na skill `ofb-monitoramento`. O FAQ diz que o IQD é calculado no dia 15; a página do item 2.5 (27/11/2026), mais nova, diz a partir do dia 10 e prevalece.
+Aplicação de código aberto (`mqd-client`) instalada **na instituição**. Valida respostas GET contra JSON Schemas derivados dos OpenAPI oficiais e envia ao servidor central relatórios agregados que alimentam o cálculo mensal do IQD (`conhecimento/docs/integ/motor-de-qualidade-de-dados/faq-mqd.md`). A fórmula do IQD está na skill `ofb-monitoramento`. A FAQ (2026-08-06) diz que o servidor central processa os resultados "semanalmente (tickets de qualidade) e mensalmente (cálculo do IQD no dia 15)". A página do item 2.5 (`conhecimento/docs/monit/indice-de-qualidade-de-dados-iqd/2.5.-indice-de-qualidade-dos-dados-iqd.md`, 2026-11-30) registra, na versão de 27/11/2026, a "Exclusão do Índice de Resolução (IR) e dos tickets de qualida" (texto cortado na fonte) e a "Disponibilização do resultado a partir do dia 10 do mês seguinte". A base não diz qual prevalece.
 
 Valida: tipos, obrigatórios, `pattern`, tamanhos, `enum`, `additionalProperties: false`. **Não** valida regra de negócio, consistência entre campos nem limites de negócio (`conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-troubleshooting-mqd.md`).
 
@@ -21,7 +21,7 @@ Fonte: `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-documentacao-da-
 
 Corpo: o JSON completo da resposta original. Retorno 200 `{}` só confirma a fila.
 
-Em convivência de versões, **sempre** envie `versionHeader`: sem ele, uma resposta correta da versão anterior é validada contra a mais nova e conta como erro.
+Em convivência de versões, `versionHeader` especifica qual versão deve ser validada. É opcional: sem ele, "a validação será feita automaticamente contra a versão mais recente configurada no sistema" (`conhecimento/docs/integ/motor-de-qualidade-de-dados/faq-mqd.md`).
 
 ## Instalação
 Fonte: `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-manual-de-instalacao.md`
@@ -38,9 +38,9 @@ Fonte: `conhecimento/docs/integ/motor-de-qualidade-de-dados/mqd-manual-de-instal
 | `REPORT_EXECUTION_NUMBER` | > 0, < 2000000; opcional |
 
 - Proxy (`conhecimento/docs/integ/mqq-arquitetura/mqd-proxy-reverso.md`): transparente, mTLS com certificado ICP-Brasil, rotas `/token`, `/report`, `/settings` em `mqd.openfinancebrasil.org.br` (sandbox: `mqd.sandbox.openfinancebrasil.org.br`).
-- Schemas: baixados via `GET /settings` na inicialização e a cada 6 horas. Não atualize à mão.
+- Schemas: baixados via `GET /settings` na inicialização e a cada 6 horas. "Não é necessário atualizar manualmente os JSON Schemas".
 - Retentativas sugeridas na chamada ao MQD: 3, em 10 s, 30 s e 1 min, com jitter.
-- Envio em tempo real: a página cita resultado a cada 15 minutos; não acumule transações.
+- Envio dos resultados ao servidor central: o manual (2026-08-06) diz "a cada 15 minutos"; o diagrama do fluxo de envio (`conhecimento/docs/integ/mqd-diagramas-de-sequencia/mqd-fluxo-de-envio-de-resultados.md`, 2026-08-06) diz "A cada 30 minutos". A base não diz qual prevalece. O manual pede para evitar acumular transações a serem enviadas ao MQD.
 - Disponibilidade esperada do client: 90%. Abaixo disso, menos relatórios e risco no Fator de Consistência do IQD (`conhecimento/docs/integ/motor-de-qualidade-de-dados/faq-mqd.md`).
 - Sem estado local: reiniciar perde o que não foi enviado.
 - Falha de envio: o relatório fica em memória e vai na próxima janela.
@@ -64,20 +64,24 @@ Só GET. Fonte: `conhecimento/docs/integ/motor-de-qualidade-de-dados/tabela-de-e
 | Câmbio | 1.1.0 |
 | Portabilidade de crédito (`/{portabilityId}`, `/account-data`, `portability-eligibility`) | 1.0.0 |
 
-Pagamentos não são validados. São as versões que o MQD valida, não necessariamente as obrigatórias em produção.
+Pagamentos não são validados.
 
 ## Diagnóstico
 
 | Sintoma | Verificar |
 |---|---|
-| 400 `endpointName: Unsupported endpoint.` | path com ID real, query, `/open-banking`, ou API ainda não ativada no servidor central |
+| 400 `endpointName: Not found or bad format.` | header ausente ou com formato incorreto: informar sem query parameters, com path parameters genéricos e sem a base URL |
+| 400 `endpointName: Unsupported endpoint.` | endpoint fora da lista validada na versão de configuração atual; se for novo, "pode ser necessário aguardar a atualização da configuração no servidor central"; usar `versionHeader` em período de convivência |
 | muitos falsos positivos | `versionHeader` ausente; configuração antiga |
 | sem dados no painel | proxy, certificado vencido, `PROXY_URL`, firewall; rode com `LOGGING_LEVEL=DEBUG` |
 | 401 no envio | `SERVER_ORG_ID` não é cliente válido; abrir chamado |
 | OOMKilled | mais memória ou mais instâncias; não envie em lote |
 
 ## Lacunas da base
-Vários trechos da especificação técnica do MQD aparecem só como "Sync Block" (passos dos fluxos, gatilhos de envio, taxas de amostragem). A base não os define; consulte a página original pela `url` do frontmatter.
+Vários trechos da especificação técnica do MQD aparecem só como "Sync Block". O que a base traz sobre eles:
+- Passos dos fluxos: nos diagramas das páginas em `conhecimento/docs/integ/mqd-diagramas-de-sequencia/`.
+- Gatilhos de envio: `REPORT_EXECUTION_WINDOW` (janela) e `REPORT_EXECUTION_NUMBER` (quantidade), no manual de instalação.
+- Taxas de amostragem: "As taxas padrão são 100% (validação total). O servidor central pode ajustar esses valores conforme necessidade operacional" (`conhecimento/docs/integ/mqd-diagramas-de-sequencia/mqd-fluxo-de-atualizacao-de-configuracao.md`). As taxas por volume de tráfego não estão na base.
 
 ---
 
@@ -99,4 +103,3 @@ Fonte: `conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/processo-de-colet
 - Fases 2 e 4B e métricas de consumo: todas as participantes obrigatórias ou voluntárias certificadas. Fase 3: detentoras e iniciadoras.
 - Errata: até a última quarta-feira dos primeiros 14 dias do mês seguinte ao de apuração.
 - Não substitui o envio ao Banco Central (openfinance.desup@bcb.gov.br), nem o contrário.
-- O documento é de 2024; confirme com a Estrutura se o processo por planilha continua ativo.

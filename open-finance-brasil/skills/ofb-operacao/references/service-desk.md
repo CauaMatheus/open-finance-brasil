@@ -7,7 +7,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Regra
 - Níveis: N1 triagem; N2 instituições, Associação e fornecedores; N3 especialistas da Estrutura.
 - Entrar: conta local, via Diretório ou API. Via Diretório, função **PSDC** ou **SSDC** dá perfil N2.
 - Sem vínculo no Diretório: pode dar erro `7005`; o administrador da instituição precisa vincular o usuário.
-- O primeiro acesso via Diretório descarta a senha local. Usuário de integração não deve usar esse acesso.
+- O primeiro acesso via Diretório descarta a senha local. Para o usuário de integração, a página da API diz para evitar esse acesso.
 - Licenças são cobradas mensalmente; a base são os administradores ativos no dia 20.
 
 ## SLA por categoria (dias úteis)
@@ -49,7 +49,7 @@ IN BCB nº 588, aplicada desde 11/02/2025: degradação até 2; erro de desconfo
 2. **Calendário**: dias úteis com feriados nacionais (ANBIMA); feriado estadual ou municipal não conta.
 3. **Inclusões**: campo `N1;BcA;BcS`, ex. `2;3;0`. N1 e BcA somam dias úteis. **Um único dia em BcS converte o SLA inteiro para dias corridos** e pode antecipar o vencimento. Formato inválido zera os três sem aviso.
 4. **Pausa**: apurada à meia-noite. Pausa que começa e termina no mesmo dia não soma. Em SLA de dias úteis, só dias úteis pausados contam.
-5. **Reabertura**: o período fechado volta ao prazo.
+5. **Reabertura**: o período fechado não conta contra o SLA e é somado ao prazo, na unidade do SLA. Ressalva da página: "hoje o código soma esses dias sempre em dias úteis e não considera a reabertura a partir do status 30 (CANCELADO)".
 6. **Reclassificação**:
 
 | | Fluxo Geral | Desconformidade |
@@ -62,11 +62,11 @@ IN BCB nº 588, aplicada desde 11/02/2025: degradação até 2; erro de desconfo
 - Inclusão `2;0;0`: 10 + 1 + 2 = 13 dias úteis, vence em 24/11/2026.
 - Inclusão `2;0;1`: 14 dias, agora todos corridos, vence em 18/11/2026.
 
-**Diagnóstico de Taxa de Conversão**: 65 dias úteis para chamados a partir de 29/01/2026; 90 dias corridos antes disso. Outra tabela da mesma página usa 05/03/2026 como corte: a base se contradiz; confirme com a Governança Operacional.
+**Diagnóstico de Taxa de Conversão**: 65 dias úteis para chamados a partir de 29/01/2026; 90 dias corridos antes disso. Outra tabela da mesma página (2026-11-26) usa 05/03/2026 como corte. A base não diz qual prevalece.
 
 ## Status
 
-Os IDs são os da API.
+IDs conforme a página do modelo. Para "a lista atualizada com os IDs dos status", a página da API remete à FAQ do Service Desk.
 
 | Pausam o SLA | ID |
 |---|---|
@@ -92,13 +92,14 @@ Os IDs são os da API.
 | ENCAMINHADO N1 ANÁLISE / ENCAMINHADO N1 ENCERRAMENTO | 9 / 10 |
 | ATUALIZADO PELO REQUISITANTE / REABERTO PELO REQUISITANTE | 12 / 13 |
 | ENCAMINHADO N3 ATENDIMENTO / EM ANÁLISE N3 / EM ATENDIMENTO N3 / AGUARDANDO IMPLEMENTAÇÃO N3 | 18 / 19 / 20 / 21 |
+| IMPLEMENTADA SOLUÇÃO PARCIAL / APROVAÇÃO CONCLUÍDA | 23 / 31 |
 
 Fechados: 4 ATENDIMENTO ENCERRADO, 11 ENCERRADO PELO REQUISITANTE, 14 CANCELADO EMAIL RULES, 30 CANCELADO, 35 MIGRADO PARA PLANO DE ADEQUAÇÃO.
 
-### Contradições entre as duas páginas
-- `CORREÇÃO IMPLEMENTADA`: pausa no modelo (26/11/2026), não pausa nos anexos (24/11/2026).
-- `AGUARDANDO IMPLEMENTAÇÃO N3`: não pausa no modelo; nos anexos, pausa em Solicitação de Melhorias.
-- Prevalece o modelo, que é mais novo e descreve o cálculo. Confira o vencimento exibido no chamado.
+### Contradições entre as páginas
+- `CORREÇÃO IMPLEMENTADA`: pausa no modelo (26/11/2026), na página de abertura (24/11/2026) e na de gestão dos tickets de não conformidade (02/04/2026, `conhecimento/docs/geral/ciclo-monitoramento-da-jornada-d/gestao-dos-tickets-de-nao-conformidade.md`); não pausa nos anexos (24/11/2026).
+- `AGUARDANDO IMPLEMENTAÇÃO N3`: não pausa no modelo (26/11/2026); nos anexos (24/11/2026), pausa em Solicitação de Melhorias.
+- No modelo: "Os status que pausam o SLA estão identificados na Listagem de Status", que fica nos anexos. A base não diz qual prevalece.
 
 ## Atender bem como N2 (`conhecimento/docs/ops/service-desk-open-finance-brasil/guia-de-atendimento-de-chamados.md`)
 
@@ -108,6 +109,6 @@ Fechados: 4 ATENDIMENTO ENCERRADO, 11 ENCERRADO PELO REQUISITANTE, 14 CANCELADO 
 
 ## Prazos do requisitante (`conhecimento/docs/ops/service-desk-open-finance-brasil/abertura-e-acompanhamento-de-chamados.md`, 2026-11-24)
 
-- `AGUARDANDO REQUISITANTE`: 5 dias úteis sem resposta encerram o chamado.
-- Reabertura: até 3 dias úteis após o encerramento.
-- Notas não podem ser excluídas: não coloque dado de cliente nem segredo.
+- `AGUARDANDO REQUISITANTE` sem atualização em até 5 dias úteis: o chamado é encerrado e arquivado. Após o arquivamento, "não será possível reabrir o chamado, sendo necessário registrar uma nova solicitação".
+- Reabertura de chamado encerrado: até 3 dias úteis após o encerramento. Após esse prazo, o chamado é arquivado (página do modelo).
+- Notas "devem ser revisadas antes do salvamento, pois não podem ser excluídas posteriormente" (`conhecimento/docs/ops/service-desk-open-finance-brasil/processos-do-ecossistema-atendidos-pelo-serv.md`).

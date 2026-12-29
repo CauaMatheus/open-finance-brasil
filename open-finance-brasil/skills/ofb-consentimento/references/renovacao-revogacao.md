@@ -15,7 +15,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 | Token ou documento inválido | 401 ou 403, antes de qualquer 422 |
 | Status diferente de `AUTHORISED` | 422 `ESTADO_CONSENTIMENTO_INVALIDO` |
 | Exige múltiplas aprovações | 422 `DEPENDE_MULTIPLA_ALCADA` |
-| Nova data no passado, ou menor ou igual à atual | 422 `DATA_EXPIRACAO_INVALIDA` |
+| Nova data no passado, menor ou igual à expiração atual, ou acima do limite máximo (ex.: superior a 1 ano quando não for prazo indeterminado) | 422 `DATA_EXPIRACAO_INVALIDA` |
 
 A base não dá código próprio para CNPJ divergente ou operador sem permissão: o PRD diz "retorna erro e bloqueia" e, para documento inválido, 401/403.
 
@@ -27,7 +27,9 @@ A base não dá código próprio para CNPJ divergente ou operador sem permissão
 | PJ, outro operador | Permitido se tiver permissão | **Novo fluxo** por hybrid ou CIBA (RF-REN-004 e 006) |
 | PJ com múltiplas alçadas | 422; criar novo consentimento | Novo fluxo por hybrid ou CIBA |
 
-Mesma data nos dois. O caminho seguro para a receptora é prever o novo fluxo quando o operador muda. A base não detalha como esse novo fluxo se aplica a um consentimento já `AUTHORISED`.
+Swagger e PRD têm a mesma data (2026-11-26). O Guia de UX v26 para PJ (2026-11-13, `conhecimento/docs/ux/v.26.00.00-compartilhamento-de-d-2219247848/v.26.00.00-gestao-de-compartilhamento-de-dad.md`) diz "Não oferecer renovação simplificada quando o operador solicitante for diferente do operador aprovador original do consentimento" (REQ.DC-33000). A base não diz qual prevalece.
+
+O mesmo guia descreve também a "renovação padrão", com nova confirmação na transmissora: "Caso o consentimento prévio esteja ativo, renová-lo implica revogar o consentimento existente para criar um novo em seu lugar".
 
 ### Prazo indeterminado
 - Desde a 3.0.0: não enviar `expirationDateTime`.
@@ -40,7 +42,7 @@ Histórico das renovações, com token `client_credentials`, em ordem decrescent
 - Token `client_credentials`. Sucesso: **204**, consentimento em `REJECTED`.
 - Já rejeitado: 422 `CONSENTIMENTO_EM_STATUS_REJEITADO`.
 - Transmissora: revogar refresh tokens e, quando aplicável, access tokens; chamadas seguintes recebem 401. Exceção na jornada otimizada: só se ambos os consentimentos forem revogados (`ofb-seguranca`).
-- Titular pode revogar nos canais das duas instituições. Se a revogação ocorrer na transmissora, a receptora descobre por `GET /consents/{consentId}` ou pelo 401.
+- Titular pode revogar em qualquer canal digital das duas instituições.
 - Manter trilha de auditoria: quem, quando e canal (RF-REV-006).
 
 ## Motivos de rejeição

@@ -26,7 +26,7 @@ Anuncie só os modos em que a instituição se certificou e recuse requisições
 - LoA2: um único fator. LoA3: múltiplos fatores.
 - Compartilhamento de dados: o AS **deveria** adotar no mínimo LoA2.
 - Iniciação de pagamento ou contratação de serviço/produto: **deveria** adotar LoA3 ou superior.
-- Subir o nível é decisão da transmissora/detentora. O cliente não fixa valor de `acr` (§5.2.5), então não pode exigir LoA3.
+- Subir o nível é decisão da transmissora/detentora. O cliente "não deve incluir um valor específico na claim *acr*" (§5.2, item 5).
 - O mesmo fator duas vezes não é MFA.
 
 ## ID token
@@ -66,7 +66,7 @@ Validação no recebedor:
 
 Passos de validação por lado (transmissor e receptor) e *cert rescan* do Diretório: `conhecimento/docs/seg/dcr-br-v2.1.0-open-financebrasil/pt-open-finance-brasil-dynamic-client-regist.md` §9.4.
 
-A página `conhecimento/docs/seg/assinaturas/v1.0-assinaturas.md` é de 2023 e remete a certificados e FAPI antigos: prefira o §6.1.
+A página `conhecimento/docs/seg/assinaturas/v1.0-assinaturas.md` é de 2023-12-15 e remete ao Padrão de Certificados 2.0 e ao FAPI "1.0 Implementers Draft 3".
 
 ## Checagens de identidade na autorização (§8.1)
 Todas terminam em `access_denied` (RFC6749, 4.1.2.1):
@@ -74,19 +74,23 @@ Todas terminam em `access_denied` (RFC6749, 4.1.2.1):
 - `businessEntity` ausente e credencial ou conta PJ.
 - CNPJ da conta diferente do `businessEntity`.
 
-**Atenção ao CIBA PJ:** o PRD do CIBA permite aprovador diferente do solicitante em PJ (`conhecimento/docs/dc/documentacao-negocial/requisito-do-produto-prd-ciba.md` §6.1). A FAPI-BR 2.2.1 não abre exceção ao item 8 (CPF igual ao `loggedUser`) e a base não explica como conciliar. O PRD é mais novo (2026-11-26) e específico; confirme no CIBA 2.1.0 estável.
+**CIBA PJ, dois textos:**
+- PRD do CIBA (2026-11-26, §6.1): em PJ, permite "que a identidade do Operador Solicitante (na Instituição Receptora) seja distinta da do Operador Aprovador (na Instituição Transmissora)" (`conhecimento/docs/dc/documentacao-negocial/requisito-do-produto-prd-ciba.md`).
+- FAPI-BR 2.2.1 (2026-07-29, §8.1, item 8): retornar `access_denied` "caso o CPF do usuário autenticado não seja o mesmo indicado no elemento loggedUser do Consentimento". O perfil CIBA 2.1.0-beta2 (2026-08-28, §6.2.1) manda cumprir "os requisitos de segurança aplicáveis" da FAPI-BR.
+
+A base não diz qual prevalece.
 
 ## App-to-app e Android
 - Deep links: Universal Links (iOS) e App Links (Android), na ida e na volta; sem app instalado, cai na página web mobile (`conhecimento/docs/seg/redirecionamento-app-to-app/v1.0-redirecionamento-app-to-app.md`).
 - Em Android com Chrome, a pré-validação do link consome o `request_uri`. Contorno do cliente em `conhecimento/docs/ops/diretrizes-tecnicas-e-operaciona/solucao-de-contorno-de-hybrid-flow-em-navega.md` (2025-03-13); a página remete a um vídeo de demonstração que não está na base.
-- Correção definitiva no AS: uso único no ponto de autorização (item 23, incluído na 2.2.0).
+- No AS: uso único do `request_uri` no ponto de autorização (item 23, incluído na 2.2.0). A Nota 2 diz que a exigência evita que "pré-carregamento de URLs por agentes do usuário ou chamadas duplicadas" resultem na "invalidação indevida do `request_uri`".
 
 ## Evolução
 | Versão | Mudança |
 |---|---|
 | 2.2.1 | Nota: renovação com subconjunto de escopos não reduz a base do refresh_token |
-| 2.2.0 | Item 23: uso único do `request_uri` no ponto de autorização |
+| 2.2.0 | Item 23: uso único do `request_uri` no ponto de autorização, com as Notas 1 e 2. Item 17: tempo mínimo de expiração do `request_uri` de 60 para 120 segundos. §5.1.3: escopos obrigatórios no well-known para AS de organizações com a role DADOS |
 | 2.1.0 | Reestruturação e regras da jornada otimizada |
 | 2.0.0 | Perfil único: `private_key_jwt` + PAR, PKCE, id_token criptografado, sem claims CPF/CNPJ |
 
-Convivência 1.0/2.0 terminou em 2024. As datas divergem entre páginas: 14/04/2024 em `conhecimento/docs/hist/seg/fapi-br-v2.0.0-open-finance-bras/periodo-de-convivencia-fapi-br-2.0-fapi-unic.md` e 21/05/2024 em `conhecimento/docs/seg/visao-geral/v2.0-visao-geral.md`. Só tem valor histórico.
+Convivência 1.0/2.0 terminou em 2024. As datas divergem entre páginas: 14/04/2024 em `conhecimento/docs/hist/seg/fapi-br-v2.0.0-open-finance-bras/periodo-de-convivencia-fapi-br-2.0-fapi-unic.md` e 21/05/2024 em `conhecimento/docs/seg/visao-geral/v2.0-visao-geral.md`.

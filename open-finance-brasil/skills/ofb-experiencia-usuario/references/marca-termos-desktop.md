@@ -6,7 +6,7 @@ G = `conhecimento/docs/ux/v.26.00.00-guia-de-experiencia-d/`
 ## Marca Open Finance Brasil
 Fonte: `conhecimento/docs/ux/v.26.00.00-ambiente-open-finance/v.26.00.00-manual-de-uso-da-marca-open-finan.md`
 
-- Usar só a versão horizontal. Colorida é a preferencial; positiva (preta) em fundo claro; negativa (branca) em fundo escuro.
+- Usar só a versão horizontal. Colorida é a preferencial. As monocromáticas são para fundos coloridos em que a colorida não tem legibilidade ou contraste: positiva (preta) em fundos claros, negativa (branca) em fundos escuros. Em fundo azul-escuro ou azul-claro da paleta, sempre a negativa.
 - Altura mínima da marca: 12,5mm ou 35,6px. Símbolo: 10,6mm ou 30px.
 - Sem gradiente, sombra ou efeito.
 - Em texto: "Open Finance", com iniciais maiúsculas. Tudo em maiúsculas só se o texto inteiro estiver assim. Destaque só em negrito; sem itálico, sublinhado ou aspas.
@@ -57,7 +57,7 @@ Fonte: `conhecimento/docs/ux/v.26.00.00-orientacoes-transvers/v.26.00.00-glossar
 | Consentimento (pagamento) | Autorização de pagamento |
 | Transações sucessivas | Pagamentos recorrentes |
 
-Na parte de pagamentos, a coluna "Tipo" diz se o termo é Requisito ou Recomendação. O glossário ainda descreve o prazo do consentimento como "limitado a 12 meses", enquanto os requisitos aceitam prazo indeterminado (REQ.DC-06100): siga os requisitos.
+Na parte de pagamentos, a coluna "Tipo" diz se o termo é Requisito ou Recomendação. O glossário (29/10/2026) descreve o prazo de validade do consentimento como "limitado a 12 meses"; o REQ.DC-06100 da v26 prevê prazo indeterminado, identificado "como Indeterminado ou termo similar". A base não diz qual prevalece.
 
 Nomes das categorias de dados: `conhecimento/docs/ux/v.26.00.00-anexos/v.26.00.00-tabela-de-dados.md` (uso obrigatório, REQ.DC-06600).
 
@@ -69,7 +69,7 @@ A jornada deve ser centrada no usuário, compreensível, disponível em todos os
 ## Acessibilidade e desktop
 Fonte: `conhecimento/docs/ux/v.26.00.00-orientacoes-transvers/v.26.00.00-boas-praticas-para-desktop.md`
 
-Boas práticas, **sem ID de requisito**: aproveitar o espaço, manter consistência com o app, preservar os fluxos, contraste adequado, navegação por teclado e responsividade. O Guia não define nível WCAG nem critérios mensuráveis de acessibilidade nas páginas consultadas; aplique o padrão interno e a legislação.
+Boas práticas, **sem ID de requisito**: aproveitar o espaço, manter consistência com o app, preservar os fluxos, contraste adequado, navegação por teclado e responsividade. O Guia não define nível WCAG nem critérios mensuráveis de acessibilidade nas páginas consultadas. O princípio "Acessível e Inclusiva" diz que as interfaces "devem estar de acordo com as Heurísticas de Nielsen".
 
 Hand-off do desktop para o celular: ver a reference de cada jornada.
 
@@ -77,5 +77,5 @@ Hand-off do desktop para o celular: ver a reference de cada jornada.
 Fonte: `conhecimento/docs/ux/v.26.00.00-sobre-o-guia/v.26.00.00-como-ler-o-guia-de-ux-do-open-fin.md`
 
 - `REQ` obriga, `REC` sugere. O número é permanente e não indica ordem.
-- Telas são ilustrativas: vale o texto do requisito.
-- O ícone de "proibido" marca vedações, mas algumas vedações da v26 usam ícone de "check" (por exemplo REQ.DC-13800 e REQ.DC-13900). Leia a frase, não o ícone.
+- As telas têm "caráter exemplificativo": "Não é obrigatório que sejam reproduzidas ou implementadas exatamente como exibidas" (`conhecimento/docs/ux/v.26.00.00-sobre-o-guia/v.26.00.00-requisitos-recomendacoes-telas-il.md`).
+- O ícone de "proibido" marca vedações, mas algumas vedações da v26 usam ícone de "check" (por exemplo REQ.DC-13800 e REQ.DC-13900).

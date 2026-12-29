@@ -42,12 +42,12 @@ Note a diferença de grafia: na elegibilidade é `MODALIDADE_OPERACAO_INCOMPATIV
 - `rejection.rejectedBy`: `PROPONENTE`, `USUARIO`, `CREDORA`.
 - `statusReason.digitalSignatureProof`: obrigatório em `RETENCAO_DO_CLIENTE`.
 - `loanSettlementInstruction` (`settlementDateTime`, `settlementAmount`, `transactionId`): obrigatório em `PORTABILITY_COMPLETED`; no CF também em `AWAITING_CONTRACT_DISCHARGE`. `transactionId` é o NumCtrlSTR.
-- A descrição de `statusReason` no CP cita o estado `CANCELADO`, que não existe: leia `CANCELLED`.
+- A descrição de `statusReason` no CP cita o estado `CANCELADO`; o enum de `status` traz `CANCELLED` (ambos na 1.1.0, 01/10/2026).
 
 ## PATCH /cancel
 - `rejectedBy`: `PROPONENTE`, `USUARIO`.
 - `reason.type`: `CANCELADO_PELO_CLIENTE`, `SALDO_DEVEDOR_ATUALIZADO_SUBSTANCIALMENTE_DIVERGENTE`, `POLITICA_DE_CREDITO`, `OUTROS`; CF acrescenta `RESERVA_DA_MARGEM`.
-- `typeAdditionalInfo`: quando `OUTROS`.
+- `typeAdditionalInfo`: obrigatório quando `type` for `OUTROS`; no CF, também quando for `RESERVA_DE_MARGEM` (assim na descrição; o enum traz `RESERVA_DA_MARGEM`).
 
 ## account-data
 - `strCode` (`ispb`), `branchCode`, `hasFinancialAgent`.
@@ -67,7 +67,8 @@ Fonte: `conhecimento/docs/pc/documentacao-tecnica-api-portabi/idempotencia-api-p
 - Mesma chave e mesmo `data`: mesmo recurso, com o status atual (202).
 - Mesma chave e `data` diferente: 422 `ERRO_IDEMPOTENCIA`.
 - `iss` de outra organização: 403.
-- Compare `data`, não o JWT inteiro: `iat` e `jti` mudam a cada tentativa.
+- "Toda nova requisição exige uma nova assinatura da mensagem, com um novo valor de jti e iat."
+- "A credora pode utilizar a assinatura da mensagem em conjunto com a chave de idempotência para validar se o corpo da requisição permanece inalterado."
 
 ## Erros 422 por endpoint
 

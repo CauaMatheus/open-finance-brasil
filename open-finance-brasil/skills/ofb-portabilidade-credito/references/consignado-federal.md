@@ -7,7 +7,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 - TEC-CF: `conhecimento/docs/pc/documentacao-tecnica-cf/_index.md` (01/12/2025, anterior à RC.1)
 - FICHA-CF: `conhecimento/specs/payroll-credit-portability-1.0.0-RC.1.md`
 
-**Situação: cronograma suspenso (IDX-CF).** Trate a RC.1 como especificação em preparação. Não há data de entrada em produção na base.
+**Situação: cronograma suspenso (IDX-CF).** Não há data de entrada em produção na base.
 
 ## Papéis extras
 - **Averbadora** (SIAPE, operado pelo SERPRO): controla a margem consignável. `registeringEntity` = `SERPRO`.
@@ -30,13 +30,13 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 | Validação inicial da liquidação | sem horário definido | até 10:00 do mesmo dia útil |
 
 ## Sequência própria do CF
-1. `GET .../registering-entity` (client_credentials), pouco antes da consulta da proposta na averbadora. Devolve `payrollData.payrollContractNumber`, `relatedPayrollContractNumbers` e `registeringEntity`.
+1. `GET .../registering-entity` (client_credentials), "momentos antes da consulta da proposta do cliente para validar se o cliente deu o consentimento para aquele contrato". Devolve `payrollData.payrollContractNumber`, `relatedPayrollContractNumbers` e `registeringEntity`.
 2. Cliente autoriza no SouGov.
 3. Fluxo comum até ACCEPTED_SETTLEMENT_IN_PROGRESS.
 4. A proponente **reserva a margem** na averbadora depois de ACCEPTED_SETTLEMENT_IN_PROGRESS e **antes** da STR0052 (PRD-CF). Se não conseguir, cancela com `RESERVA_DA_MARGEM`.
 5. STR0052 e `POST .../payment`.
-6. `POST .../request-discharge` (202) com `transactionId` e `payrollData` (`contractId`, `registeringEntity`), pedindo a desaverbação.
-7. Credora valida o pagamento e vai para AWAITING_CONTRACT_DISCHARGE.
+6. Credora valida o pagamento e vai para AWAITING_CONTRACT_DISCHARGE.
+7. `POST .../request-discharge` (202) com `transactionId` e `payrollData` (`contractId`, `registeringEntity`), "usado para relembrar a instituição credora que a desaverbação do contrato ainda está pendente". O estado deve ser AWAITING_CONTRACT_DISCHARGE; em outro, 422 `SOLICITAÇÃO_NÃO_EFETUADA`.
 8. Credora desaverba em até 2 dias úteis e conclui em PORTABILITY_COMPLETED.
 9. Sem desaverbação em 10 dias corridos: STR0010 motivo 85 e REJECTED.
 
@@ -44,12 +44,14 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 
 ## Conflitos dentro da documentação CF
 
-| Tema | Documento A | Documento B | Como agir |
-|---|---|---|---|
-| Início dos 10 dias | TEC-CF: da reserva da margem | FICHA-CF: da comunicação do pagamento; ME-CF: do envio da STR0052 | TEC-CF é anterior à RC.1. Entre os outros dois a base não decide; o envio da STR0052 é o marco mais cedo |
-| Motivo por falta de desaverbação | ME-CF: `DESAVERBACAO_NAO_REALIZADA` | enum da RC.1 não tem o valor | abrir dúvida à governança; o schema só aceita o enum |
-| Motivo de margem | enum: `RESERVA_DA_MARGEM` | ME-CF: `RESERVA_MARGEM` (CREDORA); cenário 13: `RESERVA_DE_MARGEM` (PROPONENTE) | usar o enum; o PRD-CF atribui o motivo à proponente |
-| Endpoint de desaverbação | TEC-CF: `/payment-reversal` | FICHA-CF: `/request-discharge` | usar a RC.1 |
-| Rejeição após PAYMENT_ISSUE | ME-CF: `DECURSO_DO_PRAZO_PARA_PAGAMENTO` | cenário 12: `DIVERGENCIA_DE_PAGAMENTO_EFETUADO` | a base não decide; o ambiente de teste segue o cenário |
+| Tema | Documento A | Documento B |
+|---|---|---|
+| Início dos 10 dias | TEC-CF (01/12/2025): da criação da solicitação da reserva da margem | FICHA-CF (30/04/2026): da comunicação do pagamento em `POST .../payment`; ME-CF (06/05/2026): do envio da STR0052 |
+| Motivo por falta de desaverbação | ME-CF (06/05/2026): `DESAVERBACAO_NAO_REALIZADA` | FICHA-CF (30/04/2026): o enum não tem o valor |
+| Motivo de margem | FICHA-CF (30/04/2026): enum `RESERVA_DA_MARGEM`; descrição de `typeAdditionalInfo` no `/cancel`: `RESERVA_DE_MARGEM` | ME-CF (06/05/2026): `RESERVA_MARGEM` (CREDORA); cenário 13 (01/12/2025): `RESERVA_DE_MARGEM` (PROPONENTE); PRD-CF (06/05/2026): "Reserva da margem", entre os motivos de cancelamento pela proponente |
+| `/payment-reversal` e `/request-discharge` | TEC-CF (01/12/2025): `/payment-reversal`, "Solicita o estorno da STR efetuada para liquidar o contrato consignado" | FICHA-CF (30/04/2026): não tem `/payment-reversal`; tem `/request-discharge`, "usado para relembrar a instituição credora que a desaverbação do contrato ainda está pendente" |
+| Rejeição após PAYMENT_ISSUE | ME-CF (06/05/2026): `DECURSO_DO_PRAZO_PARA_PAGAMENTO` | cenário 12 (01/12/2025): `DIVERGENCIA_DE_PAGAMENTO_EFETUADO` |
+
+A base não diz qual prevalece.
 
 O histórico das betas está em `conhecimento/docs/hist/pc/historico-das-especificacoes-pc/`.
