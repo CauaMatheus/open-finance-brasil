@@ -1,7 +1,7 @@
 """Variante de atualizar.sh: compara a wiki, os repositórios de API e o motor de conformidade com a base e traz só o que mudou.
 Uso: scripts/atualizar.sh --alterados [--ver] [id ou URL da página ...]
   Sem páginas, procura tudo o que mudou, na wiki, nas APIs e no motor. Com páginas, atualiza só as informadas, sem olhar o resto.   --ver  mostra o que mudou e não grava nada
-O texto sai dos mesmos conversores da atualização completa (convert.py, assets.py, compactar.py, specs.py, motor.py), sem edição: as skills não são tocadas.
+O texto sai dos mesmos conversores da atualização completa (convert.py, assets.py, compactar.py, specs.py, motor.py), sem edição: as skills não são tocadas, só os mapas de documentos que elas usam (mapas.py).
 Não cobre, e pede a atualização completa: anexo trocado sem editar a página e página que só incorpora trecho de outra."""
 import filecmp,json,os,re,shutil,subprocess,sys,tempfile,urllib.error,urllib.parse as U
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));K=R+'/open-finance-brasil/conhecimento'
@@ -148,6 +148,7 @@ def main():
         for r in(K+'/docs',K+'/assets'):
             for d,_,_ in os.walk(r,topdown=False):
                 if not os.listdir(d): os.rmdir(d)
+        print(roda(R,'mapas').strip())
         print(f'páginas gravadas {len(alvo)}, removidas {len(saiu)}; arquivos de API gravados {len(oa[0]|oa[1])}; fichas gravadas {len(fi[0]|fi[1])}; motor {"atualizado" if mo else "sem mudança"}. Confira com: git diff --stat')
     finally: shutil.rmtree(T,ignore_errors=True)
 if __name__=='__main__': main()

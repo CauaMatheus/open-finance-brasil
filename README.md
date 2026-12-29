@@ -118,6 +118,8 @@ Vem desligado para este repositório. Para ligar:
 
 ## Como usar
 
+As skills são guias: mostram em que documento está a resposta e como procurá-la. A resposta sai sempre da documentação, com trecho, versão, data e link.
+
 Pergunte normalmente. A skill certa é acionada pelo assunto:
 
 - "Um PATCH em `/consents/{consentId}/pix/payments` cancela pagamentos em PDNG?"
@@ -194,7 +196,7 @@ Depois, instale com o segundo comando da sua ferramenta e mantenha a pasta no lu
 
 ## Manutenção
 
-`scripts/atualizar.sh` baixa de novo a wiki e as especificações, a no máximo 1 requisição por segundo, como pede o site. Roda em Linux, macOS ou WSL. As skills são texto escrito à mão: revise as dos assuntos que mudaram. **A cada publicação, inclusive só da base, aumente a versão nos dois `plugin.json`:** é por ela que o Claude Code percebe a novidade.
+`scripts/atualizar.sh` baixa de novo a wiki e as especificações, a no máximo 1 requisição por segundo, como pede o site. Roda em Linux, macOS ou WSL. As skills não guardam regras, prazos nem versões. Elas apontam para os mapas em `conhecimento/mapas/`, que a atualização refaz. No fim, `verificar.py` acusa a skill que apontar para documento ou termo que não existe mais; nesse caso, ajuste a skill ou o filtro em `scripts/mapas.py`. Para escrever ou mudar uma skill, siga `scripts/PADRAO_SKILLS.md`. **A cada publicação, inclusive só da base, aumente a versão nos dois `plugin.json`:** é por ela que o Claude Code percebe a novidade.
 
 Para buscar só o que mudou desde a última coleta, nas páginas da wiki, nos arquivos OpenAPI e no motor de conformidade:
 

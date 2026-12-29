@@ -26,5 +26,6 @@ wait
 .venv/bin/python -I scripts/compactar.py          # versão leve, só do que as páginas citam
 python3 -I scripts/motor.py                       # wiki, planos e testes do motor de conformidade
 python3 -I scripts/agentes.py
+python3 -I scripts/mapas.py                       # lista de documentos, versões e datas que as skills usam
 .venv/bin/python -I scripts/verificar.py
-echo "Base atualizada. As skills são texto escrito à mão: revise as dos domínios que mudaram."
+echo "Base e mapas atualizados. Se verificar.py apontou problema, ajuste a skill ou o filtro em scripts/mapas.py."

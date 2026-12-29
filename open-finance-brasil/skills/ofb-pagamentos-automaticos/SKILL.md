@@ -1,174 +1,74 @@
 ---
 name: ofb-pagamentos-automaticos
-description: "API automatic-payments 2.2.1 do Open Finance Brasil (e diferenças da 3.0.0-beta.1): Pix Automático e Transferências Inteligentes (sweeping). Use para /recurring-consents, /pix/recurring-payments e /retry, recurringConfiguration (automatic, sweeping, vrp), firstPayment, paymentReference, localInstrument AUTO, periodicLimits, isRetryAccepted, tentativas intradia e extradia, edição (maximumVariableAmount, expirationDateTime), revogação (REVOGADO_USUARIO, REVOGADO_RECEBEDOR), cancelamento de recorrente e erros como LIMITE_PERIODO_VALOR_EXCEDIDO, LIMITE_TENTATIVAS_EXCEDIDO, FORA_PRAZO_PERMITIDO, DETALHE_TENTATIVA_INVALIDO, TITULARIDADE_INCONSISTENTE. NÃO usar para Pix avulso, agendamento recorrente (schedule), QR Code, assinatura, idempotência ou webhook em geral (ofb-pagamentos), nem para vínculo de dispositivo/FIDO e Jornada Otimizada (ofb-jsr)."
+description: "Guia para achar, na documentação oficial, tudo sobre a API automatic-payments do Open Finance Brasil: Pix Automático e Transferências Inteligentes (sweeping). Use para /recurring-consents, /pix/recurring-payments e /retry, recurringConfiguration (automatic, sweeping, vrp), firstPayment, paymentReference, localInstrument AUTO, periodicLimits, isRetryAccepted, tentativas intradia e extradia, edição (maximumVariableAmount, expirationDateTime), revogação (REVOGADO_USUARIO, REVOGADO_RECEBEDOR), cancelamento de recorrente, diferenças entre versões e erros como LIMITE_PERIODO_VALOR_EXCEDIDO, LIMITE_TENTATIVAS_EXCEDIDO, FORA_PRAZO_PERMITIDO, DETALHE_TENTATIVA_INVALIDO, TITULARIDADE_INCONSISTENTE. NÃO usar para Pix avulso, agendamento recorrente (schedule), QR Code, assinatura, idempotência ou webhook em geral (ofb-pagamentos), nem para vínculo de dispositivo/FIDO e Jornada Otimizada (ofb-jsr)."
 ---
 
-# Pagamentos Automáticos: Pix Automático e Transferências Inteligentes
+# Pagamentos Automáticos (Pix Automático e Transferências Inteligentes): como encontrar na documentação
 
+> **Esta skill é um guia, não uma fonte.** Ela não traz regras, prazos, valores nem códigos. A resposta sai sempre do documento aberto agora em `conhecimento/`. Não responda de memória nem pelo resumo da busca.
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
-> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
-> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
 
-## 1. Versões
+## 1. Passo a passo
 
-| API | Versão na base | Ficha técnica | Página |
-|---|---|---|---|
-| automatic-payments | 2.2.1 | `conhecimento/specs/automatic-payments-2.2.1.md` | `conhecimento/docs/sv/v2.2.1-sv-pagamentos-automaticos/_index.md` (2026-09-08) |
-| automatic-payments | 3.0.0-beta.1 | `conhecimento/specs/automatic-payments-3.0.0-beta.1.md` | Sem página na wiki |
+1. **Abra o mapa**: `conhecimento/mapas/ofb-pagamentos-automaticos.md`. Ele é gerado pelo script de atualização e traz a versão atual de cada API, os documentos vigentes, a data, o link e a linha de cada seção. Se for longo, pesquise nele o nome do documento em vez de ler tudo.
+2. **Situe a pergunta**: qual produto (Pix Automático ou Transferências Inteligentes), quem age (iniciadora, detentora ou recebedor) e em que momento (consentimento, primeiro pagamento, agendamento, liquidação, nova tentativa, edição ou cancelamento). Se a pessoa usa outra versão, veja a seção 4.
+3. **Escolha os documentos** pela tabela da seção 2 e abra-os na linha indicada pelo mapa.
+4. **Procure o termo exato em todos os documentos da linha escolhida**, por pesquisa de texto no arquivo, e leia **cada ocorrência**, inclusive em tabelas, notas e anexos. A busca da base mostra só os melhores trechos; ela não serve para concluir que algo não existe.
+5. **Compare a especificação com a página da wiki**, e cada documento com ele mesmo, antes de concluir. Uma regra pode estar em mais de um lugar, com condições diferentes.
+6. **Responda** como na seção 5.
 
-- 2.2.1: especificação publicada em 08/09/2026, postergada em 15/09 e "Retomada da publicação da versão 2.2.1" em 07/10/2026 (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`; só títulos). A base não traz a data em que passa a ser obrigatória.
-- 3.0.0-beta.1: é beta, sem cronograma na base. Comparando os YAML, mudam só a versão, os servidores (`/v3`) e a descrição de `sweeping.startDateTime`: a iniciadora só deve enviá-lo se o consentimento valer a partir de D+1; caso contrário, a detentora preenche com `creationDateTime` e o devolve.
+## 2. Onde procurar
 
-| Sigla | Arquivo |
-|---|---|
-| FICHA | `conhecimento/specs/automatic-payments-2.2.1.md` |
-| ESTADOS | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/maquina-de-estados-v2.2.1-sv-pagamentos-auto.md` |
-| EDICAO | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/edicao-do-consentimento-v2.2.1-sv-pagamentos.md` |
-| TENT | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/tentativas-intradia-e-extradia-para-pix-auto.md` |
-| CONVIV | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos-2114125847/adaptacoes-para-consultas-de-recursos-entre.md` |
-| GUIA-PA | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-guias/pix-automatico.md` (2026-08-28) |
-| GUIA-TI | `conhecimento/docs/hist/sv/sv-iniciacao-de-pagamentos-guias/transferencias-inteligentes.md` (2024-10-11, escrito para a v1.0.0) |
+"Ficha" é a especificação da API em Markdown; o caminho está no início do mapa. Os outros nomes são títulos de documentos do mapa, inteiros ou em parte, sem a versão.
 
-Referências desta skill:
-- `references/campos-e-erros.md`: campos e códigos por endpoint.
-- `references/tentativas-pix-automatico.md`: janelas, extradia, tabela por motivo de falha.
-- `references/consentimento-edicao-revogacao-limites.md`: edição, revogação, limites.
-
-## 2. Regras essenciais
-
-### Dois produtos, uma API
-
-| | Pix Automático (`automatic`) | Transferências Inteligentes (`sweeping`) |
+| Assunto | Documento | Termos para a busca |
 |---|---|---|
-| Recebedor | PJ, um único item em `creditors` | Mesma titularidade. PF: um item, CPF igual ao de `loggedUser`. PJ: mesma raiz de CNPJ |
-| Liquidação | Agendada, 2 a 10 dias antes | Imediata |
-| `localInstrument` | `AUTO`; no pagamento inicial, `MANU` | `MANU`, `DICT`, `INIC` |
-| `riskSignals` no pagamento | Não é exigido | Obrigatório (`manual` ou `automatic`) |
-| Novas tentativas | Sim | Não |
-| Edição pela iniciadora | Sim | Não |
-| Cancelamento de pagamento | Sim (`SCHD`, `PDNG`) | Não |
+| Endpoint, header, campo, enum | Ficha automatic-payments | nome do campo; `--spec` |
+| Token e scope de cada endpoint | Ficha automatic-payments | `client_credentials`, `authorization_code` |
+| Regras do Pix Automático, notificações, mensagens do SPI | Pix Automático; Ficha automatic-payments | `PACS.008`, `notificação`, `recebedor` |
+| Regras de Transferências Inteligentes | Ficha automatic-payments; [SV] API - Pagamentos Automáticos | `sweeping`, `titularidade` |
+| Estados do consentimento e do pagamento | Máquina de Estados | nome do estado |
+| Valores e limites do consentimento | Ficha automatic-payments; Pix Automático | `fixedAmount`, `maximumVariableAmount`, `minimumVariableAmount`, `periodicLimits`, `totalAllowedAmount` |
+| Quando agendar e referência do ciclo | Ficha automatic-payments; Pix Automático; Tentativas Intradia e Extradia | `paymentReference`, `referenceStartDate`, `antecedência` |
+| Primeiro pagamento | Ficha automatic-payments; Pix Automático | `firstPayment` |
+| Novas tentativas | Tentativas Intradia e Extradia; Ficha automatic-payments | `isRetryAccepted`, `retry`, `extradia` |
+| Edição do consentimento | Edição do consentimento; Ficha automatic-payments | `edição`, `CAMPO_NAO_PERMITIDO` |
+| Revogação e cancelamento | Ficha automatic-payments; Máquina de Estados | `REVOGADO_USUARIO`, `cancelamento` |
+| Erro no POST ou PATCH e motivo de rejeição | Ficha automatic-payments | código do erro; veja a resposta do endpoint exato |
+| Recurso criado em uma versão e consultado em outra | Adaptações para consultas de recursos | `versões` |
+| Diferença entre versões | Changelog - [SV] Pagamentos Automáticos; Ficha automatic-payments | nome do campo |
+| Assinatura, idempotência, polling e datas | Como Assinar o Payload; Idempotência; Recomendação Uso de Polling; Convenções de formatação e fuso horário | `x-idempotency-key`, `polling` |
+| Notificação por webhook | Pagamentos automáticos - Webhook; Informações Gerais - Webhook | `recurring` |
+| Dados e transferência na mesma jornada | Transferências Inteligentes - [JO] Jornada Otimizada | `journey` |
+| SLA e limite de tráfego | Referência; Limites de tráfego; Timeout | `automatic-payments` |
 
-Fontes: FICHA, GUIA-PA, GUIA-TI. O schema também tem `vrp`, sem documentação de produto na base: não inferir regras.
+Assuntos vizinhos: autorização com vínculo de dispositivo em `ofb-jsr`; telas em `ofb-experiencia-usuario`; certificação em `ofb-certificacao`; datas em `ofb-informes`.
 
-### Endpoints e tokens (FICHA)
-
-Base: `/open-banking/automatic-payments/v2`.
-
-| Operação | Token |
-|---|---|
-| POST, GET, PATCH `/recurring-consents` | client_credentials, scope `recurring-payments` |
-| POST `/pix/recurring-payments` | authorization_code (`openid`, `recurring-consent:recurringConsentId`, `recurring-payments`); em JSR, `openid`, `recurring-payments`, `enrollment:enrollmentId`, `nrp-consents` |
-| POST `/pix/recurring-payments/{originalRecurringPaymentId}/retry` | client_credentials |
-| GET `/pix/recurring-payments`; GET e PATCH `/pix/recurring-payments/{recurringPaymentId}` | client_credentials |
-
-Assinatura, idempotência, polling e datas são comuns a pagamentos: ver a skill ofb-pagamentos.
-
-### Pix Automático
-
-- Obrigatório para detentoras que atendem PF e PJ; o optout segue a IN BCB 581, de 30/12/2024 (GUIA-PA).
-- `fixedAmount` e `maximumVariableAmount` são mutuamente exclusivos. `minimumVariableAmount` não é o valor mínimo de cobrança: é o piso para o máximo que o pagador definir (FICHA).
-- `interval`: `SEMANAL`, `MENSAL`, `TRIMESTRAL`, `SEMESTRAL`, `ANUAL`. Os ciclos contam a partir de `referenceStartDate`. Uma transação liquidada por ciclo.
-- `paymentReference` é obrigatório: `zero` para o pagamento inicial (`firstPayment`); senão, início e duração do ciclo, como `R/2025-07-23/P1M`. Ausente: 422 `DETALHE_PAGAMENTO_INVALIDO`.
-- `endToEndId`: data agendada e 15:00 UTC.
-- PACS.008: enviar `cnpjIniciadorPagamento`; não criar a recorrência por PAIN.012; não enviar `idConciliacaoRecebedor` (GUIA-PA).
-- A iniciadora **não pode** contar ao recebedor que a falha foi por saldo ou limite, nem o valor máximo definido pelo pagador (GUIA-PA).
-
-### Transferências Inteligentes
-
-- `periodicLimits` exige ao menos um entre `day`, `week`, `month`, `year`. Períodos-calendário, horário de Brasília. Contam todos os pagamentos exceto `RJCT` e `CANC` (FICHA).
-- Ao atingir `totalAllowedAmount`, o consentimento vai para `CONSUMED` (ESTADOS).
-
-### Requisitos não funcionais
-
-SLA de 1500 ms, timeout de 15 s, 300 TPS, inclusive no retry (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`).
-
-## 3. Fluxos e máquinas de estado
-
-### Consentimento (ESTADOS)
-
-| De | Para | Quando |
-|---|---|---|
-| (criação) | `AWAITING_AUTHORISATION` | Até 60 minutos, ou menos a critério do recebedor |
-| `AWAITING_AUTHORISATION` | `AUTHORISED`, `PARTIALLY_ACCEPTED`, `REJECTED` | Aprovação, falta de aprovador, recusa ou expiração |
-| `PARTIALLY_ACCEPTED` | `AUTHORISED`, `REJECTED` | Prazo em `/data/approvalDueDate`: no máximo 30 dias da criação |
-| `AUTHORISED` | `REVOKED` | PATCH ou ação na detentora |
-| `AUTHORISED` | `CONSUMED` | Expirou, ou TI atingiu `totalAllowedAmount` |
-
-Só `AUTHORISED` pode ser revogado; antes disso, rejeita-se.
-
-### Pagamento (ESTADOS)
-
-Mesmos estados de payments: `RCVD`, `ACCP`, `ACPD`, `ACSC`, `PDNG`, `SCHD`, `RJCT`, `CANC`. `PDNG` não se aplica a Transferências Inteligentes.
-
-### Ciclo do Pix Automático
-
-1. POST `/recurring-consents`, com `firstPayment` se houver pagamento inicial.
-2. Autorização na detentora.
-3. POST `/pix/recurring-payments`, 2 a 10 dias antes: `RCVD` -> `SCHD`.
-4. Detentora tenta liquidar entre 0h e 8h; se falhar, entre 18h e 21h.
-5. Falhou e o motivo exige novo `endToEndId`: retry até 12h do mesmo dia.
-6. Falhou no dia: até três tentativas em datas diferentes, em 7 dias corridos (5 se semanal).
-
-Detalhes: `references/tentativas-pix-automatico.md`.
-
-## 4. Erros e quando retornar
-
-| Situação | Retorno |
-|---|---|
-| Pagamento após a expiração do consentimento | `FORA_PRAZO_PERMITIDO` |
-| Consentimento não está `AUTHORISED` | `CONSENTIMENTO_INVALIDO`; com aprovação pendente de múltiplas alçadas, `CONSENTIMENTO_PENDENTE_AUTORIZACAO` |
-| Limite periódico de TI estourado | `LIMITE_PERIODO_VALOR_EXCEDIDO` ou `LIMITE_PERIODO_QUANTIDADE_EXCEDIDO` |
-| Acima do limite por transação do consentimento | `LIMITE_VALOR_TRANSACAO_CONSENTIMENTO_EXCEDIDO` |
-| Acima de `totalAllowedAmount` | `LIMITE_VALOR_TOTAL_CONSENTIMENTO_EXCEDIDO` |
-| Limite da conta ou do canal | `VALOR_ACIMA_LIMITE` |
-| PSP Recebedor devolveu BE01 | `TITULARIDADE_INCONSISTENTE` |
-| Retry de pagamento que não é Pix Automático | 422 `NAO_PERMITIDO` |
-| Retry além do permitido | 422 `LIMITE_TENTATIVAS_EXCEDIDO` |
-| Retry inconsistente com o ciclo ou com o original | 422 `DETALHE_TENTATIVA_INVALIDO` |
-| Cancelamento fora do prazo | 422 `CANCELAMENTO_FORA_PERIODO_PERMITIDO` |
-| Editar campo não editável | 422 `CAMPO_NAO_PERMITIDO` |
-| Editor sem poderes plenos | 422 `PERMISSAO_INSUFICIENTE` |
-| Cancelar consentimento em `CONSUMED` ou `REJECTED` | 422 `CONSENTIMENTO_NAO_PERMITE_CANCELAMENTO` |
-
-Fonte: FICHA. Listas por endpoint em `references/campos-e-erros.md`.
-
-## 5. Armadilhas
-
-1. **`CONSENTIMENTO_REVOGADO` não existe no enum.** ESTADOS e TENT mandam usá-lo, mas o código não aparece em `conhecimento/openapi/automatic-payments/2.2.1.yaml`. A base não resolve; confirmar com a governança antes de emitir.
-2. **Omitir campo na edição tem significado.** Sem `expirationDateTime` ou `maximumVariableAmount`, a detentora entende "indeterminado". Exceção: edição só do nome do recebedor (FICHA, GUIA-PA).
-3. **Dia inexistente no ciclo.** GUIA-PA usa o primeiro dia anterior existente para o ciclo; a FICHA manda o `endToEndId` levar o dia seguinte. Registrar as duas; a base não concilia.
-4. **Mesmo `endToEndId` no extradia.** Um exemplo de TENT, para `SALDO_INSUFICIENTE`, diz que serve para intradia ou extradia. A regra da mesma página exige novo pagamento com novo `endToEndId` no extradia. Seguir a regra.
-5. **Limite anual de TI.** A descrição geral fala em ano-calendário; a do campo `year.transactionLimit`, em um ano a partir de `/data/startDateTime`. A FICHA se contradiz e a base não resolve.
-6. **GUIA-TI é da v1.0.0.** Diz que não há limite global, mas a API tem `totalAllowedAmount`. Prevalece a FICHA.
-7. **Grafia do erro de sinais.** Aqui é `FALTAM_SINAIS_OBRIGATORIOS_PLATAFORMA`; em enrollments, `FALTAM_SINAIS_OBRIGATORIOS_DA_PLATAFORMA`.
-8. **Agendado com consentimento revogado.** ESTADOS fala em rejeitar; a FICHA e GUIA-PA, em cancelar. Ver a regra de horários em `references/consentimento-edicao-revogacao-limites.md`.
-9. **Versões misturadas.** Consentimento v1 com pagamento v2 é permitido; consentimento v2 com pagamento v1 dá 422 `PAGAMENTO_RECUSADO_DETENTORA` (CONVIV).
-10. **Links do GUIA-PA** levam a páginas históricas (v2.1.0, v2.2.0). Usar as da v2.2.1.
-11. **Pix Automático não é agendamento recorrente.** Este usa `schedule` da API payments, valor fixo e consentimento de uso único.
-
-## 6. Mapa de documentos
-
-| Pergunta | Arquivo |
-|---|---|
-| Campo, enum, schema | `conhecimento/specs/automatic-payments-2.2.1.md`; YAML em `conhecimento/openapi/automatic-payments/2.2.1.yaml` |
-| O que mudou na 2.2.1 | `conhecimento/docs/sv/v2.2.1-sv-pagamentos-automaticos/changelog-sv-pagamentos-automaticos-v2.2.1-v-2130018305.md` e `conhecimento/docs/sv/v2.2.1-sv-pagamentos-automaticos/changelog-sv-pagamentos-automaticos-v2.2.1-v.md` |
-| Estados | ESTADOS |
-| O que pode ser editado e onde | EDICAO |
-| Tentativas | TENT |
-| Convivência com v1 | CONVIV |
-| Regras de negócio, notificações, PACS.008 | GUIA-PA |
-| Conceito de Transferências Inteligentes | GUIA-TI |
-| Webhook dos recursos recorrentes | `conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-automaticos-webhook-v1.3.0.md` |
-| Telas e textos | `conhecimento/docs/ux/v.26.00.00-pagamentos/_index.md` (skill ofb-experiencia-usuario) |
-| TI com dados na mesma jornada | `conhecimento/docs/apis/jornada-otimizada/transferencias-inteligentes-jo-jornada-otimi.md` (skill ofb-jsr) |
-| Informes e datas | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
-
-## 7. Como buscar
+## 3. Como buscar
 
 ```bash
-python3 "<raiz>/scripts/buscar.py" "tentativa extradia endToEndId" -n 8
-python3 "<raiz>/scripts/buscar.py" "edição consentimento" --em v2.2.1-sv-pagamentos-automaticos
+python3 "<raiz>/scripts/buscar.py" "tentativa extradia endToEndId"
+python3 "<raiz>/scripts/buscar.py" "edição consentimento" --em pagamentos-automaticos
 python3 "<raiz>/scripts/buscar.py" "periodicLimits" --spec
-grep -n "paymentReference" "conhecimento/specs/automatic-payments-2.2.1.md"
+grep -n "termo exato" "<raiz>/<arquivo do mapa>"
 ```
+
+- No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` e `conhecimento/specs/`.
+- Poucos termos por vez. Se não achar, tente um sinônimo, o nome em português ou o nome do campo.
+- Os dois produtos usam a mesma API. Em cada regra, confira se o texto fala de `automatic`, de `sweeping` ou dos dois.
+- Se o mapa tiver uma pré-versão, a busca traz trechos das duas fichas. Confira de qual versão é o trecho.
+- Se um tipo existir na ficha sem documentação de produto, diga isso em vez de deduzir a regra.
+
+## 4. Outra versão da API
+
+O mapa e a busca mostram só o vigente. Para versão anterior, use `--tudo`, abra o arquivo da versão em `conhecimento/openapi/` e consulte o changelog. Diga na resposta que o conteúdo é histórico.
+
+"Publicada" não quer dizer "obrigatória em produção". Datas de entrada em vigor e fim de convivência: skill `ofb-informes`.
+
+## 5. Como responder
+
+- Comece direto pela conclusão, sem comentar o que leu ou vai fazer. Só a escreva depois de ler todas as ocorrências, e confira se o resto da resposta não a contradiz. Depois, a regra com o **trecho literal**, a versão da API, o arquivo, a data da página e o link.
+- **Documentos divergentes** (ou um documento que se contradiz): a **primeira frase** diz que há divergência e quais são os lados. Não comece por "sim", "não" ou por um dos lados. Mostre os dois, com data e trecho, sem escolher nem sugerir qual seguir. Só diga qual prevalece se um documento da base der essa ordem, e cite-o.
+- **"Não há divergência"** só pode ser dito dos trechos que você leu. Cite quais foram; se não leu todas as ocorrências, diga isso.
+- **Não achou:** diga que não encontrou na base e quais termos e documentos consultou. Não complete por dedução. O que for conclusão sua, identifique como tal.
+- **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para testes unitários, para desenvolver e para o que a especificação não diz; nesse caso, diga que veio do motor. Busque com `--motor`. Se os dois divergirem, siga a especificação e aponte a divergência, para abrir um ticket ao motor (skill `ofb-certificacao`, "Divergência entre especificação e motor"). Essa ordem vale só entre especificação e motor: entre a especificação e uma página da wiki, mostre os dois, como acima.

@@ -8,20 +8,22 @@ description: "Encontra e lê os informes oficiais do Open Finance Brasil (Open F
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
 > **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
 
-O índice tem cerca de 1.000 informes, de 2021 até hoje, só com **título, data e link**. O texto, onde ficam as datas e condições, está fora da base.
+> **Esta skill é um guia, não uma fonte.** Ela ensina a achar e ler o informe. Não traz datas, prazos nem marcos.
+
+O índice tem só **título, data de envio e link** de cada informe. O texto, onde ficam as datas e condições, está fora da base.
 
 ## 1. Achar o informe
 
 ```
-python3 "<raiz>/scripts/informes.py" "consents 3.4.0"
-python3 "<raiz>/scripts/informes.py" "consignado suspensão" --desde 2026-01
+python3 "<raiz>/scripts/informes.py" "consents"
+python3 "<raiz>/scripts/informes.py" "consignado suspensão" --desde AAAA-MM
 python3 "<raiz>/scripts/informes.py" -n 15
 ```
 
 - Execute um comando por vez, com o caminho por extenso, sem variáveis nem comandos encadeados: isso evita pedidos de permissão.
 - Sem termos, lista os mais recentes. `--ate` limita o fim do período; `--local` não acessa a rede.
 - O script lê a página da wiki ao vivo. A primeira linha da saída diz se a fonte foi a wiki ou a cópia da base: **repita isso na resposta**, porque a cópia pode estar atrasada.
-- `[NOVO: não está na base]` marca informe posterior à coleta. As skills ainda não o consideram.
+- `[NOVO: não está na base]` marca informe posterior à coleta.
 - Use poucos termos e tente sinônimos. Os títulos variam: "Consents" e "Consentimento"; "Pix Automático" e "Pagamentos Automáticos"; "JSR", "jornada sem redirecionamento" e "enrollments"; "PCM" e "Plataforma de Coleta de Métricas".
 - Um prazo pode mudar mais de uma vez. **Procure sempre informes posteriores** do mesmo assunto com "prorrogação", "alteração", "errata", "suspensão", "postergação" e "lembrete".
 - Sem Python ou sem permissão para executar: pesquise por texto em `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` e avise que é a cópia da base.
@@ -52,10 +54,9 @@ Separe sempre o que veio de onde:
 
 **Nunca deduza prazo pelo título nem pela data de envio.** A data de envio do informe não é a data de obrigatoriedade.
 
-Em conflito entre informe e página da wiki, mostre os dois com as datas. Em geral vale o mais recente. Normas do Banco Central prevalecem sobre ambos.
+Em conflito entre informe e página da wiki, mostre os dois com as datas, sem escolher. Só diga qual prevalece se um dos textos disser, e cite-o. As normas do Banco Central não estão na base por inteiro: avise quando a resposta depender delas.
 
 ## 4. Onde mais procurar
 
-- Marcos de 2026 já organizados por assunto, só com base nos títulos: [informes-2026.md](../ofb-fundamentos/references/informes-2026.md).
-- Regra de convivência entre versões e prazos padrão: skill `ofb-fundamentos`.
-- Informes de 2021 em PDF ficam em `openbanking-brasil.github.io`.
+- Eventos e páginas de comunicados: `conhecimento/mapas/ofb-informes.md`.
+- Regra geral de convivência entre versões: skill `ofb-fundamentos`.

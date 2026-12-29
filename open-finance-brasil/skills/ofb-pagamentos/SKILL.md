@@ -1,205 +1,78 @@
 ---
 name: ofb-pagamentos
-description: "Iniciação de Pagamentos Pix do Open Finance Brasil, API payments 5.0.0, e Webhook 1.3.0. Use para POST /consents e /pix/payments de pagamento, PATCH de cancelamento, Pix imediato, agendado e agendamento recorrente (schedule), QR Code (QRES, QRDN, APES, APDN, payloadJWS, COB/COBV), Pix Saque/Troco (WITHDRAW, CHANGE), endToEndId, x-idempotency-key, assinatura JWS do payload (BAD_SIGNATURE, jti), polling, fuso, múltiplas alçadas (PARTIALLY_ACCEPTED), estados RCVD/PDNG/SCHD/ACSC/RJCT, rejectionReason, erros 422 (DETALHE_PAGAMENTO_INVALIDO, PAGAMENTO_DIVERGENTE_CONSENTIMENTO), convivência v4/v5 e notificações webhook (retentativas, webhook_uris). NÃO usar para Pix Automático e Transferências Inteligentes (ofb-pagamentos-automaticos), vínculo de dispositivo/FIDO (ofb-jsr), consentimento de compartilhamento de dados (ofb-consentimento) ou FAPI, certificados e DCR (ofb-seguranca)."
+description: "Guia para achar, na documentação oficial, tudo sobre Iniciação de Pagamentos Pix do Open Finance Brasil (API payments) e Webhook. Use para consentimento de pagamento e /pix/payments, PATCH de cancelamento, Pix imediato, agendado e recorrente (schedule), QR Code (QRES, QRDN, APES, APDN, payloadJWS, COB/COBV), Pix Saque/Troco (WITHDRAW, CHANGE), endToEndId, x-idempotency-key, assinatura JWS do payload (BAD_SIGNATURE, jti), polling, fuso, múltiplas alçadas (PARTIALLY_ACCEPTED), estados do pagamento (RCVD, PDNG, SCHD, ACSC, RJCT), rejectionReason, erros 422, convivência entre versões e notificações webhook (retentativas, webhook_uris). NÃO usar para Pix Automático e Transferências Inteligentes (ofb-pagamentos-automaticos), vínculo de dispositivo/FIDO (ofb-jsr), consentimento de compartilhamento de dados (ofb-consentimento) ou FAPI, certificados e DCR (ofb-seguranca)."
 ---
 
-# Iniciação de Pagamentos (payments) e Webhook
+# Iniciação de Pagamentos (payments) e Webhook: como encontrar na documentação
 
+> **Esta skill é um guia, não uma fonte.** Ela não traz regras, prazos, valores nem códigos. A resposta sai sempre do documento aberto agora em `conhecimento/`. Não responda de memória nem pelo resumo da busca.
 > **Onde estão os arquivos.** `conhecimento/...` e `scripts/...` partem da raiz do plugin, que fica duas pastas acima deste SKILL.md (`../../`). No Claude Code: `${CLAUDE_PLUGIN_ROOT}`. Não procure esses caminhos no projeto aberto.
-> **Busca:** `python3 "<raiz>/scripts/buscar.py" "termos"`. No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` (versões antigas ficam em `conhecimento/docs/hist/`) e `conhecimento/specs/`.
-> **Prazo, go live ou obrigatoriedade que a base não traz:** use a skill `ofb-informes`, que consulta os informes oficiais. Não deduza a data.
-> **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para criar testes unitários, para desenvolver e para o que a especificação não diz. Procure nos testes dele com `python3 "<raiz>/scripts/buscar.py" --motor "termos"`. Se os dois divergirem, siga a especificação e sempre aponte a divergência, para que seja criado um ticket ao motor: o que informar está na skill `ofb-certificacao`, seção 8.
 
-## 1. Versões
+## 1. Passo a passo
 
-| API | Versão na base | Ficha técnica | Página |
-|---|---|---|---|
-| payments | 5.0.0 | `conhecimento/specs/payments-5.0.0.md` | `conhecimento/docs/sv/v5.0.0-sv-pagamentos/_index.md` (2026-05-05) |
-| webhook | 1.3.0 | `conhecimento/specs/webhook-1.3.0.md` | `conhecimento/docs/webhook/v1.3.0-webhook/_index.md` (2026-01-12) |
+1. **Abra o mapa**: `conhecimento/mapas/ofb-pagamentos.md`. Ele é gerado pelo script de atualização e traz a versão atual de cada API, os documentos vigentes, a data, o link e a linha de cada seção. Se for longo, pesquise nele o nome do documento em vez de ler tudo.
+2. **Situe a pergunta**: quem age (iniciadora ou detentora), qual endpoint, qual versão da API e em que momento do fluxo (consentimento, pagamento, liquidação, cancelamento ou notificação). Se a pessoa usa outra versão, veja a seção 4.
+3. **Escolha os documentos** pela tabela da seção 2 e abra-os na linha indicada pelo mapa.
+4. **Procure o termo exato em todos os documentos da linha escolhida**, por pesquisa de texto no arquivo, e leia **cada ocorrência**, inclusive em tabelas, notas e anexos. A busca da base mostra só os melhores trechos; ela não serve para concluir que algo não existe.
+5. **Compare a especificação com a página da wiki**, e cada documento com ele mesmo, antes de concluir. Uma regra pode estar em mais de um lugar, com condições diferentes.
+6. **Responda** como na seção 5.
 
-Vigência: a API Pagamentos v5.0.0 teve go live informado em 20/05/2026 e "Encerramento do período de convivência da API Pagamentos" informado em 19/08/2026 (`conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md`). O corpo dos informes não está na base: a data exata de desligamento da v4.0.1 **não é definida pela base**.
+## 2. Onde procurar
 
-Siglas de fonte usadas abaixo:
+"Ficha" é a especificação da API em Markdown; o caminho está no início do mapa. Os outros nomes são títulos de documentos do mapa, sem a versão.
 
-| Sigla | Arquivo |
-|---|---|
-| FICHA | `conhecimento/specs/payments-5.0.0.md` |
-| ESTADOS | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/maquina-de-estados-v5.0.0-sv-pagamentos.md` |
-| DICT | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/validacao-de-informacoes-no-dict-v5.0.0-sv-p.md` |
-| CONVIV | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/adaptacoes-para-consultas-de-recursos-na-api.md` |
-| QR | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-guias/liquidacao-de-qr-codes-via-api-pagamentos.md` |
-| ASSIN | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-como-assinar-o-payload.md` |
-| IDEMP | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-idempotencia.md` |
-| POLL | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-recomendacao-uso-de-polling-e-controle-de.md` |
-| DATAS | `conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-convencoes-de-formatacao-e-fuso-horario-d.md` |
-| WHPAG | `conhecimento/docs/webhook/endpoints-suportados-webhook-v1/pagamentos-webhook-v1.3.0.md` |
-
-Referências desta skill:
-- `references/campos-e-erros.md`: campos do consentimento e do pagamento, todos os 422 e `rejectionReason`, prioridade.
-- `references/qr-codes.md`: QRES, QRDN, NFC, COB, COBV, Saque e Troco.
-- `references/webhook.md`: endpoints, eventos, retentativas e registro.
-
-## 2. Regras essenciais
-
-### Endpoints e tokens (FICHA)
-
-Base: `/open-banking/payments/v5`.
-
-| Operação | Token |
-|---|---|
-| POST `/consents`, GET `/consents/{consentId}` | client_credentials, scope `payments` |
-| POST `/pix/payments` | authorization_code (`openid`, `consent:consentId`, `payments`); em JSR, `openid`, `enrollment:enrollmentId`, `payments`, `nrp-consents` |
-| GET e PATCH `/pix/payments/{paymentId}` | client_credentials, scope `payments` |
-| GET e PATCH `/consents/{consentId}/pix/payments` | client_credentials, scope `payments` |
-
-### Assinatura (ASSIN)
-
-- Corpo `application/jwt`, JWS assinado com `PS256`; header com `alg`, `kid`, `typ` = `JWT`.
-- Claims: `aud`, `iss`, `jti`, `iat`. Na requisição, `aud` é o endpoint acionado; na resposta, o `organisationId` do cliente. `iss` é o `organisationId` do emissor.
-- `iat` em GMT+0, tolerância de +/- 60 segundos. `jti` é UUID v4, único por clientId em 86.400 segundos; reuso leva a 403.
-- Falha de assinatura: 400 `BAD_SIGNATURE`.
-- `jti` não é chave de idempotência: gerar novo `jti` a cada requisição, inclusive no replay (`conhecimento/docs/sv/sv-iniciacao-de-pagamentos-conte/sv-assinatura-de-mensagem-vs-idempotencia.md`).
-
-### Idempotência (IDEMP)
-
-| Situação | Resultado |
-|---|---|
-| Mesma `x-idempotency-key` e mesmo `data` | Mesmo recurso, com status atual, HTTP 201 |
-| Mesma chave, `data` diferente | 422 `ERRO_IDEMPOTENCIA` |
-| Mesma chave, `iss` que não é da organização do clientId | 403 |
-
-- Guardar a chave por 24 horas. No pagamento ela é registrada em 201 ou 422; no consentimento, só em 201.
-- Assinatura e claims são validados antes da idempotência. O escopo da chave é por endpoint.
-- Não usar replay para consultar status: usar GET.
-
-### Datas (DATAS e FICHA)
-
-- Campo de data: `AAAA-MM-DD`, horário de Brasília. Campo de data-hora: RFC3339 em UTC, com `Z`.
-- O horário do `endToEndId` é UTC, com tolerância de 12 horas para passado ou futuro. Em agendamento: data agendada e 15:00 UTC.
-
-### Agendamento (FICHA)
-
-- `payment.date` (imediato) e `payment.schedule` (agendado) são mutuamente exclusivos.
-- `single`: no mínimo D+1, no máximo 2 anos. Recorrente: até 60 pagamentos e 2 anos.
-- `schedule` diferente de `single` só aceita `MANU`, `DICT` ou `QRES`.
-- O POST `/pix/payments` leva todos os pagamentos em um único array `data`. Em até 60 minutos, ou todos vão para `SCHD`, ou todos para `RJCT` com `FALHA_AGENDAMENTO_PAGAMENTOS`; o consentimento vai para `CONSUMED`.
-- Dia 29, 30 ou 31 inexistente no mês: o `endToEndId` leva o dia seguinte.
-- Antes de liquidar um agendado, a detentora reconsulta o DICT. Divergência: não envia, e todos os pagamentos do consentimento vão para `RJCT` com `CHAVE_PIX_DIVERGENTE_AGENDAMENTO_LIQUIDACAO`.
-
-### Cancelamento (FICHA)
-
-| | PATCH `/pix/payments/{paymentId}` | PATCH `/consents/{consentId}/pix/payments` |
+| Assunto | Documento | Termos para a busca |
 |---|---|---|
-| Alcança | `SCHD` ou `PDNG` | Só `SCHD` (todos os do consentimento) |
-| Prazo para `SCHD` | 23:59 (Brasília) do dia anterior | 22:00 (Brasília) do dia anterior |
-| Sucesso | 200 | 202, efetivado em até 60 minutos |
-| Não cancelável | 422 `PAGAMENTO_NAO_PERMITE_CANCELAMENTO` | idem, quando nenhum é cancelável |
+| Endpoint, header, campo, tipo, enum, tamanho | Ficha | nome do campo; `--spec` |
+| Regra de negócio e ordem das validações | Ficha | `validações`, `payments`; leia a descrição geral e a seção do endpoint |
+| Token e scope de cada endpoint | Ficha | `controle de acesso`, `client_credentials`, `authorization_code` |
+| O que a API cobre | Escopo da API de Pagamentos | `escopo`, nome do produto |
+| Estados do consentimento e do pagamento, expiração | Máquina de Estados | nome do estado |
+| Sequência das chamadas | Diagrama de Sequência | `diagrama sequência` |
+| Erro no POST ou PATCH | Ficha | código do erro; veja a resposta do endpoint exato |
+| Motivo de rejeição | Ficha; Máquina de Estados | `rejectionReason`, código do motivo |
+| Conferência da chave Pix | Validação de informações no DICT; Ficha | `DICT`, `síncrona`, `assíncrona` |
+| Agendado e recorrente | Ficha; Máquina de Estados | `schedule`, `recorrentes`, `agendamento` |
+| Cancelamento | Ficha; Máquina de Estados | `cancelamento`, `cancellation` |
+| Múltiplas alçadas | Ficha; Máquina de Estados | `múltipla alçada`, `PARTIALLY_ACCEPTED` |
+| QR Code, NFC, Saque e Troco | Liquidação de QR Codes; Ficha | `localInstrument`, `purpose`, `payloadJWS`, `COBV`, `saque`, `troco` |
+| Assinatura do payload | Como Assinar o Payload | `BAD_SIGNATURE`, `jti`, `iat`, `aud` |
+| Idempotência | Idempotência; Assinatura de Mensagem vs Idempotência | `x-idempotency-key`, `ERRO_IDEMPOTENCIA` |
+| Polling | Recomendação Uso de Polling; Máquina de Estados | `polling` |
+| Data, hora e fuso | Convenções de formatação e fuso horário; Ficha | `fuso`, `endToEndId`, nome do campo |
+| Diferença entre versões | Changelog - [SV] Pagamentos | nome do campo; há um changelog para cada versão comparada |
+| Recurso criado em uma versão e consultado em outra | Adaptações para Consultas de Recursos | `adaptações`, `versões` |
+| Quando notificar por webhook, tentativas | Informações Gerais - Webhook; Pagamentos - Webhook; Ficha | `webhook`, `notificação`, `retentativa` |
+| Cadastro da URL do webhook | Registro do Webhook; Versionamento - Webhook | `webhook_uris` |
+| SLA, timeout e limite de tráfego | Referência; Limites de tráfego; Timeout | nome do endpoint, `TPS` |
 
-### Múltiplas alçadas (FICHA)
+Assuntos vizinhos: telas e textos da jornada em `ofb-experiencia-usuario`; vínculo de dispositivo em `ofb-jsr`; certificação e motor em `ofb-certificacao`; prazos e obrigatoriedade em `ofb-informes`.
 
-- O consentimento fica em `PARTIALLY_ACCEPTED` até a última aprovação. Imediato: até 23:59 (Brasília) da data da solicitação. Agendado: até D-1 da primeira liquidação. Passou, rejeitar.
-- POST `/pix/payments` nesse estado: 422 `CONSENTIMENTO_PENDENTE_AUTORIZACAO`, que "Não consome nem invalida o consentimento".
-- Saque e Troco não admitem múltiplas alçadas: `REJECTED` com `PERMISSAO_INSUFICIENTE`.
-
-### Convivência 4.0.1 e 5.0.0 (CONVIV)
-
-- Consentimento e pagamento têm de ser da mesma versão; senão, 422 `PAGAMENTO_DIVERGENTE_CONSENTIMENTO`.
-- Recurso antigo é consultável na v5, com campos novos derivados. Recurso criado na v5 e consultado na v4.0.1: 400.
-
-### Requisitos não funcionais
-
-Endpoints de pagamentos: SLA de 1500 ms, timeout de 15 s, 300 TPS (`conhecimento/docs/geral/requisitos-nao-funcionais/referencia.md`). A tabela não lista `/consents/{consentId}/pix/payments` nem webhook: para eles a base não define.
-
-## 3. Fluxos e máquinas de estado
-
-Fluxo: POST `/consents` (201) -> autenticação e autorização na detentora -> POST `/pix/payments` (201) -> GET ou webhook até status terminal.
-
-### Consentimento (ESTADOS)
-
-| De | Para | Quando |
-|---|---|---|
-| (criação) | `AWAITING_AUTHORISATION` | 201; expira em 5 minutos |
-| `AWAITING_AUTHORISATION` | `AUTHORISED` | Autorizado por todos |
-| `AWAITING_AUTHORISATION` | `PARTIALLY_ACCEPTED` | Falta aprovador |
-| `AWAITING_AUTHORISATION` | `REJECTED` | Recusa, falha ou `TEMPO_EXPIRADO_AUTORIZACAO` |
-| `PARTIALLY_ACCEPTED` | `AUTHORISED` ou `REJECTED` | Última aprovação, recusa ou prazo |
-| `AUTHORISED` | `CONSUMED` | POST de pagamento respondeu 201 ou 422 |
-| `AUTHORISED` | `REJECTED` | 60 minutos sem consumo: `TEMPO_EXPIRADO_CONSUMO` |
-
-Outros códigos HTTP no POST de pagamento mantêm `AUTHORISED`. `CONSUMED` e `REJECTED` são finais.
-
-### Pagamento (ESTADOS)
-
-| De | Para |
-|---|---|
-| `RCVD` | `ACCP`, `PDNG`, `SCHD`, `RJCT` |
-| `PDNG` (retido para análise) | `ACCP`, `RJCT`, `CANC` |
-| `SCHD` (agendado) | `ACCP`, `RJCT`, `CANC` |
-| `ACCP` | `ACPD`, `RJCT` |
-| `ACPD` | `ACSC`, `RJCT` |
-
-Terminais: `ACSC`, `RJCT`, `CANC`. `PDNG` não se aplica a contas de mesma titularidade.
-
-## 4. Erros e quando retornar
-
-Lista completa em `references/campos-e-erros.md`. Os mais confundidos:
-
-| Situação | Retorno |
-|---|---|
-| Certificado inválido / token inválido | 401 |
-| Claims `aud`, `iss`, `iat`, `jti` inválidos | 403 |
-| `x-fapi-interaction-id` ausente | 400 (a detentora gera um e o devolve) |
-| Campo obrigatório ausente / fora do formato | 422 `PARAMETRO_NAO_INFORMADO` / `PARAMETRO_INVALIDO` |
-| Regra de negócio violada sem código próprio | 422 `DETALHE_PAGAMENTO_INVALIDO` |
-| `purpose` incompatível | 422 `PROPOSITO_INVALIDO` (só POST `/consents`) |
-| Pagamento diferente do consentido | 422 `PAGAMENTO_DIVERGENTE_CONSENTIMENTO` |
-| Consentimento em `CONSUMED` ou `REJECTED` | 422 `CONSENTIMENTO_INVALIDO` |
-| Dado diverge do DICT, validação síncrona | 422 `DETALHE_PAGAMENTO_INVALIDO`; consentimento `CONSUMED`; pagamento não criado |
-| Dado diverge do DICT, validação assíncrona | 201 `RCVD`; depois `RJCT` com `DETALHE_PAGAMENTO_INVALIDO` |
-| Suspeita de fraude | `NAO_INFORMADO` |
-| SPI recusou | `PAGAMENTO_RECUSADO_SPI`, com o código da PACS.002 no `detail` |
-
-Fontes: FICHA, DICT. A FICHA diz que os tipos de validação listados não determinam a ordem de execução.
-
-## 5. Armadilhas
-
-1. **Validar chave Pix no POST `/consents`.** Não: nesse momento não se consulta o DICT, não se valida o usuário e não se devolve informação do cliente (FICHA).
-2. **422 no pagamento consome o consentimento**; é preciso novo consentimento para tentar de novo. Exceção: `CONSENTIMENTO_PENDENTE_AUTORIZACAO` (ESTADOS, FICHA).
-3. **PDNG no cancelamento em lote.** A FICHA se contradiz: um trecho geral cita `PDNG` e `SCHD`; a descrição do endpoint diz que `PDNG` não é passível de cancelamento ali. Seguir a do endpoint, mais específica.
-4. **Agendamento recorrente com APES.** O guia QR (2026-06-01) lista `RECURRENT_SCHEDULED` para `APES`, mas ele mesmo e a FICHA restringem a `MANU`, `DICT` e `QRES`. Seguir a restrição.
-5. **Diagrama v5 desatualizado.** `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/diagrama-de-sequencia-v5.0.0-sv-pagamentos.md` ainda diz que Saque/Troco e agendamento de QR com vencimento não são ofertados. Prevalecem `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/escopo-da-api-de-pagamentos-v5.0.0-sv-pagame.md`, a FICHA e o guia QR.
-6. **`conhecimento/docs/hist/sv/sv-iniciacao-de-pagamentos-guias/agendamento-recorrente.md` é de 2023**, escrito para a v4.0.0-beta. Exemplos JSON e prazo de cancelamento estão superados pela FICHA.
-7. **`SALDO_INSUFICIENTE` em agendado** só na liquidação, nunca no consentimento (FICHA).
-8. **`paymentId` é diferente de `endToEndId`** (FICHA).
-9. **`FALHA_INFRAESTRUTURA` e `CONTAS_ORIGEM_DESTINO_IGUAIS` no pagamento** existem só por retrocompatibilidade; usar os códigos específicos (FICHA).
-10. **Cancelamento que exige mais de um autorizador**: 422 `PAGAMENTO_NAO_PERMITE_CANCELAMENTO`, orientando fazer direto na detentora. A fonte é um problema conhecido da v2 (2023-07-13); a base não confirma a regra para a v5 (`conhecimento/docs/hist/apis/problemas-conhecidos-fase-3/v2.0.0-problemas-conhecidos.md`).
-11. **Webhook não traz o status**: só avisa. A iniciadora deve consultar o recurso (WHPAG).
-
-## 6. Mapa de documentos
-
-| Pergunta | Arquivo |
-|---|---|
-| Campo, enum, header, schema | `conhecimento/specs/payments-5.0.0.md`; YAML em `conhecimento/openapi/payments/5.0.0.yaml` |
-| O que mudou da v4.0.1 | `conhecimento/docs/sv/v5.0.0-sv-pagamentos/changelog-sv-pagamentos-v5.0.0-v4.0.1.md` |
-| Escopo, Saque e Troco | `conhecimento/docs/sv/informacoes-gerais-sv-pagamentos/escopo-da-api-de-pagamentos-v5.0.0-sv-pagame.md` |
-| Estados | ESTADOS |
-| Validação DICT | DICT |
-| Recursos entre versões | CONVIV |
-| QR Codes | QR |
-| Agendamento recorrente (histórico conceitual) | `conhecimento/docs/hist/sv/sv-iniciacao-de-pagamentos-guias/agendamento-recorrente.md` |
-| Assinatura, idempotência, polling, datas | ASSIN, IDEMP, POLL, DATAS |
-| Webhook | `conhecimento/specs/webhook-1.3.0.md` e `conhecimento/docs/webhook/informacoes-gerais-webhook-v1.3/_index.md` |
-| Telas e textos da jornada | `conhecimento/docs/ux/v.26.00.00-pagamentos/_index.md` (skill ofb-experiencia-usuario) |
-| Requisitos de detentora em produção | `conhecimento/docs/ops/criterios-de-onboarding/onboarding-de-detentores-de-conta.md` |
-| Informes e datas | `conhecimento/docs/geral/comunicados-eventos-tecnicos/repositorio-de-informes.md` |
-
-## 7. Como buscar
+## 3. Como buscar
 
 ```bash
 python3 "<raiz>/scripts/buscar.py" "cancelamento pagamento agendado" -n 8
-python3 "<raiz>/scripts/buscar.py" "endToEndId" --em v5.0.0-sv-pagamentos
 python3 "<raiz>/scripts/buscar.py" "rejectionReason" --spec
-grep -n "QRCODE_INVALIDO" "conhecimento/specs/payments-5.0.0.md"
+python3 "<raiz>/scripts/buscar.py" "retentativa notificação" --em webhook
+grep -n "payloadJWS" "<raiz>/<arquivo do mapa>"
 ```
 
-Usar `--tudo` só para comparar com versões históricas, e dizer que são históricas.
+- No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` e `conhecimento/specs/`.
+- Poucos termos por vez. Se não achar, tente o sinônimo: detentora e "detentor de conta"; iniciadora e ITP; agendado e `schedule`; alçada e "aprovador"; nome em português e nome do campo.
+- A ficha é grande: ache a linha pelo mapa ou por busca de texto e leia o trecho em volta, até o fim da lista ou da tabela.
+- Um mesmo código pode aparecer no erro do endpoint, na rejeição do consentimento e na rejeição do pagamento. Confira em qual deles a pergunta se encaixa.
+- Diagramas ficam em `conhecimento/assets/`. Abra a imagem quando o texto remeter a ela.
+
+## 4. Outra versão da API
+
+O mapa e a busca mostram só o vigente. Para versão anterior, use `--tudo`, abra o arquivo da versão em `conhecimento/openapi/` e consulte o changelog. Diga na resposta que o conteúdo é histórico.
+
+"Publicada" não quer dizer "obrigatória em produção". Datas de entrada em vigor e fim de convivência: skill `ofb-informes`.
+
+## 5. Como responder
+
+- Comece direto pela conclusão, sem comentar o que leu ou vai fazer. Só a escreva depois de ler todas as ocorrências, e confira se o resto da resposta não a contradiz. Depois, a regra com o **trecho literal**, a versão da API, o arquivo, a data da página e o link.
+- **Documentos divergentes** (ou um documento que se contradiz): a **primeira frase** diz que há divergência e quais são os lados. Não comece por "sim", "não" ou por um dos lados. Mostre os dois, com data e trecho, sem escolher nem sugerir qual seguir. Só diga qual prevalece se um documento da base der essa ordem, e cite-o.
+- **"Não há divergência"** só pode ser dito dos trechos que você leu. Cite quais foram; se não leu todas as ocorrências, diga isso.
+- **Não achou:** diga que não encontrou na base e quais termos e documentos consultou. Não complete por dedução. O que for conclusão sua, identifique como tal.
+- **Especificação e motor de conformidade:** a especificação é a verdade absoluta. O motor serve como base para testes unitários, para desenvolver e para o que a especificação não diz; nesse caso, diga que veio do motor. Busque com `--motor`. Se os dois divergirem, siga a especificação e aponte a divergência, para abrir um ticket ao motor (skill `ofb-certificacao`, "Divergência entre especificação e motor"). Essa ordem vale só entre especificação e motor: entre a especificação e uma página da wiki, mostre os dois, como acima.
