@@ -15,7 +15,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo). Fonte
 
 - Só Pix Automático em `AUTHORISED`; o solicitante precisa de poderes plenos.
 - `riskSignals` e `loggedUser` são obrigatórios, exceto quando só muda `/data/creditors/name`.
-- A iniciadora deverá informar todos os campos marcados como obrigatórios e também os que não deseja alterar, enviando o valor atual do campo.
+- A iniciadora deverá informar todos os campos marcados como obrigatórios e também os que não deseja alterar, enviando o valor atual do campo. Se o prazo de expiração ou o valor máximo do pagamento variável já forem indeterminados, "estes não devem ser informados, mantendo seu valor atual".
 - Omitir `expirationDateTime` ou `maximumVariableAmount` significa indeterminado, exceto na edição só do nome.
 - Com `fixedAmount`, não editar `maximumVariableAmount`. O novo máximo não pode ficar abaixo de `minimumVariableAmount`.
 - `expirationDateTime` mínimo: o próprio dia, 23:59:59 UTC. Encurtar cancela os agendados posteriores.

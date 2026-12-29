@@ -15,7 +15,7 @@ Caminhos relativos à raiz do plugin (`../../../` a partir deste arquivo).
 
 Na contestação, no Relatório, na correção do Plano, na Avaliação Específica e no diagnóstico: anexar ao ticket, alterar o status para `ENCAMINHADO PARA OPERAÇÃO DE MONITORAMENTO` e **salvar**. "Sem o devido salvamento, as alterações não são aplicadas."
 
-Na autodeclaração do Plano (`conhecimento/docs/monit/plano-de-adequacao/_index.md`), "Não é necessária a alteração" para esse status: "O status deve ser mantido em AGUARDANDO IMPLEMENTAÇÃO N2". Se o prazo do SLA se encerrar com autodeclaração pendente, o ticket volta à instituição, que registra a autodeclaração em Nota, anexa a evidência de ciência e altera o status para `ENCAMINHADO PARA OPERAÇÃO DE MONITORAMENTO`.
+Na autodeclaração do Plano (`conhecimento/docs/monit/plano-de-adequacao/_index.md`), registrar em Nota, anexar a evidência de ciência e **salvar**. "Não é necessária a alteração" para esse status: "O status deve ser mantido em AGUARDANDO IMPLEMENTAÇÃO N2". Se o prazo do SLA se encerrar com autodeclaração pendente, o ticket volta à instituição, que registra a autodeclaração em Nota, anexa a evidência de ciência, altera o status para `ENCAMINHADO PARA OPERAÇÃO DE MONITORAMENTO` e salva.
 
 ## Tipos de ticket
 Fonte: `conhecimento/docs/monit/procedimento-operacional-padrao/analise-da-desconformidade-apontada-e-contes.md` (02/10/2026)

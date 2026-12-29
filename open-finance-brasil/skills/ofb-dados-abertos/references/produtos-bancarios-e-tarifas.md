@@ -41,7 +41,7 @@ No payload: array de exatamente 4 itens, `interval` = `1_FAIXA`, `2_FAIXA`, `3_F
 Faixa vazia e mês sem ocorrência, pelas imagens de exemplo da página (2023-12-07):
 - Faixa sem nenhum cliente: valor `0` e `customers/rate` `0`, em tarifas (`conhecimento/assets/17367790/image-20210901-192907.png`) e em taxas remuneratórias (`conhecimento/assets/17367790/exemplo-taxas_remuneratorias-distribuicao_de_fre-01d4c6.png`). No exemplo de VET, faixa sem operação também aparece com mediana `0` e `OperationRate` `0` (`conhecimento/assets/17367790/image-20230426-215424.png` e `conhecimento/assets/17367790/image-20230426-215455.png`).
 - **Conflito**, mês sem nenhuma ocorrência: as duas primeiras imagens trazem `NA` em mínimo, máximo, valores e percentuais, e as de VET, `N/A` no grupo sem operação. `conhecimento/docs/apis/padroes/obrigatoriedade-de-campos.md` (2023-11-28) diz que é "vetado" o uso de "NA". A base não diz qual prevalece.
-- Produtos puramente pós-fixados: loans, financings, invoicefinancings e unarranged mandam `0.000000` nas faixas 1 a 4 e, nesse caso, `customers/rate` `1.000000`.
+- Produtos puramente pós-fixados: loans, financings, invoicefinancings e unarranged mandam, em `interestRates[].applications[].indexer.rate`, `0.000000` nas faixas 1 a 4 e, nesse caso, `customers/rate` `1.000000`.
 
 ## Tarifas de contas: o que enviar
 

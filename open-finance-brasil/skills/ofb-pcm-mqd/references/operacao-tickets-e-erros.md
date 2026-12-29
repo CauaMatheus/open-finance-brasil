@@ -60,7 +60,7 @@ Formato: `<tipo do erro>: <detalhe do erro>`, vários separados por `;`.
 |---|---|---|
 | corpo | `Invalid payload format` | não é array |
 | `additionalInfo` | `Invalid type: additionalInfo: Required` | não enviado |
-| `additionalInfo` | `additionalInfo should not be empty` | vazio. A página de descarte (v1.0.1, 2026-11-17) diz "deve ser informada uma matriz vazia"; a tabela de campos (v1.0.2, 2026-11-18) e a OpenAPI 3.9.3 (página de 2026-11-18), "enviar como um objeto vazio: {}". A base não diz qual prevalece. |
+| `additionalInfo` | `additionalInfo should not be empty` | vazio. A página de descarte (v1.0.1, 2026-11-17) diz "deve ser informada uma matriz vazia" e, para tipo inválido, "esperado objeto"; a tabela de campos (v1.0.2, 2026-11-18) e a OpenAPI 3.9.3 (página de 2026-11-18), "enviar como um objeto vazio: {}". A base não diz qual prevalece. |
 | `clientOrgId`, `serverOrgId` | `Requester id mismatch with clientOrgId` / `serverOrgId` | papel reportado não é o da organização do certificado do token |
 | `clientOrgId` | `clientOrgId 'xxxx' is invalid to role 'CLIENT'` | `clientOrgId` informado é inválido para o role CLIENT |
 | `clientSSId`, `endpointUriPrefix` | `Unrecognized key(s) in object` | conteúdo do campo inválido |

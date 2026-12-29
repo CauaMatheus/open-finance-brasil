@@ -63,8 +63,8 @@ Motivos exibidos em "Portabilidade cancelada" na IP (REQ.PC-06300): Proposta rec
 - IC: contraproposta disponível (REQ.PC-03900).
 Push, e-mail e SMS são citados como exemplos válidos.
 
-## Conflitos com outras fontes
-- Validade do consentimento: Guia v26 (29/10/2026), 15 dias **úteis** a partir da solicitação (REQ.PC-00200); PRD do CP (02/10/2026) e PRD do CF (06/05/2026), no mínimo 15 dias **corridos** após a solicitação. A base não diz qual prevalece.
+## Diferenças para outras fontes
+- Validade do consentimento: o Guia v26 (29/10/2026) manda levar à jornada de dados se ele "expirar em até 15 dias úteis a partir da data de solicitação" (REQ.PC-00200); o PRD do CP (02/10/2026) e o do CF (06/05/2026) pedem que esteja válido por, no mínimo, 15 dias **corridos** após a solicitação.
 - Desistência no canal da IC. A base não diz qual prevalece:
   - Guia v26 (29/10/2026): permitir "antes da liquidação" (REQ.PC-07600) e, em fase de liquidação, "desabilitar a opção de cancelamento do pedido" (REQ.PC-07800).
   - Máquina de estados do CP (22/09/2026) e do CF (06/05/2026): "enquanto a solicitação estiver no estado PENDING".
