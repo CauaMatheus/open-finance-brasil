@@ -39,7 +39,7 @@ def indexar(p):
                 c.executemany('insert into t values(?,?,?,?,?,?,?,?,?)',[(f'{rot} {f[:-3]}',a,b,f'{d}/{f}',l,0,'','','') for a,l,b in partes(s)])
     if os.path.exists(B+'/motor/index.json'):
         for x in json.load(open(B+'/motor/index.json',encoding='utf-8'))['itens']:
-            if x['tipo']=='auxiliar': continue
+            if x['tipo'] in('auxiliar','openapi'): continue   # o código comum e os OpenAPI do motor são abertos por plano.py
             s=open(f"{B}/motor/{x['arquivo']}",encoding='utf-8').read();i=s.find('@PublishTest') if x['tipo']=='teste' else 0;off=s[:max(i,0)].count('\n')
             c.executemany('insert into t values(?,?,?,?,?,?,?,?,?)',[(f"Motor de conformidade ({x['tipo']}): {x['titulo']}",a,b,'motor/'+x['arquivo'],l+off,0,'',x['url'],'') for a,l,b in partes(s[max(i,0):])])
     c.commit();c.close();os.replace(tmp,p)

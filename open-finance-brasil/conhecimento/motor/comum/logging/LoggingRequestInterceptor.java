@@ -1,0 +1,165 @@
+package net.openid.conformance.logging;
+
+import com.google.gson.JsonObject;
+import net.openid.conformance.testmodule.DataUtils;
+import net.openid.conformance.testmodule.TestLockManager;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpRequest;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.client.ClientHttpRequestExecution;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
+import org.springframework.http.client.ClientHttpResponse;
+import org.springframework.util.StreamUtils;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.locks.ReentrantLock;
+
+/**
+ * A Spring {@link ClientHttpRequestInterceptor} that logs outgoing HTTP requests and responses,
+ * and optionally releases the test module's lock during network I/O to prevent deadlocks.
+ *
+ * <p>When a {@link TestLockManager} is provided, the interceptor:
+ * <ol>
+ *   <li>Logs the request (lock held, for deterministic log ordering)</li>
+ *   <li>Releases the lock</li>
+ *   <li>Executes the HTTP call and buffers the full response body</li>
+ *   <li>Reacquires the lock</li>
+ *   <li>Logs the response (lock held, for deterministic log ordering)</li>
+ * </ol>
+ *
+ * <p>Buffering the response body while the lock is released is essential because Apache HttpClient
+ * returns a streaming response — reading the body is still network I/O. Without this, a remote
+ * party that sends headers and then calls back into the suite before completing the body would
+ * deadlock on the lock.
+ *
+ * <p>If the current thread does not hold the lock (e.g. during CREATED status or in unit tests),
+ * or no lock manager was provided, the interceptor simply logs and passes through.
+ */
+public class LoggingRequestInterceptor implements ClientHttpRequestInterceptor, DataUtils {
+
+	private final String source;
+	private final TestInstanceEventLog log;
+	private final JsonObject mutualTls;
+	private final TestLockManager lockManager;
+	private final ReentrantLock lock;
+
+	public LoggingRequestInterceptor(String source, TestInstanceEventLog log, JsonObject mutualTls) {
+		this(source, log, mutualTls, null, null);
+	}
+
+	public LoggingRequestInterceptor(String source, TestInstanceEventLog log, JsonObject mutualTls,
+			TestLockManager lockManager, ReentrantLock lock) {
+		this.source = source;
+		this.log = log;
+		this.mutualTls = mutualTls;
+		this.lockManager = lockManager;
+		this.lock = lock;
+	}
+
+	@Override
+	public ClientHttpResponse intercept(HttpRequest request, byte[] body, ClientHttpRequestExecution execution) throws IOException {
+		// Log request while lock is held for deterministic ordering
+		logRequest(request, body);
+
+		WrappedClientHttpResponse response;
+		if (lockManager != null && lock.isHeldByCurrentThread()) {
+			lockManager.releaseLock();
+			try {
+				// All network I/O (HTTP call + response body read) happens with lock released
+				response = new WrappedClientHttpResponse(execution.execute(request, body));
+			} finally {
+				lockManager.reacquireLock();
+			}
+		} else {
+			response = new WrappedClientHttpResponse(execution.execute(request, body));
+		}
+
+		// Log response while lock is held for deterministic ordering
+		logResponse(response);
+		return response;
+	}
+
+	private void logRequest(HttpRequest request, byte[] body) throws IOException {
+		JsonObject o = new JsonObject();
+		o.addProperty("request_uri", request.getURI().toString());
+		o.addProperty("request_method", request.getMethod().toString());
+		o.add("request_headers", mapToJsonObject(request.getHeaders(), false));
+		if (body != null) {
+			o.addProperty("request_body", new String(body, StandardCharsets.UTF_8));
+		}
+		o.addProperty("msg", "HTTP request");
+		o.addProperty("http", "request");
+		if (mutualTls != null) {
+			o.add("request_mutual_tls", mutualTls);
+		}
+		log.log(source, o);
+	}
+
+	private void logResponse(WrappedClientHttpResponse response) throws IOException {
+		JsonObject o = new JsonObject();
+		o.addProperty("response_status_code", response.getStatusCode().toString());
+		o.addProperty("response_status_text", response.getStatusText());
+		o.add("response_headers", mapToJsonObject(response.getHeaders(), true));
+		if (response.body != null) {
+			o.addProperty("response_body", new String(response.body, StandardCharsets.UTF_8));
+		}
+		o.addProperty("msg", "HTTP response");
+		o.addProperty("http", "response");
+		if (response.bodyException != null) {
+			o.addProperty("exception_reading_body", response.bodyException.getMessage());
+		}
+		log.log(source, o);
+	}
+
+	private static final class WrappedClientHttpResponse implements ClientHttpResponse {
+
+		private final ClientHttpResponse response;
+		private byte[] body;
+		private IOException bodyException;
+
+		public WrappedClientHttpResponse(ClientHttpResponse response) {
+			this.response = response;
+			try {
+				this.body = StreamUtils.copyToByteArray(response.getBody());
+				this.bodyException = null;
+			} catch (IOException e) {
+				this.body = null;
+				this.bodyException = e;
+			}
+		}
+
+		@Override
+		public InputStream getBody() throws IOException {
+			if (body != null) {
+				return new ByteArrayInputStream(body);
+			} else {
+				throw bodyException;
+			}
+		}
+
+		@Override
+		public HttpHeaders getHeaders() {
+			return response.getHeaders();
+		}
+
+		@Override
+		public HttpStatusCode getStatusCode() throws IOException {
+			return response.getStatusCode();
+		}
+
+		@Override
+		public String getStatusText() throws IOException {
+			return response.getStatusText();
+		}
+
+		@Override
+		public void close() {
+			response.close();
+		}
+
+	}
+
+}

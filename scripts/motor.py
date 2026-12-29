@@ -1,10 +1,12 @@
 """Motor de conformidade funcional (GitLab) -> conhecimento/motor: wiki, planilhas de planos de teste e código dos testes. Reexecutável.
   wiki/      páginas da wiki do motor, sem edição, com as imagens e planilhas que elas citam
   planos/    o texto das planilhas citadas (lista de testes com o resumo de cada um), célula a célula
-  testes/    código dos planos (plans) e dos testes (testmodules), sem edição; index.json traz o caminho de origem"""
+  testes/    código dos planos (plans) e dos testes (testmodules), sem edição; index.json traz o caminho de origem
+  comum/     classes do resto do motor que os testes usam, direta ou indiretamente (chamada HTTP, token, validações), sem edição
+  swagger/   OpenAPI que os testes usam para validar as respostas: é a cópia do motor, não a especificação oficial (essa fica em conhecimento/openapi)"""
 import json,os,re,shutil,subprocess,sys,zipfile,zlib,urllib.parse as U,xml.etree.ElementTree as X
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));M=R+'/open-finance-brasil/conhecimento/motor'
-G='https://gitlab.com/raidiam-conformance/open-finance/certification';J='src/main/java/net/openid/conformance/openbanking_brasil/'
+G='https://gitlab.com/raidiam-conformance/open-finance/certification';JM='src/main/java/';JC=JM+'net/openid/conformance/';J=JC+'openbanking_brasil/';RS='src/main/resources/'
 sys.path.insert(0,R+'/scripts');from nomes import anexo
 LIM=140-len('conhecimento/motor/')
 def git(*a):
@@ -51,9 +53,26 @@ def texto(p,titulo,fonte):
             else: o.append('| '+' | '.join(re.sub(r'\s*\n\s*','<br>',c.replace('|','\\|')) for c in n)+' |')
         o.append('')
     return re.sub(r'\n{3,}','\n\n','\n'.join(o)).strip()+'\n'
+def dependencias(C):
+    """Classes do motor fora de plans e testmodules que os testes alcançam, e os OpenAPI que eles citam."""
+    fs=[f for f in git('-C',C,'ls-files',JC[:-1]).split('\n') if f.endswith('.java')];S={f:open(f'{C}/{f}',encoding='utf-8').read() for f in fs};pk={}
+    for f in fs: pk.setdefault(os.path.dirname(f),{})[os.path.basename(f)[:-5]]=f
+    def usa(f):
+        t=S[f];w=set(re.findall(r'\b[A-Z]\w*',t));o={v for k,v in pk[os.path.dirname(f)].items() if k in w}
+        for n,tudo in re.findall(r'^import (?:static )?(net\.openid[\w.]+?)(\.\*)?;',t,re.M):
+            p=n.replace('.','/')
+            if tudo and JM+p in pk: o|={v for k,v in pk[JM+p].items() if k in w};continue
+            while p and JM+p+'.java' not in S: p=os.path.dirname(p)   # import de membro ou de classe interna
+            if p: o.add(JM+p+'.java')
+        return o
+    base={f for f in fs if f.startswith((J+'plans/',J+'testmodules/'))};vis=set(base);fila=list(base)
+    while fila:
+        for g in usa(fila.pop())-vis: vis.add(g);fila.append(g)
+    ys={y for f in vis for y in re.findall(r'"(swagger/[^"]+\.ya?ml)"',S[f])}
+    return sorted(vis-base),sorted(y for y in ys if os.path.isfile(f'{C}/{RS}{y}'))
 def main():
     C=R+'/raw/motor';shutil.rmtree(C,ignore_errors=True);os.makedirs(C)
-    git('clone','-q','--depth','1','--filter=blob:none','--sparse',G+'.git',C+'/codigo');git('-C',C+'/codigo','sparse-checkout','set',J+'plans',J+'testmodules')
+    git('clone','-q','--depth','1','--filter=blob:none','--sparse',G+'.git',C+'/codigo');git('-C',C+'/codigo','sparse-checkout','set',JC[:-1],RS+'swagger')
     git('clone','-q','--depth','1',G+'.wiki.git',C+'/wiki')
     N=M+'.novo';shutil.rmtree(N,ignore_errors=True);os.makedirs(N);idx=[]
     def poe(o,d): d=f'{N}/{d}';os.makedirs(os.path.dirname(d),exist_ok=True);shutil.copyfile(o,d)
@@ -82,8 +101,17 @@ def main():
         tem.add(d.lower());poe(f'{C}/codigo/{f}',d);t=open(f'{C}/codigo/{f}',encoding='utf-8').read();q=re.search(r'@PublishTest(Plan|Module)\s*\(',t)
         nome=re.search(r'test(?:Plan)?Name\s*=\s*"([^"]+)"',t[q.end():]) if q else None;dis=re.search(r'displayName\s*=\s*"([^"]+)"',t[q.end():]) if q else None
         idx.append(dict(arquivo=d,tipo='teste' if q else 'auxiliar',titulo=(nome[1]+(': '+dis[1] if dis else '')) if nome else os.path.basename(f)[:-5],url=f'{G}/-/blob/master/{f}'))
+    cl,ys=dependencias(C+'/codigo')
+    if len(cl)<300 or len(ys)<30: raise SystemExit(f'coleta suspeita: {len(cl)} classes comuns e {len(ys)} OpenAPI no motor; nada foi gravado')
+    for f in cl:
+        d='comum/'+f[len(JC):]
+        if len(d)>LIM: d=f'comum/nomes-longos/{os.path.basename(f)[:-5][:80]}-{zlib.crc32(f.encode()):08x}.java'
+        poe(f'{C}/codigo/{f}',d);idx.append(dict(arquivo=d,tipo='auxiliar',titulo=os.path.basename(f)[:-5],url=f'{G}/-/blob/master/{f}'))
+    for y in ys:
+        if len(y)>LIM or not y.isascii(): raise SystemExit(f'nome de OpenAPI do motor fora do padrão do plugin: {y}')
+        poe(f'{C}/codigo/{RS}{y}',y);idx.append(dict(arquivo=y,tipo='openapi',titulo=os.path.basename(y),url=f'{G}/-/blob/master/{RS}{y}'))
     if sum(x['tipo']=='teste' for x in idx)<500: raise SystemExit('coleta suspeita: poucos testes no motor; nada foi gravado')
     idx.sort(key=lambda x:x['arquivo']);json.dump(dict(commit=git('-C',C+'/codigo','rev-parse','HEAD'),data=git('-C',C+'/codigo','log','-1','--format=%cs'),itens=idx),open(N+'/index.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
     shutil.rmtree(M,ignore_errors=True);os.rename(N,M);shutil.rmtree(C,ignore_errors=True)
-    print('motor:',{k:sum(x['tipo']==k for x in idx) for k in('wiki','plano','teste','auxiliar')})
+    print('motor:',{k:sum(x['tipo']==k for x in idx) for k in('wiki','plano','teste','openapi','auxiliar')})
 if __name__=='__main__':main()

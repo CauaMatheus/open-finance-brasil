@@ -37,7 +37,7 @@ Os nomes são títulos de documentos do mapa, inteiros ou em parte, sem a versã
 | Configuração do motor CIBA | Guia de uso do motor de conformidade CIBA | `alias`, `client1`, nome do campo |
 | Marcos de maturidade do motor | Certificação; Ciclo de Vida | `marco`, `motor` |
 | Dados Abertos: certificação automática | Diretrizes Gerais de Certificação de Conformidade | `automática`, `Dados Abertos` |
-| O que um plano ou teste verifica | (seção "Motor de conformidade" do mapa) | `--motor`; nome do teste |
+| O que um plano ou teste verifica | (seção "Motor de conformidade" do mapa) | `--motor`; nome do plano, do teste ou da classe |
 | Uso do motor e do Mock Bank | (seção "Wiki do motor de conformidade" do mapa) | `--motor`; `Mock Bank` |
 
 Assuntos vizinhos: testes em produção em `ofb-monitoramento`; publicação no Diretório em `ofb-operacao`; datas de motor estável e de recertificação em `ofb-informes`.
@@ -49,6 +49,7 @@ O comando do passo 3 procura termos exatos nos documentos da skill. Quando não 
 ```bash
 python3 "<raiz>/scripts/buscar.py" "recertificação validade" --em certificacao-de-conformidade
 python3 "<raiz>/scripts/buscar.py" --motor "consents extends"
+python3 "<raiz>/scripts/plano.py" "loans_test-plan_v2-7"
 ```
 
 - Rode um comando por vez, sem `cd` e sem encadear com `;` ou `&&`: comandos encadeados podem ser barrados e custam uma nova tentativa.
@@ -57,7 +58,9 @@ python3 "<raiz>/scripts/buscar.py" --motor "consents extends"
 - No Windows, use `python` ou `py -3`. Sem Python, pesquise por texto em `conhecimento/docs/` e `conhecimento/specs/`.
 - Poucos termos por vez. Se não achar, tente um sinônimo, o nome em português ou o nome do campo.
 - O FAQ e o guia têm datas diferentes. Compare antes de concluir.
-- Teste do motor é código. O resumo está no plano; o comportamento exato, em `conhecimento/motor/testes/`.
+- Teste do motor é código, e a classe do plano só lista outras classes. Abra com `plano.py`: o nome do plano traz os testes e o resumo de cada um; o nome do teste traz os passos, com os herdados, e o OpenAPI usado na validação; o nome de outra classe traz o código dela.
+- O resumo diz a intenção do teste; o código, o que ele faz. Para afirmar o comportamento, abra o teste, e a classe da validação quando a pergunta depender dela.
+- `conhecimento/motor/swagger/` é a cópia de OpenAPI do motor. A especificação oficial está em `conhecimento/openapi/`, e o `plano.py` mostra o arquivo da mesma versão e a ficha, quando existe. Ao responder o que uma validação do motor exige, confira na especificação cada campo citado, de uma vez, com `grep -n -E "campo1|campo2"` na ficha, e siga a seção 6. Só diga que uma regra não está na especificação depois de procurar o campo.
 - A coleta do motor tem data e commit no começo de `conhecimento/motor/index.json`. Cite-os quando usar um teste.
 
 ## 4. Outra versão
@@ -79,7 +82,7 @@ O mapa e a busca mostram só o vigente. Para versão anterior, use `--tudo` e di
 2. **O motor é base** para criar testes unitários, para desenvolver e para o que a especificação não diz. Nesse último caso, diga que a informação veio do motor e cite o teste.
 3. **Sempre aponte a divergência**, para que seja criado um ticket ao motor.
 
-Procure em `conhecimento/motor/planos/`, `conhecimento/motor/testes/` e `conhecimento/motor/wiki/`. Compare a mesma versão da API nos dois lados; se o teste for de outra versão, diga isso em vez de tratar como divergência.
+Procure com `plano.py` e em `conhecimento/motor/planos/`, `conhecimento/motor/testes/`, `conhecimento/motor/swagger/` e `conhecimento/motor/wiki/`. Compare a mesma versão da API nos dois lados; se o teste for de outra versão, diga isso em vez de tratar como divergência.
 
 O que entregar, pronto para o ticket:
 
