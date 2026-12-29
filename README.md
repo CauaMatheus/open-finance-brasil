@@ -152,6 +152,12 @@ python3 open-finance-brasil/scripts/buscar.py "SALDO_INSUFICIENTE extradia"
 python3 open-finance-brasil/scripts/buscar.py --motor "APDN DETALHE_PAGAMENTO_INVALIDO"
 ```
 
+Para abrir um plano, um teste ou uma classe do motor já com o que cada um usa (testes e resumos, passos herdados e o OpenAPI da validação):
+
+```bash
+python3 open-finance-brasil/scripts/plano.py "loans_test-plan_v2-7"
+```
+
 Todas as ocorrências de um termo nos documentos de uma skill, com data, link e linha:
 
 ```bash
