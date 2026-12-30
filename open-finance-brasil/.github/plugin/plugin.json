@@ -1,6 +1,6 @@
 {
   "name": "open-finance-brasil",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Conhecimento técnico do Open Finance Brasil: skills por domínio, agentes especialistas e base local com a documentação e as especificações oficiais.",
   "skills": "skills/",
   "agents": "copilot-agents/"

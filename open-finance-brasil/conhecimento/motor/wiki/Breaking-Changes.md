@@ -45,7 +45,7 @@ Format `breaking-changes/v1`. Dates are ISO, plans and modules are their technic
 ```json
 {
   "format": "breaking-changes/v1",
-  "generatedOn": "2026-12-29",
+  "generatedOn": "2026-12-30",
   "products": [
     {
       "product": "CIBA",
@@ -149,6 +149,6 @@ Format `breaking-changes/v1`. Dates are ISO, plans and modules are their technic
 
 </details>
 
-*Generated on 29/12/2026 from the change history of every page.*
+*Generated on 30/12/2026 from the change history of every page.*
 
-<!-- assuretools:published 1e593b72da29b4 -->
+<!-- assuretools:published 1a642b05ca1553 -->

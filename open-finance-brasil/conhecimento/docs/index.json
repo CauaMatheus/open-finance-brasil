@@ -1917,12 +1917,12 @@
 "id": "219480491",
 "titulo": "Orientações - [DC] Consentimento",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/219480491/Orienta+es+-+DC+Consentimento",
-"atualizado": "2026-11-26",
-"versao_pagina": 31,
+"atualizado": "2026-12-30",
+"versao_pagina": 32,
 "caminho": "Especificações de APIs > Dados Cadastrais e Transacionais - DC > [DC] API - Consentimento > Documentação Técnica - API Consentimento",
 "historico": false,
 "arquivo": "dc/documentacao-tecnica-api-consent/orientacoes-dc-consentimento.md",
-"chars": 22617
+"chars": 22607
 },
 {
 "id": "2089648226",
@@ -2720,12 +2720,12 @@
 "id": "17367115",
 "titulo": "Repositório de Informes",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17367115/Reposit+rio+de+Informes",
-"atualizado": "2026-12-28",
-"versao_pagina": 650,
+"atualizado": "2026-12-30",
+"versao_pagina": 651,
 "caminho": "Comunicados & Eventos Técnicos",
 "historico": false,
 "arquivo": "geral/comunicados-eventos-tecnicos/repositorio-de-informes.md",
-"chars": 240996
+"chars": 241306
 },
 {
 "id": "17367858",

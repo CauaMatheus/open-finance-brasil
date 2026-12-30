@@ -142,11 +142,12 @@ Which APIs your organization has to certify depends on its role and on what it o
 > Use only the one that matches your AS (brand): **Com JO** or **Sem JO**.
 
 > [!important] Send these in the same ticket
-> - Customer Data - Consents - v3.4.0 - Alphanumeric CNPJ
 > - One of Customer Data - Consents - v3.4.0 - Com JO or Customer Data - Consents - v3.4.0 - Sem JO
 > - One option from CIBA v2.1.0
 >
 > An incomplete request is rejected.
+>
+> **Customer Data - Consents - v3.4.0 - Alphanumeric CNPJ** is optional. If you send it, send it in this same ticket: on its own it is rejected.
 
 | Service Desk option | Conformance Suite plan | May be skipped |
 |---|---|---|
@@ -451,6 +452,6 @@ Which APIs your organization has to certify depends on its role and on what it o
 
 </details>
 
-_Generated on 29/12/2026 from the automated certification list. 57 plans, 69 Service Desk options._
+_Generated on 30/12/2026 from the automated certification list. 57 plans, 69 Service Desk options._
 
-<!-- assuretools:published 13ac59f15d9afc -->
+<!-- assuretools:published 12a4316acd2ac7 -->
