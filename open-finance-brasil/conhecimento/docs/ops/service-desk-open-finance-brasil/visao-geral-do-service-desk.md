@@ -2,8 +2,8 @@
 id: "2261876745"
 titulo: "Visão Geral do Service Desk"
 url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/2261876745/Vis+o+Geral+do+Service+Desk"
-atualizado: "2026-12-09"
-versao_pagina: 2
+atualizado: "2026-12-30"
+versao_pagina: 3
 caminho: "Diretrizes Técnicas e Operacionais > Service Desk Open Finance Brasil"
 historico: false
 ---
@@ -69,7 +69,7 @@ Esse perfil é destinado aos usuários que precisam registrar demandas e acompan
 
 ## 2.1 Usuário Administrador N2 ou N3
 
-O usuário N2/N2 possui acesso ao **Portal do Usuário Final** e ao **Portal do Administrador**, que disponibiliza funcionalidades adicionais para a execução de suas atribuições operacionais.
+O usuário N2/N3 possui acesso ao **Portal do Usuário Final** e ao **Portal do Administrador**, que disponibiliza funcionalidades adicionais para a execução de suas atribuições operacionais.
 
 Por meio do Portal do Administrador, o usuário pode:
 
