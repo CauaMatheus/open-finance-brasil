@@ -2,8 +2,8 @@
 id: "1621622796"
 titulo: "Iniciação de Pagamentos - Regras de Obrigatoriedade (additionalInfo)"
 url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621622796/Inicia+o+de+Pagamentos+-+Regras+de+Obrigatoriedade+additionalInfo"
-atualizado: "2026-12-09"
-versao_pagina: 28
+atualizado: "2026-12-31"
+versao_pagina: 29
 caminho: "Especificações de Integração > Plataforma de Coleta de Métricas > Especificações por domínio > Especificações por domínio - Pagamentos > Regras de Obrigatoriedade (additionalInfo) - SV"
 historico: false
 ---

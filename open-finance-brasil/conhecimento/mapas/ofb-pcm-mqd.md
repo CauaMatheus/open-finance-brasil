@@ -12,12 +12,12 @@ Arquivo gerado por `scripts/mapas.py` na atualização da base. Não edite. Cami
 
 - **Controle de Versões** (2026-11-18): `conhecimento/docs/pcm/controle-de-versoes/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216479277/Controle+de+Vers+es
   - Seções: image-20251031-133047.png Release Notes (15); image-20251031-133120.pngRelease Candidate (19); image-20251031-133143.pngCalendário de Releases (23); image-20251031-133219.pngChangelog Completo (27); Páginas desta seção (31)
-- **Calendário de releases** (2026-11-30): `conhecimento/docs/pcm/controle-de-versoes/calendario-de-releases.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1157595137/Calend+rio+de+releases
-  - Seções: Objetivo desta página (13); 2026 (17); 2025 (35)
+- **Calendário de releases** (2026-12-31): `conhecimento/docs/pcm/controle-de-versoes/calendario-de-releases.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1157595137/Calend+rio+de+releases
+  - Seções: Objetivo desta página (13); 2026 (17); Release 2026D (21); Release 2026C (29); Release 2026B (37); Release 2026A (45); 2025 (51); Release 2025D (55); Release 2025C (63); Release 2025B (71); e mais 1
 - **Changelog Completo** (2026-12-08): `conhecimento/docs/pcm/controle-de-versoes/changelog-completo.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216872449/Changelog+Completo
   - Seções: Objetivo desta página (13); Primeiros passos (17); Especificações por Domínio (35); Integração Técnica (181); Gestão Operacional (196); Controle de Versões (223)
 - **Release Candidate** (2026-11-16): `conhecimento/docs/pcm/controle-de-versoes/release-candidate.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1118470185/Release+Candidate
-- **Release Notes** (2026-11-19): `conhecimento/docs/pcm/controle-de-versoes/release-notes.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1118306305/Release+Notes
+- **Release Notes** (2026-12-31): `conhecimento/docs/pcm/controle-de-versoes/release-notes.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1118306305/Release+Notes
   - Seções: Objetivo desta página (13)
 - **Diagramas de Hybridflow** (2025-08-26): `conhecimento/docs/pcm/diagramas-de-hybridflow/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1091567637/Diagramas+de+Hybridflow
   - Seções: Páginas desta seção (20)
@@ -158,7 +158,7 @@ Arquivo gerado por `scripts/mapas.py` na atualização da base. Não edite. Cami
   - Seções: Referências (15); Documentação da API (17); Documentação funcional (21); Procedimento de integração (25); Visão geral (27); Endereços base (35); Autenticação (48); Exemplo (82); Interação com a API (137); Exemplo (151); e mais 7
 - **Regras de Obrigatoriedade (additionalInfo) - SV** (2026-03-16): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212121089/Regras+de+Obrigatoriedade+additionalInfo+-+SV
   - Seções: Páginas desta seção (17)
-- **Iniciação de Pagamentos - Regras de Obrigatoriedade (additionalInfo)** (2026-12-09): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-regras-de-obrigatori.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621622796/Inicia+o+de+Pagamentos+-+Regras+de+Obrigatoriedade+additionalInfo
+- **Iniciação de Pagamentos - Regras de Obrigatoriedade (additionalInfo)** (2026-12-31): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-regras-de-obrigatori.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621622796/Inicia+o+de+Pagamentos+-+Regras+de+Obrigatoriedade+additionalInfo
   - Seções: Pagamentos (24); Iniciação de Pagamentos (26)
 - **Iniciação de Pagamentos Sem Redirecionamento - Regras de Obrigatoriedade (additionalInfo)** (2026-12-08): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-sem-redirecionamento.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623162886/Inicia+o+de+Pagamentos+Sem+Redirecionamento+-+Regras+de+Obrigatoriedade+additionalInfo
   - Seções: Pagamentos (24); Iniciação de Pagamentos Sem Redirecionamento (26)
