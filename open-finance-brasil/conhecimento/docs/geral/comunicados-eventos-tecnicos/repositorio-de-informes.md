@@ -2,8 +2,8 @@
 id: "17367115"
 titulo: "Repositório de Informes"
 url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17367115/Reposit+rio+de+Informes"
-atualizado: "2026-12-30"
-versao_pagina: 651
+atualizado: "2026-12-31"
+versao_pagina: 652
 caminho: "Comunicados & Eventos Técnicos"
 historico: false
 ---
@@ -16,6 +16,8 @@ Para receber os Informas assim que forem publicados diretamente no seu e-mail, i
 
 | **Link** | **Descrição** | **Data de Envio** |
 |---|---|---|
+| <http://eepurl.com/mudJQ7wFV-/> | - ERRATA: Critérios para os Testes em Produção do Piloto CIBA<br>- Divulgação do Workshop do Piloto CIBA | 31 de dez. de 2026 |
+| <http://eepurl.com/1eT06Oq2Wm> | - Critérios para os Testes em Produção do Piloto CIBA<br>- Divulgação do Workshop do Piloto CIBA | 31 de dez. de 2026 |
 | <http://eepurl.com/1xEi7-q36-/> | - GO-LIVE do Novo Portal do Open Finance | 30 de dez. de 2026 |
 | <http://eepurl.com/8OARtOCSWP> | - Comunicação de Incidentes Cibernéticos | 30 de dez. de 2026 |
 | <http://eepurl.com/qqMnA4Kpn3> | - Service Desk – Novas categorias do Portal de Dados | 29 de dez. de 2026 |

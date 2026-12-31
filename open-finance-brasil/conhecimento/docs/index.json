@@ -2720,12 +2720,12 @@
 "id": "17367115",
 "titulo": "Repositório de Informes",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/17367115/Reposit+rio+de+Informes",
-"atualizado": "2026-12-30",
-"versao_pagina": 651,
+"atualizado": "2026-12-31",
+"versao_pagina": 652,
 "caminho": "Comunicados & Eventos Técnicos",
 "historico": false,
 "arquivo": "geral/comunicados-eventos-tecnicos/repositorio-de-informes.md",
-"chars": 241306
+"chars": 241625
 },
 {
 "id": "17367858",
@@ -28589,22 +28589,22 @@
 "titulo": "Calendário de releases",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1157595137/Calend+rio+de+releases",
 "atualizado": "2026-12-31",
-"versao_pagina": 4,
+"versao_pagina": 5,
 "caminho": "Especificações de Integração > Plataforma de Coleta de Métricas > Controle de Versões",
 "historico": false,
 "arquivo": "pcm/controle-de-versoes/calendario-de-releases.md",
-"chars": 2036
+"chars": 3004
 },
 {
 "id": "1216872449",
 "titulo": "Changelog Completo",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216872449/Changelog+Completo",
-"atualizado": "2026-12-08",
-"versao_pagina": 36,
+"atualizado": "2026-12-31",
+"versao_pagina": 37,
 "caminho": "Especificações de Integração > Plataforma de Coleta de Métricas > Controle de Versões",
 "historico": false,
 "arquivo": "pcm/controle-de-versoes/changelog-completo.md",
-"chars": 61150
+"chars": 64262
 },
 {
 "id": "1118470185",
@@ -28622,11 +28622,11 @@
 "titulo": "Release Notes",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1118306305/Release+Notes",
 "atualizado": "2026-12-31",
-"versao_pagina": 32,
+"versao_pagina": 33,
 "caminho": "Especificações de Integração > Plataforma de Coleta de Métricas > Controle de Versões",
 "historico": false,
 "arquivo": "pcm/controle-de-versoes/release-notes.md",
-"chars": 90342
+"chars": 100365
 },
 {
 "id": "1091567637",
@@ -29578,12 +29578,12 @@
 "id": "1622016015",
 "titulo": "Consentimento - Regras de Validação",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622016015/Consentimento+-+Regras+de+Valida+o",
-"atualizado": "2026-12-08",
-"versao_pagina": 16,
+"atualizado": "2026-12-31",
+"versao_pagina": 17,
 "caminho": "Especificações de Integração > Plataforma de Coleta de Métricas > Especificações por domínio > Especificações por domínio - Dados Cadastrais e Transacionais > Regras de Validação - DC",
 "historico": false,
 "arquivo": "pcm/regras-de-validacao-dc/consentimento-regras-de-validacao.md",
-"chars": 5232
+"chars": 5277
 },
 {
 "id": "1622573065",
@@ -29688,8 +29688,8 @@
 "id": "1621557265",
 "titulo": "Iniciação de Pagamentos - Regras de Validação",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621557265/Inicia+o+de+Pagamentos+-+Regras+de+Valida+o",
-"atualizado": "2026-12-08",
-"versao_pagina": 21,
+"atualizado": "2026-12-31",
+"versao_pagina": 22,
 "caminho": "Especificações de Integração > Plataforma de Coleta de Métricas > Especificações por domínio > Especificações por domínio - Pagamentos > Regras de Validação - SV",
 "historico": false,
 "arquivo": "pcm/regras-de-validacao-sv/iniciacao-de-pagamentos-regras-de-validacao.md",
@@ -29699,23 +29699,23 @@
 "id": "1623326725",
 "titulo": "Iniciação de Pagamentos Sem Redirecionamento - Regras de Validação",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623326725/Inicia+o+de+Pagamentos+Sem+Redirecionamento+-+Regras+de+Valida+o",
-"atualizado": "2026-12-08",
-"versao_pagina": 21,
+"atualizado": "2026-12-31",
+"versao_pagina": 22,
 "caminho": "Especificações de Integração > Plataforma de Coleta de Métricas > Especificações por domínio > Especificações por domínio - Pagamentos > Regras de Validação - SV",
 "historico": false,
 "arquivo": "pcm/regras-de-validacao-sv/iniciacao-de-pagamentos-sem-redirecionamento.md",
-"chars": 12317
+"chars": 12651
 },
 {
 "id": "1622933517",
 "titulo": "Pagamentos Automáticos - Regras de Validação",
 "url": "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622933517/Pagamentos+Autom+ticos+-+Regras+de+Valida+o",
-"atualizado": "2026-12-08",
-"versao_pagina": 30,
+"atualizado": "2026-12-31",
+"versao_pagina": 31,
 "caminho": "Especificações de Integração > Plataforma de Coleta de Métricas > Especificações por domínio > Especificações por domínio - Pagamentos > Regras de Validação - SV",
 "historico": false,
 "arquivo": "pcm/regras-de-validacao-sv/pagamentos-automaticos-regras-de-validacao.md",
-"chars": 17903
+"chars": 18218
 },
 {
 "id": "240650169",

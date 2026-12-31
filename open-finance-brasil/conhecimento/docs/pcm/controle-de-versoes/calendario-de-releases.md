@@ -3,7 +3,7 @@ id: "1157595137"
 titulo: "Calendário de releases"
 url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1157595137/Calend+rio+de+releases"
 atualizado: "2026-12-31"
-versao_pagina: 4
+versao_pagina: 5
 caminho: "Especificações de Integração > Plataforma de Coleta de Métricas > Controle de Versões"
 historico: false
 ---
@@ -13,6 +13,40 @@ historico: false
 ## **Objetivo desta página**
 
 Apresentar o cronograma de desenvolvimento e implantação das releases.
+
+# **2027**
+
+**▸ 2027D**
+
+### Release 2027D
+
+| **● 03/11/2027** | **● 17/11/2027** | **● 18/11/2027 a 18/01/2028** |
+|---|---|---|
+| Publicação da versão final | Publicação da versão final em ambiente Sandbox e Produção | Adaptação das instituições |
+
+**▸ 2027C**
+
+### Release 2027C
+
+| **● 18/08/2027** | **● 01/09/2027** | **● 02/09/2027 a 06/10/2027** |
+|---|---|---|
+| Publicação da versão final | Publicação da versão final em ambiente Sandbox e Produção | Adaptação das instituições |
+
+**▸ 2027B**
+
+### Release 2027B
+
+| **● 02/06/2027** | **● 16/06/2027** | **● 17/06/2027 a 28/07/2027** |
+|---|---|---|
+| Publicação da versão final | Publicação da versão final em ambiente Sandbox e Produção | Adaptação das instituições |
+
+**▸ 2027A**
+
+### Release 2027A
+
+| **● 02/03/2027** | **● 16/03/2027** | **● 17/03/2027 a 27/04/2027** |
+|---|---|---|
+| Publicação da versão final | Publicação da versão final em ambiente Sandbox e Produção | Adaptação das instituições |
 
 # **2026**
 

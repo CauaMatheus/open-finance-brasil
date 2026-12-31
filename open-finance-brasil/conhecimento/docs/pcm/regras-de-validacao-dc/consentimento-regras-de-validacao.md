@@ -2,15 +2,15 @@
 id: "1622016015"
 titulo: "Consentimento - Regras de Validação"
 url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622016015/Consentimento+-+Regras+de+Valida+o"
-atualizado: "2026-12-08"
-versao_pagina: 16
+atualizado: "2026-12-31"
+versao_pagina: 17
 caminho: "Especificações de Integração > Plataforma de Coleta de Métricas > Especificações por domínio > Especificações por domínio - Dados Cadastrais e Transacionais > Regras de Validação - DC"
 historico: false
 ---
 
 # Consentimento - Regras de Validação
 
-v 1.0.8
+v 1.0.9
 
 **Objetivo desta página**
 
@@ -31,12 +31,12 @@ Dica: não existe a opção de exportar as tabelas para Excel, porém pode-se se
 
 | **Campo** | **Regra** |
 |---|---|
-| authorisationFlowIntent | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %consents/v*x*/consents<br>- **E** método = POST<br>**ENTÃO**<br>- Se authorisationFlowIntent for nulo, retorna Nulo<br>- Se authorisationFlowIntent for vazio, retorna Vazio<br>- SeauthorisationFlowIntent não for HYBRID_FLOW ou CIBA, retorna Inválido |
+| authorisationFlowIntent | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %consents/v*x*/consents<br>- **E** método = POST<br>**ENTÃO**<br>- Se authorisationFlowIntent for nulo, retorna Nulo<br>- Se authorisationFlowIntent for vazio, retorna Vazio<br>- Se authorisationFlowIntent não for HYBRID_FLOW ou CIBA, retorna Inválido |
 | companyProfileInfo | **SE**<br>- Role = CLIENT<br>- **E** personType = PJ ou PESSOA_JURIDICA<br>- **E** endpoint = %consents/v*x*/consents<br>- **E** método = POST<br>**ENTÃO**<br>- Se naturezaJuridica e porteEmpresa forem simultaneamente nulos ou vazios, retorna Nulo/Vazio<br>- Se naturezaJuridica for nulo ou vazio e porteEmpresa estiver preenchido, retorna Incompleto - sem Natureza Juridica<br>- Se naturezaJuridica estiver preenchido e porteEmpresa estiver nulo ou vazio, retorna Incompleto - sem Porte da Empresa |
 | consentId | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/consents/%<br>- **E** não é método POST com statusCode 4xx e 5xx<br>**ENTÃO**<br>- Se o consentId for nulo, retorna Nulo<br>- Se o consentId for vazio, retorna Vazio<br>- Se o REGEX do consentId não for ^urn:[a-zA-Z0-9][a-zA-Z0-9\-]{0,31}:[a-zA-Z0-9()+,\-.:=@;$_!*''%/?#]+, retorna Invalido |
 | dropReason | **SE**<br>- Role = SERVER<br>- **E** endpoint = %/consents/v*x*/consents<br>- **E** método = POST<br>**ENTÃO**<br>- Se o dropReason for nulo, retorna Nulo<br>- Se o dropReason for vazio, retorna Vazio<br>- Se o dropReason não for CREDENTIAL_UNAVAILABLE, NONE, NO_CREDENTIAL, NO_AUTHORITY ou NO_AUTHORITY_PERSON_MISMATCH retorna Invalido |
-| expirationDateTime | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/consents/v*x*/consents/%<br>- **E** método = POST ou GET<br>- **E** statusCode não for 4xx e 5xx<br>**ENTÃO**<br>- Se o expirationDateTime for nulo, retorna Nulo<br>- Se o expirationDateTime for vazio, retorna Vazio |
-| journeyIsLinked | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/consents/v*x*/consents ou %/consents/v*x*/consents/{consentId}<br>- **E** método = POST ou GET<br>**ENTÃO**<br>- Se o journeyIsLinked for nulo, retorna Nulo<br>- Se o journeyIsLinked for vazio, retorna Vazio<br>- Se o journeyIsLinked não for TRUE, FALSE, true ou false, retorna Invalido |
+| expirationDateTime | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/consents/v*x*/consents/%<br>- **E** método = POST ou GET<br>- **E** statusCode não for 4xx e 5xx<br>**ENTÃO**<br>- Se o expirationDateTime estiver ausente ou nulo, não há crítica (consentimento com prazo indeterminado)<br>- Se o expirationDateTime for vazio, retorna Vazio |
+| journeyIsLinked | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/consents/v*x*/consents ou %/consents/v*x*/consents/{consentId}<br>- **E** método = POST ou GET<br>**ENTÃO**<br>- Se o journeyIsLinked for nulo, retorna Nulo<br>- Se o journeyIsLinked for vazio, retorna Vazio<br>- Se o journeyIsLinked não for true ou false, retorna Invalido |
 | personType | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/consents<br>- **E** método = POST<br>**ENTÃO**<br>- Se o personType for nulo, retorna Nulo<br>- Se o personType for vazio, retorna Vazio<br>- Se o personType não for PF, PJ, PESSOA_NATURAL ou PESSOA_JURIDICA, retorna Invalido |
 | rejectedBy | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/consents/v*x*/consents/%<br>- **E** método = GET<br>- **E** statusCode não for 4xx e 5xx<br>- **E** status = REJECTED<br>**ENTÃO**<br>- Se o rejectedBy for nulo, retorna Nulo<br>- Se o rejectedBy for vazio, retorna Vazio<br>- Se o rejectedBy não for USER, ASPSP ou TPP, retorna Invalido |
 | rejectionReasonCode | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/consents/v*x*/consents/%<br>- **E** método = GET<br>- **E** statusCode não for 4xx e 5xx<br>- **E** status = REJECTED<br>**ENTÃO**<br>- Se o rejectionReasonCode for nulo, retorna Nulo<br>- Se o rejectionReasonCode for vazio, retorna Vazio<br>- Se o rejectionReasonCode não for CONSENT_EXPIRED, CUSTOMER_MANUALLY_REJECTED, CUSTOMER_MANUALLY_REVOKED, CONSENT_MAX_DATE_REACHED, CONSENT_TECHNICAL_ISSUE, INTERNAL_SECURITY_REASON ou CONSENT_MISSING_INFORMATION, retorna Invalido |
