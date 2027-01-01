@@ -2,7 +2,7 @@
 
 Skills e agentes que respondem sobre regras e APIs do Open Finance Brasil com base na documentação oficial, citando a versão e a página de origem. Funciona no **Claude Code**, no **GitHub Copilot** e no **Codex**, em **Windows, macOS e Linux**.
 
-Inclui 15 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor, das especificações OpenAPI e dos planos de teste do motor de conformidade. Base coletada em **30/12/2026**.
+Inclui 15 skills, 6 agentes e uma cópia local da wiki da Área do Desenvolvedor, das especificações OpenAPI e dos planos de teste do motor de conformidade. Base coletada em **31/12/2026**.
 
 ## Instalação
 

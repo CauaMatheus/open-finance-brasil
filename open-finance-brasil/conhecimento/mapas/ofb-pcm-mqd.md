@@ -12,12 +12,12 @@ Arquivo gerado por `scripts/mapas.py` na atualização da base. Não edite. Cami
 
 - **Controle de Versões** (2026-11-18): `conhecimento/docs/pcm/controle-de-versoes/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216479277/Controle+de+Vers+es
   - Seções: image-20251031-133047.png Release Notes (15); image-20251031-133120.pngRelease Candidate (19); image-20251031-133143.pngCalendário de Releases (23); image-20251031-133219.pngChangelog Completo (27); Páginas desta seção (31)
-- **Calendário de releases** (2026-11-30): `conhecimento/docs/pcm/controle-de-versoes/calendario-de-releases.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1157595137/Calend+rio+de+releases
-  - Seções: Objetivo desta página (13); 2026 (17); 2025 (35)
-- **Changelog Completo** (2026-12-08): `conhecimento/docs/pcm/controle-de-versoes/changelog-completo.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216872449/Changelog+Completo
-  - Seções: Objetivo desta página (13); Primeiros passos (17); Especificações por Domínio (35); Integração Técnica (181); Gestão Operacional (196); Controle de Versões (223)
+- **Calendário de releases** (2026-12-31): `conhecimento/docs/pcm/controle-de-versoes/calendario-de-releases.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1157595137/Calend+rio+de+releases
+  - Seções: Objetivo desta página (13); 2027 (17); Release 2027D (21); Release 2027C (29); Release 2027B (37); Release 2027A (45); 2026 (51); Release 2026D (55); Release 2026C (63); Release 2026B (71); e mais 6
+- **Changelog Completo** (2026-12-31): `conhecimento/docs/pcm/controle-de-versoes/changelog-completo.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1216872449/Changelog+Completo
+  - Seções: Objetivo desta página (13); Primeiros passos (17); Especificações por Domínio (35); Integração Técnica (185); Gestão Operacional (200); Controle de Versões (227)
 - **Release Candidate** (2026-11-16): `conhecimento/docs/pcm/controle-de-versoes/release-candidate.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1118470185/Release+Candidate
-- **Release Notes** (2026-11-19): `conhecimento/docs/pcm/controle-de-versoes/release-notes.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1118306305/Release+Notes
+- **Release Notes** (2026-12-31): `conhecimento/docs/pcm/controle-de-versoes/release-notes.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1118306305/Release+Notes
   - Seções: Objetivo desta página (13)
 - **Diagramas de Hybridflow** (2025-08-26): `conhecimento/docs/pcm/diagramas-de-hybridflow/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1091567637/Diagramas+de+Hybridflow
   - Seções: Páginas desta seção (20)
@@ -158,7 +158,7 @@ Arquivo gerado por `scripts/mapas.py` na atualização da base. Não edite. Cami
   - Seções: Referências (15); Documentação da API (17); Documentação funcional (21); Procedimento de integração (25); Visão geral (27); Endereços base (35); Autenticação (48); Exemplo (82); Interação com a API (137); Exemplo (151); e mais 7
 - **Regras de Obrigatoriedade (additionalInfo) - SV** (2026-03-16): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212121089/Regras+de+Obrigatoriedade+additionalInfo+-+SV
   - Seções: Páginas desta seção (17)
-- **Iniciação de Pagamentos - Regras de Obrigatoriedade (additionalInfo)** (2026-12-09): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-regras-de-obrigatori.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621622796/Inicia+o+de+Pagamentos+-+Regras+de+Obrigatoriedade+additionalInfo
+- **Iniciação de Pagamentos - Regras de Obrigatoriedade (additionalInfo)** (2026-12-31): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-regras-de-obrigatori.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621622796/Inicia+o+de+Pagamentos+-+Regras+de+Obrigatoriedade+additionalInfo
   - Seções: Pagamentos (24); Iniciação de Pagamentos (26)
 - **Iniciação de Pagamentos Sem Redirecionamento - Regras de Obrigatoriedade (additionalInfo)** (2026-12-08): `conhecimento/docs/pcm/regras-de-obrigatoriedade-additi-1212121089/iniciacao-de-pagamentos-sem-redirecionamento.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623162886/Inicia+o+de+Pagamentos+Sem+Redirecionamento+-+Regras+de+Obrigatoriedade+additionalInfo
   - Seções: Pagamentos (24); Iniciação de Pagamentos Sem Redirecionamento (26)
@@ -188,7 +188,7 @@ Arquivo gerado por `scripts/mapas.py` na atualização da base. Não edite. Cami
   - Seções: Dados Cadastrais e Transacionais (26); Câmbio (28)
 - **Cartão de Crédito - Regras de Validação** (2026-12-09): `conhecimento/docs/pcm/regras-de-validacao-dc/cartao-de-credito-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623392268/Cart+o+de+Cr+dito+-+Regras+de+Valida+o
   - Seções: Dados Cadastrais e Transacionais (25); Cartão de Crédito (27)
-- **Consentimento - Regras de Validação** (2026-12-08): `conhecimento/docs/pcm/regras-de-validacao-dc/consentimento-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622016015/Consentimento+-+Regras+de+Valida+o
+- **Consentimento - Regras de Validação** (2026-12-31): `conhecimento/docs/pcm/regras-de-validacao-dc/consentimento-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622016015/Consentimento+-+Regras+de+Valida+o
   - Seções: Dados Cadastrais e Transacionais (28); Consentimento (30)
 - **Contas - Regras de Validação** (2026-10-27): `conhecimento/docs/pcm/regras-de-validacao-dc/contas-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622573065/Contas+-+Regras+de+Valida+o
   - Seções: Dados Cadastrais e Transacionais (26); Contas (28)
@@ -208,11 +208,11 @@ Arquivo gerado por `scripts/mapas.py` na atualização da base. Não edite. Cami
   - Seções: Pagamentos (26); Estados de Pagamento (28)
 - **Regras de Validação - SV** (2026-03-16): `conhecimento/docs/pcm/regras-de-validacao-sv/_index.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1212383233/Regras+de+Valida+o+-+SV
   - Seções: Páginas desta seção (17)
-- **Iniciação de Pagamentos - Regras de Validação** (2026-12-08): `conhecimento/docs/pcm/regras-de-validacao-sv/iniciacao-de-pagamentos-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621557265/Inicia+o+de+Pagamentos+-+Regras+de+Valida+o
+- **Iniciação de Pagamentos - Regras de Validação** (2026-12-31): `conhecimento/docs/pcm/regras-de-validacao-sv/iniciacao-de-pagamentos-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621557265/Inicia+o+de+Pagamentos+-+Regras+de+Valida+o
   - Seções: Pagamentos (26); Iniciação de Pagamentos (28)
-- **Iniciação de Pagamentos Sem Redirecionamento - Regras de Validação** (2026-12-08): `conhecimento/docs/pcm/regras-de-validacao-sv/iniciacao-de-pagamentos-sem-redirecionamento.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623326725/Inicia+o+de+Pagamentos+Sem+Redirecionamento+-+Regras+de+Valida+o
+- **Iniciação de Pagamentos Sem Redirecionamento - Regras de Validação** (2026-12-31): `conhecimento/docs/pcm/regras-de-validacao-sv/iniciacao-de-pagamentos-sem-redirecionamento.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1623326725/Inicia+o+de+Pagamentos+Sem+Redirecionamento+-+Regras+de+Valida+o
   - Seções: Pagamentos (28); Iniciação de Pagamentos Sem Redirecionamento (30)
-- **Pagamentos Automáticos - Regras de Validação** (2026-12-08): `conhecimento/docs/pcm/regras-de-validacao-sv/pagamentos-automaticos-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622933517/Pagamentos+Autom+ticos+-+Regras+de+Valida+o
+- **Pagamentos Automáticos - Regras de Validação** (2026-12-31): `conhecimento/docs/pcm/regras-de-validacao-sv/pagamentos-automaticos-regras-de-validacao.md` · https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1622933517/Pagamentos+Autom+ticos+-+Regras+de+Valida+o
   - Seções: Pagamentos (28); Pagamentos Automáticos (30)
 
 ## Motor de Qualidade de Dados (MQD)

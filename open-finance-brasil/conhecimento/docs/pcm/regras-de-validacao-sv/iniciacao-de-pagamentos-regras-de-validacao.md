@@ -2,15 +2,15 @@
 id: "1621557265"
 titulo: "Iniciação de Pagamentos - Regras de Validação"
 url: "https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/1621557265/Inicia+o+de+Pagamentos+-+Regras+de+Valida+o"
-atualizado: "2026-12-08"
-versao_pagina: 21
+atualizado: "2026-12-31"
+versao_pagina: 22
 caminho: "Especificações de Integração > Plataforma de Coleta de Métricas > Especificações por domínio > Especificações por domínio - Pagamentos > Regras de Validação - SV"
 historico: false
 ---
 
 # Iniciação de Pagamentos - Regras de Validação
 
-v 1.1.0
+v 1.1.1
 
 **Objetivo desta página**
 
@@ -33,7 +33,7 @@ Dica: não existe a opção de exportar as tabelas para Excel, porém pode-se se
 | authorisationFlowIntent | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/payments/v*x*/consents<br>- **E** método = POST, PATCH ou GET<br>**ENTÃO**<br>- Se o authorisationFlowIntent for nulo, retorna Nulo<br>- Se o authorisationFlowIntent for vazio, retorna Vazio<br>- Se o authorisationFlowIntent não for CIBA_FLOW, FIDO_FLOW ou HYBRID_FLOW, retorna Invalido |
 | cancellationReason | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/payments/vx/pix/payments/{paymentId}<br>- **E** método = PATCH ou GET<br>- **E** statusCode = 200<br>- **E** status = “CANC”<br>**ENTÃO**<br>- Se o cancellationReason for nulo, retorna Nulo<br>- Se o cancellationReason for vazio, retorna Vazio<br>- Se o cancellationReason não for CANCELADO_PENDENCIA, CANCELADO_AGENDAMENTO ou CANCELADO_MULTIPLAS_ALCADAS, retorna Invalido |
 | cancelledFrom | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/payments/vx/pix/payments/{paymentId}<br>- **E** método = PATCH ou GET<br>- **E** statusCode = 200<br>- **E** status = “CANC”<br>**ENTÃO**<br>- Se o cancelledFrom for nulo, retorna Nulo<br>- Se o cancelledFrom for vazio, retorna Vazio<br>- Se o cancelledFrom não for DETENTORA ou INICIADORA, retorna Invalido |
-| companyProfileInfo | **SE**<br>- Role = CLIENT<br>- **E** personType = PJ ou PESSOA_JURIDICA<br>- **E** endpoint = %/payments/v*x*/consents<br>- **E** método = POST<br>**ENTÃO**<br>- Se naturezaJuridica e porteEmpresa forem simultaneamente nulos ou vazios, retorna Nulo/Vazio<br>- Se naturezaJuridica for nulo ou vazio e porteEmpresa estiver preenchido, retorna Incompleto - sem Natureza Juridica<br>- Se naturezaJuridica estiver preenchido e porteEmpresa estiver nulo ou vazio, retorna Incompleto - sem Porta da Empresa |
+| companyProfileInfo | **SE**<br>- Role = CLIENT<br>- **E** personType = PJ ou PESSOA_JURIDICA<br>- **E** endpoint = %/payments/v*x*/consents<br>- **E** método = POST<br>**ENTÃO**<br>- Se naturezaJuridica e porteEmpresa forem simultaneamente nulos ou vazios, retorna Nulo/Vazio<br>- Se naturezaJuridica for nulo ou vazio e porteEmpresa estiver preenchido, retorna Incompleto - sem Natureza Juridica<br>- Se naturezaJuridica estiver preenchido e porteEmpresa estiver nulo ou vazio, retorna Incompleto - sem Porte da Empresa |
 | consentId | **SE**<br>- Role = CLIENT<br>- **E** endpoint = %/payments/v*x*/consents ou %/payments/v*x*/consents/{consentId}<br>- **E** método = GET ou PATCH com qualquer statusCode<br>**OU** POST com statusCode diferente de 4xx e 5xx<br>- **OU** %/payments/v*x*/pix/payments ou %/payments/v*x*/pix/payments/{paymentId} ou %/payments/vx/consents/{consentId}/pix/payments<br>- **E** método = POST, GET ou PATCH com qualquer statusCode<br>**ENTÃO**<br>- Se o consentId for nulo, retorna Nulo<br>- Se o consentId for vazio, retorna Vazio<br>- Se o REGEX do consentId não for ^urn:[a-zA-Z0-9][a-zA-Z0-9\-]{0,31}:[a-zA-Z0-9()+,\-.:=@;$_!*''%/?#]+, retorna Invalido |
 | dropReason | **SE**<br>- Role = SERVER<br>- **E** endpoint = %/payments/v*x*/consents<br>- **E** método = POST<br>**ENTÃO**<br>- Se o dropReason for nulo, retorna Nulo<br>- Se o dropReason for vazio, retorna Vazio<br>- Se o dropReason não for CREDENTIAL_UNAVAILABLE, NONE, NO_CREDENTIAL, NO_AUTHORITY ou NO_AUTHORITY_PERSON_MISMATCH, retorna Invalido |
 | errorCodes | **SE**<br>- Role = CLIENT<br>- **E** statusCode = 422<br>- **E** endpoint = %/payments/vx/consents, %/payments/vx/consents/{consentId}, %/payments/vx/pix/payments, %/payments/vx/pix/payments/{paymentId} ou %/payments/vx/consents/{consentId}/pix/payments<br>**ENTÃO**<br>- Se o errorCodes for nulo, retorna Nulo<br>- Se o errorCodes for vazio, retorna Vazio<br>- Se o errorCodes possuir mais de um item, retorna Multiplos itens<br>- Se endpoint = %/payments/vx/consents ou %/payments/vx/consents/{consentId}, endpoint não terminar em /pix/payments, e errorCodes não for DATA_PAGAMENTO_INVALIDA, DETALHE_PAGAMENTO_INVALIDO, ERRO_IDEMPOTENCIA, FORMA_PAGAMENTO_INVALIDA, NAO_INFORMADO, PARAMETRO_INVALIDO, PARAMETRO_NAO_INFORMADO ou PROPOSITO_INVALIDO, retorna Invalido<br>- Se endpoint = %/payments/vx/pix/payments, %/payments/vx/pix/payments/{paymentId} ou %/payments/vx/consents/{consentId}/pix/payments, e errorCodes não for COBRANCA_INVALIDA, CONSENTIMENTO_INVALIDO, CONSENTIMENTO_PENDENTE_AUTORIZACAO, CONTA_NAO_PERMITE_PAGAMENTO, DETALHE_PAGAMENTO_INVALIDO, ERRO_IDEMPOTENCIA, NAO_INFORMADO, PAGAMENTO_DIVERGENTE_CONSENTIMENTO, PAGAMENTO_NAO_PERMITE_CANCELAMENTO, PAGAMENTO_RECUSADO_DETENTORA, PAGAMENTO_RECUSADO_SPI, PARAMETRO_INVALIDO, PARAMETRO_NAO_INFORMADO, QRCODE_INVALIDO, SALDO_INSUFICIENTE, VALOR_ACIMA_LIMITE ou VALOR_INVALIDO, retorna Invalido |
